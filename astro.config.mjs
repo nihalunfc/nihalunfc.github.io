@@ -11,7 +11,7 @@ const STATIC_PAGES = [
   '/tools/large-order-quote/hotels/', '/tools/kpi-dashboard/hotels/', '/tools/revenue-command-centre/hotels/',
   '/tools/shift-scheduler/hotels/', '/tools/task-board/hotels/', '/tools/labour-productivity/hotels/',
   '/tools/daily-close/hotels/', '/tools/energy-savings/ontario/', '/tools/report-builder/hotels/',
-  '/disclaimer/', '/learn/etl-course/',
+  '/disclaimer/', '/learn/etl-course/', '/n-prime/proposal/full/',
 ].map((p) => 'https://nihalsulaiman.com' + p);
 
 // Keep in step with SITE_URL in src/site.ts.
