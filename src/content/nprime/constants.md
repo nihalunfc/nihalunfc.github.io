@@ -9,6 +9,7 @@ links:
   - { label: "Code: nprime constants (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CONSTANTS.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/constants/results.json" }
   - { label: "Seeing primes: π, e, γ from the primes", href: "/n-prime/seeing/" }
+  - { label: "Where the primes enter physics (K5 catalogue)", href: "/n-prime/zeta-physics/" }
 parts:
   - { name: "Catalogue: 10 maths, 5 prime-defined, 12 physical constants", done: true }
   - { name: "Every proven link through the primes checked to 10⁸", done: true }
@@ -23,7 +24,7 @@ parts:
 
 **The question.** Constants such as π or the strength of electricity are called universal, but each one holds only under certain conditions. This phase maps how the constants connect where they meet, tries every combination of one or more of them, and asks whether the primes, the building blocks of all whole numbers, take part in any of those connections.
 
-**The short answer.** Yes, but only in a few precise, proven ways. The primes build π, *e*, γ, ζ(3) and several other constants through products and sums that are theorems. One of those constants, ζ(3), then turns up inside a measured property of the electron. Beyond that, every "connection" a computer search finds between the physical constants is the kind that random numbers produce just as often. We show both, side by side, and say which is which.
+**The short answer.** Yes, but only in a few precise, proven ways. The primes build π, *e*, γ, ζ(3) and several other constants through products and sums that are theorems. One of those constants, ζ(3), then turns up inside a measured property of the electron. (The full list of laws that contain prime-built numbers, from blackbody light to superconductors, is on [Where the primes enter physics](/n-prime/zeta-physics/).) Beyond that, every "connection" a computer search finds between the physical constants is the kind that random numbers produce just as often. We show both, side by side, and say which is which.
 
 ## Start here: five words used on this page
 
