@@ -1,25 +1,65 @@
 ---
 title: "Tools"
 summary: "Open tools to rebuild every N Prime figure on your own computer and export images, GIFs, videos and wallpapers, with a light watermark that never blocks the picture."
-status: In progress
+status: Live
 order: 5
 date: 2026-12-06T01:28:00-05:00
+updated: 2026-12-06T01:57:00-05:00
+links:
+  - { label: "Source code (GitHub)", href: "https://github.com/nihalunfc/nprime" }
 parts:
-  - { name: "Core library: prime store, sieve, layouts, scoring harness", done: false }
-  - { name: "Command line and Python API", done: false }
-  - { name: "Exports: PNG, SVG, GIF, MP4, WebM, wallpapers", done: false }
+  - { name: "Core library: prime store, sieve, layouts, scoring harness", done: true }
+  - { name: "Command line and Python API", done: true }
+  - { name: "Exports: PNG, GIF, MP4, WebM, wallpapers", done: true }
+  - { name: "Prime generator in the browser", done: false, added: 2026-12-06 }
+  - { name: "SVG export", done: false }
   - { name: "Local web studio", done: false }
 ---
-The tools are being built now. This page will hold the download, the install command and a guide for each tool as it is released.
+**`nprime` v0.1.0 is out.** It is free and open source (MIT), and the images it makes are CC BY 4.0. Code: [github.com/nihalunfc/nprime](https://github.com/nihalunfc/nprime).
 
-## What they will do
+## Install
 
-- **Map the primes on your own machine.** A fast segmented sieve regenerates the primes locally, up to 10<sup>10</sup> and beyond, so no huge data files need to be downloaded.
-- **Draw any layout.** Ulam spiral, Sacks spiral, polar plot, residue grids, number line, prime staircase, gap and error plots.
-- **Test any formula.** Overlay a prime formula on a layout and see which primes it finds, which composites it lets through and which primes it misses, with its coverage, purity, cost and accuracy scores.
-- **Export.** PNG and SVG up to 8K, GIF, MP4 and WebM, and wallpaper presets for phones and desktops.
-- **Light watermark.** "N Prime · nihalsulaiman.com" in one corner at about 1.5% of the image height and low opacity, plus credit in the file metadata. An academic option keeps the credit in metadata only, for figures in papers.
+```bash
+pip install git+https://github.com/nihalunfc/nprime
+```
 
-## Front-ends
+You need Python 3.10 or newer. For MP4 and WebM export, also install [ffmpeg](https://ffmpeg.org/). Everything runs on your own computer, and prime data is computed locally, so there is nothing large to download.
 
-One core library with a command line, a Python API (used by the paper's notebooks) and, later, a local web studio. Code will be MIT licensed and released on GitHub.
+## Commands
+
+| Command | What it does |
+|---|---|
+| `nprime count 1e10` | Exact π(*x*) by segmented sieve (455,052,511 in about 3 s) |
+| `nprime verify --upto 1e12` | Checks every π(10<sup>k</sup>) against the published values |
+| `nprime store build store/ --upto 1e9` | Writes the compact prime store (1 byte per prime) with a SHA-256 manifest |
+| `nprime render ulam --size 4096 --overlay euler --out ulam.png` | Still image. Scenes: `ulam`, `sacks`, `polar`, `hex`, `wheel`, `density`. Overlays: `euler`, `legendre`, `fung_ruby`, `euler79` |
+| `nprime wallpaper polar --preset iphone --out wall.png` | Wallpaper presets: `4k`, `1440p`, `1080p`, `8k`, `ultrawide`, `macbook`, `iphone`, `android`, `ipad`, `square`, `instagram` |
+| `nprime animate polar-zoom --out zoom.mp4` | Animation as `.mp4`, `.webm` or `.gif`; also `explicit` (π(*x*) from zeta zeros) |
+| `nprime score` | Prints the fault table: purity, coverage and first failure of every formula |
+| `nprime atlas --out atlas/` | Rebuilds every figure and result on the [results page](/n-prime/results/) |
+
+Options for images: `--theme night|paper|aurora`, `--corner auto|br|bl|tr|tl`, and `--academic` (no visible mark, credit kept in the file metadata).
+
+## Python API
+
+```python
+from nprime.sieve import prime_pi, primes_between
+from nprime import scenes
+from nprime.export import save_png
+
+prime_pi(10**10)                     # 455052511
+p = primes_between(10**12, 10**12 + 10**6)
+save_png(scenes.sacks(2048, 2048, n=10**6, overlay="euler"), "sacks.png")
+```
+
+## Watermark
+
+Every export has a small "N Prime · nihalsulaiman.com" mark, about 1.5% of the image height, at 18% opacity. It goes in whichever corner has the least detail, so it never covers the pattern. The same credit is written into the file metadata (PNG text chunks, MP4 tags), so it survives cropping.
+
+## Data
+
+Primes are never downloaded: the sieve regenerates any range faster than most connections could download it. For anyone who wants to host data, the repository's [storage notes](https://github.com/nihalunfc/nprime/blob/main/docs/STORAGE.md) give measured sizes. Primes to 10<sup>9</sup> take 28.5 MB, about 4.5 bits per prime. The first 12,000 zeta zeros take 52 KB.
+
+## Coming next
+
+A local web studio, SVG export, and the full fault-atlas overlays for every formula family.
