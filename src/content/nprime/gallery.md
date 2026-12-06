@@ -4,15 +4,26 @@ summary: "Figures from N Prime, starting with the six pilot figures in the propo
 status: In progress
 order: 4
 date: 2026-12-06T01:28:00-05:00
-updated: 2026-12-06T02:27:00-05:00
+updated: 2026-12-06T02:52:00-05:00
 parts:
   - { name: "Pilot figures (primes below 10 million)", done: true }
   - { name: "Phase 1 atlas: layouts, overlays and animations", done: true, added: 2026-12-06 }
+  - { name: "Phase 2a: Goldbach comet and Gaussian primes", done: true, added: 2026-12-06 }
   - { name: "Fault atlas: eleven formula families", done: false }
   - { name: "Interactive gallery", done: false }
   - { name: "Wallpapers, GIFs and videos", done: false }
 ---
 Every figure uses one visual grammar: verified primes in neutral ink, primes a formula produces in blue, composites it produces in red, and primes it misses left uncoloured. Each figure can be downloaded as a PNG. Figures are CC BY 4.0: free to use with credit to Nihal Sulaiman, N Prime, nihalsulaiman.com.
+
+## Phase 2a visuals (6 December 2026, 2:52 AM)
+
+![Goldbach's comet: the number of ways each even number up to 2 million splits into two primes, in bands by residue](/n-prime/atlas/goldbach_comet.jpg)
+
+**Goldbach's comet to 2 × 10<sup>6</sup>.** For each even number *n*, the number of ways to write it as a sum of two primes. The comet splits into bands because *n* divisible by 3, 5 or 7 has more ways, exactly as the Hardy–Littlewood singular series predicts. No even number has zero ways. `nprime atlas2`
+
+![Gaussian primes: the primes of the complex integers a + bi, an eightfold symmetric lattice pattern](/n-prime/atlas/gaussian_primes.jpg)
+
+**Gaussian primes with norm up to 220².** The primes of the complex integers *a* + *bi*. The pattern has the eightfold symmetry of the units ±1, ±*i* and conjugation; rational primes ≡ 3 (mod 4) stay prime and sit on the axes. A 3D version is in the [3D lab](/n-prime/3d/).
 
 ## Phase 1 atlas (6 December 2026, 2:27 AM)
 
