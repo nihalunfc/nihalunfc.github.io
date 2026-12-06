@@ -1,10 +1,10 @@
 ---
 title: "Results"
-summary: "Results from the full runs: primes verified to 10¹², eleven prime formulas scored on where they fail, tests of hypotheses H1 to H6, and a phase 2a pass over all 37.6 billion primes below 10¹² (twin primes, record gaps, Chebyshev races, Goldbach)."
+summary: "Results from the full runs: primes verified to 10¹², eleven prime formulas scored on where they fail, tests of hypotheses H1 to H6, and a phase 2a pass over all 37.6 billion primes below 10¹² (twin primes, record gaps, Chebyshev races, Goldbach), and phase 2b past 10¹²: every prime to 10¹³, exact counts to 10¹⁶ and exact windows up to 10¹⁸."
 status: In progress
 order: 6
 date: 2026-12-06T01:28:00-05:00
-updated: 2026-12-06T02:52:00-05:00
+updated: 2026-12-06T17:55:00-05:00
 links:
   - { label: "Code and raw results (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/docs/results" }
   - { label: "All figures", href: "/n-prime/gallery/" }
@@ -16,6 +16,7 @@ parts:
   - { name: "Machine-learning benchmark (H6)", done: true }
   - { name: "Phase 2a: twin primes, record gaps, races and Goldbach to 10¹²", done: true, added: 2026-12-06 }
   - { name: "Calibrated permutation test for H3; Cramér vs Granville gap models for H4", done: true, added: 2026-12-06 }
+  - { name: "Phase 2b: every prime to 10¹³, exact π to 10¹⁶, windows to 10¹⁸", done: true, added: 2026-12-06 }
   - { name: "Full-scale tests (10⁵ zeros, LOS second-order term)", done: false, added: 2026-12-06 }
   - { name: "Paper", done: false }
 ---
@@ -117,7 +118,7 @@ One parallel pass of the study's sieve over all 37,607,912,018 primes below 10<s
 |---|---|---|
 | **Twin primes** (*p*, *p* + 2) | 1,870,585,220 pairs below 10<sup>12</sup>. The Hardy–Littlewood prediction 2*C*<sub>2</sub>∫d*t*/ln²*t* is off by −25,353, only −0.0014% | Matches OEIS A007508 at every power of ten from 10<sup>7</sup> to 10<sup>12</sup> |
 | **Record (maximal) gaps** | All 50 record gaps below 10<sup>12</sup>; the largest is 540, after 738,832,927,927. Cramér's ratio *g* / ln²*p* peaks at 0.795 (gap 456 after 25,056,082,087), below the 1 his model predicts | Matches OEIS A005250 and A002386 exactly |
-| **Chebyshev's bias** | Primes ≡ 3 (mod 4) lead primes ≡ 1 (mod 4) by 63,337 at 10<sup>12</sup>. The lead first flips at 26,861 and flips 13,306 times in all, counted prime by prime. Primes ≡ 2 (mod 3) lead by 44,976 | First flip 26,861 matches Leech (1957) |
+| **Chebyshev's bias** | Primes ≡ 3 (mod 4) lead primes ≡ 1 (mod 4) by 63,337 at 10<sup>12</sup>. The lead first flips at 26,861. *(Corrected 6 Dec, 5:55 PM: the 13,306 "flips" first reported counted every crossing between a tie and a 1 mod 4 lead. By the standard definition, where a tie keeps the old leader (OEIS A007350), the lead changes 5,948 times below 10<sup>12</sup>; see section 7.)* Primes ≡ 2 (mod 3) lead by 44,976 | First flip 26,861 matches Leech (1957) |
 | **Goldbach's comet** | Every even number from 4 to 2 × 10<sup>6</sup> is a sum of two primes. The number of ways, divided by the Hardy–Littlewood prediction, averages 0.965 ± 0.011 | No counterexample; known to hold to 4 × 10<sup>18</sup> |
 | **H4, revisited** | Gaps of the 964,787 primes in [10<sup>9</sup>, 1.02 × 10<sup>9</sup>) against random models. KS distance: Granville's model 0.0046, Cramér's 0.092, exponential 0.124. Share of gaps divisible by 6: primes 44.7%, Granville 44.8%, Cramér 14.7% | Granville's model (Cramér with small primes sieved out) fits; Cramér's does not |
 | **H3, calibrated** | 500 random "prime-like" sets drawn from integers coprime to all primes ≤ 71, with probability ∝ 1/ln *n*. Primes' χ² = 1,987; random sets 2,046 ± 35 | Two-sided *p* = 0.088: the polar rays are fully explained by residues |
@@ -135,6 +136,39 @@ One parallel pass of the study's sieve over all 37,607,912,018 primes below 10<s
 ![Prime gaps against Cramér's and Granville's random models](/n-prime/atlas/fig17_H4_cramer_granville.png)
 
 ![H3 permutation test: the primes' χ² against 500 random residue-model sets](/n-prime/atlas/fig18_H3_permutation.png)
+
+## 7. Phase 2b: past 10¹² (5:55 PM)
+
+Three exact methods, each checked against published values, take the statistics past 10<sup>12</sup>:
+
+1. **A full sieve pass to 10<sup>13</sup>.** All 346,065,536,839 primes below ten trillion, every one generated and counted. This took 2 h 14 min on 4 cores.
+2. **Exact counting without a sieve, to 10<sup>16</sup>.** Lucy's recursion, from the Legendre–Meissel–Lehmer family, finds π(*x*) from about 2√*x* numbers and never lists a prime above √*x*. That makes it a second method, independent of the sieve. π(10<sup>16</sup>) took 20 minutes on one core.
+3. **Exact windows up to 10<sup>18</sup>.** Every integer in [10<sup>k</sup>, 10<sup>k</sup> + 10<sup>10</sup>) is sieved for *k* = 9 to 18, using only the primes up to √(10<sup>k</sup> + 10<sup>10</sup>). Nothing is sampled: at 10<sup>18</sup> the window holds exactly 241,272,176 primes and took 105 seconds.
+
+`nprime atlas3 --upto 1e13` reproduces everything below. The numbers are in [`docs/results/P2b_SUMMARY.md`](https://github.com/nihalunfc/nprime/blob/main/docs/results/P2b_SUMMARY.md).
+
+| Question | Result | Check |
+|---|---|---|
+| **π(10<sup>13</sup>) … π(10<sup>16</sup>)** | 346,065,536,839 (sieve and Lucy agree); 3,204,941,750,802; 29,844,570,422,669; 279,238,341,033,925 | All equal OEIS A006880 |
+| **Twin primes to 10<sup>13</sup>** | 15,834,664,872 pairs. Hardy–Littlewood is off by 0.0004% | Equal to OEIS A007508 |
+| **Record gaps to 10<sup>13</sup>** | 55 record gaps; the largest is 674, after 7,177,162,611,713. Cramér's ratio *g* / ln²*p* stays below 0.8, and the biggest gap in each window falls from 0.60 at 10<sup>12</sup> to 0.43 at 10<sup>18</sup> | All 55 equal the published list (Nicely, Oliveira e Silva) |
+| **Chebyshev's bias, mod 4** | 1 mod 4 leads in exactly 8 zones below 10<sup>13</sup>. The last runs from 9,103,362,505,801 to 9,543,313,015,309. A007350 has 194,367 terms below 10<sup>13</sup>: the first, 3, starts the race and the rest are leader changes. The race stands at exactly −1 at 418,933 primes | Both counts equal OEIS A007350 and A051025, which come from Bays–Hudson and later searches |
+| **Local densities to 10<sup>18</sup>** | In every window, primes ÷ li and twins ÷ Hardy–Littlewood equal 1 to within 0.06% (twins at 10<sup>10</sup>: 0.11%), and the mean gap ÷ ln *x* = 1.0000 | Windows at 10<sup>13</sup>, 10<sup>14</sup> and 10<sup>15</sup> equal π(*H*+*W*) − π(*H*) from Lucy exactly |
+| **Last-digit bias** | Consecutive primes end in the same digit 18.27% of the time at 10<sup>9</sup> and 21.14% at 10<sup>18</sup>, against 25% if digits were independent. The first-order Lemke Oliver–Soundararajan formula overshoots by 0.5 to 1.2 points; adding one second-order term (fitted *c*<sub>2</sub> = −0.92) fits all ten heights | Direction and rate as Lemke Oliver and Soundararajan (2016) predict |
+
+**What this shows.** Past 10<sup>12</sup> nothing changes character. The classical predictions (li for primes, Hardy–Littlewood for twins, Cramér's ln²*p* bound for gaps) hold to a few parts in ten thousand all the way to 10<sup>18</sup>. The two biases that break naive randomness, Chebyshev's and the last-digit bias, are exactly where theory says they are. They are both still fading, and only like 1/ln *x*. Phase 5 has to beat this, at heights where a 4-core machine can still check the result exactly.
+
+![π(10^k) to 10^22 against li and Riemann's R, and the cost of two exact methods](/n-prime/atlas/fig19_counts_past_1e12.png)
+
+![Twin primes: Hardy–Littlewood's error to 10^18, and local densities in windows up to 10^18](/n-prime/atlas/fig20_twins_past_1e12.png)
+
+![Record gaps to 2^64 against Cramér and Granville, and gap statistics by height](/n-prime/atlas/fig21_gaps_past_1e12.png)
+
+![Chebyshev's bias to 10^13, with the 8 zones where 1 mod 4 leads](/n-prime/atlas/fig22_race_past_1e12.png)
+
+![Gap distributions at every height from 10^9 to 10^18](/n-prime/atlas/fig23_gap_distribution_heights.png)
+
+![The last-digit bias from 10^9 to 10^18 against Lemke Oliver–Soundararajan](/n-prime/atlas/fig24_last_digit_bias.png)
 
 ## Pilot results (6 December 2026, 1:18 AM)
 
