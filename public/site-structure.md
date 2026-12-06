@@ -22,6 +22,7 @@ Everything is one site, one repo, one header. Every page is a folder with an `in
 | Section | Index | Items | Pages inside an item |
 |---|---|---|---|
 | Swarm (flagship) | `/swarm/` | `/swarm/<topic>/` (a live demo in `public/swarm/<id>/`, or a plan-and-progress page built from the Markdown file when there is no demo), `/swarm/explorer/` | |
+| N Prime (research) | `/n-prime/` | `/n-prime/<page>/`: `proposal`, `research-log`, `gallery`, `tools`, `results`, `equations` | `/n-prime/proposal/full/` (the proposal as a web page) |
 | Fields | `/fields/` | `/fields/<field>/` (hospitality, retail, logistics, energy, crisis, science, health, finance) | kinds are headings on the page |
 | Projects | `/projects/` | `/projects/<project>/`, `/projects/kaggle/` | `/projects/hospitality-bi/overview/`, `/projects/hospitality-bi/proposals/` |
 | Tools | `/tools/` | `/tools/<tool>/` (about page) | `/tools/<tool>/<edition>/` (the app: `hotels`, `ontario`, `personal`), `/tools/<tool>/<edition>/<view>/` |
@@ -58,6 +59,7 @@ Each folder in `src/content/` is a collection, with its schema in `src/content.c
 |---|---|---|
 | Activity log entry | `src/content/log/YYYY-MM-DD-HHMM-slug.md` | `/log/` (numbered, one colour per project, filter by project), the home card, and the Updates list of the page named in `ref` |
 | Swarm topic | `src/content/swarm/<id>.md` (`track`: `applications`, `crews` or `nature`; `status` Live, In progress, Planned or Paused; optional `for`, `roadmap`, `links`, `parts`). With `demo:` the demo lives at `public/swarm/<id>/index.html`; without it, `/swarm/<id>/` is built from the file's body by `src/pages/swarm/[id].astro` | `/swarm/` (in its track's section), its field page, and the Updates of log entries with `ref: swarm/<id>` |
+| N Prime sub-page | `src/content/nprime/<id>.md` (`title`, `summary`, `status` Live, In progress or Planned, `order`, `date`, `updated`, `parts`, `links`); overview `src/pages/n-prime/index.astro`, pages from `src/pages/n-prime/[page].astro`. Figures in `public/n-prime/fig/`, proposal PDFs in `public/downloads/science/n-prime/` (new versions get a new file name, old ones stay). Log entries use `project: N Prime` and `ref: n-prime/<id>`; all of them show on `/n-prime/research-log/` with full text. Keep big media (videos, 4K wallpapers, prime data) out of this repo: GitHub Releases of the N Prime code repo. | `/n-prime/`, `/n-prime/<id>/`, the home card |
 | Tool | `src/content/tools/<id>.md` (+ apps in `public/tools/<id>/<edition>/`) | `/tools/<id>/`, `/tools/`, its field page |
 | Project | `src/content/projects/<id>.md` (+ sub-pages in `public/projects/<id>/<page>/` or `src/pages/projects/<id>/<page>.astro`) | `/projects/<id>/`, `/projects/`, its field page |
 | Course | `src/content/courses/<id>.md`, plus either lessons in `src/content/lessons/<id>/` (built by Astro) or a static course in `public/learn/<id>/` | `/learn/` (one card per course) and the course at `/learn/<id>/` |

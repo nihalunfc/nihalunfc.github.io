@@ -10,10 +10,12 @@ const tools = await getTools();
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 const swarm = (await getCollection('swarm')).sort((a, b) => a.data.order - b.data.order);
 const courses = await getCourses();
+const nprime = (await getCollection('nprime')).sort((a, b) => a.data.order - b.data.order);
 const editions = tools.flatMap((t) => t.data.editions.filter((e) => e.href && e.href !== `/tools/${t.id}/`).map((e) => [e.href!, `${t.data.title}: ${e.sector}`] as [string, string]));
 const groups: { title: string; links: [string, string, string?][] }[] = [
   { title: 'Main pages', links: [['/', 'Home'], ['/about/', 'About me'], ['/about/cv/', 'CV'], ['/log/', 'Activity log', 'What I did, entry by entry'], ['/contact/', 'Contact'], ['/search/', 'Search']] },
   { title: 'Swarm Intelligence', links: [['/swarm/', 'Swarm Intelligence', 'My flagship project'], ...swarm.map((s) => [s.data.demo || `/swarm/${s.id}/`, s.data.title] as [string, string]), ['/swarm/explorer/', 'All demos compared']] },
+  { title: 'N Prime', links: [['/n-prime/', 'N Prime', 'Research on prime formulas'], ...nprime.map((p) => [`/n-prime/${p.id}/`, p.data.title] as [string, string]), ['/n-prime/proposal/full/', 'Research proposal: full text'], ['/downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf', 'Research proposal (PDF)']] },
   { title: 'Projects', links: [['/projects/', 'All projects'], ...projects.map((p) => [`/projects/${p.id}/`, p.data.title] as [string, string]), ['/projects/hospitality-bi/overview/', 'Hospitality edition: overview'], ['/projects/hospitality-bi/proposals/', 'Hospitality edition: proposals'], ['/projects/kaggle/', 'Kaggle ranks']] },
   { title: 'Tools', links: [['/tools/', 'All tools'], ...tools.map((t) => [`/tools/${t.id}/`, t.data.title] as [string, string])] },
   { title: 'Tool editions (open and use)', links: editions },

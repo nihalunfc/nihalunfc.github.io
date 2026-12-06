@@ -146,6 +146,22 @@ const swarm = defineCollection({
   }),
 });
 
+// N Prime: nihal's research on prime-number formulas. One file per sub-page in src/content/nprime/<id>.md,
+// served at /n-prime/<id>/ by src/pages/n-prime/[page].astro. The overview is src/pages/n-prime/index.astro.
+const nprime = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/nprime' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    status: z.enum(['Live', 'In progress', 'Planned']),
+    order: z.number().default(50),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    parts,
+    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+  }),
+});
+
 // Activity log, written by the #UpdateLog skill: one file per activity,
 // src/content/log/YYYY-MM-DD-HHMM-slug.md, committed with its real time as the commit date.
 const log = defineCollection({
@@ -163,4 +179,4 @@ const log = defineCollection({
   }),
 });
 
-export const collections = { blog, projects, tools, courses, lessons, swarm, log };
+export const collections = { blog, projects, tools, courses, lessons, swarm, nprime, log };
