@@ -1,0 +1,858 @@
+{
+ "generated": "2026-12-06T20:30:16Z",
+ "primes_upto": 100000000,
+ "primes_used": 5761455,
+ "entries": [
+  {
+   "id": "stefan-boltzmann",
+   "field": "Thermal radiation",
+   "zeta": "ζ(4)",
+   "route": "euler",
+   "label": "law",
+   "name": "Stefan–Boltzmann law",
+   "formula": "σ = 2π k⁴ Γ(4) ζ(4) / (h³c²) = 2π⁵k⁴/(15h³c²)",
+   "why": "A hot body glows. Adding up Planck's spectrum over every colour gives the integral ∫x³/(eˣ−1)dx = Γ(4)ζ(4) = π⁴/15, so the total power is σT⁴ and σ contains ζ(4) = ∏ 1/(1−p⁻⁴).",
+   "check": {
+    "what": "∫₀^∞ x³/(eˣ−1) dx vs 6ζ(4)",
+    "got": 6.493939402266829,
+    "want": 6.493939402266829,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 5.6703744191844314e-08,
+   "unit": "W m⁻² K⁻⁴",
+   "measured": {
+    "value": 5.6703744191844314e-08,
+    "src": "CODATA 2022 (exact since the 2019 SI redefinition, from h, c, k)",
+    "note": "Agreement is exact by construction: it confirms the arithmetic, not the physics. The physics test is the T⁴ law itself, checked by radiometry since Stefan (1879)."
+   },
+   "prime_series": {
+    "s": 4,
+    "target": 5.6703744191844314e-08,
+    "relerr": {
+     "10": 0.00013096210273211284,
+     "100": 7.242116417671696e-08,
+     "1000": 4.5989434482862634e-11,
+     "10000": 3.441691376337985e-14,
+     "100000": 0.0,
+     "1000000": 0.0,
+     "10000000": 0.0,
+     "100000000": 0.0
+    }
+   },
+   "src": "Planck 1900; Stefan 1879; Boltzmann 1884"
+  },
+  {
+   "id": "radiation-constant",
+   "field": "Thermal radiation",
+   "zeta": "ζ(4)",
+   "route": "euler",
+   "label": "law",
+   "name": "Radiation energy density a T⁴ (photon gas, early universe)",
+   "formula": "u = aT⁴, a = 4σ/c = 8π⁵k⁴/(15h³c³)",
+   "why": "The energy stored in light inside a hot oven (or the young universe) is the same sum, so it carries the same ζ(4).",
+   "value": 7.565733250280007e-16,
+   "unit": "J m⁻³ K⁻⁴",
+   "prime_series": {
+    "s": 4,
+    "target": 7.565733250280007e-16,
+    "relerr": {
+     "10": 0.00013096210273211284,
+     "100": 7.242116417671696e-08,
+     "1000": 4.5989434482862634e-11,
+     "10000": 3.441691376337985e-14,
+     "100000": 0.0,
+     "1000000": 0.0,
+     "10000000": 0.0,
+     "100000000": 0.0
+    }
+   },
+   "src": "Standard; e.g. Kolb & Turner, The Early Universe",
+   "measured": null,
+   "check": null
+  },
+  {
+   "id": "photon-number",
+   "field": "Cosmology",
+   "zeta": "ζ(3)",
+   "route": "euler",
+   "label": "law",
+   "name": "Number of photons in blackbody light (the CMB)",
+   "formula": "n_γ = (2ζ(3)/π²) (kT/ħc)³",
+   "why": "Counting photons instead of energy gives ∫x²/(eˣ−1)dx = 2ζ(3). With the measured CMB temperature 2.7255 K this says every cubic centimetre of space holds about 411 photons left from the Big Bang.",
+   "check": {
+    "what": "∫₀^∞ x²/(eˣ−1) dx vs 2ζ(3)",
+    "got": 2.4041138063191885,
+    "want": 2.4041138063191885,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 410.726847924845,
+   "unit": "photons cm⁻³ at T = 2.7255 K",
+   "measured": {
+    "value": 410.7,
+    "src": "PDG Review of Particle Physics, astrophysical constants (n_γ = 410.7 (T/2.7255 K)³ cm⁻³; T₀ from COBE/FIRAS, Fixsen 2009)",
+    "note": "The PDG number is computed from the same law with the measured T₀; the measured part is T₀ and the Planck shape of the spectrum, which FIRAS confirmed to 50 parts per million."
+   },
+   "prime_series": {
+    "s": 3,
+    "target": 410.726847924845,
+    "relerr": {
+     "10": 0.001808934885039859,
+     "100": 1.0141855295020541e-05,
+     "1000": 6.731035628870785e-08,
+     "10000": 5.117476442606517e-10,
+     "100000": 4.158229316431061e-12,
+     "1000000": 3.47499806707674e-14,
+     "10000000": 2.220446049250313e-16,
+     "100000000": 0.0
+    }
+   },
+   "src": "Fixsen 2009, ApJ 707, 916; PDG"
+  },
+  {
+   "id": "photon-mean-energy",
+   "field": "Thermal radiation",
+   "zeta": "ζ(4)/ζ(3)",
+   "route": "euler",
+   "label": "theorem",
+   "name": "Average photon energy in blackbody light",
+   "formula": "⟨E⟩ = (π⁴/30ζ(3)) kT ≈ 2.701 kT",
+   "why": "Energy per photon = (energy sum)/(number sum) = 6ζ(4)/(2ζ(3)). Given Planck's law this is pure mathematics: a ratio of two Euler products.",
+   "check": {
+    "what": "I₃/I₂ (numerical integrals) vs π⁴/(30ζ(3))",
+    "got": 2.701178032919064,
+    "want": 2.7011780329190636,
+    "relerr": 2.220446049250313e-16,
+    "pass": true
+   },
+   "value": 2.7011780329190636,
+   "unit": "× kT",
+   "prime_series": {
+    "s": 3,
+    "target": 2.7011780329190636,
+    "relerr": {
+     "10": 0.0016810136264988618,
+     "100": 1.0069536254819766e-05,
+     "1000": 6.726437140613939e-08,
+     "10000": 5.117133383691908e-10,
+     "100000": 4.158229316431061e-12,
+     "1000000": 3.5083047578154947e-14,
+     "10000000": 2.220446049250313e-16,
+     "100000000": 2.220446049250313e-16
+    }
+   },
+   "src": "Standard",
+   "measured": null
+  },
+  {
+   "id": "entropy-per-photon",
+   "field": "Cosmology",
+   "zeta": "ζ(4)/ζ(3)",
+   "route": "euler",
+   "label": "theorem",
+   "name": "Entropy carried by each photon",
+   "formula": "s/n = 2π⁴/(45ζ(3)) ≈ 3.602 k",
+   "why": "Used to convert the measured baryon-to-photon ratio into the amount of ordinary matter in the universe.",
+   "value": 3.6015707105587516,
+   "unit": "k per photon",
+   "prime_series": {
+    "s": 3,
+    "target": 3.6015707105587516,
+    "relerr": {
+     "10": 0.001812213060463863,
+     "100": 1.0141958153075947e-05,
+     "1000": 6.731036061857765e-08,
+     "10000": 5.117475332383492e-10,
+     "100000": 4.158229316431061e-12,
+     "1000000": 3.4861002973229915e-14,
+     "10000000": 2.220446049250313e-16,
+     "100000000": 0.0
+    }
+   },
+   "src": "Kolb & Turner 1990",
+   "measured": null,
+   "check": null
+  },
+  {
+   "id": "wien-peak",
+   "field": "Thermal radiation",
+   "zeta": "none",
+   "route": "none",
+   "label": "law",
+   "name": "Control: Wien's peak of the blackbody spectrum",
+   "formula": "hν_peak = (3 + W(−3e⁻³)) kT ≈ 2.821 kT",
+   "why": "Not every blackbody number has a prime inside. The peak solves x = 3(1 − e⁻ˣ), whose answer uses Lambert's W function, not zeta. It is here as a control.",
+   "check": {
+    "what": "root of x − 3(1−e⁻ˣ)",
+    "got": 2.8214393721220787,
+    "want": 2.8214393721220787,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 2.8214393721220787,
+   "unit": "× kT",
+   "src": "Wien 1893",
+   "measured": null,
+   "prime_series": null
+  },
+  {
+   "id": "debye-t3",
+   "field": "Solids",
+   "zeta": "ζ(4)",
+   "route": "euler",
+   "label": "law",
+   "name": "Debye T³ law for the heat capacity of crystals",
+   "formula": "C = (12π⁴/5) N k (T/Θ_D)³",
+   "why": "Sound waves in a cold crystal are a gas of phonons, like photons in an oven. The heat capacity integral ∫x⁴eˣ/(eˣ−1)²dx = 4Γ(4)ζ(4) = 4π⁴/15, so 12π⁴/5 hides ζ(4).",
+   "check": {
+    "what": "∫₀^∞ x⁴eˣ/(eˣ−1)² dx vs 24ζ(4)",
+    "got": 25.975757609067315,
+    "want": 25.975757609067315,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 233.7818184816058,
+   "unit": "(coefficient of N k (T/Θ)³)",
+   "measured": {
+    "value": null,
+    "src": "Debye 1912; holds for insulators well below Θ_D/50",
+    "note": "Fails at higher temperature, where the real phonon spectrum is not Debye's simple sphere."
+   },
+   "prime_series": {
+    "s": 4,
+    "target": 233.7818184816058,
+    "relerr": {
+     "10": 0.00013096210273200182,
+     "100": 7.242116406569465e-08,
+     "1000": 4.598932346056017e-11,
+     "10000": 3.430589146091734e-14,
+     "100000": 2.220446049250313e-16,
+     "1000000": 2.220446049250313e-16,
+     "10000000": 2.220446049250313e-16,
+     "100000000": 2.220446049250313e-16
+    }
+   },
+   "src": "Debye 1912, Ann. Phys. 344, 789"
+  },
+  {
+   "id": "thermal-conductance-quantum",
+   "field": "Nanoscale heat flow",
+   "zeta": "ζ(2)",
+   "route": "euler",
+   "label": "law",
+   "name": "Quantum of thermal conductance",
+   "formula": "g₀ = π²k²T/(3h) = 2ζ(2) k²T/h",
+   "why": "A single channel (one vibrating nano-beam, one electron path) can carry at most this much heat per kelvin. The 1D integral ∫x/(eˣ−1)dx = ζ(2) = π²/6, which is Euler's product ∏ 1/(1−p⁻²).",
+   "check": {
+    "what": "∫₀^∞ x/(eˣ−1) dx vs ζ(2)",
+    "got": 1.6449340668482264,
+    "want": 1.6449340668482264,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 9.46431151638664e-13,
+   "unit": "W K⁻² (× T)",
+   "measured": {
+    "value": null,
+    "src": "Schwab, Henriksen, Worlock & Roukes 2000, Nature 404, 974 (phonons); Jezouin et al. 2013, Science 342, 601 (electrons)",
+    "note": "Both measured the predicted value within their error (about 10–20%)."
+   },
+   "prime_series": {
+    "s": 2,
+    "target": 9.46431151638664e-13,
+    "relerr": {
+     "10": 0.030324609672939262,
+     "100": 0.0018170152149851182,
+     "1000": 0.0001269817518905203,
+     "10000": 9.815652958655718e-06,
+     "100000": 8.022486897019121e-07,
+     "1000000": 6.77756891720449e-08,
+     "10000000": 5.860056440099015e-09,
+     "100000000": 5.161587823820923e-10
+    }
+   },
+   "src": "Pendry 1983; Rego & Kirczenow 1998"
+  },
+  {
+   "id": "lorenz-number",
+   "field": "Metals",
+   "zeta": "η(2) = ζ(2)/2",
+   "route": "euler-2",
+   "label": "law",
+   "name": "Wiedemann–Franz law (Lorenz number)",
+   "formula": "κ/(σ_el T) = L = π²k²/(3e²)",
+   "why": "In a metal the same electrons carry heat and current, so the two conductivities have a fixed ratio. The Sommerfeld integral ∫x²eˣ/(eˣ+1)²dx over all x equals π²/3 = 4η(2), where η is ζ with the factor for the prime 2 changed (electrons are fermions).",
+   "check": {
+    "what": "∫ x²eˣ/(eˣ+1)² dx over ℝ vs 4η(2) = 2ζ(2)",
+    "got": 3.289868133696453,
+    "want": 3.289868133696453,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 2.4430045090736666e-08,
+   "unit": "W Ω K⁻²",
+   "measured": {
+    "value": 2.23e-08,
+    "src": "Copper at 0 °C, Kittel, Introduction to Solid State Physics, ch. 6",
+    "note": "Most pure metals are within 10% near room temperature; at intermediate temperatures, where inelastic scattering dominates, L drops well below the law."
+   },
+   "prime_series": {
+    "s": 2,
+    "target": 2.4430045090736666e-08,
+    "relerr": {
+     "10": 0.03032460967293915,
+     "100": 0.0018170152149850072,
+     "1000": 0.00012698175189029826,
+     "10000": 9.815652958544696e-06,
+     "100000": 8.022486898129344e-07,
+     "1000000": 6.77756890610226e-08,
+     "10000000": 5.860056329076713e-09,
+     "100000000": 5.161587823820923e-10
+    }
+   },
+   "src": "Wiedemann & Franz 1853; Sommerfeld 1927"
+  },
+  {
+   "id": "sommerfeld",
+   "field": "Metals",
+   "zeta": "η(2)",
+   "route": "euler-2",
+   "label": "law",
+   "name": "Electronic heat capacity of metals (Sommerfeld γ)",
+   "formula": "C_el = (π²/3) k² g(E_F) T",
+   "why": "The same Fermi integral as the Lorenz number. It is why metals' heat capacity rises linearly at low temperature.",
+   "value": 3.289868133696453,
+   "unit": "(coefficient)",
+   "prime_series": {
+    "s": 2,
+    "target": 3.289868133696453,
+    "relerr": {
+     "10": 0.030324609672939373,
+     "100": 0.0018170152149852292,
+     "1000": 0.0001269817518905203,
+     "10000": 9.815652958655718e-06,
+     "100000": 8.022486899239567e-07,
+     "1000000": 6.77756891720449e-08,
+     "10000000": 5.860056440099015e-09,
+     "100000000": 5.161588934043948e-10
+    }
+   },
+   "src": "Sommerfeld 1928",
+   "measured": null,
+   "check": null
+  },
+  {
+   "id": "fermion-7-8",
+   "field": "Cosmology",
+   "zeta": "η(4)/ζ(4), η(3)/ζ(3)",
+   "route": "euler-2",
+   "label": "theorem",
+   "name": "Why fermions count 7/8 (energy) and 3/4 (number) in a hot gas",
+   "formula": "η(4)/ζ(4) = 1 − 2⁻³ = 7/8,  η(3)/ζ(3) = 1 − 2⁻² = 3/4",
+   "why": "Swap the Bose sum for the Fermi sum and the whole Euler product survives except the factor for p = 2. So the famous 7/8 in the early-universe count of particles is literally a change to the prime 2 alone. Relic neutrinos: 3/4 × 4/11 × n_γ ≈ 112 per cm³ per flavour.",
+   "check": {
+    "what": "numerical η(4)/ζ(4)",
+    "got": 0.875,
+    "want": 0.875,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 112.01641307041227,
+   "unit": "relic neutrinos cm⁻³ per flavour",
+   "measured": {
+    "value": 3.044,
+    "src": "N_eff, standard-model calculation (Bennett et al. 2021) vs Planck 2018 measurement 2.99 ± 0.17",
+    "note": "The pure 7/8 rule with instant decoupling gives N_eff = 3 exactly (ρ_ν/ρ_γ = 0.6813); the full calculation gives 3.044 because neutrinos were still slightly coupled when electrons and positrons annihilated. That 1.5% is where the simple formula breaks."
+   },
+   "prime_series": {
+    "s": 3,
+    "target": 112.01641307041227,
+    "relerr": {
+     "10": 0.001808934885039859,
+     "100": 1.0141855295131563e-05,
+     "1000": 6.731035628870785e-08,
+     "10000": 5.117476442606517e-10,
+     "100000": 4.158118294128599e-12,
+     "1000000": 3.497202527569243e-14,
+     "10000000": 2.220446049250313e-16,
+     "100000000": 1.1102230246251565e-16
+    }
+   },
+   "src": "Kolb & Turner 1990; Bennett et al. 2021, JCAP 04, 073"
+  },
+  {
+   "id": "bec-tc",
+   "field": "Cold atoms",
+   "zeta": "ζ(3/2)",
+   "route": "euler",
+   "label": "law",
+   "name": "Bose–Einstein condensation temperature (gas in a box)",
+   "formula": "n λ_T³ = ζ(3/2) = 2.612…,  T_c = (2πħ²/mk)(n/ζ(3/2))^{2/3}",
+   "why": "Cool a gas of bosons and, below T_c, atoms pile into the lowest state. The count ∫√x/(eˣ−1)dx = Γ(3/2)ζ(3/2), so the onset is set by ∏ 1/(1−p^{−3/2}), a product over primes that converges slowly. For rubidium-87 at 10¹⁴ atoms/cm³, T_c is about half a microkelvin.",
+   "check": {
+    "what": "∫₀^∞ √x/(eˣ−1) dx vs Γ(3/2)ζ(3/2)",
+    "got": 2.315157373394117,
+    "want": 2.315157373394117,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 3.9833069144195724e-07,
+   "unit": "K (Rb-87, n = 10¹⁴ cm⁻³)",
+   "prime_series": {
+    "s": 1.5,
+    "target": 3.9833069144195724e-07,
+    "relerr": {
+     "10": 0.11333424206153464,
+     "100": 0.021491352274210618,
+     "1000": 0.004890877352378364,
+     "10000": 0.0012154349647663931,
+     "100000": 0.0003173099232887111,
+     "1000000": 8.543513306014106e-05,
+     "10000000": 2.35133990600378e-05,
+     "100000000": 6.583351348066202e-06
+    }
+   },
+   "src": "Einstein 1925; Anderson et al. 1995; Davis et al. 1995",
+   "measured": null
+  },
+  {
+   "id": "bec-cv",
+   "field": "Cold atoms",
+   "zeta": "ζ(5/2)/ζ(3/2)",
+   "route": "euler",
+   "label": "theorem",
+   "name": "Heat capacity peak of an ideal Bose gas at T_c",
+   "formula": "C_V/(Nk) = (15/4) ζ(5/2)/ζ(3/2) ≈ 1.925",
+   "why": "The famous cusp in the heat capacity (the λ shape of liquid helium is its interacting cousin). A ratio of two Euler products.",
+   "value": 1.9256716754819545,
+   "unit": "× N k",
+   "prime_series": {
+    "s": 2.5,
+    "target": 1.9256716754819545,
+    "relerr": {
+     "10": 0.16635317958261053,
+     "100": 0.03227613423720799,
+     "1000": 0.0073424796916727875,
+     "10000": 0.001823638921697901,
+     "100000": 0.0004760009073689897,
+     "1000000": 0.0001281553905987387,
+     "10000000": 3.527030466110581e-05,
+     "100000000": 9.875043239793158e-06
+    }
+   },
+   "src": "London 1938",
+   "measured": null,
+   "check": null
+  },
+  {
+   "id": "bec-trap",
+   "field": "Cold atoms",
+   "zeta": "ζ(3)",
+   "route": "euler",
+   "label": "law",
+   "name": "Condensation in a harmonic trap (real experiments)",
+   "formula": "N = ζ(3) (kT_c/ħω̄)³,  T_c = 0.94 ħω̄ N^{1/3}/k",
+   "why": "Real condensates sit in magnetic or laser traps, which change the density of states and swap ζ(3/2) for ζ(3).",
+   "value": 0.9404989702570405,
+   "unit": "(coefficient, × ħω̄N^{1/3}/k)",
+   "measured": {
+    "value": null,
+    "src": "Ensher et al. 1996, PRL 77, 4984; Gerbier et al. 2004, PRL 92, 030405",
+    "note": "Measured T_c agrees after small, measured corrections for the finite number of atoms and their interactions (a few percent). Without those corrections the pure ζ(3) law is off by that much."
+   },
+   "prime_series": {
+    "s": 3,
+    "target": 0.9404989702570405,
+    "relerr": {
+     "10": 0.0006037064852917329,
+     "100": 3.380641288908137e-06,
+     "1000": 2.2436786428770006e-08,
+     "10000": 1.7058265910918635e-10,
+     "100000": 1.3860024239420454e-12,
+     "1000000": 1.176836406102666e-14,
+     "10000000": 2.220446049250313e-16,
+     "100000000": 0.0
+    }
+   },
+   "src": "Bagnato, Pritchard & Kleppner 1987",
+   "check": null
+  },
+  {
+   "id": "bcs-jump",
+   "field": "Superconductors",
+   "zeta": "ζ(3)",
+   "route": "euler",
+   "label": "law",
+   "name": "BCS specific-heat jump at the superconducting transition",
+   "formula": "ΔC/(γT_c) = 12/(7ζ(3)) ≈ 1.426",
+   "why": "When a metal turns superconducting its heat capacity jumps by a fixed factor. Expanding the BCS gap equation near T_c gives the sum Σ 1/(2n+1)³ = (7/8)ζ(3): the odd numbers only, which is ζ(3) with the prime 2 removed.",
+   "check": {
+    "what": "Σ_{n≥0} 1/(2n+1)³ vs (7/8)ζ(3)",
+    "got": 1.051799790264645,
+    "want": 1.051799790264645,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 1.42612692442407,
+   "unit": "(dimensionless)",
+   "measured": {
+    "value": null,
+    "src": "Weak-coupling metals (aluminium) come within a few percent; strong-coupling lead is near 2.7 (Carbotte 1990, Rev. Mod. Phys. 62, 1027)",
+    "note": "This is where the law breaks: the formula assumes weak electron–phonon coupling. Its failure measures how strongly a metal's electrons couple."
+   },
+   "prime_series": {
+    "s": 3,
+    "target": 1.42612692442407,
+    "relerr": {
+     "10": 0.001812213060463863,
+     "100": 1.0141958153297992e-05,
+     "1000": 6.731036084062225e-08,
+     "10000": 5.117477552829541e-10,
+     "100000": 4.158229316431061e-12,
+     "1000000": 3.4861002973229915e-14,
+     "10000000": 2.220446049250313e-16,
+     "100000000": 0.0
+    }
+   },
+   "src": "Bardeen, Cooper & Schrieffer 1957"
+  },
+  {
+   "id": "bcs-gap",
+   "field": "Superconductors",
+   "zeta": "γ (Euler)",
+   "route": "mertens",
+   "label": "law",
+   "name": "BCS gap ratio",
+   "formula": "Δ(0)/(kT_c) = π e^{−γ} ≈ 1.764",
+   "why": "The energy gap at zero temperature in units of T_c. It contains Euler's γ, which the primes build through Mertens' third theorem ∏(1−1/p) ≈ e^{−γ}/ln x. A weaker, indirect prime link.",
+   "value": 1.7638769888620456,
+   "unit": "(dimensionless)",
+   "measured": {
+    "value": null,
+    "src": "Tinkham, Introduction to Superconductivity, ch. 3",
+    "note": "Aluminium and tin are near the BCS value; lead and mercury are well above it (strong coupling)."
+   },
+   "src": "BCS 1957",
+   "prime_series": null,
+   "check": null
+  },
+  {
+   "id": "gl-coefficient",
+   "field": "Superconductors",
+   "zeta": "ζ(3)",
+   "route": "euler",
+   "label": "law",
+   "name": "Ginzburg–Landau coefficient from BCS (Gor'kov)",
+   "formula": "β ∝ 7ζ(3)/(8π²(kT_c)²)",
+   "why": "Gor'kov derived the Ginzburg–Landau theory of superconductors from BCS. The same odd-number sum gives the ζ(3) in its quartic term, which fixes the size of vortices and the critical fields.",
+   "value": 0.10656959970437645,
+   "unit": "(dimensionless factor)",
+   "prime_series": {
+    "s": 3,
+    "target": 0.10656959970437645,
+    "relerr": {
+     "10": 0.001808934885039637,
+     "100": 1.0141855295020541e-05,
+     "1000": 6.731035628870785e-08,
+     "10000": 5.117476442606517e-10,
+     "100000": 4.158118294128599e-12,
+     "1000000": 3.47499806707674e-14,
+     "10000000": 1.1102230246251565e-16,
+     "100000000": 0.0
+    }
+   },
+   "src": "Gor'kov 1959",
+   "measured": null,
+   "check": null
+  },
+  {
+   "id": "casimir",
+   "field": "Quantum vacuum",
+   "zeta": "ζ(−3) = 1/120",
+   "route": "continuation",
+   "label": "law",
+   "name": "Casimir force between two metal plates",
+   "formula": "E/A = −π²ħc/(720a³),  P = −π²ħc/(240a⁴)",
+   "why": "Two uncharged mirrors attract, because the vacuum allows fewer light waves between them than outside. Summing the allowed waves gives the divergent 1³+2³+3³+…, which zeta regularisation replaces with ζ(−3) = 1/120. There is no Euler product at s = −3; the value comes from ζ(4) = ∏1/(1−p⁻⁴) through Riemann's functional equation. So the primes are in, but only through that door.",
+   "check": {
+    "what": "ζ(−3) from the functional equation using ζ(4)",
+    "got": 0.008333333333333333,
+    "want": 0.008333333333333333,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 0.0013001257732443657,
+   "unit": "Pa at a = 1 µm (attractive)",
+   "measured": {
+    "value": null,
+    "src": "Lamoreaux 1997, PRL 78, 5 (≈5%); Mohideen & Roy 1998, PRL 81, 4549 (≈1%); Bressi et al. 2002, PRL 88, 041804 (parallel plates, ≈15%)",
+    "note": "Real metals need corrections for finite conductivity, roughness and temperature (Lifshitz theory)."
+   },
+   "prime_series": {
+    "s": 4,
+    "target": 0.0013001257732443657,
+    "relerr": {
+     "10": 0.00013096210273222386,
+     "100": 7.242116428773926e-08,
+     "1000": 4.59895455051651e-11,
+     "10000": 3.430589146091734e-14,
+     "100000": 0.0,
+     "1000000": 0.0,
+     "10000000": 0.0,
+     "100000000": 0.0
+    }
+   },
+   "src": "Casimir 1948"
+  },
+  {
+   "id": "casimir-thermal",
+   "field": "Quantum vacuum",
+   "zeta": "ζ(3)",
+   "route": "euler",
+   "label": "law",
+   "name": "Casimir force at high temperature (classical limit)",
+   "formula": "F/A = −ζ(3) kT/(8πa³)",
+   "why": "At large separations heat, not the vacuum, dominates, and the force switches to a ζ(3) law that is independent of ħ.",
+   "value": 0.04782832450389629,
+   "unit": "(coefficient of kT/a³)",
+   "measured": {
+    "value": null,
+    "src": "Sushkov et al. 2011, Nature Phys. 7, 230",
+    "note": "Thermal Casimir force observed; how to model the metal plates (Drude vs plasma) is still argued."
+   },
+   "prime_series": {
+    "s": 3,
+    "target": 0.04782832450389629,
+    "relerr": {
+     "10": 0.001808934885039637,
+     "100": 1.0141855295020541e-05,
+     "1000": 6.731035628870785e-08,
+     "10000": 5.117475332383492e-10,
+     "100000": 4.158229316431061e-12,
+     "1000000": 3.4861002973229915e-14,
+     "10000000": 1.1102230246251565e-16,
+     "100000000": 0.0
+    }
+   },
+   "src": "Lifshitz 1956; Schwinger, DeRaad & Milton 1978",
+   "check": null
+  },
+  {
+   "id": "qed-ae-2loop",
+   "field": "Particle physics",
+   "zeta": "ζ(3)",
+   "route": "euler",
+   "label": "law",
+   "name": "Electron magnetic moment, 2-loop term",
+   "formula": "A₂ = 197/144 + π²/12 − (π²/2) ln 2 + (3/4) ζ(3)",
+   "why": "The electron is a slightly stronger magnet than Dirac predicted. The second correction in quantum electrodynamics contains ζ(3), so the most precisely tested prediction in science contains a product over all primes.",
+   "check": {
+    "what": "A₂ vs published −0.328478965579…",
+    "got": -0.3284789655791933,
+    "want": -0.328478965579193,
+    "tol": 1e-12,
+    "relerr": 1.1102230246251565e-15,
+    "pass": true
+   },
+   "value": -0.3284789655791933,
+   "unit": "(coefficient of (α/π)²)",
+   "measured": {
+    "value": null,
+    "src": "Fan et al. 2023, PRL 130, 071801 (aₑ to 0.11 ppb); the full series agrees with it (see the Constants page, figure c07)",
+    "note": "Consistency, not an independent proof: α itself is partly fitted from aₑ."
+   },
+   "prime_series": {
+    "s": 3,
+    "target": -0.3284789655791933,
+    "relerr": {
+     "10": 0.004964798877062471,
+     "100": 2.7835314690749513e-05,
+     "1000": 1.8473986251876795e-07,
+     "10000": 1.4045413720964461e-09,
+     "100000": 1.1412870648541684e-11,
+     "1000000": 9.592326932761353e-14,
+     "10000000": 6.661338147750939e-16,
+     "100000000": 0.0
+    }
+   },
+   "src": "Petermann 1957; Sommerfield 1957"
+  },
+  {
+   "id": "qed-ae-3loop",
+   "field": "Particle physics",
+   "zeta": "ζ(3), ζ(5)",
+   "route": "euler",
+   "label": "law",
+   "name": "Electron magnetic moment, 3-loop term",
+   "formula": "A₃ = … + 139/18 ζ(3) + 83/72 π²ζ(3) − 215/24 ζ(5) + 100/3 [Li₄(½) + …]",
+   "why": "The third correction adds ζ(5) = ∏1/(1−p⁻⁵). Higher loops bring in more zeta values and their cousins (multiple zeta values).",
+   "check": {
+    "what": "A₃ from the Laporta–Remiddi formula vs published 1.181241456…",
+    "got": 1.181241456587225,
+    "want": 1.181241456587,
+    "tol": 1e-11,
+    "relerr": 1.9051427102567686e-13,
+    "pass": true
+   },
+   "value": 1.181241456587225,
+   "unit": "(coefficient of (α/π)³)",
+   "src": "Laporta & Remiddi 1996, Phys. Lett. B 379, 283",
+   "measured": null,
+   "prime_series": null
+  },
+  {
+   "id": "qcd-beta3",
+   "field": "Particle physics",
+   "zeta": "ζ(3)",
+   "route": "euler",
+   "label": "theory",
+   "name": "Four-loop running of the strong force (QCD β₃)",
+   "formula": "β₃ = 149753/6 + 3564 ζ(3) − (1078361/162 + 6508/27 ζ(3)) n_f + …",
+   "why": "How fast the strong force weakens at high energy. ζ(3) enters at four loops; the effect is used in every precise αs fit, but this single coefficient cannot be isolated by experiment.",
+   "check": {
+    "what": "β₃(n_f = 0) vs published 29242.964",
+    "got": 29242.964136194125,
+    "want": 29242.964,
+    "tol": 2e-08,
+    "relerr": 4.6573296330620906e-09,
+    "pass": true
+   },
+   "value": 29242.964136194125,
+   "unit": "(n_f = 0, a = αs/4π normalisation)",
+   "prime_series": {
+    "s": 3,
+    "target": 29242.964136194125,
+    "relerr": {
+     "10": 0.0002650112220250467,
+     "100": 1.4857944791168975e-06,
+     "1000": 9.861051308845958e-09,
+     "10000": 7.497158449609742e-11,
+     "100000": 6.090683513093609e-13,
+     "1000000": 5.10702591327572e-15,
+     "10000000": 0.0,
+     "100000000": 0.0
+    }
+   },
+   "src": "van Ritbergen, Vermaseren & Larin 1997, Phys. Lett. B 400, 379",
+   "measured": null
+  },
+  {
+   "id": "dimers",
+   "field": "Lattice models",
+   "zeta": "G = L(2, χ₄)",
+   "route": "L",
+   "label": "theorem",
+   "name": "Domino tilings (dimers) on a square lattice",
+   "formula": "(1/N) ln(#tilings) → G/π ≈ 0.2916,  G = ∏ 1/(1 − χ₄(p)p⁻²)",
+   "why": "How many ways can dominoes cover a large board? The entropy per square is Catalan's constant over π, and Catalan's constant is an Euler product over primes, each prime weighted +1 or −1 by its remainder mod 4. Models adsorbed molecules on surfaces.",
+   "check": {
+    "what": "Kasteleyn formula for an 8×8 board vs 12,988,816 tilings",
+    "got": 12988816.0,
+    "want": 12988816.0,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 0.2915609040308188,
+   "unit": "per lattice site",
+   "prime_series": {
+    "s": "L4",
+    "target": 0.2915609040308188,
+    "relerr": {
+     "10": 0.0030398585279636237,
+     "100": 6.446272862525859e-05,
+     "1000": 6.743818827814607e-07,
+     "10000": 7.925598421998359e-08,
+     "100000": 2.0017940638439313e-09,
+     "1000000": 3.870292974994527e-11,
+     "10000000": 5.879741138414829e-13,
+     "100000000": 3.4638958368304884e-14
+    }
+   },
+   "src": "Kasteleyn 1961; Temperley & Fisher 1961",
+   "measured": null
+  },
+  {
+   "id": "string-26",
+   "field": "String theory",
+   "zeta": "ζ(−1) = −1/12",
+   "route": "continuation",
+   "label": "theory",
+   "name": "Critical dimension of the bosonic string",
+   "formula": "(D−2)/2 · ζ(−1) = −1  ⇒  D = 26",
+   "why": "Requiring the quantum string to respect relativity forces the zero-point sum 1+2+3+… to be replaced by ζ(−1) = −1/12, which fixes spacetime at 26 dimensions (10 for superstrings). Untested by experiment.",
+   "check": {
+    "what": "ζ(−1)",
+    "got": -0.08333333333333333,
+    "want": -0.08333333333333333,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 26,
+   "unit": "dimensions",
+   "src": "Brower 1972; Goddard & Thorn 1972; Polchinski, String Theory vol. 1",
+   "measured": null,
+   "prime_series": null
+  },
+  {
+   "id": "primon-gas",
+   "field": "Model systems",
+   "zeta": "ζ(β)",
+   "route": "euler",
+   "label": "model",
+   "name": "The primon (Riemann) gas",
+   "formula": "Z(β) = Σ n^{−β} = ζ(β) = ∏_p 1/(1 − p^{−β})",
+   "why": "Imagine a gas of bosons whose single-particle energies are ln 2, ln 3, ln 5, ln 7, …, one level per prime. Its partition function is exactly ζ(β), and Euler's product is just the gas factorising into independent modes. It explains why Euler products appear across thermal physics: every free Bose gas is a product over modes. The pole at β = 1 is a Hagedorn temperature.",
+   "check": {
+    "what": "Z(2) from primes ≤ 10⁸ vs π²/6",
+    "got": 1.6449340659991791,
+    "want": 1.6449340668482264,
+    "tol": 1e-08,
+    "relerr": 5.161588934043948e-10,
+    "pass": true
+   },
+   "value": 1.6449340668482264,
+   "unit": "Z at β = 2",
+   "prime_series": {
+    "s": 2,
+    "target": 1.6449340668482264,
+    "relerr": {
+     "10": 0.030324609672939373,
+     "100": 0.0018170152149852292,
+     "1000": 0.0001269817518905203,
+     "10000": 9.815652958655718e-06,
+     "100000": 8.022486899239567e-07,
+     "1000000": 6.77756891720449e-08,
+     "10000000": 5.860056440099015e-09,
+     "100000000": 5.161588934043948e-10
+    }
+   },
+   "src": "Julia 1990; Spector 1990, Commun. Math. Phys. 127, 239",
+   "measured": null
+  },
+  {
+   "id": "zeros-gue",
+   "field": "Quantum chaos",
+   "zeta": "zeros of ζ(s)",
+   "route": "euler",
+   "label": "analogy",
+   "name": "Zeta zeros behave like energy levels of chaotic quantum systems",
+   "formula": "pair correlation 1 − (sin πu/πu)² (Montgomery 1973)",
+   "why": "The spacing of zeta's zeros matches the spacing of energy levels in heavy nuclei and chaotic quantum systems (random-matrix GUE statistics), and Gutzwiller's trace formula looks like Riemann's explicit formula with primes playing the role of periodic orbits. No physical system with the zeros as its energy levels is known (Hilbert–Pólya, Berry–Keating). Checked on this site: H5 on the Results page.",
+   "value": null,
+   "unit": "",
+   "src": "Montgomery 1973; Odlyzko 1987; Berry & Keating 1999",
+   "measured": null,
+   "prime_series": null,
+   "check": null
+  }
+ ],
+ "checks": 17,
+ "checks_passed": 17,
+ "figures": [
+  "z01_map.jpg",
+  "z02_convergence.jpg",
+  "z03_prime_two.jpg"
+ ],
+ "seconds": 4.3
+}
