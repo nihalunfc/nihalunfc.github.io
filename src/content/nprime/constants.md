@@ -4,9 +4,10 @@ summary: "Phase 6. Do the universal constants (π, e, φ, γ, the fine-structure
 status: In progress
 order: 6.5
 date: 2026-12-06T14:07:00-05:00
-updated: 2026-12-06T14:20:00-05:00
+updated: 2026-12-06T15:38:00-05:00
 links:
   - { label: "Code: nprime constants (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CONSTANTS.md" }
+  - { label: "Explore the interactive map", href: "/n-prime/constants-map/" }
   - { label: "All numbers (JSON)", href: "/n-prime/constants/results.json" }
   - { label: "Seeing primes: π, e, γ from the primes", href: "/n-prime/seeing/" }
   - { label: "Where the primes enter physics (K5 catalogue)", href: "/n-prime/zeta-physics/" }
@@ -18,7 +19,7 @@ parts:
   - { name: "Primes inside the digits and continued fractions", done: true }
   - { name: "Search over sums and nested formulas (larger null run)", done: false }
   - { name: "More conditions: temperature, density, gravity (Planck scale)", done: false }
-  - { name: "Interactive constants map", done: false }
+  - { name: "Interactive constants map", done: true }
 ---
 **Phase 6 of N Prime**, added to the proposal in v1.1. Nihal Sulaiman, Principal Investigator. Started 6 December 2026. It runs alongside the other phases: its number marks when it was added.
 
@@ -45,6 +46,8 @@ parts:
 **How to read it.** Cream lines from the big PRIMES circle are theorems where the primes build the constant (for example, a product over all primes equals π²/6). Blue lines are proven identities that do not need primes (*e*<sup>iπ</sup> = −1). Green lines are laws of physics. Orange lines go to a condition: the constant's value depends on it. Red dashed lines are famous formulas that match a constant by luck.
 
 **What to notice.** The primes connect to almost all of mathematics' famous constants, but to physics through only one door: ζ(3) (and π, ln 2) inside the electron's magnetism. The physical constants are linked to each other by laws, and to energy, but to π only by red, dashed numerology. Feigenbaum's δ (from chaos theory) has no known link to anything here.
+
+**Explore it.** The [interactive constants map](/n-prime/constants-map/) lets you click every circle and line, filter by kind of link, and move energy and temperature sliders.
 
 **Why it matters.** It separates what is known from what is wished for. Every line on this map is either a theorem, a tested law, or a failed claim, and the rest of this page shows the test for each.
 
