@@ -3,7 +3,7 @@
 
 Wikipedia links are checked in batches through the MediaWiki API (page must exist; redirects are fine).
 Other links get a GET with a browser-like user agent. Hosts that refuse automated clients
-(403/429 from publishers such as ACM or INFORMS) are reported as warnings, not failures.
+(401/403/429 from publishers such as ACM or INFORMS) and temporary 5xx errors are warnings, not failures.
 Run: python3 scripts/check-prime-app-links.py   (needs network)
 """
 import json, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
@@ -57,7 +57,8 @@ def check(u):
 with ThreadPoolExecutor(8) as ex:
     for u, code in ex.map(check, other):
         if isinstance(code, int) and 200 <= code < 300: continue
-        if code in (401, 403, 429, 503): warn.append(f'{code} (blocks bots?) {u}')
+        if code in (401, 403, 429): warn.append(f'{code} (blocks bots?) {u}')
+        elif isinstance(code, int) and code >= 500: warn.append(f'{code} (server error, likely temporary) {u}')
         else: bad.append(f'{code} {u}')
 
 print(f'{len(urls)} links: {len(wiki)} Wikipedia ({len(titles)} pages), {len(other)} other')
