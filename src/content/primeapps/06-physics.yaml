@@ -1,0 +1,51 @@
+sector: "Physics, imaging and acoustics"
+order: 6
+blurb: "Quadratic residues modulo a prime produce patterns with perfectly flat spectra. Engineers carve them into concert-hall walls and telescope masks."
+items:
+  - name: "Schroeder quadratic-residue diffusers"
+    sub: "Architectural acoustics"
+    major: true
+    primes: ["7", "11", "17"]
+    what: "Wooden panels of wells with different depths, used in recording studios, concert halls, broadcast rooms and home theatres to scatter sound evenly."
+    why: "Well n has depth proportional to n² mod p for a prime p (often 7, 11 or 17). For a prime, this sequence has a flat Fourier transform, so reflected energy is spread equally into all diffraction directions instead of bouncing back like an echo."
+    src:
+      - { t: "Wikipedia: Diffuser (acoustics)", u: "https://en.wikipedia.org/wiki/Diffuser_(acoustics)" }
+    tags: [acoustics, architecture, quadratic residues]
+  - name: "Primitive-root diffusers"
+    sub: "Architectural acoustics"
+    what: "Acoustic diffusers whose well depths follow g^n mod p."
+    why: "With p prime and g a primitive root, the depths cycle through every value 1…p − 1 exactly once, which suppresses the specular (mirror) reflection."
+    src:
+      - { t: "Wikipedia: Diffuser (acoustics)", u: "https://en.wikipedia.org/wiki/Diffuser_(acoustics)" }
+    tags: [acoustics]
+  - name: "Coded-aperture imaging (URA and MURA masks)"
+    sub: "Imaging"
+    major: true
+    what: "Masks of open and closed cells in front of a detector, used in X-ray and gamma-ray telescopes, nuclear medicine and security scanners, where lenses do not work."
+    why: "Uniformly Redundant Arrays use twin primes p and p + 2, and Modified URAs use a prime p, placing holes on quadratic residues modulo p. Then the mask's autocorrelation is a perfect spike, so the image can be decoded with no artefacts."
+    src:
+      - { t: "Wikipedia: Coded aperture", u: "https://en.wikipedia.org/wiki/Coded_aperture" }
+      - { t: "Gottesman & Fenimore, New family of binary arrays for coded aperture imaging (1989)", u: "https://www.osti.gov/biblio/5363656" }
+    tags: [astronomy, medical imaging, quadratic residues]
+  - name: "Hadamard spectroscopy and imaging masks (Paley construction)"
+    sub: "Imaging"
+    what: "Multiplexed spectrometers and imagers that open half the slits at once to collect more light."
+    why: "Cyclic S-matrices of order p are built from the quadratic residues of a prime p ≡ 3 (mod 4) (Paley's construction), so a single mask pattern can be shifted to form every row."
+    src:
+      - { t: "Wikipedia: Paley construction", u: "https://en.wikipedia.org/wiki/Paley_construction" }
+    tags: [spectroscopy, quadratic residues]
+  - name: "Mutually unbiased bases in quantum tomography"
+    sub: "Quantum technology"
+    what: "Measurement settings for reconstructing quantum states and for some quantum key distribution protocols."
+    why: "A complete set of d + 1 mutually unbiased bases is known to exist when d is a prime or a prime power (Wootters–Fields, via finite fields); for d = 6 it is still an open problem."
+    src:
+      - { t: "Wikipedia: Mutually unbiased bases", u: "https://en.wikipedia.org/wiki/Mutually_unbiased_bases" }
+    tags: [quantum]
+  - name: "Shor's algorithm as a quantum-computing benchmark"
+    sub: "Quantum technology"
+    status: "Research"
+    what: "Factoring small numbers (15, 21) has been the classic demonstration of quantum hardware."
+    why: "Finding the prime factors of n = p·q is the problem behind RSA, so progress on factoring is the headline benchmark for cryptographically relevant quantum computers."
+    src:
+      - { t: "Wikipedia: Shor's algorithm", u: "https://en.wikipedia.org/wiki/Shor%27s_algorithm" }
+    tags: [quantum, factoring]

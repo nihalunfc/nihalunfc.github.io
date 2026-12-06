@@ -1,0 +1,346 @@
+sector: "Computing and software"
+order: 3
+blurb: "Primes spread data evenly in hash tables and caches, give random-number generators astronomically long periods, make exact fast arithmetic possible, and catch errors in stored data."
+items:
+  # ---------- Hash tables ----------
+  - name: "Prime-sized hash tables (division method)"
+    sub: "Hash tables and hashing"
+    major: true
+    what: "Many hash tables store key k in bucket k mod m with m a prime."
+    why: "If m shares a factor with a pattern in the keys (keys that are all even, all multiples of 8, or that differ only in high bits), those keys pile into a fraction of the buckets. A prime m, not close to a power of two, has no such common factors, so patterned keys still spread over every bucket. Knuth and CLRS both recommend it."
+    src:
+      - { t: "Wikipedia: Hash function (division method)", u: "https://en.wikipedia.org/wiki/Hash_function#Division_method" }
+      - { t: "Wikipedia: Hash table", u: "https://en.wikipedia.org/wiki/Hash_table" }
+    tags: [data structures]
+  - name: ".NET Dictionary and HashSet"
+    sub: "Hash tables and hashing"
+    what: "The standard hash containers of C#, F# and VB.NET."
+    why: "Capacities are taken from a built-in list of primes (3, 7, 11, 17, 23, 29, 37, …) and grown to the next prime of at least double size, for the division-method reason above."
+    src:
+      - { t: ".NET reference source: Hashtable and HashHelpers (prime table)", u: "https://referencesource.microsoft.com/mscorlib/System/collections/hashtable.cs.html" }
+    tags: [data structures, .NET]
+  - name: "GCC libstdc++ std::unordered_map"
+    sub: "Hash tables and hashing"
+    what: "The C++ standard hash containers in GCC's library (used by most Linux C++ programs)."
+    why: "The default rehash policy picks bucket counts from a precomputed table of primes (_Prime_rehash_policy), so std::hash, which is the identity for integers, still spreads patterned keys."
+    src:
+      - { t: "GCC: libstdc++ hashtable-aux.cc (prime list)", u: "https://github.com/gcc-mirror/gcc/blob/master/libstdc%2B%2B-v3/src/shared/hashtable-aux.cc" }
+    tags: [data structures, C++]
+  - name: "Double hashing"
+    sub: "Hash tables and hashing"
+    what: "Open-addressing collision strategy: probe positions h₁(k) + i·h₂(k) mod m."
+    why: "With m prime, every step size h₂(k) between 1 and m − 1 is coprime to m, so the probe sequence visits every slot before repeating and an insert never fails while space remains."
+    src:
+      - { t: "Wikipedia: Double hashing", u: "https://en.wikipedia.org/wiki/Double_hashing" }
+    tags: [data structures]
+  - name: "Quadratic probing"
+    sub: "Hash tables and hashing"
+    what: "Open-addressing collision strategy: probe positions h(k) + i² mod m."
+    why: "If m is prime, the first ⌈m/2⌉ probes are all different, so an insert succeeds whenever the table is less than half full (with alternating signs and m ≡ 3 mod 4, all m slots are reached)."
+    src:
+      - { t: "Wikipedia: Quadratic probing", u: "https://en.wikipedia.org/wiki/Quadratic_probing" }
+    tags: [data structures]
+  - name: "Universal hashing (Carter–Wegman)"
+    sub: "Hash tables and hashing"
+    major: true
+    what: "Hash functions h(x) = ((a·x + b) mod p) mod m with random a, b; the theory behind randomized hash tables, sketches and MACs."
+    why: "Modulo a prime p, a·x + b is a bijection for any a ≠ 0, so two different keys collide with probability at most 1/m over the random choice. The guarantee fails for composite p."
+    src:
+      - { t: "Wikipedia: Universal hashing", u: "https://en.wikipedia.org/wiki/Universal_hashing" }
+    tags: [hashing, theory]
+  - name: "Rabin–Karp rolling hash"
+    sub: "Hash tables and hashing"
+    what: "String search that slides a hash window over text; used in plagiarism detection, multi-pattern search and deduplication."
+    why: "The window is read as a number in base B modulo a large prime q; a prime q makes the polynomial hash behave like a random function and keeps false matches rare."
+    src:
+      - { t: "Wikipedia: Rabin–Karp algorithm", u: "https://en.wikipedia.org/wiki/Rabin%E2%80%93Karp_algorithm" }
+    tags: [strings]
+  - name: "Java String.hashCode (multiplier 31)"
+    sub: "Hash tables and hashing"
+    what: "Every Java string's hash is s[0]·31^(n−1) + … + s[n−1]."
+    why: "31 was chosen as an odd prime: an even multiplier would lose information as bits shift out, and 31·x can be computed as (x << 5) − x. Joshua Bloch's Effective Java explains the choice."
+    primes: ["31"]
+    src:
+      - { t: "Java SE API: String.hashCode()", u: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#hashCode()" }
+    tags: [Java, strings]
+  - name: "FNV hash"
+    sub: "Hash tables and hashing"
+    primes: ["16777619", "1099511628211"]
+    what: "Fowler–Noll–Vo, a simple fast hash used in DNS servers, compilers, game engines and many hash tables."
+    why: "Each byte is XORed in, then the state is multiplied by an 'FNV prime' (16777619 for 32-bit, 1099511628211 for 64-bit) chosen for good bit mixing."
+    src:
+      - { t: "Wikipedia: Fowler–Noll–Vo hash function", u: "https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function" }
+    tags: [hashing]
+  - name: "Knuth multiplicative hashing"
+    sub: "Hash tables and hashing"
+    primes: ["2654435761"]
+    what: "Hash by multiplying by a constant near 2^32/φ and keeping the top bits."
+    why: "The common constant 2654435761 is a prime close to 2^32 divided by the golden ratio; being odd (indeed prime) makes the multiplication a bijection on 32-bit words."
+    src:
+      - { t: "Wikipedia: Hash function (multiplicative hashing)", u: "https://en.wikipedia.org/wiki/Hash_function#Multiplicative_hashing" }
+    tags: [hashing]
+  - name: "xxHash and CPython's tuple hash"
+    sub: "Hash tables and hashing"
+    primes: ["2654435761", "2246822519", "3266489917"]
+    what: "xxHash is a very fast hash used in databases, compression (Zstandard) and file systems; CPython's tuple hash borrows its constants."
+    why: "The mixing multipliers PRIME32_1…PRIME32_5 (and 64-bit equivalents) are primes with well-spread bits, so each multiply is invertible and spreads entropy."
+    src:
+      - { t: "xxHash", u: "https://github.com/Cyan4973/xxHash" }
+      - { t: "CPython: tupleobject.c", u: "https://github.com/python/cpython/blob/main/Objects/tupleobject.c" }
+    tags: [hashing, Python]
+  - name: "Spatial hashing with large primes"
+    sub: "Hash tables and hashing"
+    primes: ["73856093", "83492791"]
+    what: "Hashing 3-D grid cells for collision detection in physics engines and games."
+    why: "Teschner et al. hash a cell (x, y, z) as (x·73856093 XOR y·19349663 XOR z·83492791) mod n, describing the three multipliers as large primes; multiplying each axis by a different large odd constant decorrelates the axes so neighbouring cells do not collide. (Our check found that 19349663 = 41 × 471,943 is not actually prime; the other two are. The hash still works because what matters is that the multipliers are odd and unrelated.)"
+    src:
+      - { t: "Teschner et al., Optimized spatial hashing (2003)", u: "https://matthias-research.github.io/pages/publications/tetraederCollision.pdf" }
+    tags: [graphics, physics engines]
+  - name: "Instant-NGP multiresolution hash encoding"
+    sub: "Hash tables and hashing"
+    status: "Emerging"
+    primes: ["2654435761", "805459861"]
+    what: "NVIDIA's hash-grid encoding that made neural radiance fields (NeRF) train in seconds; widely reused in 3-D vision."
+    why: "Grid vertices are hashed as (x·1 XOR y·2654435761 XOR z·805459861) mod T with large primes per dimension, for the same decorrelation reason as spatial hashing."
+    src:
+      - { t: "Müller et al., Instant Neural Graphics Primitives (2022)", u: "https://arxiv.org/abs/2201.05989" }
+    tags: [machine learning, graphics]
+  - name: "Maglev load-balancer hashing"
+    sub: "Hash tables and hashing"
+    major: true
+    what: "Google's software network load balancer, and the consistent-hashing scheme used by Envoy, Cilium and others."
+    why: "Each backend fills a lookup table of prime size M following its own permutation (offset + j·skip) mod M. Because M is prime, every skip value is coprime to M, so each permutation covers all slots and the table is filled evenly."
+    src:
+      - { t: "Eisenbud et al., Maglev (NSDI 2016)", u: "https://research.google/pubs/maglev-a-fast-and-reliable-software-network-load-balancer/" }
+    tags: [networking, load balancing]
+  - name: "Count–min sketch"
+    sub: "Hash tables and hashing"
+    what: "Small-memory frequency counting for streams: heavy hitters in network traffic, query logs and databases."
+    why: "Each row uses a pairwise-independent hash ((a·x + b) mod p) mod w with p a prime; the error bounds are proved for exactly this family."
+    src:
+      - { t: "Wikipedia: Count–min sketch", u: "https://en.wikipedia.org/wiki/Count%E2%80%93min_sketch" }
+    tags: [streaming, sketches]
+  - name: "MinHash similarity"
+    sub: "Hash tables and hashing"
+    what: "Estimates the similarity of documents or sets; used for near-duplicate web pages, plagiarism and genome comparison (Mash)."
+    why: "Practical implementations simulate random permutations with h(x) = (a·x + b) mod p for a large prime p, which is a true permutation of the residues modulo p."
+    src:
+      - { t: "Wikipedia: MinHash", u: "https://en.wikipedia.org/wiki/MinHash" }
+    tags: [similarity, sketches]
+
+  # ---------- Random numbers ----------
+  - name: "Mersenne Twister (MT19937)"
+    sub: "Random number generation"
+    major: true
+    primes: ["2^19937 − 1"]
+    what: "The default random-number generator in Python, R, MATLAB, Ruby, PHP's mt_rand, C++'s std::mt19937, Excel (since 2010), Stata, SPSS and many games and simulations."
+    why: "Its period is the Mersenne prime 2^19937 − 1. Because the period is prime, the characteristic polynomial can be proven primitive by a cheap test, guaranteeing the maximal period and 623-dimensional equidistribution."
+    src:
+      - { t: "Wikipedia: Mersenne Twister", u: "https://en.wikipedia.org/wiki/Mersenne_Twister" }
+      - { t: "Matsumoto & Nishimura (1998)", u: "https://dl.acm.org/doi/10.1145/272991.272995" }
+    tags: [PRNG, Mersenne, simulation]
+  - name: "SFMT, dSFMT and TinyMT"
+    sub: "Random number generation"
+    primes: ["2^127 − 1"]
+    what: "SIMD and small-state descendants of the Mersenne Twister (TinyMT is used in embedded devices and GPU code)."
+    why: "Each has a Mersenne-prime period (e.g. TinyMT's 2^127 − 1), again so maximal period can be proven."
+    src:
+      - { t: "Mersenne Twister home page (Hiroshima Univ.)", u: "http://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/emt.html" }
+    tags: [PRNG, Mersenne]
+  - name: "WELL generators"
+    sub: "Random number generation"
+    primes: ["2^19937 − 1", "2^44497 − 1"]
+    what: "'Well Equidistributed Long-period Linear' generators, used in Apache Commons Math and simulation libraries."
+    why: "Periods are Mersenne primes such as 2^19937 − 1 or 2^44497 − 1, which makes maximal-period proofs tractable."
+    src:
+      - { t: "Wikipedia: Well equidistributed long-period linear", u: "https://en.wikipedia.org/wiki/Well_equidistributed_long-period_linear" }
+    tags: [PRNG, Mersenne]
+  - name: "Lehmer / Park–Miller generator (MINSTD)"
+    sub: "Random number generation"
+    primes: ["2^31 − 1"]
+    what: "x → 16807·x mod (2^31 − 1); C++ std::minstd_rand and many older libraries."
+    why: "With a prime modulus and a multiplier that is a primitive root, the generator cycles through all 2^31 − 2 nonzero values before repeating."
+    src:
+      - { t: "Wikipedia: Lehmer random number generator", u: "https://en.wikipedia.org/wiki/Lehmer_random_number_generator" }
+    tags: [PRNG, Mersenne]
+  - name: "MRG32k3a"
+    sub: "Random number generation"
+    primes: ["2^32 − 209", "2^32 − 22853"]
+    what: "L'Ecuyer's combined multiple-recursive generator, available in MATLAB, Intel oneMKL, NVIDIA cuRAND and SAS, popular for parallel simulation streams."
+    why: "Its two components use the primes 2^32 − 209 and 2^32 − 22853; prime moduli allow characteristic polynomials that are primitive, giving a period of about 2^191."
+    src:
+      - { t: "L'Ecuyer, Good parameters for combined MRGs (1999)", u: "https://pubsonline.informs.org/doi/10.1287/opre.47.1.159" }
+    tags: [PRNG, simulation]
+  - name: "Full-cycle random permutations (ZMap)"
+    sub: "Random number generation"
+    primes: ["2^32 + 15"]
+    what: "ZMap scans the whole IPv4 internet in a random order without storing which addresses it has visited."
+    why: "It walks the cyclic group of integers modulo the prime p = 2^32 + 15 by repeatedly multiplying by a primitive root, which visits every value exactly once in a scrambled order."
+    src:
+      - { t: "Durumeric et al., ZMap (USENIX Security 2013)", u: "https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/durumeric" }
+    tags: [networking, security research]
+  - name: "Halton sequences (quasi-Monte Carlo)"
+    sub: "Random number generation"
+    major: true
+    what: "Low-discrepancy points used for rendering (anti-aliasing, path tracing), option pricing and numerical integration."
+    why: "Dimension i uses the radical inverse in base pᵢ, the i-th prime (2, 3, 5, 7, …). Distinct primes are pairwise coprime, so the coordinates never fall into lockstep and the points fill space evenly."
+    src:
+      - { t: "Wikipedia: Halton sequence", u: "https://en.wikipedia.org/wiki/Halton_sequence" }
+      - { t: "PBR book: The Halton sampler", u: "https://pbr-book.org/4ed/Sampling_and_Reconstruction/Halton_Sampler" }
+    tags: [QMC, rendering, finance]
+  - name: "Faure sequences"
+    sub: "Random number generation"
+    what: "Low-discrepancy sequences used in financial Monte Carlo (e.g. pricing mortgage-backed securities)."
+    why: "All dimensions use one prime base b at least as large as the dimension, permuted by Pascal-matrix scrambles that work because b is prime."
+    src:
+      - { t: "Wikipedia: Low-discrepancy sequence", u: "https://en.wikipedia.org/wiki/Low-discrepancy_sequence" }
+    tags: [QMC, finance]
+  - name: "Rank-1 lattice rules (Korobov)"
+    sub: "Random number generation"
+    what: "Quasi-Monte Carlo point sets for high-dimensional integrals in physics, finance and uncertainty quantification."
+    why: "Points are {k·z / N} for k = 0…N − 1. With N prime, every generating vector component in 1…N − 1 is coprime to N, so each one-dimensional projection is a perfect grid and the search for good z is simple."
+    src:
+      - { t: "Nuyens: lattice and QMC generators", u: "https://people.cs.kuleuven.be/~dirk.nuyens/qmc-generators/" }
+    tags: [QMC]
+
+  # ---------- Algorithms and exact arithmetic ----------
+  - name: "Number Theoretic Transform (NTT)"
+    sub: "Algorithms and exact arithmetic"
+    major: true
+    primes: ["998244353", "2013265921", "469762049"]
+    what: "The FFT done in integers modulo a prime; behind big-number and polynomial multiplication, post-quantum cryptography, homomorphic encryption and zero-knowledge provers."
+    why: "An FFT of length n needs an n-th root of unity. Modulo a prime p = c·2^k + 1 (such as 998244353 = 119·2^23 + 1) such roots exist for every power of two up to 2^k, and every nonzero value is invertible, so the transform is exact with no rounding error."
+    src:
+      - { t: "Wikipedia: Number-theoretic transform", u: "https://en.wikipedia.org/wiki/Number-theoretic_transform" }
+    tags: [FFT, NTT]
+  - name: "Multi-modular arithmetic (CRT) in computer algebra"
+    sub: "Algorithms and exact arithmetic"
+    what: "Mathematica, Maple, Magma, SageMath, PARI and FLINT compute exact determinants, polynomial GCDs and linear systems by working modulo many word-sized primes and recombining."
+    why: "Modulo a prime, integers form a field, so Gaussian elimination and Euclid's algorithm work with small fixed-size numbers; the Chinese Remainder Theorem rebuilds the exact big answer from enough primes."
+    src:
+      - { t: "Wikipedia: Polynomial GCD (modular algorithm)", u: "https://en.wikipedia.org/wiki/Polynomial_greatest_common_divisor#Modular_GCD_algorithm" }
+      - { t: "FLINT library", u: "https://flintlib.org/" }
+    tags: [computer algebra, CRT]
+  - name: "Polynomial factorisation via primes (Berlekamp–Zassenhaus)"
+    sub: "Algorithms and exact arithmetic"
+    what: "How computer algebra systems factor polynomials with integer coefficients."
+    why: "The polynomial is factored modulo a suitable small prime p (fast, using Berlekamp or Cantor–Zassenhaus), the factors are lifted modulo p^k with Hensel's lemma, then recombined over the integers."
+    src:
+      - { t: "Wikipedia: Factorization of polynomials", u: "https://en.wikipedia.org/wiki/Factorization_of_polynomials" }
+    tags: [computer algebra]
+  - name: "Polynomial identity testing (Schwartz–Zippel)"
+    sub: "Algorithms and exact arithmetic"
+    what: "Randomized checking of whether two big formulas or programs compute the same polynomial; used in symbolic algebra, matching algorithms and zero-knowledge proof verification."
+    why: "Evaluating at a random point modulo a large prime p catches a nonzero polynomial of degree d with probability at least 1 − d/p, which needs the field structure that only prime moduli give."
+    src:
+      - { t: "Wikipedia: Schwartz–Zippel lemma", u: "https://en.wikipedia.org/wiki/Schwartz%E2%80%93Zippel_lemma" }
+    tags: [randomized algorithms]
+  - name: "Rader's FFT for prime sizes"
+    sub: "Algorithms and exact arithmetic"
+    what: "Computes DFTs whose length is prime; used inside FFTW and other FFT libraries so every size runs in O(n log n)."
+    why: "For prime n, the nonzero indices form a cyclic group under multiplication modulo n (there is a primitive root), so the DFT can be rewritten as a cyclic convolution of length n − 1."
+    src:
+      - { t: "Wikipedia: Rader's FFT algorithm", u: "https://en.wikipedia.org/wiki/Rader%27s_FFT_algorithm" }
+      - { t: "FFTW", u: "https://www.fftw.org/" }
+    tags: [FFT, signal processing]
+
+  # ---------- Data integrity ----------
+  - name: "Adler-32 checksum (zlib, PNG)"
+    sub: "Data integrity"
+    major: true
+    primes: ["65521"]
+    what: "The checksum inside every zlib stream, so in PNG images, PDF streams, HTTP deflate and many archives."
+    why: "Its two running sums are kept modulo 65521, the largest prime below 2^16. A prime modulus mixes better than 65535 (= 3·5·17·257), so more byte errors change the checksum."
+    src:
+      - { t: "RFC 1950: zlib format", u: "https://www.rfc-editor.org/rfc/rfc1950" }
+      - { t: "Wikipedia: Adler-32", u: "https://en.wikipedia.org/wiki/Adler-32" }
+    tags: [checksum, compression]
+  - name: "Reed–Solomon codes (QR codes, CDs, DVDs, Blu-ray, deep space, RAID, cloud storage)"
+    sub: "Data integrity"
+    major: true
+    what: "Error-correcting codes that let a scratched disc play, a damaged QR code scan, and a storage system survive lost disks."
+    why: "Reed–Solomon works over a finite field, and finite fields exist only with a prime or prime-power number of elements. Most deployments use GF(2^8) (characteristic 2), and some use prime fields GF(p). The field property (every nonzero symbol has an inverse) is what lets any k of n symbols rebuild the data."
+    src:
+      - { t: "Wikipedia: Reed–Solomon error correction", u: "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction" }
+      - { t: "Wikipedia: Finite field", u: "https://en.wikipedia.org/wiki/Finite_field" }
+    tags: [error correction, storage]
+  - name: "RAID-DP / Row-Diagonal Parity"
+    sub: "Data integrity"
+    what: "NetApp's double-parity RAID, which survives any two failed disks."
+    why: "The array is laid out as p − 1 rows with diagonal parity, where p must be a prime greater than the number of data disks; primality guarantees the diagonals form a chain that can always be unwound to rebuild two lost disks."
+    src:
+      - { t: "Corbett et al., Row-Diagonal Parity (FAST 2004)", u: "https://www.usenix.org/conference/fast-04/row-diagonal-parity-double-disk-failure-correction" }
+    tags: [storage, RAID]
+  - name: "EVENODD and X-code array codes"
+    sub: "Data integrity"
+    what: "XOR-only RAID-6 style codes from IBM research, used in storage systems and as the basis of later codes."
+    why: "Both require a prime p (number of disks or rows); the reconstruction proof relies on the diagonals modulo p cycling through every disk."
+    src:
+      - { t: "Blaum et al., EVENODD (IEEE Trans. Computers 1995)", u: "https://resolver.caltech.edu/CaltechAUTHORS:20120216-065736330" }
+      - { t: "Wikipedia: Standard RAID levels (RAID 6)", u: "https://en.wikipedia.org/wiki/Standard_RAID_levels#RAID_6" }
+    tags: [storage, RAID]
+  - name: "Binary Golay code (length 23)"
+    sub: "Data integrity"
+    primes: ["23"]
+    what: "Perfect error-correcting code used by Voyager 1 and 2 for colour images and in automatic link establishment for HF military radio."
+    why: "It is a quadratic-residue code: its structure comes from the squares modulo the prime 23, and quadratic-residue codes only exist for prime lengths."
+    src:
+      - { t: "Wikipedia: Binary Golay code", u: "https://en.wikipedia.org/wiki/Binary_Golay_code" }
+      - { t: "Wikipedia: Quadratic residue code", u: "https://en.wikipedia.org/wiki/Quadratic_residue_code" }
+    tags: [error correction, space]
+
+  # ---------- Hardware and memory ----------
+  - name: "Prime-modulo cache indexing"
+    sub: "Hardware and memory"
+    status: "Research"
+    what: "Computer-architecture technique for mapping memory addresses to cache sets."
+    why: "Programs often stride through memory by powers of two, which, with power-of-two set counts, hammers a few sets. Using a prime number of sets (address mod p) spreads such strides over all sets; Kharbutli et al. showed large drops in conflict misses."
+    src:
+      - { t: "Kharbutli et al., Using prime numbers for cache indexing to eliminate conflict misses (HPCA 2004)", u: "https://dblp.uni-trier.de/rec/conf/hpca/KharbutliISL04.html" }
+    tags: [CPU, caches]
+  - name: "Prime number of memory banks"
+    sub: "Hardware and memory"
+    status: "Legacy"
+    primes: ["17"]
+    what: "Interleaved memory with a prime count of banks, as in the Burroughs Scientific Processor (17 banks for 16 processors) and later patents."
+    why: "Accessing a matrix by row, column or diagonal is a stride. With a prime number of banks, any stride that is not a multiple of that prime hits every bank once, so vector accesses are conflict-free."
+    src:
+      - { t: "Burroughs Scientific Processor (Univ. of Edinburgh notes)", u: "https://homepages.inf.ed.ac.uk/rni/comp-arch/ArrayP/bsp.html" }
+      - { t: "US patent 5479624: prime number of memory modules", u: "https://patents.google.com/patent/US5479624" }
+    tags: [CPU, memory, supercomputers]
+  - name: "Montgomery multiplication hardware"
+    sub: "Hardware and memory"
+    what: "Modular-multiplication circuits in smart cards, HSMs, TPMs and CPU crypto extensions."
+    why: "RSA, DH and ECC spend almost all their time multiplying modulo a prime or a product of primes; Montgomery's method avoids slow division and is implemented in silicon for exactly this."
+    src:
+      - { t: "Wikipedia: Montgomery modular multiplication", u: "https://en.wikipedia.org/wiki/Montgomery_modular_multiplication" }
+    tags: [hardware, cryptography]
+
+  # ---------- Testing and benchmarking ----------
+  - name: "Prime95 stress testing"
+    sub: "Testing and benchmarking"
+    major: true
+    what: "The standard CPU and memory stability test for overclockers, PC builders and hardware reviewers."
+    why: "Its torture test runs the Lucas–Lehmer and PRP tests for Mersenne primes (from GIMPS) with huge FFTs whose results are known exactly, so any single wrong bit from an unstable CPU shows up as a mismatch."
+    src:
+      - { t: "Wikipedia: Prime95", u: "https://en.wikipedia.org/wiki/Prime95" }
+      - { t: "GIMPS", u: "https://www.mersenne.org/" }
+    tags: [hardware, benchmarking, Mersenne]
+  - name: "Pentium FDIV bug discovery"
+    sub: "Testing and benchmarking"
+    status: "Historical"
+    what: "In 1994 Thomas Nicely found a division bug in Intel's Pentium while computing Brun's constant (the sum of reciprocals of twin primes); Intel recalled the chips at a cost of about US$475 million."
+    why: "Prime computations have exactly checkable answers, so they expose arithmetic faults that other workloads hide."
+    src:
+      - { t: "Wikipedia: Pentium FDIV bug", u: "https://en.wikipedia.org/wiki/Pentium_FDIV_bug" }
+    tags: [hardware, verification]
+
+  # ---------- Graphics and design ----------
+  - name: "The 'cicada principle' for tiling backgrounds"
+    sub: "Graphics and web design"
+    what: "Web designers layer background images whose widths are prime numbers (e.g. 29, 37 and 53 px) so a repeating pattern looks non-repeating; also used for CSS animations."
+    why: "Layers with prime widths only line up again after their product (29·37·53 = 56,869 px), so visible repetition is pushed far off-screen, the same idea as cicadas' prime life cycles."
+    primes: ["29", "37", "53"]
+    src:
+      - { t: "SitePoint: The cicada principle (Alex Walker, 2011)", u: "https://www.sitepoint.com/the-cicada-principle-and-why-it-matters-to-web-designers/" }
+    tags: [web design, CSS]

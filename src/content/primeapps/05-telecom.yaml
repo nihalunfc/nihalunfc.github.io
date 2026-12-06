@@ -1,0 +1,62 @@
+sector: "Telecommunications and signal processing"
+order: 5
+blurb: "Mobile networks, satellite navigation and radar use sequences whose length or alphabet is a prime, because prime lengths give perfectly flat correlation properties."
+items:
+  - name: "Zadoff–Chu sequences in 4G LTE and 5G NR random access"
+    sub: "Mobile networks"
+    major: true
+    primes: ["839", "139"]
+    what: "Every phone's first contact with a cell tower (the PRACH preamble) is a Zadoff–Chu sequence of prime length 839 or 139."
+    why: "A Zadoff–Chu sequence of length N with root u has zero autocorrelation at every nonzero shift when u is coprime to N. With N prime, every root 1…N − 1 is allowed and any two different roots have the minimum possible cross-correlation √N. That maximises the number of preambles cells can hand out while keeping them distinguishable."
+    src:
+      - { t: "Wikipedia: Zadoff–Chu sequence", u: "https://en.wikipedia.org/wiki/Zadoff%E2%80%93Chu_sequence" }
+      - { t: "3GPP TS 36.211 (LTE physical channels)", u: "https://www.etsi.org/deliver/etsi_ts/136200_136299/136211/" }
+    tags: [LTE, 5G, CAZAC]
+  - name: "LTE and 5G uplink reference signals"
+    sub: "Mobile networks"
+    what: "Demodulation and sounding reference signals that let the base station measure each phone's channel."
+    why: "The base sequences are Zadoff–Chu sequences whose length is the largest prime smaller than the allocation size, cyclically extended, to keep low peak power and good correlation for every bandwidth."
+    src:
+      - { t: "3GPP TS 36.211 (section 5.5.1)", u: "https://www.etsi.org/deliver/etsi_ts/136200_136299/136211/" }
+      - { t: "3GPP TS 38.211 (5G NR physical channels)", u: "https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/" }
+    tags: [LTE, 5G]
+  - name: "UMTS (3G) turbo-code interleaver"
+    sub: "Mobile networks"
+    status: "Legacy"
+    what: "The internal interleaver of the turbo code that protected 3G data."
+    why: "The 3GPP interleaver arranges bits in a matrix whose row length is based on a prime p and permutes them using powers of a primitive root modulo p, which scatters neighbouring bits widely and evenly."
+    src:
+      - { t: "3GPP TS 25.212 (multiplexing and channel coding)", u: "https://www.etsi.org/deliver/etsi_ts/125200_125299/125212/" }
+    tags: [3G, error correction]
+  - name: "GPS L1C and BeiDou B1C ranging codes (Weil codes)"
+    sub: "Satellite navigation"
+    major: true
+    primes: ["10223", "10243"]
+    what: "The modern civil GPS signal (L1C) and BeiDou's B1C signal identify each satellite by a 'Weil code'."
+    why: "Weil codes are built from a Legendre sequence, which marks the quadratic residues modulo a prime; GPS uses length 10223 and BeiDou 10243, both prime. Legendre sequences of prime length have near-ideal correlation, so receivers can separate dozens of satellites sharing one frequency."
+    src:
+      - { t: "Wikipedia: GPS signals (L1C)", u: "https://en.wikipedia.org/wiki/GPS_signals#L1C" }
+      - { t: "Area-efficient code generator for GPS L1C and BDS B1C (Electronics, 2021)", u: "https://www.mdpi.com/2079-9292/10/22/2737" }
+    tags: [GNSS, Legendre]
+  - name: "Costas arrays (Welch construction) for radar and sonar"
+    sub: "Radar and sonar"
+    what: "Frequency-hopping patterns for radar and sonar pulses with sharp, unambiguous range-Doppler response."
+    why: "The Welch construction places a dot at (i, g^i mod p) for a prime p and primitive root g, which gives a Costas array of size p − 1: every displacement vector between dots is distinct, so echoes never alias."
+    src:
+      - { t: "Wikipedia: Costas array", u: "https://en.wikipedia.org/wiki/Costas_array" }
+    tags: [radar, sonar]
+  - name: "Golomb rulers for frequency and antenna placement"
+    sub: "Radar and sonar"
+    what: "Choosing radio channel frequencies that avoid intermodulation, and positions for antennas or sensors that avoid redundant spacings."
+    why: "Near-optimal Golomb rulers (all pairwise differences distinct) are built from primes: Erdős–Turán uses 2pk + (k² mod p), and Singer and Bose–Chowla constructions use finite fields of prime-power order."
+    src:
+      - { t: "Wikipedia: Golomb ruler", u: "https://en.wikipedia.org/wiki/Golomb_ruler" }
+    tags: [radio, antennas]
+  - name: "Prime codes in optical CDMA"
+    sub: "Optical networks"
+    status: "Research"
+    what: "Code-division multiple access over optical fibre, where many users share one fibre."
+    why: "Prime sequences place one pulse per block at position i·j mod p for a prime p; this gives every user's code low cross-correlation with the others."
+    src:
+      - { t: "Multiple-wavelength optical orthogonal codes under prime sequence (Princeton)", u: "https://collaborate.princeton.edu/en/publications/multiple-wavelength-optical-orthogonal-codes-under-prime-sequence/" }
+    tags: [optical, CDMA]

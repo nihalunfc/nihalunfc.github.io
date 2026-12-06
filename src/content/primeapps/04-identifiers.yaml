@@ -1,0 +1,273 @@
+sector: "Identifiers and check digits"
+order: 4
+blurb: "Many ID numbers end in a check character computed modulo a prime (usually 11, 97 or 31). A prime modulus is what guarantees that every single mistyped digit and every swap of two adjacent digits is caught."
+items:
+  - name: "Why check digits use prime moduli (the principle)"
+    sub: "Principle"
+    major: true
+    what: "Weighted check-digit schemes compute Σ wᵢ·dᵢ mod m and append a character so the total is fixed."
+    why: "A typo changes one digit by e (1 to 9), altering the sum by wᵢ·e. If m is a prime larger than every e and every weight is nonzero mod m, then wᵢ·e is never ≡ 0, so the error is always caught. Swapping two adjacent digits changes the sum by (wᵢ − wᵢ₊₁)(a − b), also nonzero mod a prime. With a composite modulus such as 10, some errors cancel (this is why the Luhn and EAN codes miss certain transpositions)."
+    src:
+      - { t: "Wikipedia: Check digit", u: "https://en.wikipedia.org/wiki/Check_digit" }
+      - { t: "Wikipedia: ISO/IEC 7064", u: "https://en.wikipedia.org/wiki/ISO/IEC_7064" }
+    tags: [error detection]
+  - name: "ISO/IEC 7064 (MOD 11-2, MOD 37-2, MOD 97-10, MOD 661-26)"
+    sub: "Principle"
+    primes: ["11", "37", "97", "661"]
+    what: "The international standard family of check-character systems behind many of the IDs below."
+    why: "Its pure systems are named after their modulus, and the ones in wide use are primes (11, 37, 97, 661), for the error-detection guarantee above."
+    src:
+      - { t: "Wikipedia: ISO/IEC 7064", u: "https://en.wikipedia.org/wiki/ISO/IEC_7064" }
+    tags: [standards]
+
+  # Publishing and research
+  - name: "ISBN-10"
+    sub: "Publishing and research"
+    major: true
+    primes: ["11"]
+    what: "Book numbers issued before 2007 (still printed on many books and used by libraries)."
+    why: "The weighted sum 10·d₁ + 9·d₂ + … + 1·d₁₀ must be divisible by the prime 11 (with 'X' for 10). It detects every single-digit error and every transposition. ISBN-13 switched to mod 10 for barcode compatibility and lost part of that guarantee."
+    src:
+      - { t: "Wikipedia: ISBN (check digits)", u: "https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits" }
+    tags: [books, libraries]
+  - name: "ISSN"
+    sub: "Publishing and research"
+    primes: ["11"]
+    what: "Serial numbers for journals, magazines and newspapers."
+    why: "Check digit computed modulo 11 with weights 8 to 2."
+    src:
+      - { t: "Wikipedia: ISSN", u: "https://en.wikipedia.org/wiki/ISSN" }
+    tags: [journals]
+  - name: "ORCID iD"
+    sub: "Publishing and research"
+    primes: ["11"]
+    what: "Persistent identifiers for over 20 million researchers."
+    why: "The last character is an ISO 7064 MOD 11-2 check (X for 10)."
+    src:
+      - { t: "ORCID support: structure of the ORCID identifier", u: "https://support.orcid.org/hc/en-us/articles/360006897674-Structure-of-the-ORCID-Identifier" }
+    tags: [research]
+  - name: "ISNI"
+    sub: "Publishing and research"
+    primes: ["11"]
+    what: "International Standard Name Identifier for authors, performers and organisations."
+    why: "Same ISO 7064 MOD 11-2 check character as ORCID (ORCID iDs are a block of the ISNI space)."
+    src:
+      - { t: "Wikipedia: International Standard Name Identifier", u: "https://en.wikipedia.org/wiki/International_Standard_Name_Identifier" }
+    tags: [research, media]
+
+  # Banking and business
+  - name: "IBAN (international bank account numbers)"
+    sub: "Banking and business"
+    major: true
+    primes: ["97"]
+    what: "Used for bank transfers in about 90 countries, including all of SEPA."
+    why: "The two check digits make the rearranged account number ≡ 1 (mod 97). 97 is the largest two-digit prime, so the check catches all single-character errors and nearly all transpositions before money is sent to the wrong account."
+    src:
+      - { t: "Wikipedia: International Bank Account Number", u: "https://en.wikipedia.org/wiki/International_Bank_Account_Number" }
+    tags: [finance, payments]
+  - name: "Legal Entity Identifier (LEI)"
+    sub: "Banking and business"
+    primes: ["97"]
+    what: "20-character IDs for companies in financial transactions, required by regulators worldwide."
+    why: "Two check digits by ISO 7064 MOD 97-10."
+    src:
+      - { t: "Wikipedia: Legal Entity Identifier", u: "https://en.wikipedia.org/wiki/Legal_Entity_Identifier" }
+    tags: [finance, regulation]
+  - name: "Belgian structured payment reference (OGM/VCS)"
+    sub: "Banking and business"
+    primes: ["97"]
+    what: "The +++123/4567/89012+++ reference printed on Belgian invoices."
+    why: "The last two digits are the first ten modulo 97."
+    src:
+      - { t: "python-stdnum: Belgian OGM-VCS", u: "https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.be.ogm_vcs" }
+    tags: [finance, payments]
+  - name: "UK VAT registration numbers"
+    sub: "Banking and business"
+    primes: ["97"]
+    what: "Nine-digit VAT numbers issued by HMRC."
+    why: "A weighted sum of the first seven digits plus the two check digits must be divisible by 97 (with a variant offset of 55 for newer numbers)."
+    src:
+      - { t: "python-stdnum: UK VAT numbers", u: "https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.gb.vat" }
+    tags: [tax, business]
+  - name: "Australian Business Number (ABN)"
+    sub: "Banking and business"
+    primes: ["89"]
+    what: "11-digit ID for every Australian business."
+    why: "After subtracting 1 from the first digit, the weighted sum must be divisible by 89, a prime."
+    src:
+      - { t: "Wikipedia: Australian Business Number", u: "https://en.wikipedia.org/wiki/Australian_Business_Number" }
+    tags: [tax, business]
+  - name: "Polish NIP tax number"
+    sub: "Banking and business"
+    primes: ["11"]
+    what: "Tax identification number of Polish taxpayers."
+    why: "Weighted sum of the first nine digits modulo 11 gives the tenth digit (numbers that would need 10 are never issued)."
+    src:
+      - { t: "python-stdnum: Polish NIP", u: "https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.pl.nip" }
+    tags: [tax]
+
+  # Government IDs
+  - name: "Australian Tax File Number"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "Personal tax number in Australia."
+    why: "Weighted digit sum must be divisible by 11."
+    src:
+      - { t: "Wikipedia: Tax file number", u: "https://en.wikipedia.org/wiki/Tax_file_number" }
+    tags: [tax]
+  - name: "NHS number (UK)"
+    sub: "Government IDs"
+    major: true
+    primes: ["11"]
+    what: "The ID of every patient in England, Wales and the Isle of Man."
+    why: "Check digit = 11 − (weighted sum mod 11) with weights 10 to 2; a result of 10 is never issued. A wrong patient record is a safety risk, so catching every single-digit error matters."
+    src:
+      - { t: "Wikipedia: NHS number", u: "https://en.wikipedia.org/wiki/NHS_number" }
+    tags: [health]
+  - name: "China resident identity card number"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "18-character ID of over a billion citizens."
+    why: "The last character is an ISO 7064 MOD 11-2 check, which is why some IDs end in X."
+    src:
+      - { t: "Wikipedia: Resident Identity Card", u: "https://en.wikipedia.org/wiki/Resident_Identity_Card" }
+    tags: [national ID]
+  - name: "Brazil CPF and CNPJ"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "Individual (CPF) and company (CNPJ) taxpayer numbers in Brazil."
+    why: "Two check digits, each a weighted sum modulo 11."
+    src:
+      - { t: "Wikipedia: Cadastro de Pessoas Físicas", u: "https://en.wikipedia.org/wiki/Cadastro_de_Pessoas_F%C3%ADsicas" }
+    tags: [national ID, tax]
+  - name: "Chile RUT/RUN"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "National ID and tax number of Chile."
+    why: "Check digit from a weighted sum modulo 11, with 'K' standing for 10."
+    src:
+      - { t: "Wikipedia: National identification number (Chile)", u: "https://en.wikipedia.org/wiki/National_identification_number#Chile" }
+    tags: [national ID]
+  - name: "Norwegian fødselsnummer"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "Norway's 11-digit national identity number."
+    why: "Two check digits, each from a weighted sum modulo 11."
+    src:
+      - { t: "Wikipedia: National identity number (Norway)", u: "https://en.wikipedia.org/wiki/National_identity_number_(Norway)" }
+    tags: [national ID]
+  - name: "Dutch BSN (elfproef)"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "Burgerservicenummer, the Dutch citizen service number; Dutch bank account numbers used the same 'eleven test' before IBAN."
+    why: "A weighted sum (last weight −1) must be divisible by 11."
+    src:
+      - { t: "Wikipedia: Burgerservicenummer", u: "https://en.wikipedia.org/wiki/Burgerservicenummer" }
+    tags: [national ID]
+  - name: "Finnish personal identity code (HETU)"
+    sub: "Government IDs"
+    primes: ["31"]
+    what: "Finland's personal identity code, e.g. 131052-308T."
+    why: "The nine-digit number (birth date plus individual number) is taken modulo 31, a prime, and the remainder picks one of 31 check characters (digits and letters)."
+    src:
+      - { t: "Wikipedia: National identification number (Finland)", u: "https://en.wikipedia.org/wiki/National_identification_number#Finland" }
+    tags: [national ID]
+  - name: "Estonian personal identification code (isikukood)"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "Estonia's personal code, used across its digital government."
+    why: "Check digit = weighted sum modulo 11 (with a second weight set if the result is 10)."
+    src:
+      - { t: "Wikipedia: National identification number (Estonia)", u: "https://en.wikipedia.org/wiki/National_identification_number#Estonia" }
+    tags: [national ID]
+  - name: "Belgian national register number"
+    sub: "Government IDs"
+    primes: ["97"]
+    what: "Belgium's personal ID number."
+    why: "The last two digits are 97 − (first nine digits mod 97)."
+    src:
+      - { t: "Wikipedia: National identification number (Belgium)", u: "https://en.wikipedia.org/wiki/National_identification_number#Belgium" }
+    tags: [national ID]
+  - name: "French social security number (NIR)"
+    sub: "Government IDs"
+    primes: ["97"]
+    what: "INSEE number on every French health card (carte Vitale)."
+    why: "Its two-digit key is 97 − (13-digit number mod 97)."
+    src:
+      - { t: "Wikipedia: INSEE code / NIR", u: "https://en.wikipedia.org/wiki/INSEE_code" }
+    tags: [national ID, health]
+  - name: "Spanish DNI / NIE letter"
+    sub: "Government IDs"
+    primes: ["23"]
+    what: "The letter at the end of every Spanish ID number, e.g. 12345678Z."
+    why: "The eight-digit number is divided by 23, a prime, and the remainder (0 to 22) indexes a 23-letter table (TRWAGMYFPDXBNJZSQVHLCKE)."
+    src:
+      - { t: "Wikipedia: Documento Nacional de Identidad (Spain)", u: "https://en.wikipedia.org/wiki/Documento_Nacional_de_Identidad_(Spain)" }
+    tags: [national ID]
+  - name: "Portuguese NIF"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "Portugal's tax identification number."
+    why: "Check digit from a weighted sum modulo 11."
+    src:
+      - { t: "python-stdnum: Portuguese NIF", u: "https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.pt.nif" }
+    tags: [tax]
+  - name: "Czech and Slovak birth numbers (rodné číslo)"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "Personal ID numbers in Czechia and Slovakia."
+    why: "Ten-digit numbers issued since 1954 must be divisible by 11."
+    src:
+      - { t: "Wikipedia: National identification number (Czech Republic)", u: "https://en.wikipedia.org/wiki/National_identification_number#Czech_Republic_and_Slovakia" }
+    tags: [national ID]
+  - name: "Hong Kong identity card number"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "The check character in brackets, e.g. A123456(3)."
+    why: "Weighted sum including the letters modulo 11; 'A' stands for 10."
+    src:
+      - { t: "Wikipedia: Hong Kong identity card", u: "https://en.wikipedia.org/wiki/Hong_Kong_identity_card" }
+    tags: [national ID]
+  - name: "Singapore NRIC / FIN"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "Singapore's identity number, ending in a letter."
+    why: "A weighted sum of the digits (plus an offset by prefix) modulo 11 picks the final letter."
+    src:
+      - { t: "Wikipedia: National Registration Identity Card", u: "https://en.wikipedia.org/wiki/National_Registration_Identity_Card" }
+    tags: [national ID]
+  - name: "New Zealand IRD number"
+    sub: "Government IDs"
+    primes: ["11"]
+    what: "New Zealand tax number."
+    why: "Weighted sum modulo 11 gives the check digit."
+    src:
+      - { t: "Wikipedia: National identification number (New Zealand)", u: "https://en.wikipedia.org/wiki/National_identification_number#New_Zealand" }
+    tags: [tax]
+
+  # Transport and logistics
+  - name: "Vehicle Identification Number (North America)"
+    sub: "Transport and logistics"
+    major: true
+    primes: ["11"]
+    what: "The ninth character of every VIN on vehicles sold in the US and Canada."
+    why: "Letters are mapped to numbers, multiplied by position weights and summed modulo 11; 10 is written as X. It catches transcription errors in registrations, insurance and recalls."
+    src:
+      - { t: "Wikipedia: Vehicle identification number (check digit)", u: "https://en.wikipedia.org/wiki/Vehicle_identification_number#Check-digit_calculation" }
+    tags: [automotive]
+  - name: "Shipping container codes (ISO 6346)"
+    sub: "Transport and logistics"
+    primes: ["11"]
+    what: "The code painted on every intermodal shipping container, e.g. CSQU3054383."
+    why: "Each letter and digit gets a value, is weighted by 2^position, and the sum is taken modulo 11 to give the check digit (letter values skip multiples of 11 so no letter is lost)."
+    src:
+      - { t: "Wikipedia: ISO 6346", u: "https://en.wikipedia.org/wiki/ISO_6346" }
+    tags: [shipping, logistics]
+  - name: "UPU S10 postal tracking numbers"
+    sub: "Transport and logistics"
+    primes: ["11"]
+    what: "International registered-mail and parcel numbers like RR123456785CH."
+    why: "The ninth digit is a weighted sum (weights 8 6 4 2 3 5 9 7) modulo 11."
+    src:
+      - { t: "Wikipedia: S10 (UPU standard)", u: "https://en.wikipedia.org/wiki/S10_(UPU_standard)" }
+    tags: [postal, logistics]
