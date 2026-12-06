@@ -4,17 +4,20 @@ summary: "Open tools to rebuild every N Prime figure on your own computer and ex
 status: Live
 order: 5
 date: 2026-12-06T01:28:00-05:00
-updated: 2026-12-06T01:57:00-05:00
+updated: 2026-12-06T02:35:00-05:00
 links:
   - { label: "Source code (GitHub)", href: "https://github.com/nihalunfc/nprime" }
+  - { label: "Prime generator in your browser", href: "/n-prime/generator/" }
 parts:
   - { name: "Core library: prime store, sieve, layouts, scoring harness", done: true }
   - { name: "Command line and Python API", done: true }
   - { name: "Exports: PNG, GIF, MP4, WebM, wallpapers", done: true }
-  - { name: "Prime generator in the browser", done: false, added: 2026-12-06 }
+  - { name: "Prime generator in the browser", done: true, added: 2026-12-06 }
   - { name: "SVG export", done: false }
   - { name: "Local web studio", done: false }
 ---
+**No install needed for a quick look:** the [prime generator](/n-prime/generator/) runs eight methods in your browser, with a live visual and CSV, TXT or binary download.
+
 **`nprime` v0.1.0 is out.** It is free and open source (MIT), and the images it makes are CC BY 4.0. Code: [github.com/nihalunfc/nprime](https://github.com/nihalunfc/nprime).
 
 ## Install
