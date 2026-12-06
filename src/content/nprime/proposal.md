@@ -4,7 +4,7 @@ summary: "The living, versioned research proposal for N Prime, by Nihal Sulaiman
 status: Live
 order: 1
 date: 2026-12-06T01:18:43-05:00
-updated: 2026-12-06T14:24:00-05:00
+updated: 2026-12-06T15:56:00-05:00
 parts:
   - { name: "Proposal written", done: true }
   - { name: "Formal PDF v1.0 published", done: true }
@@ -13,6 +13,15 @@ links:
   - { label: "Latest version in the browser", href: "/n-prime/proposal/full/" }
   - { label: "All versions", href: "/n-prime/proposal/#versions" }
 versions:
+  - version: "1.2"
+    time: 2026-12-06T15:56:00-05:00
+    pdf: /downloads/science/n-prime/N-Prime-Research-Proposal-v1.2.pdf
+    html: /n-prime/proposal/v1.2/
+    changes:
+      - "Opens phase 5 (new equations) with a new Section 13: the first four candidate equations N1–N4, each designed from a fault in a classic formula and scored on the same harness. Details on the New equations page."
+      - "H7 status note: met as written, with the caveat that N1–N3 rediscover known mathematics; N4 (a gap-coded prime constant) was not found in the literature searched."
+      - "Work-plan row 5 marked started; four references added (Bateman–Horn, Jacobson–Williams, Dusart, Riesel–Göhl). Nothing else changed from v1.1."
+      - "PDF SHA-256 15dcfd52ed759c8222881fb8b8f82c2988637fc0d8cc7c2e94a6fda95c68c9e1"
   - version: "1.1"
     time: 2026-12-06T14:24:00-05:00
     pdf: /downloads/science/n-prime/N-Prime-Research-Proposal-v1.1.pdf
@@ -34,7 +43,7 @@ versions:
 
 This proposal is a living document. Unlike a fixed grant proposal, it grows as new ideas and studies emerge: each change is issued as a new version with its own timestamp and PDF, and every earlier version stays available below under [Versions](#versions). The summary on this page follows the current version.
 
-**Cite as:** N. Sulaiman, *N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas*, research proposal v1.1, nihalsulaiman.com, 2026.
+**Cite as:** N. Sulaiman, *N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas*, research proposal v1.2, nihalsulaiman.com, 2026.
 
 **Licence:** text and figures CC BY 4.0; code MIT (proposed).
 
@@ -88,7 +97,7 @@ Each hypothesis is stated so that the data can reject it. H1 to H7 were fixed in
 | 2 Fault atlas | All eleven formula families implemented, scored and visualised; tests of H1 to H5 |
 | 3 Tools v1 | Web studio; GIF, video and wallpaper export; light watermark |
 | 4 Paper and site | Paper; ML benchmark (H6); preprint |
-| 5 New equations | Search-designed formulas and layouts (H7), released on GitHub |
+| 5 New equations (started in v1.2) | Search-designed formulas and layouts (H7), released on GitHub; first candidates N1–N4 on the [New equations](/n-prime/equations/) page |
 | 6 Constants and primes (added v1.1, runs alongside) | Map of constants and proven links, formula search against random constants (H8); see [Constants and primes](/n-prime/constants/) |
 
 The full proposal, with the background, the data management plan, risks and 25 references, is in the PDF of each version and in the [browser version of the latest one](/n-prime/proposal/full/).
