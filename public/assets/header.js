@@ -14,21 +14,45 @@
      /tools/<tool>/<edition>/<view>/  a view inside a tool app (no #/ routes)
    Full map and rules: /site-structure.md. A #fragment only ever points inside the same page.
 
-   Theme: saved in localStorage "nihal.theme" ("light" or "dark", default light) and set as
-   <html data-theme="...">. A "themechange" event is sent on window when it changes. */
+   Theme: three choices, cycled by the header button: light, dark and night (red). Saved in
+   localStorage "nihal.theme" ("light", "dark" or "red"); with nothing saved the page follows the
+   device's light or dark setting. Set as <html data-theme="light|dark">; night mode is dark plus
+   <html data-night="red">, so every dark-theme rule still applies and a red filter layer on top
+   (CSS below) takes out blue and green light. A "themechange" event is sent on window when it
+   changes. */
 (function () {
   'use strict';
   var KEY = 'nihal.theme';
   var root = document.documentElement;
 
-  function savedTheme() { try { return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
+  var THEMES = ['light', 'dark', 'red'];
+  var NAMES = { light: 'light', dark: 'dark', red: 'night (red)' };
+  var current = 'light';
+  function systemTheme() { try { return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; } }
+  function savedTheme() {
+    var t = null;
+    try { t = localStorage.getItem(KEY); } catch (e) {}
+    return THEMES.indexOf(t) > -1 ? t : systemTheme();
+  }
   function applyTheme(t) {
-    root.setAttribute('data-theme', t);
-    root.style.colorScheme = t;
+    current = t;
+    var dark = t !== 'light';
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (t === 'red') root.setAttribute('data-night', 'red'); else root.removeAttribute('data-night');
+    root.style.colorScheme = dark ? 'dark' : 'light';
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'dark' ? '#12161c' : '#ffffff');
+    if (!m && document.head) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+    if (m) m.setAttribute('content', t === 'red' ? '#000000' : dark ? '#09090b' : '#ffffff');
+    document.querySelectorAll('.sh-theme').forEach(label);
+  }
+  function label(btn) {
+    var next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+    var text = 'Theme: ' + NAMES[current] + '. Switch to ' + NAMES[next];
+    btn.setAttribute('aria-label', text); btn.title = text;
   }
   applyTheme(savedTheme());
+  /* Follow the device setting while the visitor has not picked a theme. */
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { var s = null; try { s = localStorage.getItem(KEY); } catch (e) {} if (THEMES.indexOf(s) < 0) { applyTheme(systemTheme()); window.dispatchEvent(new Event('themechange')); } }); } catch (e) {}
   window.addEventListener('storage', function (e) { if (e.key === KEY) { applyTheme(savedTheme()); window.dispatchEvent(new Event('themechange')); } });
 
   /* ---------------------------------------------------------------- data */
@@ -96,8 +120,13 @@
     '.sh-icon{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid var(--sh-line);border-radius:8px;background:none;color:var(--sh-ink-2);cursor:pointer;padding:0}',
     '.sh-icon:hover{background:var(--sh-hover);color:var(--sh-ink)}',
     '.sh-icon svg{width:18px;height:18px}',
-    '.sh-theme .moon{display:block}.sh-theme .sun{display:none}',
-    ':root[data-theme="dark"] .sh-theme .moon{display:none}:root[data-theme="dark"] .sh-theme .sun{display:block}',
+    /* The button shows the theme it switches to next: moon, then red moon, then sun. */
+    '.sh-theme svg{display:none}.sh-theme .moon{display:block}',
+    ':root[data-theme="dark"] .sh-theme .moon{display:none}:root[data-theme="dark"] .sh-theme .night{display:block;color:#ff5a36}',
+    ':root[data-night="red"] .sh-theme .night{display:none}:root[data-night="red"] .sh-theme .sun{display:block}',
+    /* Night mode: a fixed layer that multiplies every pixel by red, so no blue or green light
+       reaches the eye. pointer-events:none keeps everything underneath clickable. */
+    ':root[data-night="red"]::after{content:"";position:fixed;inset:0;background:#ff3c00;mix-blend-mode:multiply;pointer-events:none;z-index:2147483647}',
     '.sh-burger{display:none}',
     '@media (max-width:900px){',
     ' .sh-in{gap:12px}',
@@ -176,8 +205,9 @@
   var CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>';
   var MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" style="fill:var(--sh-ink)"/><g style="stroke:var(--sh-bg)" stroke-width="1.6" opacity=".6"><line x1="10" y1="11" x2="22" y2="11"/><line x1="10" y1="11" x2="16" y2="22"/><line x1="22" y1="11" x2="16" y2="22"/></g><g style="fill:var(--sh-bg)"><circle cx="10" cy="11" r="3"/><circle cx="22" cy="11" r="3"/><circle cx="16" cy="22" r="3"/></g></svg>';
   var GHSVG = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="' + GH + '"/></svg>';
-  var THEME = '<button class="sh-icon sh-theme" type="button" aria-label="Switch between light and dark theme" title="Light or dark theme">' +
+  var THEME = '<button class="sh-icon sh-theme" type="button" aria-label="Switch theme" title="Switch theme">' +
     '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' +
+    '<svg class="night" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' +
     '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>';
   var BURGER = '<button class="sh-icon sh-burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>';
   function action(a) { return '<a class="sh-act' + (a.pdf ? ' cv' : '') + '" href="' + esc(a.href) + '"' + (a.pdf ? ' type="application/pdf"' : '') + '>' + (/github\.com/.test(a.href) ? GHSVG : '') + esc(a.label) + '</a>'; }
@@ -209,16 +239,22 @@
     Projects: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/>',
     Tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
     Learn: '<path d="M2 8.5 12 4l10 4.5-10 4.5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/>',
+    Swarm: '<circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8.2 7h7.6M7.1 9l3.8 6.1M16.9 9l-3.8 6.1"/>',
+    'N Prime': '<path d="M5 20V4l14 16V4"/>',
     Menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
   };
   function tabIcon(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TABICONS[k] + '</svg>'; }
   function tabbarHTML() {
-    var tabs = ['Home', 'Projects', 'Tools', 'Learn'].map(function (k) {
-      var item = SITE.nav.filter(function (n) { return n.label === k; })[0];
+    /* Tabs are looked up by their label in SITE.nav; a label that is no longer in the menu is
+       skipped instead of breaking the header (the whole header, menu and theme button stopped
+       working from 22 November to 6 December 2026 because 'Tools' and 'Learn' had left the menu). */
+    var TABS = ['Home', 'Swarm', 'N Prime', 'Projects'];
+    var items = TABS.map(function (k) { return SITE.nav.filter(function (n) { return n.label === k; })[0]; }).filter(Boolean);
+    var tabs = items.map(function (item) {
       var on = isOn(item);
-      return '<a href="' + esc(item.href) + '"' + (on ? ' class="on"' : '') + (on && isHere(item.href) ? ' aria-current="page"' : '') + '>' + tabIcon(k) + esc(k) + '</a>';
+      return '<a href="' + esc(item.href) + '"' + (on ? ' class="on"' : '') + (on && isHere(item.href) ? ' aria-current="page"' : '') + '>' + tabIcon(TABICONS[item.label] ? item.label : 'Menu') + esc(item.label) + '</a>';
     }).join('');
-    var other = !SITE.nav.some(function (n) { return ['Home', 'Projects', 'Tools', 'Learn'].indexOf(n.label) > -1 && isOn(n); });
+    var other = !items.some(isOn);
     return tabs + '<button type="button" class="sh-tabmenu' + (other ? ' on' : '') + '" aria-label="Menu: all sections" aria-expanded="false">' + tabIcon('Menu') + 'Menu</button>';
   }
   function footerHTML() {
@@ -285,8 +321,14 @@
     });
     tabmenu.addEventListener('click', function () { burger.click(); });
     el.querySelectorAll('.sh-nav a').forEach(function (a) { a.addEventListener('click', function () { if (el.classList.contains('open')) burger.click(); }); });
-    el.querySelector('.sh-theme').addEventListener('click', function () {
-      var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  }
+
+  /* Wired before the menus, so a problem elsewhere in the header can't take the theme button down with it. */
+  function wireTheme(el) {
+    var btn = el.querySelector('.sh-theme');
+    label(btn);
+    btn.addEventListener('click', function () {
+      var t = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
       try { localStorage.setItem(KEY, t); } catch (e) {}
       applyTheme(t);
       window.dispatchEvent(new Event('themechange'));
@@ -299,7 +341,7 @@
       connectedCallback() { if (this.dataset.done) return; this.dataset.done = '1'; render(this); }
     });
   }
-  define('site-header', function (el) { phoneCSS(); el.setAttribute('role', 'banner'); el.innerHTML = headerHTML(); wire(el); });
+  define('site-header', function (el) { phoneCSS(); el.setAttribute('role', 'banner'); el.innerHTML = headerHTML(); wireTheme(el); wire(el); });
   define('site-footer', function (el) { el.setAttribute('role', 'contentinfo'); el.classList.add('sf'); el.innerHTML = footerHTML(); });
   /* Hand-written pages under public/ (tool apps, swarm demos) that show the site header also
      get the phone layout from mobile.css, which Astro pages link in their head. */
@@ -313,5 +355,7 @@
     var sc = document.createElement('script'); sc.src = '/assets/counter.js'; sc.defer = true; document.head.appendChild(sc);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadCounter); else loadCounter();
-  window.SiteChrome = { sites: SITES, theme: function () { return root.getAttribute('data-theme'); } };
+  /* theme() stays "light" or "dark" (night counts as dark) for the apps that draw charts;
+     mode() gives the full choice: "light", "dark" or "red". */
+  window.SiteChrome = { sites: SITES, theme: function () { return root.getAttribute('data-theme'); }, mode: function () { return current; } };
 })();
