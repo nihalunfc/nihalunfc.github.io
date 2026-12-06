@@ -2,8 +2,8 @@
 title: "New equations"
 summary: "The final phase of N Prime: new prime formulas and layouts of my own, designed from the catalogued faults, scored on the same test bench as the classics and released on GitHub."
 status: Planned
-order: 6
-date: 2026-12-06
+order: 7
+date: 2026-12-06T01:28:00-05:00
 parts:
   - { name: "Fault catalogue complete", done: false }
   - { name: "Evolutionary and symbolic-regression search", done: false }

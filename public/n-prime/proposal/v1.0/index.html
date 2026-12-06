@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>N Prime: Research Proposal — Nihal Sulaiman</title>
+<meta name="author" content="Nihal Sulaiman">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="N Prime research proposal v1.0 (6 December 2026) by Nihal Sulaiman, Principal Investigator: a visual and quantitative fault analysis of prime-number formulas.">
+<style>
+@page { size: A4; margin: 22mm 20mm 22mm 20mm; }
+
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.4pt; line-height: 1.5; color: #1b1b1b; }
+h1 { font-size: 13pt; margin: 20pt 0 6pt; break-after: avoid; }
+h2 { font-size: 11pt; margin: 14pt 0 4pt; break-after: avoid; }
+h3 { font-size: 10.4pt; font-style: italic; font-weight: normal; margin: 10pt 0 2pt; break-after: avoid; }
+p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+.cover { height: 250mm; box-sizing: border-box; padding: 40mm 6mm 0; display: flex; flex-direction: column; break-after: page; }
+.cover .kicker { font-family: "DejaVu Sans", sans-serif; font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #1f5fbf; }
+.cover .title { font-size: 24pt; line-height: 1.2; margin: 10pt 0 8pt; font-weight: bold; }
+.cover .subtitle { font-size: 13pt; color: #444; margin-bottom: 28pt; }
+.cover .author { font-size: 13pt; font-weight: bold; }
+.cover .role { color: #444; }
+.cover .meta { margin-top: auto; font-family: "DejaVu Sans", sans-serif; font-size: 8.6pt; color: #555; border-top: 1px solid #ccc; padding-top: 8pt; line-height: 1.7; }
+.abstract { margin: 0 8mm 10pt; font-size: 10pt; }
+.abstract h1 { text-align: center; font-size: 11pt; }
+.kw { font-size: 9.4pt; margin: 0 8mm 12pt; }
+figure { margin: 10pt 0; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; }
+figure.half img { max-width: 62%; }
+figcaption { font-size: 9pt; text-align: left; color: #333; margin-top: 4pt; }
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 8pt 0; break-inside: auto; }
+th, td { border-top: 1px solid #ccc; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+thead th { border-top: 1.5px solid #1b1b1b; border-bottom: 1px solid #1b1b1b; }
+tbody tr:last-child td { border-bottom: 1.5px solid #1b1b1b; }
+tr { break-inside: avoid; }
+.caption { font-size: 9pt; color: #333; margin-top: 10pt; }
+.eq { text-align: center; margin: 6pt 0 8pt; }
+math { font-size: 1.05em; }
+.hyp { margin: 4pt 0 4pt 0; padding-left: 10pt; border-left: 2px solid #1f5fbf; }
+ol.refs { font-size: 8.8pt; padding-left: 18pt; }
+ol.refs li { margin-bottom: 2pt; }
+.note { font-size: 9pt; color: #555; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
+ul, ol { margin: 2pt 0 6pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
+</style></head><body>
+<style>@media screen{body{max-width:820px;margin:0 auto;padding:0 18px 60px}.np-bar{font-family:system-ui,sans-serif;font-size:14px;padding:12px 0;border-bottom:1px solid #ddd;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:14px}.np-bar a{color:#1f5fbf}.cover{height:auto!important;padding:20px 0!important}}@media print{.np-bar{display:none}}</style>
+<div class="np-bar"><b>Version 1.0, issued 6 Dec 2026, 1:18 AM Eastern</b><a href="/n-prime/">← N Prime</a><a href="/n-prime/proposal/">About this proposal</a><a href="/n-prime/proposal/#versions">All versions</a><a href="/downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf">Download the PDF</a></div>
+
+
+<section class="cover">
+  <div class="kicker">Research Proposal · N Prime</div>
+  <div class="title">N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas</div>
+  <div class="subtitle">Mapping billions of primes with methods from mathematics, physics, data analysis, machine learning and AI, and releasing open tools to reproduce every figure</div>
+  <div class="author">Nihal Sulaiman</div>
+  <div class="role">Principal Investigator · N Prime Research · nihalsulaiman.com</div>
+  <div class="meta">
+    Version 1.0 · 6 December 2026<br>
+    Status: proposal, scope under confirmation by the Principal Investigator<br>
+    Licence: text and figures CC BY 4.0; code MIT (proposed)<br>
+    Cite as: N. Sulaiman, <i>N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas</i>, research proposal v1.0, nihalsulaiman.com, 2026.
+  </div>
+</section>
+
+<div class="abstract">
+<h1>Abstract</h1>
+<p>Since Euclid, mathematicians have searched for a formula that produces the prime numbers. Many exist: sieves, prime-rich polynomials, prime-representing constants, exact indicator formulas, counting-function approximations and Riemann's explicit formula. Each fails in some way. It misses primes, emits composites, depends circularly on the primes themselves, costs more than direct enumeration, or is only approximate. These failures are known individually but have never been measured on a common data set, scored on common metrics and shown in a common visual language.</p>
+<p>This project proposes such a study. We will compute and verify all primes up to 10<sup>10</sup> (455,052,511 primes), with a design that scales to 10<sup>11</sup> (about 4.1 billion), and evaluate eleven families of prime formulas on four metrics: coverage, purity, cost and accuracy. Each failure will be shown as a specific visual artifact in Ulam, Sacks and polar layouts, staircase and error plots, gap and residue statistics, and zeta-zero reconstructions. The methods draw on analytic number theory; on physics, through spectral analysis, random-matrix statistics and the statistical mechanics of the Riemann gas; on data analysis, through formal hypothesis tests with controlled error rates; and on machine learning and AI, through learnability benchmarks, symbolic regression and evolutionary search. The final phase uses the catalogued failures to design new formulas and layouts, scored on the same harness. All data, code and figures will be released as open tools that anyone can run locally to produce images, animations, videos and wallpapers.</p>
+</div>
+<p class="kw"><b>Keywords:</b> prime numbers; prime-generating functions; prime counting function; Riemann zeta function; Ulam spiral; random matrix theory; symbolic regression; scientific visualisation; reproducible research.</p>
+
+<h1>1. Introduction and motivation</h1>
+<p>The primes are deterministic yet behave, at many scales, like a random sequence. Their density near <i>x</i> is about 1/ln <i>x</i> (the Prime Number Theorem), but their exact positions resist every simple closed form. This tension has produced a large and scattered literature of formulas, each a partial answer. Pictures have played an outsized role in that history. Ulam's spiral (1963) revealed prime-rich diagonals that turn out to be quadratic polynomials. The polar plot of primes, popularised in 2019, shows spiral arms explained by rational approximations of 2π. Riemann's explicit formula rebuilds the prime staircase from waves indexed by the zeros of ζ(<i>s</i>).</p>
+<p>We argue that visualisation can be used systematically, not anecdotally. If every formula is rendered on the same base layout, against the same verified ground truth, then its failure becomes a specific, comparable artifact: uncoloured primes it misses, red points it gets wrong, a widening gap between two curves. Combined with quantitative scores and statistical tests, this gives a <i>fault analysis</i> of prime formulas, much as an engineer analyses the failure modes of a structure. The study then asks whether understanding those faults lets us design better formulas or better layouts.</p>
+
+<h1>2. Background and related work</h1>
+<p><b>Prime-generating functions.</b> Goldbach (1752) showed that no non-constant one-variable polynomial with integer coefficients takes only prime values. Euler's <i>n</i><sup>2</sup> + <i>n</i> + 41 is prime for <i>n</i> = 0, …, 39. Jones, Sato, Wada and Wiens [5] gave a 26-variable polynomial whose positive values are exactly the primes. Mills [3] proved there is a constant <i>A</i> with ⌊<i>A</i><sup>3<sup><i>n</i></sup></sup>⌋ prime for all <i>n</i>; Wright [4] gave a similar iterated-exponential form; Fridman et al. [6] gave a constant whose iterates produce every prime in order. All three constants are computed from the primes. Willans [7] wrote closed formulas for the <i>n</i>-th prime via Wilson's theorem, at super-exponential cost. Rowland [8] found a recurrence whose first differences are 1 or prime.</p>
+<p><b>Counting.</b> The Prime Number Theorem gives π(<i>x</i>) ~ <i>x</i>/ln <i>x</i>; the logarithmic integral Li(<i>x</i>) and Riemann's <i>R</i>(<i>x</i>) are sharper. Littlewood [10] proved that π(<i>x</i>) − Li(<i>x</i>) changes sign infinitely often, although no sign change has been observed directly. Exact π(<i>x</i>) is computed by combinatorial methods of Meissel, Lehmer, Lagarias–Miller–Odlyzko and Deléglise–Rivat [13], implemented in <i>primecount</i> [21].</p>
+<p><b>Zeta zeros and physics.</b> Riemann's explicit formula expresses prime counts through the non-trivial zeros of ζ(<i>s</i>). Montgomery [14] conjectured that the pair correlation of zeros matches that of eigenvalues of random Hermitian matrices (the Gaussian Unitary Ensemble, GUE); Odlyzko [15] confirmed it numerically to high precision. Berry and Keating [17] proposed that the zeros are energy levels of a quantised classical Hamiltonian, a modern form of the Hilbert–Pólya idea. Julia [16] described the "Riemann gas", a statistical-mechanical system whose partition function is ζ(β). Torquato, Zhang and de Courcy-Ireland [18] showed, by treating primes as atoms and computing a scattering structure factor, that primes in intervals display "effectively limit-periodic" multiscale order.</p>
+<p><b>Statistics of gaps and residues.</b> Cramér's random model [11] predicts gap statistics but fails in short intervals (Maier [12]). Gallagher [19] showed that, under Hardy–Littlewood [9], gaps normalised by ln <i>p</i> are asymptotically exponential. Rubinstein and Sarnak [20] quantified Chebyshev's bias in prime races, and Lemke Oliver and Soundararajan [22] found strong biases in the residues of consecutive primes.</p>
+<p><b>Gap in the literature.</b> These results are rarely compared head to head. There is no open benchmark that scores prime formulas on common metrics, and no reproducible atlas that links each failure to a visual signature. This project fills that gap.</p>
+
+<h1>3. Research questions and hypotheses</h1>
+<p>Scope: the study covers prime-related equations, formulas and algorithms. Equations from other fields are out of scope.</p>
+<p><b>RQ1 Coverage.</b> What fraction of primes up to <i>N</i> does each formula produce? <b>RQ2 Purity.</b> What fraction of its outputs are prime, and where is the first failure? <b>RQ3 Cost.</b> How much computation or precision is required per prime? <b>RQ4 Accuracy.</b> How does the error of approximate counting functions grow with <i>x</i>? <b>RQ5 Pattern.</b> Which visual structures reflect number theory and which are artifacts of the layout? <b>RQ6 Learnability.</b> What can machine-learning models learn about primes, and where do they fail? <b>RQ7 Design.</b> Can new formulas or layouts, designed from the catalogued faults, outperform the classics on at least one metric?</p>
+<p>Each hypothesis below is stated so that it can be rejected by the data.</p>
+<div class="hyp"><b>H1 (four failure modes).</b> Every closed-form family in the catalogue fails by at least one of: incompleteness (coverage → 0), impurity (purity &lt; 1), circularity or super-polynomial cost, or approximation (error ≠ 0). A formula that is complete, pure, non-circular and cheaper than a sieve would reject H1.</div>
+<div class="hyp"><b>H2 (Ulam diagonals are predictable).</b> The observed prime density along a quadratic diagonal <i>f</i>(<i>n</i>) = 4<i>n</i><sup>2</sup> + <i>bn</i> + <i>c</i> is predicted by the Bateman–Horn / Hardy–Littlewood constant <i>C</i>(<i>f</i>). Across at least 1,000 diagonals up to 10<sup>10</sup>, Pearson <i>r</i> between observed and predicted density exceeds 0.95.</div>
+<div class="hyp"><b>H3 (polar arms are a layout artifact).</b> The arms of the polar plot (<i>p</i>, <i>p</i> radians) are fully explained by residue classes modulo 6, 44 and 710, from the approximations 2π ≈ 44/7 ≈ 710/113. After conditioning on residue class, angular density shows no remaining structure (χ<sup>2</sup> test, α = 0.01).</div>
+<div class="hyp"><b>H4 (gaps).</b> Normalised gaps <i>g</i><sub><i>n</i></sub>/ln <i>p</i><sub><i>n</i></sub> approach an exponential distribution as <i>x</i> grows (Kolmogorov–Smirnov distance decreasing in <i>x</i>), while consecutive-residue pairs modulo 10 show biases matching the Lemke Oliver–Soundararajan prediction to within its second-order term.</div>
+<div class="hyp"><b>H5 (zeros as spectra).</b> Normalised spacings of the first 10<sup>5</sup> zeta zeros fit the GUE Wigner surmise better than the Poisson or GOE alternatives (likelihood ratio).</div>
+<div class="hyp"><b>H6 (limits of learning).</b> Neural classifiers trained on raw integer representations do not beat, on a held-out higher range, a baseline that uses only residues modulo the first <i>k</i> primes. That is, ML rediscovers small-prime divisibility and nothing more.</div>
+<div class="hyp"><b>H7 (design).</b> Search-based design (evolutionary and symbolic regression) finds formulas that beat a named classic on at least one metric within a stated range, without contradicting any known impossibility result.</div>
+
+<h1>4. Methodology</h1>
+<h2>4.1 Mathematical framework and metrics</h2>
+<p>Let 𝒫 be the set of primes and π(<i>x</i>) = |𝒫 ∩ [1, <i>x</i>]|. A generator <i>f</i> is evaluated on inputs <i>n</i> = 1, …, <i>K</i>. Its coverage up to <i>N</i> and purity over <i>K</i> inputs are</p>
+<div class="eq"><math display="block"><mrow><msub><mi>C</mi><mi>f</mi></msub><mo>(</mo><mi>N</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mo>|</mo><mi>f</mi><mo>(</mo><mi>ℕ</mi><mo>)</mo><mo>∩</mo><mi>𝒫</mi><mo>∩</mo><mo>[</mo><mn>1</mn><mo>,</mo><mi>N</mi><mo>]</mo><mo>|</mo></mrow><mrow><mi>π</mi><mo>(</mo><mi>N</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace width="2em"/><msub><mi>Q</mi><mi>f</mi></msub><mo>(</mo><mi>K</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mo>#</mo><mo>{</mo><mi>n</mi><mo>≤</mo><mi>K</mi><mo>:</mo><mi>f</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>∈</mo><mi>𝒫</mi><mo>}</mo></mrow><mi>K</mi></mfrac></mrow></math></div>
+<p>The first failure is the least <i>n</i> with <i>f</i>(<i>n</i>) ∉ 𝒫. Cost is measured in two units: wall-clock time per prime produced on reference hardware, and, for constant-based formulas, the number of correct digits of the constant needed per new prime. For a counting approximation <i>F</i>, we report the absolute error <i>F</i>(<i>x</i>) − π(<i>x</i>), the relative error |<i>F</i>(<i>x</i>) − π(<i>x</i>)|/π(<i>x</i>), and the error normalised by √<i>x</i>/ln <i>x</i>, the scale predicted under the Riemann Hypothesis. All metrics are computed against the verified ground truth (Section 6).</p>
+
+<h2>4.2 Physics methods</h2>
+<ul>
+<li><b>Spectral analysis.</b> Treat the prime indicator on an interval as a signal and compute its discrete Fourier power spectrum and the scattering structure factor <i>S</i>(<i>k</i>), following [18]. Bragg-like peaks at rationals with small denominators quantify residue structure; we test how much of the visual pattern in each layout these peaks explain.</li>
+<li><b>Random matrix theory.</b> Compare normalised zero spacings and pair correlation with GUE, GOE and Poisson predictions (H5); compare prime gap statistics with Poisson and Cramér models (H4). Number variance and spectral rigidity are computed as in nuclear and quantum-chaos spectroscopy.</li>
+<li><b>Statistical mechanics.</b> Use the Riemann gas, whose partition function is <i>Z</i>(β) = ζ(β), to give physical intuition for the pole at β = 1 (a Hagedorn-type transition) and for Euler's product as a free-boson gas of "primons". This framing will be visualised, not used as proof.</li>
+<li><b>Waves and interference.</b> Riemann's explicit formula is a superposition of oscillations <i>x</i><sup>ρ</sup>/ρ. We treat truncation like a Fourier series: measure Gibbs-type overshoot at each prime power as a function of the number of zeros, and animate the convergence.</li>
+<li><b>Information measures.</b> Shannon entropy of residue and gap distributions, and compressibility (bits per prime) as a physical-style measure of how much "order" each representation exposes.</li>
+</ul>
+
+<h2>4.3 Data analysis and statistics</h2>
+<ul>
+<li><b>Ground truth and validation.</b> Exact enumeration by segmented sieve, cross-checked against published π(10<sup>k</sup>) and independent primecount runs; any mismatch halts the pipeline.</li>
+<li><b>Descriptive statistics.</b> Gap distributions, record gaps, residue frequencies, twin and cousin counts, in logarithmic windows from 10<sup>3</sup> to 10<sup>11</sup>.</li>
+<li><b>Hypothesis tests.</b> χ<sup>2</sup> tests for residue uniformity and pair biases; Kolmogorov–Smirnov and Anderson–Darling tests for gap distributions; likelihood-ratio tests between spacing models; correlation with bootstrap confidence intervals for H2.</li>
+<li><b>Multiplicity and pre-registration.</b> Hypotheses, test statistics and thresholds are fixed in this proposal before the full data is analysed. The family-wise error rate is controlled with Holm's method; exploratory findings are labelled as such.</li>
+<li><b>Uncertainty.</b> Many quantities here are exact; for those estimated from finite ranges, we report how the estimate drifts across scales rather than a single number.</li>
+</ul>
+
+<h2>4.4 Machine learning and AI</h2>
+<ul>
+<li><b>Learnability benchmark (H6).</b> Train gradient-boosted trees, multilayer perceptrons and small transformers to classify primality from binary or decimal digits, with training on [10<sup>6</sup>, 10<sup>8</sup>) and testing on [10<sup>9</sup>, 10<sup>9</sup> + 10<sup>7</sup>). Compare with a residue-only baseline. Attribution methods will show which features the models use, turning the ML failure into a visual result.</li>
+<li><b>Symbolic regression.</b> Use PySR [23] to search for compact expressions that approximate the normalised error of π(<i>x</i>) − Li(<i>x</i>) or of gap statistics, scored on held-out ranges. Every candidate is checked against exact data and known theory before it is reported.</li>
+<li><b>Evolutionary search (H7).</b> Search integer quadratics and low-degree polynomials for prime density, using <i>C</i>(<i>f</i>) as a cheap surrogate fitness and exact counts as final score; compare with Euler, Legendre and published records.</li>
+<li><b>Unsupervised analysis.</b> Dimensionality reduction (PCA, UMAP) of residue vectors of primes and of gap sequences, to look for clusters that a layout could expose; anomaly detection on gap sequences.</li>
+<li><b>AI-assisted research.</b> Large language models are used for literature triage, code review and drafting. They are never a source of truth: every mathematical claim is verified by proof, citation or exact computation, and AI use is disclosed in the paper.</li>
+</ul>
+
+<h2>4.5 Visual methods</h2>
+<p>All figures share one visual grammar. A base layout (Ulam, Sacks, polar, residue grid, number line, staircase) shows the verified primes in neutral ink. A formula under test is overlaid in three fixed colours: blue for primes it produces, red for composites it produces, and uncoloured for primes it misses. Scales are logarithmic where the quantity spans orders of magnitude. Above about 10<sup>7</sup> points, rendering switches from point plotting to density binning, so that billions of primes render in bounded memory. Every figure is generated from a versioned recipe file, which records data range, layout, colour map and software version.</p>
+
+<h1>5. Preliminary results</h1>
+<p>A pilot computed all 664,579 primes below 10<sup>7</sup> and the first 100 non-trivial zeta zeros. The five figures below were produced in this pilot and already show the intended analysis.</p>
+<figure class="half"><img src="/n-prime/fig/ulam.png"><figcaption><b>Figure 1.</b> Ulam spiral of the integers 1 to 160,801, primes in black. Outputs of Euler's <i>n</i><sup>2</sup> + <i>n</i> + 41 lie on one diagonal: primes in blue, composites as red crosses. The first composite appears at <i>n</i> = 40 (1,681 = 41<sup>2</sup>), and composites become steadily more frequent along the diagonal.</figcaption></figure>
+<figure><img src="/n-prime/fig/euler.png"><figcaption><b>Figure 2.</b> Cumulative purity of Euler's polynomial for <i>n</i> &lt; 3,000. Purity falls from 100% to 48.3%, still about eight times the 1/ln(value) rate expected for a random integer of the same size. This illustrates failure mode "impurity" with high but decaying density, the behaviour H2 aims to predict.</figcaption></figure>
+<figure><img src="/n-prime/fig/counting.png"><figcaption><b>Figure 3.</b> Error of three counting approximations up to 10<sup>7</sup> (symmetric log scale). At <i>x</i> = 10<sup>7</sup>, <i>x</i>/ln <i>x</i> undercounts by 44,158 (6.6%), Li(<i>x</i>) overcounts by 338, and Riemann's <i>R</i>(<i>x</i>) is off by 88 while oscillating in sign. This illustrates failure mode "approximation" and the improvement from each correction term.</figcaption></figure>
+<figure><img src="/n-prime/fig/explicit.png"><figcaption><b>Figure 4.</b> Chebyshev's ψ(<i>x</i>) rebuilt from Riemann's explicit formula with 3, 20 and 100 zeta zeros. Each zero adds one oscillation; the staircase sharpens at prime powers, with Gibbs-type ringing that never vanishes for a finite number of zeros.</figcaption></figure>
+<figure class="half"><img src="/n-prime/fig/polar.png"><figcaption><b>Figure 5.</b> Primes below 200,000 in polar coordinates (<i>p</i>, <i>p</i> radians). The arms arise from residue classes modulo 44 and 710 (H3).</figcaption></figure>
+<figure><img src="/n-prime/fig/gaps.png"><figcaption><b>Figure 6.</b> Distribution of gaps between consecutive primes below 10<sup>7</sup>, log scale; multiples of 6 in blue. The largest gap in this range is 154. The periodic excess at multiples of 6 is the residue effect that H4 tests at larger scale.</figcaption></figure>
+
+<h1>6. Data management plan</h1>
+<table><thead><tr><th>Tier</th><th>Range</th><th>Primes</th><th>Storage format</th><th>Approx. size</th></tr></thead><tbody>
+<tr><td>Bundled</td><td>≤ 10<sup>7</sup></td><td>664,579</td><td>Half-gap bytes</td><td>0.7 MB</td></tr>
+<tr><td>Standard</td><td>≤ 10<sup>9</sup></td><td>50,847,534</td><td>Half-gap bytes, 10<sup>9</sup> chunks</td><td>51 MB</td></tr>
+<tr><td>Research</td><td>≤ 10<sup>10</sup></td><td>455,052,511</td><td>Half-gap bytes + mod-30 bitset</td><td>0.8 GB</td></tr>
+<tr><td>Extended</td><td>≤ 10<sup>11</sup></td><td>4,118,054,813</td><td>Half-gap bytes, chunked</td><td>4.1 GB</td></tr>
+<tr><td>On demand</td><td>any window &lt; 2<sup>64</sup></td><td>—</td><td>Not stored; sieved per request</td><td>—</td></tr>
+</tbody></table>
+<p>Primes are generated with <i>primesieve</i> [21], a multi-threaded segmented sieve of Eratosthenes. Half-gaps (<i>p</i><sub><i>n</i>+1</sub> − <i>p</i><sub><i>n</i></sub>)/2 fit in one byte for every gap below about 1.3 × 10<sup>12</sup>. Each chunk carries a header (start prime, count, SHA-256). Derived tables (gaps, residues, π(<i>x</i>) checkpoints) are stored as Parquet. Zeta zeros are imported with credit from Odlyzko's tables and the LMFDB [24], which builds on verification of the Riemann Hypothesis to height 3 × 10<sup>12</sup> [25]. The Standard tier and derived tables are deposited with a DOI (Zenodo); larger tiers are regenerated locally by a single command, which is faster than download for most users.</p>
+
+<h1>7. Software and dissemination</h1>
+<p>The software is one open-source core library with three front-ends: a command line, a Python API used by the paper's notebooks, and, from phase 3, a local web studio. The core contains the prime store, formula plug-ins, layouts, the scoring harness and a renderer; exporters produce PNG and SVG up to 8K, GIF, MP4 and WebM, and wallpaper presets. Generated media carry a light, non-blocking watermark, "N Prime · nihalsulaiman.com", in one corner at about 1.5% of image height and 15–20% opacity, plus invisible credit in file metadata. An <code>--academic</code> option moves the credit to metadata only, for figures in papers.</p>
+<p>Results are published in a dedicated N Prime section of nihalsulaiman.com, alongside the Principal Investigator's Swarm Intelligence work, with an interactive gallery. Code, data recipes and the new equations are released on GitHub. The paper is published on the site first and submitted as a preprint afterwards.</p>
+
+<h1>8. Work plan and milestones</h1>
+<table><thead><tr><th>Phase</th><th>Deliverables</th><th>Exit criterion</th></tr></thead><tbody>
+<tr><td>0 Proposal</td><td>This document; confirmed scope</td><td>Principal Investigator approves scope</td></tr>
+<tr><td>1 Foundations</td><td>Repository; verified primes to 10<sup>10</sup>; Ulam, Sacks and polar layouts; scoring harness</td><td>Every chunk matches published π(<i>x</i>)</td></tr>
+<tr><td>2 Fault atlas</td><td>All eleven formula families implemented, scored and visualised; tests of H1–H5</td><td>Comparison table complete from real runs</td></tr>
+<tr><td>3 Tools v1</td><td>Web studio; GIF, video and wallpaper export; watermark</td><td>One-command install on Windows, macOS, Linux</td></tr>
+<tr><td>4 Paper and site</td><td>Paper; ML benchmark (H6); N Prime section live; preprint</td><td>Every figure regenerates from its recipe</td></tr>
+<tr><td>5 New equations</td><td>Search-designed formulas and layouts (H7), released on GitHub</td><td>Each claim of improvement passes the same harness</td></tr>
+</tbody></table>
+<p>Durations will be fixed once weekly effort is agreed.</p>
+
+<h1>9. Risks and mitigations</h1>
+<table><thead><tr><th>Risk</th><th>Mitigation</th></tr></thead><tbody>
+<tr><td>Visual patterns are over-interpreted (apophenia)</td><td>Every visual claim is paired with a statistical test against a null model; layout artifacts are tested explicitly (H3)</td></tr>
+<tr><td>Computational limits beyond 10<sup>11</sup></td><td>On-demand windowed sieving; density rendering; exact counts by primecount rather than enumeration</td></tr>
+<tr><td>ML results overstated</td><td>Held-out ranges far from training; residue baselines; negative results reported</td></tr>
+<tr><td>"New equations" duplicate known results</td><td>Literature and OEIS search before any claim; claims limited to measured improvement on stated ranges</td></tr>
+<tr><td>Numerical error in zeros or special functions</td><td>Arbitrary-precision arithmetic (mpmath); cross-checks against LMFDB values</td></tr>
+</tbody></table>
+
+<h1>10. Expected outcomes and significance</h1>
+<ul>
+<li>The first common benchmark of prime formulas, with a scored comparison table and an atlas linking each failure to its visual signature.</li>
+<li>Tested answers on which famous prime patterns are number theory and which are layout artifacts.</li>
+<li>A clear, reproducible account of what machine learning can and cannot learn about primes.</li>
+<li>New formulas and layouts, honestly scored against the classics.</li>
+<li>Open tools and data that let anyone, from students to artists, reproduce every figure and make their own images, animations and wallpapers.</li>
+</ul>
+
+<h1>11. Working defaults pending confirmation</h1>
+<p class="note">These defaults are being used to start Phase 1 and can be changed by the Principal Investigator: scope limited to prime-related formulas; one core with CLI and Python API, web studio in phase 3; data stored to 10<sup>10</sup>, designed for 10<sup>11</sup>; watermark "N Prime · nihalsulaiman.com" with an academic metadata-only option; MIT code and CC BY 4.0 media; publication on the site first, preprint later; first public teaser the Ulam spiral.</p>
+
+<h1>References</h1>
+<ol class="refs">
+<li>S. M. Ulam, M. L. Stein, M. B. Wells, "A visual display of some properties of the distribution of primes," <i>Amer. Math. Monthly</i> 71 (1964) 516–520.</li>
+<li>B. Riemann, "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse," <i>Monatsberichte der Berliner Akademie</i> (1859).</li>
+<li>W. H. Mills, "A prime-representing function," <i>Bull. Amer. Math. Soc.</i> 53 (1947) 604.</li>
+<li>E. M. Wright, "A prime-representing function," <i>Amer. Math. Monthly</i> 58 (1951) 616–618.</li>
+<li>J. P. Jones, D. Sato, H. Wada, D. Wiens, "Diophantine representation of the set of prime numbers," <i>Amer. Math. Monthly</i> 83 (1976) 449–464.</li>
+<li>D. Fridman, J. Garbulsky, B. Glecer, J. Grime, M. Tron Florentin, "A prime-representing constant," <i>Amer. Math. Monthly</i> 126 (2019) 70–73.</li>
+<li>C. P. Willans, "On formulae for the <i>n</i>th prime number," <i>Math. Gazette</i> 48 (1964) 413–415.</li>
+<li>E. S. Rowland, "A natural prime-generating recurrence," <i>J. Integer Sequences</i> 11 (2008) 08.2.8.</li>
+<li>G. H. Hardy, J. E. Littlewood, "Some problems of 'Partitio numerorum' III," <i>Acta Math.</i> 44 (1923) 1–70.</li>
+<li>J. E. Littlewood, "Sur la distribution des nombres premiers," <i>C. R. Acad. Sci. Paris</i> 158 (1914) 1869–1872.</li>
+<li>H. Cramér, "On the order of magnitude of the difference between consecutive prime numbers," <i>Acta Arith.</i> 2 (1936) 23–46.</li>
+<li>H. Maier, "Primes in short intervals," <i>Michigan Math. J.</i> 32 (1985) 221–225.</li>
+<li>M. Deléglise, J. Rivat, "Computing π(<i>x</i>): the Meissel, Lehmer, Lagarias, Miller, Odlyzko method," <i>Math. Comp.</i> 65 (1996) 235–245.</li>
+<li>H. L. Montgomery, "The pair correlation of zeros of the zeta function," <i>Proc. Sympos. Pure Math.</i> 24 (1973) 181–193.</li>
+<li>A. M. Odlyzko, "On the distribution of spacings between zeros of the zeta function," <i>Math. Comp.</i> 48 (1987) 273–308.</li>
+<li>B. Julia, "Statistical theory of numbers," in <i>Number Theory and Physics</i>, Springer (1990) 276–293.</li>
+<li>M. V. Berry, J. P. Keating, "The Riemann zeros and eigenvalue asymptotics," <i>SIAM Review</i> 41 (1999) 236–266.</li>
+<li>S. Torquato, G. Zhang, M. de Courcy-Ireland, "Uncovering multiscale order in the prime numbers via scattering," <i>J. Stat. Mech.</i> (2018) 093401.</li>
+<li>P. X. Gallagher, "On the distribution of primes in short intervals," <i>Mathematika</i> 23 (1976) 4–9.</li>
+<li>M. Rubinstein, P. Sarnak, "Chebyshev's bias," <i>Experimental Math.</i> 3 (1994) 173–197.</li>
+<li>K. Walisch, <i>primesieve</i> and <i>primecount</i>, open-source software, github.com/kimwalisch.</li>
+<li>R. J. Lemke Oliver, K. Soundararajan, "Unexpected biases in the distribution of consecutive primes," <i>PNAS</i> 113 (2016) E4446–E4454.</li>
+<li>M. Cranmer, "Interpretable machine learning for science with PySR and SymbolicRegression.jl," arXiv:2305.01582 (2023).</li>
+<li>The LMFDB Collaboration, <i>The L-functions and Modular Forms Database</i>, lmfdb.org.</li>
+<li>D. Platt, T. Trudgian, "The Riemann hypothesis is true up to 3·10<sup>12</sup>," <i>Bull. London Math. Soc.</i> 53 (2021) 792–797.</li>
+</ol>
+<script src="/assets/counter.js" defer></script>
+</body></html>

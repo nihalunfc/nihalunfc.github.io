@@ -6,14 +6,24 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Progress from '../../components/Progress.astro';
 import LogList from '../../components/LogList.astro';
+import NpDates from '../../components/NpDates.astro';
 import { getLog } from '../../lib';
 const pages = (await getCollection('nprime')).sort((a, b) => a.data.order - b.data.order);
 const updates = (await getLog()).filter((e) => e.data.project === 'N Prime');
-const PDF = '/downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf';
+const proposal = pages.find((p) => p.id === 'proposal')!;
+const report = pages.find((p) => p.id === 'report');
+const newest = (v: { versions: { time: Date; pdf?: string }[] }) => [...v.versions].sort((a, b) => b.time.valueOf() - a.time.valueOf())[0];
+const PDF = newest(proposal.data)?.pdf || '/n-prime/proposal/';
+const REPORT_PDF = report ? newest(report.data)?.pdf : undefined;
+// Created: the first N Prime log entry. Last updated: the newest page, version or log entry.
+const times = [...pages.flatMap((p) => [p.data.date, p.data.updated, ...p.data.versions.map((v) => v.time)]), ...updates.map((e) => e.data.time)].filter(Boolean) as Date[];
+const created = updates.length ? updates[updates.length - 1].data.time : new Date(Math.min(...times.map((t) => t.valueOf())));
+const updated = new Date(Math.max(...times.map((t) => t.valueOf())));
 ---
 <Base title="N Prime: a visual fault analysis of prime formulas" description="N Prime, research by Nihal Sulaiman: mapping billions of primes and showing, formula by formula, where and why every prime formula fails, using mathematics, physics, data analysis, machine learning and AI. Proposal, research log, gallery and open tools.">
   <PageHero title="N Prime" crumbs={[{ label: 'N Prime' }]} eyebrow="Research · started 6 December 2026" lead="A visual and quantitative fault analysis of prime-number formulas. I map billions of primes, draw every known prime formula against the true primes in one visual language, and measure where and why each one fails. The last phase: new equations of my own, released on GitHub.">
-    <div class="btns"><a class="btn primary" href="/n-prime/proposal/">Read the proposal</a><a class="btn ghost" href={PDF}>Proposal (PDF)</a><a class="btn ghost" href="/n-prime/research-log/">Research log</a></div>
+    <NpDates created={created} updated={updated} />
+    <div class="btns"><a class="btn primary" href="/n-prime/report/">Latest progress report</a><a class="btn ghost" href="/n-prime/proposal/">Read the proposal</a><a class="btn ghost" href={PDF}>Proposal (PDF)</a><a class="btn ghost" href="/n-prime/research-log/">Research log</a></div>
   </PageHero>
   <main>
     <section>
@@ -54,7 +64,7 @@ const PDF = '/downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf';
         {updates.length ? <LogList entries={updates} compact /> : <p class="muted">New work will appear here and in the <a href="/n-prime/research-log/">research log</a>.</p>}
       </article>
       <aside>
-        <div class="card lk"><h2>Proposal</h2><a href="/n-prime/proposal/">Summary and hypotheses →</a><a href={PDF}>Download the PDF (v1.0) →</a><a href="/n-prime/proposal/full/">Full text in the browser →</a></div>
+        <div class="card lk"><h2>Proposal and reports</h2><a href="/n-prime/proposal/">Proposal: summary and hypotheses →</a><a href={PDF}>Proposal, latest version (PDF) →</a><a href="/n-prime/proposal/#versions">All proposal versions →</a><a href="/n-prime/report/">Latest progress report →</a>{REPORT_PDF && <a href={REPORT_PDF}>Progress report (PDF) →</a>}</div>
         <div class="card lk"><h2>Pages</h2>{pages.map((p) => <a href={`/n-prime/${p.id}/`}>{p.data.title} →</a>)}</div>
         <div class="card"><h2>Principal Investigator</h2><p>Nihal Sulaiman. MSc in Physics (cosmology), Master's in Data Analytics. <a href="/about/">About me</a></p></div>
         <div class="card"><h2>Licence</h2><p>Text and figures CC BY 4.0. Code MIT. Use the figures freely with credit to N Prime, nihalsulaiman.com.</p></div>
