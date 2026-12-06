@@ -171,6 +171,30 @@ const nprime = defineCollection({
   }),
 });
 
+// N Prime applications catalogue: real-world uses of prime numbers, one YAML file per sector in
+// src/content/primeapps/, shown on /n-prime/applications/ by src/components/PrimeApps.astro.
+// Checked by scripts/check-prime-apps.py (schema, primality of every listed prime) and
+// scripts/check-prime-app-links.py (sources resolve); both run in CI on pull requests.
+const primeapps = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/primeapps' }),
+  schema: z.object({
+    sector: z.string(),
+    order: z.number(),
+    blurb: z.string(),
+    items: z.array(z.object({
+      name: z.string(),
+      sub: z.string(),
+      major: z.boolean().default(false),
+      status: z.enum(['In use', 'Emerging', 'Legacy', 'Historical', 'Research']).default('In use'),
+      what: z.string(),
+      why: z.string(),
+      primes: z.array(z.coerce.string()).default([]),
+      src: z.array(z.object({ t: z.string(), u: z.string().url() })).min(1),
+      tags: z.array(z.coerce.string()).default([]),
+    })),
+  }),
+});
+
 // Activity log, written by the #UpdateLog skill: one file per activity,
 // src/content/log/YYYY-MM-DD-HHMM-slug.md, committed with its real time as the commit date.
 const log = defineCollection({
@@ -188,4 +212,4 @@ const log = defineCollection({
   }),
 });
 
-export const collections = { blog, projects, tools, courses, lessons, swarm, nprime, log };
+export const collections = { blog, projects, tools, courses, lessons, swarm, nprime, primeapps, log };

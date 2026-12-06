@@ -1,0 +1,42 @@
+sector: "Statistics and experimental design"
+order: 9
+blurb: "Balanced experiments and test plans are built from finite fields, which exist only for prime and prime-power sizes."
+items:
+  - name: "Orthogonal arrays and Taguchi designs"
+    sub: "Design of experiments"
+    major: true
+    what: "Fractional factorial designs used in manufacturing quality engineering, agriculture and product testing (Taguchi's L9, L27, L25 …)."
+    why: "The standard constructions take rows as all combinations over GF(p) and columns as linear forms, so designs with p levels per factor exist directly when p is a prime (or prime power), with every pair of factor levels appearing equally often."
+    src:
+      - { t: "Wikipedia: Orthogonal array", u: "https://en.wikipedia.org/wiki/Orthogonal_array" }
+      - { t: "Wikipedia: Taguchi methods", u: "https://en.wikipedia.org/wiki/Taguchi_methods" }
+    tags: [quality, manufacturing]
+  - name: "Mutually orthogonal Latin squares"
+    sub: "Design of experiments"
+    what: "Sets of Latin squares used to balance several nuisance factors in field trials, industrial experiments and scheduling."
+    why: "For a prime p, the squares L_k(i, j) = k·i + j mod p (k = 1…p − 1) are all mutually orthogonal, giving the maximum p − 1 squares; the same works for prime powers through finite fields."
+    src:
+      - { t: "Wikipedia: Mutually orthogonal Latin squares", u: "https://en.wikipedia.org/wiki/Mutually_orthogonal_Latin_squares" }
+    tags: [agriculture, scheduling]
+  - name: "Plackett–Burman screening designs"
+    sub: "Design of experiments"
+    what: "Screening experiments in chemistry, pharmaceuticals and engineering that test up to N − 1 factors in N runs."
+    why: "Many designs (N = 12, 20, 24, 44 …) come from Paley's Hadamard matrices, built from quadratic residues modulo a prime p ≡ 3 (mod 4) with N = p + 1."
+    src:
+      - { t: "Wikipedia: Plackett–Burman design", u: "https://en.wikipedia.org/wiki/Plackett%E2%80%93Burman_design" }
+    tags: [screening, chemistry]
+  - name: "Orthogonal-array software testing"
+    sub: "Design of experiments"
+    what: "Choosing a small set of test cases that covers every pair of option values."
+    why: "Pairwise test suites can be read off orthogonal arrays over GF(p), giving p² tests that cover all pairs of p-valued options."
+    src:
+      - { t: "Wikipedia: Orthogonal array testing", u: "https://en.wikipedia.org/wiki/Orthogonal_array_testing" }
+    tags: [software testing]
+  - name: "Balanced incomplete block designs from projective planes"
+    sub: "Design of experiments"
+    what: "Designs where each pair of treatments appears together equally often: tasting panels, tournaments, survey rotation."
+    why: "The projective plane of order q (a prime or prime power) has q² + q + 1 points and lines with q + 1 points each, every pair of points on exactly one line, a ready-made balanced design."
+    src:
+      - { t: "Wikipedia: Block design", u: "https://en.wikipedia.org/wiki/Block_design" }
+      - { t: "Wikipedia: Projective plane", u: "https://en.wikipedia.org/wiki/Projective_plane" }
+    tags: [combinatorics]

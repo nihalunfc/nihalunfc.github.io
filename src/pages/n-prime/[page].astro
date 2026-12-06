@@ -7,6 +7,7 @@ import PageHero from '../../components/PageHero.astro';
 import Progress from '../../components/Progress.astro';
 import LogList from '../../components/LogList.astro';
 import NpDates from '../../components/NpDates.astro';
+import PrimeApps from '../../components/PrimeApps.astro';
 import { getLog } from '../../lib';
 export async function getStaticPaths() {
   const pages = await getCollection('nprime');
@@ -34,6 +35,7 @@ const fmtV = (t: Date) => t.toLocaleString('en-CA', { year: 'numeric', month: 's
   <main>
     <div class="detail">
       <article class="prose"><Content />
+        {p.id === 'applications' && <PrimeApps />}
         {versions.length > 0 && (
           <>
             <h2 id="versions">Versions</h2>
