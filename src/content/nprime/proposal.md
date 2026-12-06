@@ -1,29 +1,34 @@
 ---
-title: "Research proposal v1.0"
-summary: "The formal proposal for N Prime, by Nihal Sulaiman as Principal Investigator: research questions, seven pre-registered hypotheses, methods from mathematics, physics, data analysis, machine learning and AI, the data plan and the work plan."
+title: "Research proposal"
+summary: "The living, versioned research proposal for N Prime, by Nihal Sulaiman as Principal Investigator: research questions, seven pre-registered hypotheses, methods from mathematics, physics, data analysis, machine learning and AI, the data plan and the work plan."
 status: Live
 order: 1
-date: 2026-12-06
+date: 2026-12-06T01:18:43-05:00
 parts:
   - { name: "Proposal written", done: true }
   - { name: "Formal PDF v1.0 published", done: true }
   - { name: "Scope confirmed by the Principal Investigator", done: false }
 links:
-  - { label: "Download the proposal (PDF, v1.0)", href: "/downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf" }
-  - { label: "Read the full proposal in the browser", href: "/n-prime/proposal/full/" }
+  - { label: "Latest version in the browser", href: "/n-prime/proposal/full/" }
+  - { label: "All versions", href: "/n-prime/proposal/#versions" }
+versions:
+  - version: "1.0"
+    time: 2026-12-06T01:18:43-05:00
+    pdf: /downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf
+    html: /n-prime/proposal/v1.0/
+    changes:
+      - "First version: research questions, hypotheses H1 to H7, methods, data plan, work plan and six pilot figures."
+      - "PDF SHA-256 3f65cd2ebc5e9e799b95e152c35038e3465187748d41069d630c8ca45c86eebd"
 ---
-**N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas.** Nihal Sulaiman, Principal Investigator. Version 1.0, 6 December 2026.
+**N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas.** Nihal Sulaiman, Principal Investigator.
 
-<div class="btns" style="margin:14px 0 22px">
-<a class="btn primary" href="/downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf">Download the PDF</a>
-<a class="btn ghost" href="/n-prime/proposal/full/">Read it in the browser</a>
-</div>
+This proposal is a living document. Unlike a fixed grant proposal, it grows as new ideas and studies emerge: each change is issued as a new version with its own timestamp and PDF, and every earlier version stays available below under [Versions](#versions). The summary on this page follows the current version.
 
 **Cite as:** N. Sulaiman, *N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas*, research proposal v1.0, nihalsulaiman.com, 2026.
 
 **Licence:** text and figures CC BY 4.0; code MIT (proposed).
 
-**Record:** this page, the PDF and the activity log entries are committed to the public repository of this site, so their dates are kept in its Git history. SHA-256 of the v1.0 PDF: `3f65cd2ebc5e9e799b95e152c35038e3465187748d41069d630c8ca45c86eebd`.
+**Record:** every version, its PDF and the research log entries are committed to the public repository of this site, so their dates are kept in its Git history. Each version's SHA-256 fingerprint is listed with it, so anyone can check a copy has not been changed.
 
 ## Abstract
 
@@ -74,4 +79,4 @@ Each hypothesis is stated so that the data can reject it. They were fixed in v1.
 | 4 Paper and site | Paper; ML benchmark (H6); preprint |
 | 5 New equations | Search-designed formulas and layouts (H7), released on GitHub |
 
-The full proposal, with the background, the data management plan, risks and 25 references, is in the [PDF](/downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf) and the [browser version](/n-prime/proposal/full/).
+The full proposal, with the background, the data management plan, risks and 25 references, is in the PDF of each version and in the [browser version of the latest one](/n-prime/proposal/full/).

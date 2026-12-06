@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Progress from '../../components/Progress.astro';
 import LogList from '../../components/LogList.astro';
+import NpDates from '../../components/NpDates.astro';
 import { getLog } from '../../lib';
 export async function getStaticPaths() {
   const pages = await getCollection('nprime');
@@ -17,15 +18,39 @@ const { Content } = await render(p);
 const all = (await getCollection('nprime')).sort((a, b) => a.data.order - b.data.order);
 const isLog = p.id === 'research-log';
 const entries = (await getLog()).filter((e) => e.data.project === 'N Prime' && (isLog || e.data.ref === `n-prime/${p.id}`));
+// Last updated: the latest of the page's own `updated`, its newest version and its newest log entry.
+const versions = [...d.versions].sort((a, b) => b.time.valueOf() - a.time.valueOf());
+const latest = versions[0];
+const updated = new Date(Math.max((d.updated || d.date).valueOf(), ...versions.map((v) => v.time.valueOf()), ...entries.map((e) => e.data.time.valueOf())));
+const fmtV = (t: Date) => t.toLocaleString('en-CA', { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Toronto' });
 ---
 <Base title={`${d.title}: N Prime`} description={d.summary} type="article">
   <PageHero title={d.title} crumbs={[{ label: 'N Prime', href: '/n-prime/' }, { label: d.title }]} lead={d.summary}>
     <div class="post-meta"><span class="eyebrow" style="margin:0">N Prime research · Nihal Sulaiman, Principal Investigator</span><span class={`status ${d.status.replace(' ', '')}`}>{d.status}</span></div>
+    <NpDates created={d.date} updated={updated} version={latest?.version} />
     {d.parts.length > 0 && <Progress parts={d.parts} />}
+    {latest && (latest.pdf || latest.html) && <div class="btns">{latest.pdf && <a class="btn primary" href={latest.pdf}>Download v{latest.version} (PDF)</a>}{latest.html && <a class="btn ghost" href={latest.html}>Read v{latest.version} in the browser</a>}</div>}
   </PageHero>
   <main>
     <div class="detail">
       <article class="prose"><Content />
+        {versions.length > 0 && (
+          <>
+            <h2 id="versions">Versions</h2>
+            <p>This is a living document: when new ideas or studies come in, a new version is issued. Every version is kept, with the time it was issued and what changed. The newest is shown first.</p>
+            <table>
+              <thead><tr><th>Version</th><th>Issued</th><th>What changed</th><th>Files</th></tr></thead>
+              <tbody>{versions.map((v, i) => (
+                <tr>
+                  <td><b>v{v.version}</b>{i === 0 && <> (current)</>}</td>
+                  <td><time datetime={v.time.toISOString()} data-local="datetime">{fmtV(v.time)}</time></td>
+                  <td>{v.changes.length ? <ul style="margin:0;padding-left:18px">{v.changes.map((c) => <li>{c}</li>)}</ul> : '—'}</td>
+                  <td>{v.pdf && <a href={v.pdf}>PDF</a>}{v.pdf && v.html && ' · '}{v.html && <a href={v.html}>Web</a>}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </>
+        )}
         {isLog ? (
           <><h2>Entries</h2>{entries.length ? <LogList entries={entries} /> : <p class="muted">No entries yet.</p>}</>
         ) : (
@@ -39,3 +64,6 @@ const entries = (await getLog()).filter((e) => e.data.project === 'N Prime' && (
     </div>
   </main>
 </Base>
+<style>
+  td { overflow-wrap: anywhere; vertical-align: top; }
+</style>

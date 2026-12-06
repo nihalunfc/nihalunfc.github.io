@@ -2,8 +2,8 @@
 title: "Results"
 summary: "The scored comparison of prime formulas and the tests of the seven pre-registered hypotheses, published here as they come in."
 status: Planned
-order: 5
-date: 2026-12-06
+order: 6
+date: 2026-12-06T01:28:00-05:00
 parts:
   - { name: "Pilot results (below 10 million)", done: true }
   - { name: "Comparison table of formula families", done: false }

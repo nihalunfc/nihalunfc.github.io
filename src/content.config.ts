@@ -159,6 +159,15 @@ const nprime = defineCollection({
     updated: z.coerce.date().optional(),
     parts,
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    // Living documents (proposal, progress report): every version is kept, newest first.
+    // `time` is when the version was issued; `pdf` and `html` are the files for that version.
+    versions: z.array(z.object({
+      version: z.string(),
+      time: z.coerce.date(),
+      pdf: z.string().optional(),
+      html: z.string().optional(),
+      changes: z.array(z.string()).default([]),
+    })).default([]),
   }),
 });
 

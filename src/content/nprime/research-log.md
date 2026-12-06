@@ -2,8 +2,8 @@
 title: "Research log"
 summary: "A dated journal of N Prime: every idea, decision and result, in the order it happened, each committed to this site's public repository with its real time."
 status: Live
-order: 2
-date: 2026-12-06
+order: 3
+date: 2026-12-06T01:28:00-05:00
 links:
   - { label: "Commit history of the log entries", href: "https://github.com/nihalunfc/nihalunfc.github.io/commits/main/src/content/log/" }
   - { label: "Full activity log", href: "/log/" }

@@ -2,8 +2,8 @@
 title: "Visual gallery"
 summary: "Figures from N Prime, starting with the six pilot figures in the proposal: an Ulam spiral with Euler's polynomial, its falling purity, the error of three prime-counting formulas, Riemann's explicit formula, polar primes and prime gaps."
 status: In progress
-order: 3
-date: 2026-12-06
+order: 4
+date: 2026-12-06T01:28:00-05:00
 parts:
   - { name: "Pilot figures (primes below 10 million)", done: true }
   - { name: "Fault atlas: eleven formula families", done: false }
