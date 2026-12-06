@@ -1,0 +1,23 @@
+/* N Prime generator */
+#npg { --npg-bg:#0b0f19; --npg-cell:#1b2233; --npg-dim:#0f1422; --npg-num:#c9d1e3; --npg-grid:#2a3346; }
+#npg #npg-range:not([hidden]), #npg #npg-first:not([hidden]) { display: contents; }
+#npg .npg-controls { display:grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap:10px 14px; align-items:end; margin:10px 0 14px; }
+#npg label { display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600; }
+#npg input, #npg select { font:inherit; font-weight:400; padding:8px 10px; border-radius:10px; border:1px solid var(--line, #8884); background:var(--surface, transparent); color:inherit; }
+#npg .npg-btns { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+#npg .npg-info { border:1px solid var(--line, #8884); border-radius:14px; padding:12px 16px; margin:8px 0 14px; }
+#npg .npg-info h3 { margin:0 0 6px; }
+#npg .npg-eq { font-family: "Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif; font-size:17px; line-height:1.6; padding:8px 12px; border-left:3px solid #f2a600; background:#f2a60014; border-radius:6px; }
+#npg .npg-meta { font-size:14px; }
+#npg .npg-v { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+#npg .npg-v-ok { background:#008a1722; color:#0a7a1d; } #npg .npg-v-slow { background:#f2a60026; color:#9a6a00; } #npg .npg-v-fail { background:#ec464722; color:#c22d2e; }
+#npg .npg-stage { display:grid; grid-template-columns: 1.15fr 1fr; gap:14px; }
+@media (max-width: 860px) { #npg .npg-stage { grid-template-columns: 1fr; } }
+#npg canvas { width:100%; display:block; border-radius:12px; background:var(--npg-bg); }
+#npg #npg-canvas { aspect-ratio: 48 / 30; }
+#npg #npg-chart { aspect-ratio: 16 / 11; }
+#npg #npg-strip { height:18px; margin-top:6px; border-radius:6px; }
+#npg .npg-label { font-size:13px; min-height:1.4em; margin:6px 2px 0; opacity:.85; }
+#npg .npg-status { font-weight:600; margin:10px 0 2px; }
+#npg .npg-note { font-size:14px; color:#c22d2e; }
+#npg table { font-size:14px; }
