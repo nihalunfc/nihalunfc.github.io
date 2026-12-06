@@ -1,9 +1,10 @@
 ---
 title: "Research proposal"
-summary: "The living, versioned research proposal for N Prime, by Nihal Sulaiman as Principal Investigator: research questions, seven pre-registered hypotheses, methods from mathematics, physics, data analysis, machine learning and AI, the data plan and the work plan."
+summary: "The living, versioned research proposal for N Prime, by Nihal Sulaiman as Principal Investigator: research questions, eight pre-registered hypotheses (H8, constants and primes, added in v1.1), methods from mathematics, physics, data analysis, machine learning and AI, the data plan and the work plan."
 status: Live
 order: 1
 date: 2026-12-06T01:18:43-05:00
+updated: 2026-12-06T14:24:00-05:00
 parts:
   - { name: "Proposal written", done: true }
   - { name: "Formal PDF v1.0 published", done: true }
@@ -12,6 +13,15 @@ links:
   - { label: "Latest version in the browser", href: "/n-prime/proposal/full/" }
   - { label: "All versions", href: "/n-prime/proposal/#versions" }
 versions:
+  - version: "1.1"
+    time: 2026-12-06T14:24:00-05:00
+    pdf: /downloads/science/n-prime/N-Prime-Research-Proposal-v1.1.pdf
+    html: /n-prime/proposal/v1.1/
+    changes:
+      - "Adds phase 6, universal constants and the primes (new Section 12), at nihal's request: map how the mathematical and physical constants connect under the conditions where they meet, try every combination of them, and test whether the primes take part."
+      - "New pre-registered hypothesis H8: the only prime–physics links are those through proven mathematics; no simple formula fits a measured constant better than random numbers do. First results (same day) do not reject it."
+      - "Scope note in Section 3 and a phase 6 row in the work plan. Nothing else changed from v1.0."
+      - "PDF SHA-256 cfb011ed03b1b62e746f4175fde62ad3f0cbe68d9b521ede9bce049e9117ede6"
   - version: "1.0"
     time: 2026-12-06T01:18:43-05:00
     pdf: /downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf
@@ -24,7 +34,7 @@ versions:
 
 This proposal is a living document. Unlike a fixed grant proposal, it grows as new ideas and studies emerge: each change is issued as a new version with its own timestamp and PDF, and every earlier version stays available below under [Versions](#versions). The summary on this page follows the current version.
 
-**Cite as:** N. Sulaiman, *N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas*, research proposal v1.0, nihalsulaiman.com, 2026.
+**Cite as:** N. Sulaiman, *N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas*, research proposal v1.1, nihalsulaiman.com, 2026.
 
 **Licence:** text and figures CC BY 4.0; code MIT (proposed).
 
@@ -48,7 +58,7 @@ This project proposes such a study. We will compute and verify all primes up to 
 
 ## Pre-registered hypotheses
 
-Each hypothesis is stated so that the data can reject it. They were fixed in v1.0 of the proposal, before the full data is analysed.
+Each hypothesis is stated so that the data can reject it. H1 to H7 were fixed in v1.0 of the proposal, before the full data was analysed; H8 was added in v1.1, before the phase 6 search was run.
 
 - **H1, four failure modes.** Every closed-form family fails by at least one of: incompleteness, impurity, circularity or super-polynomial cost, or approximation.
 - **H2, Ulam diagonals are predictable.** Prime density along quadratic diagonals is predicted by the Bateman–Horn / Hardy–Littlewood constant, with Pearson *r* above 0.95 across at least 1,000 diagonals up to 10<sup>10</sup>.
@@ -57,6 +67,7 @@ Each hypothesis is stated so that the data can reject it. They were fixed in v1.
 - **H5, zeros as spectra.** Spacings of the first 10<sup>5</sup> zeta zeros fit the GUE Wigner surmise better than Poisson or GOE.
 - **H6, limits of learning.** Neural classifiers on raw digits do not beat a residue-only baseline on a held-out higher range.
 - **H7, design.** Evolutionary search and symbolic regression find formulas that beat a named classic on at least one metric within a stated range.
+- **H8, constants (added v1.1).** The only links between the primes and the dimensionless physical constants pass through proven mathematics (Euler products and ζ values inside physical laws); no simple formula in π, *e*, φ, γ, ζ(3), ln 2 or small primes fits a measured constant better than it fits random numbers, after correction for every test.
 
 ## Methods in one paragraph each
 
@@ -78,5 +89,6 @@ Each hypothesis is stated so that the data can reject it. They were fixed in v1.
 | 3 Tools v1 | Web studio; GIF, video and wallpaper export; light watermark |
 | 4 Paper and site | Paper; ML benchmark (H6); preprint |
 | 5 New equations | Search-designed formulas and layouts (H7), released on GitHub |
+| 6 Constants and primes (added v1.1, runs alongside) | Map of constants and proven links, formula search against random constants (H8); see [Constants and primes](/n-prime/constants/) |
 
 The full proposal, with the background, the data management plan, risks and 25 references, is in the PDF of each version and in the [browser version of the latest one](/n-prime/proposal/full/).

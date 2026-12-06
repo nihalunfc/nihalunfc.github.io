@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="/assets/doc-theme.css">
 <script src="/assets/header.js"></script>
-<meta name="description" content="N Prime research proposal v1.0 (6 December 2026) by Nihal Sulaiman, Principal Investigator: a visual and quantitative fault analysis of prime-number formulas.">
+<meta name="description" content="N Prime research proposal v1.1 (6 December 2026) by Nihal Sulaiman, Principal Investigator: a visual and quantitative fault analysis of prime-number formulas.">
 <style>
 @page { size: A4; margin: 22mm 20mm 22mm 20mm; }
 
@@ -45,7 +45,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
 ul, ol { margin: 2pt 0 6pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
 </style></head><body>
 <style>@media screen{body{max-width:820px;margin:0 auto;padding:0 18px 60px}.np-bar{font-family:system-ui,sans-serif;font-size:14px;padding:12px 0;border-bottom:1px solid #ddd;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:14px}.np-bar a{color:#1f5fbf}.cover{height:auto!important;padding:20px 0!important}}@media print{.np-bar{display:none}}</style>
-<div class="np-bar"><a href="/n-prime/">← N Prime</a><a href="/n-prime/proposal/">About this proposal</a><a href="/n-prime/proposal/#versions">All versions</a><a href="/downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf">Download the PDF</a></div>
+<div class="np-bar"><a href="/n-prime/">← N Prime</a><a href="/n-prime/proposal/">About this proposal</a><a href="/n-prime/proposal/#versions">All versions</a><a href="/downloads/science/n-prime/N-Prime-Research-Proposal-v1.1.pdf">Download the PDF</a></div>
 
 
 <section class="cover">
@@ -55,10 +55,10 @@ ul, ol { margin: 2pt 0 6pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
   <div class="author">Nihal Sulaiman</div>
   <div class="role">Principal Investigator · N Prime Research · nihalsulaiman.com</div>
   <div class="meta">
-    Version 1.0 · 6 December 2026<br>
+    Version 1.1 · 6 December 2026 (v1.0 issued 1:18 AM; v1.1 adds phase 6, constants and primes)<br>
     Status: proposal, scope under confirmation by the Principal Investigator<br>
     Licence: text and figures CC BY 4.0; code MIT (proposed)<br>
-    Cite as: N. Sulaiman, <i>N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas</i>, research proposal v1.0, nihalsulaiman.com, 2026.
+    Cite as: N. Sulaiman, <i>N Prime: A Visual and Quantitative Fault Analysis of Prime-Number Formulas</i>, research proposal v1.1, nihalsulaiman.com, 2026.
   </div>
 </section>
 
@@ -81,7 +81,7 @@ ul, ol { margin: 2pt 0 6pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
 <p><b>Gap in the literature.</b> These results are rarely compared head to head. There is no open benchmark that scores prime formulas on common metrics, and no reproducible atlas that links each failure to a visual signature. This project fills that gap.</p>
 
 <h1>3. Research questions and hypotheses</h1>
-<p>Scope: the study covers prime-related equations, formulas and algorithms. Equations from other fields are out of scope.</p>
+<p>Scope: the study covers prime-related equations, formulas and algorithms. Equations from other fields are out of scope, with one exception added in v1.1: phase 6 studies the universal constants of mathematics and physics where they meet the primes (Section 12).</p>
 <p><b>RQ1 Coverage.</b> What fraction of primes up to <i>N</i> does each formula produce? <b>RQ2 Purity.</b> What fraction of its outputs are prime, and where is the first failure? <b>RQ3 Cost.</b> How much computation or precision is required per prime? <b>RQ4 Accuracy.</b> How does the error of approximate counting functions grow with <i>x</i>? <b>RQ5 Pattern.</b> Which visual structures reflect number theory and which are artifacts of the layout? <b>RQ6 Learnability.</b> What can machine-learning models learn about primes, and where do they fail? <b>RQ7 Design.</b> Can new formulas or layouts, designed from the catalogued faults, outperform the classics on at least one metric?</p>
 <p>Each hypothesis below is stated so that it can be rejected by the data.</p>
 <div class="hyp"><b>H1 (four failure modes).</b> Every closed-form family in the catalogue fails by at least one of: incompleteness (coverage → 0), impurity (purity &lt; 1), circularity or super-polynomial cost, or approximation (error ≠ 0). A formula that is complete, pure, non-circular and cheaper than a sieve would reject H1.</div>
@@ -91,6 +91,7 @@ ul, ol { margin: 2pt 0 6pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
 <div class="hyp"><b>H5 (zeros as spectra).</b> Normalised spacings of the first 10<sup>5</sup> zeta zeros fit the GUE Wigner surmise better than the Poisson or GOE alternatives (likelihood ratio).</div>
 <div class="hyp"><b>H6 (limits of learning).</b> Neural classifiers trained on raw integer representations do not beat, on a held-out higher range, a baseline that uses only residues modulo the first <i>k</i> primes. That is, ML rediscovers small-prime divisibility and nothing more.</div>
 <div class="hyp"><b>H7 (design).</b> Search-based design (evolutionary and symbolic regression) finds formulas that beat a named classic on at least one metric within a stated range, without contradicting any known impossibility result.</div>
+<div class="hyp"><b>H8 (constants, added v1.1).</b> The only links between the primes and the dimensionless physical constants are those that pass through proven mathematics (Euler products and ζ values inside physical laws). No simple formula in π, <i>e</i>, φ, γ, ζ(3), ln 2 or the small primes fits any measured dimensionless constant better than it fits random numbers of the same size, after correction for every formula and every test tried. A formula that beats a random-constant null with Holm-corrected <i>p</i> &lt; 0.05 and stays within measurement uncertainty would reject H8.</div>
 
 <h1>4. Methodology</h1>
 <h2>4.1 Mathematical framework and metrics</h2>
@@ -159,6 +160,7 @@ ul, ol { margin: 2pt 0 6pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
 <tr><td>3 Tools v1</td><td>Web studio; GIF, video and wallpaper export; watermark</td><td>One-command install on Windows, macOS, Linux</td></tr>
 <tr><td>4 Paper and site</td><td>Paper; ML benchmark (H6); N Prime section live; preprint</td><td>Every figure regenerates from its recipe</td></tr>
 <tr><td>5 New equations</td><td>Search-designed formulas and layouts (H7), released on GitHub</td><td>Each claim of improvement passes the same harness</td></tr>
+<tr><td>6 Constants and primes (added v1.1; runs alongside 2–5)</td><td>Map of constants and proven links; formula search against a random-constant null (H8); constants under conditions; roadmap Track K</td><td>Every link labelled theorem, law, condition or failed claim, with its check</td></tr>
 </tbody></table>
 <p>Durations will be fixed once weekly effort is agreed.</p>
 
@@ -182,6 +184,13 @@ ul, ol { margin: 2pt 0 6pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
 
 <h1>11. Working defaults pending confirmation</h1>
 <p class="note">These defaults are being used to start Phase 1 and can be changed by the Principal Investigator: scope limited to prime-related formulas; one core with CLI and Python API, web studio in phase 3; data stored to 10<sup>10</sup>, designed for 10<sup>11</sup>; watermark "N Prime · nihalsulaiman.com" with an academic metadata-only option; MIT code and CC BY 4.0 media; publication on the site first, preprint later; first public teaser the Ulam spiral.</p>
+
+<h1>12. Phase 6 (added in v1.1): universal constants and the primes</h1>
+<p><b>Motivation.</b> The Principal Investigator asked (6 December 2026) whether the universal constants are connected to each other, given that each holds only under limited conditions; to map how they interact where they meet; to try every combination of one or more of them; and to see whether the primes, the multiplicative building blocks of the integers, take part in any such connection.</p>
+<p><b>Objects.</b> Mathematical constants (π, <i>e</i>, φ, γ, ζ(2), ζ(3), Catalan's <i>G</i>, ln 2, Feigenbaum's δ); constants defined by the primes (Meissel–Mertens <i>M</i>, twin-prime <i>C</i><sub>2</sub>, Artin's <i>A</i>, Landau–Ramanujan <i>K</i>, Brun's <i>B</i><sub>2</sub>); and dimensionless physical constants (α, mass ratios, <i>g</i>-factors, sin<sup>2</sup>θ<sub>W</sub>, α<sub>s</sub>, α<sub>G</sub>) from CODATA 2022 and PDG 2024. Dimensionful constants are excluded because their digits depend on the choice of units.</p>
+<p><b>Methods.</b> (i) A graph whose edges are labelled theorem, physical law, condition (energy scale) or numerology. (ii) Every theorem through the primes checked numerically to 10<sup>8</sup> (Euler products, Mertens' theorems, the prime number theorem, Lucas's Fibonacci law). (iii) The QED series for the electron anomaly, whose coefficients contain ζ(3). (iv) A brute-force search over monomial formulas in six alphabets (up to 10.7 million formulas), each fit floored at measurement precision and scored against 20,000 random look-alike numbers, with Holm correction across all tests (H8). (v) Running couplings as the "conditions" under which constants change and merge. (vi) Continued-fraction and digit statistics against Gauss–Kuzmin and random-digit nulls.</p>
+<p><b>First results (6 December 2026).</b> All ten prime recipes converge to their constants. Of 123 search tests only ζ(2) = π<sup>2</sup>/6, a theorem, survives correction; no physical constant beats chance, and historic claims such as μ = 6π<sup>5</sup> are excluded by measurement at about 10<sup>6</sup>σ. ζ(3), an Euler product, enters the electron's anomaly through two-loop QED, and the series matches CODATA to 0.2σ. H8 is so far not rejected. Details: nihalsulaiman.com/n-prime/constants/ and roadmap Track K.</p>
+<p><b>Risks.</b> Apophenia is the central risk of this phase, so every candidate link must pass a stated null before it is reported, and the page labels each link by its kind of evidence.</p>
 
 <h1>References</h1>
 <ol class="refs">
