@@ -22,7 +22,7 @@ Everything is one site, one repo, one header. Every page is a folder with an `in
 | Section | Index | Items | Pages inside an item |
 |---|---|---|---|
 | Swarm (flagship) | `/swarm/` | `/swarm/<topic>/` (a live demo in `public/swarm/<id>/`, or a plan-and-progress page built from the Markdown file when there is no demo), `/swarm/explorer/` | |
-| N Prime (research) | `/n-prime/` | `/n-prime/<page>/`: `proposal`, `research-log`, `gallery`, `seeing`, `tools`, `results`, `equations`, `applications` | `/n-prime/proposal/full/` (the proposal as a web page) |
+| N Prime (research) | `/n-prime/` | `/n-prime/<page>/`: `proposal`, `research-log`, `gallery`, `seeing`, `tools`, `results`, `equations`, `applications`, `constants` (phase 6; figures in `public/n-prime/constants/`, written by `nprime constants` in the code repo) | `/n-prime/proposal/full/` (the proposal as a web page) |
 | Fields | `/fields/` | `/fields/<field>/` (hospitality, retail, logistics, energy, crisis, science, health, finance) | kinds are headings on the page |
 | Projects | `/projects/` | `/projects/<project>/`, `/projects/kaggle/` | `/projects/hospitality-bi/overview/`, `/projects/hospitality-bi/proposals/` |
 | Tools | `/tools/` | `/tools/<tool>/` (about page) | `/tools/<tool>/<edition>/` (the app: `hotels`, `ontario`, `personal`), `/tools/<tool>/<edition>/<view>/` |
