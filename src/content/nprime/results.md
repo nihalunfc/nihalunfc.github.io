@@ -1,10 +1,10 @@
 ---
 title: "Results"
-summary: "Phase 1 results from the full run: primes verified to 10¹², eleven prime formulas scored on where they fail, and the first tests of hypotheses H1 to H6, using mathematics, physics, statistics and machine learning."
+summary: "Results from the full runs: primes verified to 10¹², eleven prime formulas scored on where they fail, tests of hypotheses H1 to H6, and a phase 2a pass over all 37.6 billion primes below 10¹² (twin primes, record gaps, Chebyshev races, Goldbach)."
 status: In progress
 order: 6
 date: 2026-12-06T01:28:00-05:00
-updated: 2026-12-06T02:27:00-05:00
+updated: 2026-12-06T02:52:00-05:00
 links:
   - { label: "Code and raw results (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/docs/results" }
   - { label: "All figures", href: "/n-prime/gallery/" }
@@ -14,7 +14,9 @@ parts:
   - { name: "Comparison table of formula families", done: true }
   - { name: "First tests of hypotheses H1 to H5", done: true }
   - { name: "Machine-learning benchmark (H6)", done: true }
-  - { name: "Full-scale tests (10⁵ zeros, LOS second-order term, permutation tests)", done: false, added: 2026-12-06 }
+  - { name: "Phase 2a: twin primes, record gaps, races and Goldbach to 10¹²", done: true, added: 2026-12-06 }
+  - { name: "Calibrated permutation test for H3; Cramér vs Granville gap models for H4", done: true, added: 2026-12-06 }
+  - { name: "Full-scale tests (10⁵ zeros, LOS second-order term)", done: false, added: 2026-12-06 }
   - { name: "Paper", done: false }
 ---
 Every number on this page comes from one run of `nprime atlas`, the open tool in [github.com/nihalunfc/nprime](https://github.com/nihalunfc/nprime), on a 4-core cloud machine on 6 December 2026. The raw results are JSON files in the repository's [`docs/results`](https://github.com/nihalunfc/nprime/tree/main/docs/results) folder, and anyone can regenerate them with one command.
@@ -101,11 +103,38 @@ At *x* = 10<sup>12</sup> (π = 37,607,912,018):
 
 ## 5. Limits of these results
 
-- H3's χ² statistic sits far below its degrees of freedom: the primes fit the residue model *better* than chance would. That fits the known "hyperuniformity" of the primes, but a permutation test is needed before the claim is final.
-- H4's KS distance is inflated because gaps are even integers while the exponential is continuous. A discrete Cramér–Granville model comes next.
+- *Corrected at 2:52 AM.* An earlier version of this page said H3's low χ² might point to extra order ("hyperuniformity"). The calibrated permutation test in section 6 rules that out: the low χ² is what the residue model itself produces (*p* = 0.088). H3 stands, with no extra order.
+- H4's KS distance against the exponential is inflated because gaps are even integers while the exponential is continuous. Section 6 compares them with discrete Cramér and Granville models instead.
 - H5 used 12,000 zeros; the proposal fixes 10<sup>5</sup>.
 - H6 tested three model families on one split. More architectures (transformers on digit strings) and more ranges come in phase 2.
 - H7 (designing new formulas) is phase 5 and not tested yet.
+
+## 6. Phase 2a: every prime to 10¹², counted in one pass (2:52 AM)
+
+One parallel pass of the study's sieve over all 37,607,912,018 primes below 10<sup>12</sup> took 9.4 minutes on 4 cores and recorded twin primes, every record gap, the race between residue classes and last digits. `nprime atlas2 --upto 1e12` reproduces everything below; raw numbers are in [`docs/results/P2_*.json`](https://github.com/nihalunfc/nprime/tree/main/docs/results).
+
+| Question | Result | Check |
+|---|---|---|
+| **Twin primes** (*p*, *p* + 2) | 1,870,585,220 pairs below 10<sup>12</sup>. The Hardy–Littlewood prediction 2*C*<sub>2</sub>∫d*t*/ln²*t* is off by −25,353, only −0.0014% | Matches OEIS A007508 at every power of ten from 10<sup>7</sup> to 10<sup>12</sup> |
+| **Record (maximal) gaps** | All 50 record gaps below 10<sup>12</sup>; the largest is 540, after 738,832,927,927. Cramér's ratio *g* / ln²*p* peaks at 0.795 (gap 456 after 25,056,082,087), below the 1 his model predicts | Matches OEIS A005250 and A002386 exactly |
+| **Chebyshev's bias** | Primes ≡ 3 (mod 4) lead primes ≡ 1 (mod 4) by 63,337 at 10<sup>12</sup>. The lead first flips at 26,861 and flips 13,306 times in all, counted prime by prime. Primes ≡ 2 (mod 3) lead by 44,976 | First flip 26,861 matches Leech (1957) |
+| **Goldbach's comet** | Every even number from 4 to 2 × 10<sup>6</sup> is a sum of two primes. The number of ways, divided by the Hardy–Littlewood prediction, averages 0.965 ± 0.011 | No counterexample; known to hold to 4 × 10<sup>18</sup> |
+| **H4, revisited** | Gaps of the 964,787 primes in [10<sup>9</sup>, 1.02 × 10<sup>9</sup>) against random models. KS distance: Granville's model 0.0046, Cramér's 0.092, exponential 0.124. Share of gaps divisible by 6: primes 44.7%, Granville 44.8%, Cramér 14.7% | Granville's model (Cramér with small primes sieved out) fits; Cramér's does not |
+| **H3, calibrated** | 500 random "prime-like" sets drawn from integers coprime to all primes ≤ 71, with probability ∝ 1/ln *n*. Primes' χ² = 1,987; random sets 2,046 ± 35 | Two-sided *p* = 0.088: the polar rays are fully explained by residues |
+
+**What this shows.** At 10<sup>12</sup> the classical conjectures (Hardy–Littlewood for twins and Goldbach, Cramér's bound on gaps) agree with the data to a few parts per hundred thousand, and the one random model that respects divisibility by small primes reproduces the gaps. Every regularity tested so far is arithmetic: residues and small primes. This sets the bar for phase 5: a new formula has to beat these models, not just match them.
+
+![Twin primes counted to 10¹² against Hardy–Littlewood](/n-prime/atlas/fig13_twin_primes.png)
+
+![All 50 record gaps below 10¹² against Cramér's ln² p](/n-prime/atlas/fig14_maximal_gaps.png)
+
+![Chebyshev's bias: residue races mod 4 and mod 3 to 10¹²](/n-prime/atlas/fig15_chebyshev_races.png)
+
+![Goldbach's comet to 2 × 10⁶ with the Hardy–Littlewood prediction](/n-prime/atlas/fig16_goldbach_comet.png)
+
+![Prime gaps against Cramér's and Granville's random models](/n-prime/atlas/fig17_H4_cramer_granville.png)
+
+![H3 permutation test: the primes' χ² against 500 random residue-model sets](/n-prime/atlas/fig18_H3_permutation.png)
 
 ## Pilot results (6 December 2026, 1:18 AM)
 
