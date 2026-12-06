@@ -4,6 +4,7 @@ summary: "Every approach N Prime will take next, across mathematics, physics, st
 status: Live
 order: 2.2
 date: 2026-12-06T02:37:00-05:00
+updated: 2026-12-06T14:24:00-05:00
 links:
   - { label: "Survey of prime research", href: "/n-prime/survey/" }
   - { label: "Phase 1 results", href: "/n-prime/results/" }
@@ -16,7 +17,15 @@ parts:
   - { name: "Track E: 3D, surfaces and manifolds (8)", done: false }
   - { name: "Track F: computation (4)", done: false }
   - { name: "Track G: formal proof and the 2026 RH claim (3)", done: false }
+  - { name: "Track K: constants and primes (7), phase 6", done: false, added: 2026-12-06 }
 versions:
+  - version: "1.1"
+    time: 2026-12-06T14:24:00-05:00
+    pdf: /downloads/science/n-prime/N-Prime-Roadmap-v1.1.pdf
+    changes:
+      - "New Track K, constants and primes (K1–K7), for phase 6: nihal asked to map how the universal constants connect under the conditions where they meet, try every combination of them, and look for the primes in those links. K1 and K2 are done (see /n-prime/constants/)."
+      - "The numerology exclusion now points to K2, the test every such claim must pass."
+      - "PDF SHA-256 40f79b41c2d1b484654e6877d6bd3887a090aaa0aeb7590f6ecae200653709cd"
   - version: "1.0"
     time: 2026-12-06T02:37:00-05:00
     pdf: /downloads/science/n-prime/N-Prime-Roadmap-v1.0.pdf
@@ -24,7 +33,7 @@ versions:
       - "First version: 40 approaches in seven tracks, each with goal, method, pros, cons, limitations, compute cost, expected outcome and priority. Builds on the phase 1 results and survey v1.0."
       - "PDF SHA-256 93002d340d5691c1b85d7112f8a1990666c4f280f4a8091fb73e090020bb2e14"
 ---
-**N Prime roadmap v1.0.** Nihal Sulaiman, Principal Investigator. 6 December 2026.
+**N Prime roadmap v1.1.** Nihal Sulaiman, Principal Investigator. 6 December 2026 (v1.1 adds Track K, constants and primes).
 
 This page lists every approach N Prime will take after phase 1. It is built on the [survey](/n-prime/survey/), which says what is already known, and the [phase 1 results](/n-prime/results/), which say what this project has already measured (primes verified to 10<sup>12</sup>, the fault table, first tests of H1 to H6). It is a living document: approaches are added, re-ranked or dropped in new versions, and nothing is deleted from the record.
 
@@ -84,6 +93,13 @@ Two rules apply to every approach. Each visual claim is tested against a **null 
 | G1 | Status tracker for the 2026 Riemann hypothesis claim | Proof | P1 | Low | Conditional/claimed labels kept current |
 | G2 | Lean proofs of N Prime's own small claims | Proof | P2 | Days | Formal certificates for fault-table facts |
 | G3 | Visual guide to what RH does and does not imply | Proof | P2 | Low | Explainer with the proved envelope |
+| K1 | Map of the constants and every proven link through the primes | Constants | P1 (done) | Seconds | Network map, products checked to 10<sup>8</sup> |
+| K2 | Formula search against a random-constant null | Constants | P1 (done) | Seconds | 123 Holm-corrected tests, heat map |
+| K3 | Sums, nested radicals and series in the search; 10<sup>6</sup>-number null | Constants | P2 | Hours | Extended search table |
+| K4 | Constants under conditions: running to 2 loops, temperature, density, Planck units | Constants | P2 | Minutes | "Where constants mingle" chart set |
+| K5 | Where ζ values (Euler products) enter physics: QED, blackbody, Casimir, QCD | Constants | P1 | Low | Catalogue with checked numbers |
+| K6 | Interactive constants map on the site | Constants | P2 | Dev time | Clickable map with the evidence behind every line |
+| K7 | Digit and continued-fraction statistics at 10<sup>6</sup> terms | Constants | P3 | Hours | Normality tests vs null |
 
 ## Track A. Mathematics
 
@@ -461,17 +477,84 @@ The idea that primes hide 3D or multi-sheeted structure is worth testing, and ev
 - **Cost:** low.
 - **Outcome:** explainer page.
 
+## Track K. Constants and primes (phase 6, added in v1.1)
+
+nihal's question (6 December 2026): the universal constants hold only under limited conditions, so map how they interact where they meet, try every combination of one or more of them, and see whether the primes take part. The letter H is skipped so that approach IDs do not clash with hypotheses H1–H7. Results so far are on the [Constants and primes](/n-prime/constants/) page.
+
+### K1. Map of the constants and proven links · P1 (done v1)
+- **Goal:** one picture of every known link between the mathematical constants, the constants defined by primes and the measured physical constants.
+- **Method:** a catalogue (CODATA 2022, PDG 2024, mpmath), each link labelled theorem, law, condition or numerology; every product or sum over primes computed to 10<sup>8</sup>.
+- **Pros:** separates what is proven from what is claimed; cheap.
+- **Cons:** a map only shows links already known.
+- **Limits:** a missing line means "no link known", not "no link".
+- **Cost:** seconds.
+- **Outcome:** done: 10 prime recipes converge (π²/6 to 5 × 10<sup>−10</sup>), Lucas's Fibonacci law holds for all primes below 20,000.
+
+### K2. Formula search against a random-constant null · P1 (done v1)
+- **Goal:** test whether any physical constant is a simple formula in π, *e*, φ, γ, ζ(3), ln 2 or the primes.
+- **Method:** every monomial (*p*/*q*)·∏ *b*<sup>*e*</sup> over six alphabets (to 10.7 million formulas), fit floored at measurement precision, p-value from 20,000 random look-alike numbers, Holm correction.
+- **Pros:** makes the look-elsewhere effect visible and measurable.
+- **Cons:** monomials only.
+- **Limits:** "no evidence" is not proof that no formula exists.
+- **Cost:** seconds.
+- **Outcome:** done: only ζ(2) = π²/6 survives; no physical constant beats chance; Lenz's 6π⁵ is 1.1 million σ off today's value.
+
+### K3. Sums, nested formulas and series · P2
+- **Goal:** extend K2 to sums (such as 4π³ + π² + π), nested roots and short series, the forms most published numerology uses.
+- **Method:** enumerate expression trees up to a size limit; deduplicate by value; null with 10<sup>6</sup> random numbers.
+- **Pros:** closes the obvious loophole in K2.
+- **Cons:** the formula count grows explosively, so the null must grow with it.
+- **Limits:** same as K2.
+- **Cost:** hours.
+- **Outcome:** extended table; any survivor is checked against the literature before it is mentioned.
+
+### K4. Constants under conditions · P2
+- **Goal:** show how "universal" constants change where they mingle: with energy (running couplings to two loops, electroweak unification near 100 GeV), temperature (the QCD transition), density, and at the Planck scale where *G*, ħ and *c* meet.
+- **Method:** published running equations and lattice results; Planck-unit dimensionless groups.
+- **Pros:** makes the "limited conditions" in the question exact.
+- **Cons:** relies on published physics, so it is a map, not a measurement.
+- **Limits:** beyond tested energies the curves are extrapolations.
+- **Cost:** minutes.
+- **Outcome:** a chart set and a table of each constant's range of validity.
+
+### K5. Where Euler products enter physics · P1
+- **Goal:** catalogue every place a ζ value or *L*-value (so, a product over the primes) sits inside a tested physical law, with the number checked: ζ(3) in the electron's *g*−2 (done in v1, agrees to 0.2σ), ζ(4) = π⁴/90 in the Stefan–Boltzmann law, ζ(3) in the photon density of blackbody radiation, ζ(−3) in the Casimir force, ζ(3) and ζ(5) in QCD β-functions.
+- **Method:** derive or cite each formula, compute the constant from the Euler product to 10<sup>8</sup>, compare with the measured value.
+- **Pros:** the honest form of "primes in physics".
+- **Cons:** the primes enter through mathematics (integrals), not because nature "uses" primes; the page must say so.
+- **Limits:** expository plus numerical checks.
+- **Cost:** low.
+- **Outcome:** a catalogue page with a check for every entry.
+
+### K6. Interactive constants map · P2
+- **Goal:** let readers click any constant or line and see the theorem, law or failed test behind it.
+- **Method:** the K1 graph as JSON, drawn in the browser.
+- **Pros:** the most direct way to show proven vs claimed.
+- **Cons:** development time.
+- **Limits:** same content as K1.
+- **Cost:** development time.
+- **Outcome:** live map on the site.
+
+### K7. Digits and continued fractions at scale · P3
+- **Goal:** extend the v1 tests (3,000 continued-fraction terms, 500 digit prefixes) to 10<sup>6</sup> terms.
+- **Method:** Gauss–Kuzmin and Khinchin tests, prime share, prime prefixes, all against random-digit nulls.
+- **Pros:** answers the "primes hidden in π" question at a scale nobody can argue with.
+- **Cons:** expected to confirm randomness.
+- **Limits:** cannot prove normality.
+- **Cost:** hours.
+- **Outcome:** table and one figure.
+
 ## What is deliberately not on the roadmap
 
 - **Claims to prove the twin-prime or Goldbach conjectures.** No approach here could do so; N Prime measures and explains.
 - **Storing prime datasets in Git.** All data is regenerated locally (storage rule).
 - **"Prime prediction" from machine learning beyond the sieve.** Phase 1 and the literature show it fails; D1 tests this, it does not promise it.
-- **Numerology** (patterns in digits of famous constants, "sacred geometry"). Excluded unless a pattern beats a stated null model.
+- **Numerology** (patterns in digits of famous constants, "sacred geometry"). Excluded unless a pattern beats a stated null model; K2 is that test, and so far nothing has passed it.
 
 ## Order of work
 
-1. **Now (P1):** C1 nulls, F2 zeros, F3 and F4 infrastructure, then A1, A2, A3, A5, B1, B2, C2, C3, C4, D2, E1–E4, G1.
-2. **Next (P2):** A4, A6, A7, A8, B4, B5, D1, D3, D4, D6, E5–E8, F1, G2, G3.
-3. **Exploratory (P3):** B3, B6, C5, D5, run only if earlier results justify them.
+1. **Now (P1):** C1 nulls, F2 zeros, F3 and F4 infrastructure, then A1, A2, A3, A5, B1, B2, C2, C3, C4, D2, E1–E4, G1, K5 (K1 and K2 done).
+2. **Next (P2):** A4, A6, A7, A8, B4, B5, D1, D3, D4, D6, E5–E8, F1, G2, G3, K3, K4, K6.
+3. **Exploratory (P3):** B3, B6, C5, D5, K7, run only if earlier results justify them.
 
 Each completed approach gets a research-log entry, a results update and, when it changes the plan, a new version of this roadmap.
