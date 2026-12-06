@@ -17,7 +17,7 @@ items:
     what: "The standard hash containers of C#, F# and VB.NET."
     why: "Capacities are taken from a built-in list of primes (3, 7, 11, 17, 23, 29, 37, …) and grown to the next prime of at least double size, for the division-method reason above."
     src:
-      - { t: ".NET source: HashHelpers.cs", u: "https://source.dot.net/System.Private.CoreLib/src/libraries/System.Private.CoreLib/src/System/Collections/HashHelpers.cs.html" }
+      - { t: ".NET reference source: Hashtable and HashHelpers (prime table)", u: "https://referencesource.microsoft.com/mscorlib/System/collections/hashtable.cs.html" }
     tags: [data structures, .NET]
   - name: "GCC libstdc++ std::unordered_map"
     sub: "Hash tables and hashing"
@@ -276,7 +276,7 @@ items:
     what: "XOR-only RAID-6 style codes from IBM research, used in storage systems and as the basis of later codes."
     why: "Both require a prime p (number of disks or rows); the reconstruction proof relies on the diagonals modulo p cycling through every disk."
     src:
-      - { t: "Blaum et al., EVENODD (IEEE Trans. Computers 1995, PDF)", u: "https://people.eecs.berkeley.edu/~kubitron/courses/cs262a-S16/handouts/papers/p245-blaum.pdf" }
+      - { t: "Blaum et al., EVENODD (IEEE Trans. Computers 1995)", u: "https://resolver.caltech.edu/CaltechAUTHORS:20120216-065736330" }
       - { t: "Wikipedia: Standard RAID levels (RAID 6)", u: "https://en.wikipedia.org/wiki/Standard_RAID_levels#RAID_6" }
     tags: [storage, RAID]
   - name: "Binary Golay code (length 23)"

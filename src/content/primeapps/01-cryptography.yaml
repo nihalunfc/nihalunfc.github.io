@@ -366,7 +366,7 @@ items:
     what: "Quasi-cyclic moderate-density parity-check code KEM, a NIST round-4 candidate."
     why: "The block length r is a prime (12323 at level 1) for which 2 is a primitive root, so x^r − 1 = (x − 1)·(an irreducible polynomial) and inverses in the ring needed for key generation are guaranteed."
     src:
-      - { t: "NIST PQC round 4 submissions (BIKE)", u: "https://csrc.nist.gov/projects/post-quantum-cryptography/round-4-submissions" }
+      - { t: "Wikipedia: NIST Post-Quantum Cryptography Standardization (BIKE)", u: "https://en.wikipedia.org/wiki/NIST_Post-Quantum_Cryptography_Standardization" }
     tags: [post-quantum, codes]
   - name: "HQC (code-based KEM)"
     sub: "Post-quantum cryptography"
