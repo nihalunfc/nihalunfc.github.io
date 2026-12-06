@@ -10,8 +10,8 @@
     "cv:pdf": "node scripts/cv-pdf.cjs"
   },
   "dependencies": {
-    "@astrojs/rss": "4.0.15",
-    "@astrojs/sitemap": "3.6.0",
+    "@astrojs/rss": "4.0.19",
+    "@astrojs/sitemap": "3.7.6",
     "astro": "5.18.2",
     "pagefind": "1.4.0"
   }
