@@ -29,8 +29,8 @@ parts:
 
 1. **The census is right.** It reproduces all 11 published values we could check, including the famous split of the 1,751 Hodge classes on the Fermat sextic fourfold into 1,001 + 720 + 30. Two independent methods (direct enumeration and a Hilbert-basis computation) agree on all 175 counts compared.
 2. **Prime degrees are the easy case** (Proven, reproduced). When the degree d is prime, every Hodge class comes from flat pieces (linear subspaces). In all computed cases this happens exactly when d is prime, d = 4, or d has no prime factor up to n+1 (Observation).
-3. **The atom length A(d)** (Computed, new as far as we know). Every Hodge class of degree d, in every dimension, is built from "atoms" of length at most A(d), so the conjecture for degree d reduces to dimensions below A(d). A(d) = 2 for primes. For prime powers it follows a clean pattern, A(p^k) = p^(k−1) + 1 for odd p and 2^(k−1) + 2 for powers of 2 (Observation). The rule correctly predicted four values (64, 81, 121, 125) before they were computed.
-4. **Honest negative result.** Below degree 65 the conjecture is still open only for degrees 44, 51 and 52. A(d) does not single them out (A(44) = 34 as for the settled degree 40, and A(51) = 18 as for the settled degree 57). Counting alone does not see where the problem is hard; constructing cycles does.
+3. **The atom length A(d)** (Computed, new as far as we know). Every Hodge class of degree d, in every dimension, is built from "atoms" of length at most A(d), so the conjecture for degree d reduces to dimensions below A(d). A(d) = 2 for primes. For prime powers it follows a clean pattern, A(p^k) = p^(k−1) + 1 for odd p and 2^(k−1) + 2 for powers of 2 (Observation). The rule correctly predicted five values (64, 81, 121, 125, 169) before they were computed.
+4. **Honest negative result.** Below degree 65 the conjecture is still open only for degrees 44, 51 and 52. A(d) does not single them out: A(44) = A(52) = 34, the same as for the settled degrees 40 and 64, and A(51) = 18, as for the settled degree 57. Counting alone does not see where the problem is hard; constructing cycles does.
 5. **Unexpected: the first "exceptional" classes on cyclotomic CM abelian varieties are in dimension 6** (Computed; flagged). Among all 170 CM types with φ(m) ≤ 16, the simple abelian varieties with CM by Q(ζ₂₁), Q(ζ₂₈) and Q(ζ₃₆) carry Hodge classes that do not come from divisors, two-dimensional in each case. Six is exactly the first dimension where the Hodge conjecture for abelian varieties is open. We did not find a reference that settles these particular varieties.
 
 ## Start here: words used on this page
@@ -60,33 +60,36 @@ parts:
 <!-- atom-table -->
 | d | A(d) | atoms | d | A(d) | atoms |
 |---|---|---|---|---|---|
-| 3 | 2 | 1 | 30 | 18 | 8559 |
-| 4 | 2 | 2 | 31 | 2 | 15 |
-| 5 | 2 | 2 | 32 | 18 | 420 |
-| 6 | 6 | 7 | 33 | 10 | 122 |
-| 7 | 2 | 3 | 34 | 10 | 433 |
-| 8 | 6 | 8 | 35 | 16 | 147 |
-| 9 | 4 | 6 | 36 | 26 | 27620 |
-| 10 | 6 | 17 | 37 | 2 | 18 |
-| 11 | 2 | 5 | 38 | 22 | 1351 |
-| 12 | 10 | 56 | 39 | 10 | 175 |
-| 13 | 2 | 6 | 40 | 34 | 24660 |
-| 14 | 6 | 41 | 41 | 2 | 20 |
-| 15 | 6 | 25 | 42 | 22 | 45655 |
-| 16 | 10 | 40 | 43 | 2 | 21 |
-| 17 | 2 | 8 | 44 | 34 | 20400 |
-| 18 | 14 | 353 | 45 | 22 | 3598 |
-| 19 | 2 | 9 | 46 | 22 | 2337 |
-| 20 | 10 | 248 | 47 | 2 | 23 |
-| 21 | 6 | 40 | 49 | 8 | 30 |
-| 22 | 14 | 211 | 51 | 18 | 667 |
-| 23 | 2 | 11 | 53 | 2 | 26 |
-| 24 | 18 | 1328 | 55 | 26 | 1039 |
-| 25 | 6 | 16 | 57 | 18 | 1198 |
-| 26 | 14 | 301 | 64 | 34 | 19152 |
+| 3 | 2 | 1 | 33 | 10 | 122 |
+| 4 | 2 | 2 | 34 | 10 | 433 |
+| 5 | 2 | 2 | 35 | 16 | 147 |
+| 6 | 6 | 7 | 36 | 26 | 27620 |
+| 7 | 2 | 3 | 37 | 2 | 18 |
+| 8 | 6 | 8 | 38 | 22 | 1351 |
+| 9 | 4 | 6 | 39 | 10 | 175 |
+| 10 | 6 | 17 | 40 | 34 | 24660 |
+| 11 | 2 | 5 | 41 | 2 | 20 |
+| 12 | 10 | 56 | 42 | 22 | 45655 |
+| 13 | 2 | 6 | 43 | 2 | 21 |
+| 14 | 6 | 41 | 44 | 34 | 20400 |
+| 15 | 6 | 25 | 45 | 22 | 3598 |
+| 16 | 10 | 40 | 46 | 22 | 2337 |
+| 17 | 2 | 8 | 47 | 2 | 23 |
+| 18 | 14 | 353 | 49 | 8 | 30 |
+| 19 | 2 | 9 | 51 | 18 | 667 |
+| 20 | 10 | 248 | 52 | 34 | 79748 |
+| 21 | 6 | 40 | 53 | 2 | 26 |
+| 22 | 14 | 211 | 55 | 26 | 1039 |
+| 23 | 2 | 11 | 57 | 18 | 1198 |
+| 24 | 18 | 1328 | 64 | 34 | 19152 |
+| 25 | 6 | 16 | 65 | 30 | 3840 |
+| 26 | 14 | 301 | 77 | 40 | 4128 |
 | 27 | 10 | 35 | 81 | 28 | 1564 |
-| 28 | 14 | 684 | 121 | 12 | 70 |
-| 29 | 2 | 14 | 125 | 26 | 210 |
+| 28 | 14 | 684 | 85 | 46 | 26418 |
+| 29 | 2 | 14 | 91 | 50 | 13739 |
+| 30 | 18 | 8559 | 121 | 12 | 70 |
+| 31 | 2 | 15 | 125 | 26 | 210 |
+| 32 | 18 | 420 | 169 | 14 | 96 |
 <!-- /atom-table -->
 
 **How rare are Hodge classes?** The share of the middle (k,k) cohomology that is Hodge at the Fermat point. It is 100% only for d = 3, 4, 6, and prime degrees are lowest.

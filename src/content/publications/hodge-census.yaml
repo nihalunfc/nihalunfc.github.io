@@ -13,7 +13,7 @@ abstract: >-
   including the split 1751 = 1001 + 720 + 30 of the primitive Hodge classes of the Fermat sextic fourfold, and an independent Hilbert-basis
   computation agrees with the enumeration on every atom count compared. We compute the longest atom A(d) of the monoid of Hodge characters of
   degree d; the Hodge conjecture for X_d^n for every n follows from the cases n ≤ A(d) − 2. A(d) = 2 for primes; we observe A(p^k) = p^(k−1) + 1
-  for odd p and A(2^k) = 2^(k−1) + 2, a rule that predicted four values computed afterwards; and A(d) does not single out the degrees 44, 51, 52
+  for odd p and A(2^k) = 2^(k−1) + 2, a rule that predicted five values computed afterwards; and A(d) does not single out the degrees 44, 51, 52
   where the conjecture is still open below 65, a documented negative result. In every computed case all Hodge classes come from linear subspaces
   exactly when d is prime, d = 4, or d has no prime factor ≤ n+1. Reductions modulo primes reproduce the Shioda–Katsura picture of Tate classes;
   we list the Picard numbers of the 14 diagonal K3 surfaces; and among 170 Galois classes of CM types of Q(ζ_m) with φ(m) ≤ 16, exceptional
@@ -28,4 +28,4 @@ page: n-prime/hodge
 note: "Preprint draft · DOI pending."
 bibkey: sulaiman2026hodgecensus
 order: 7
-pdfSha256: a8f1db320b1a338084ed153e6badcde0e316de1b177af504007a8751a1f81dcd
+pdfSha256: c20cf6df0ec3d2710971929f8b7c1c3b58534237a597b5872c78bcef6245e161
