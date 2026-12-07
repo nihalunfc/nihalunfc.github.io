@@ -4,14 +4,21 @@ summary: "Phase 7E: one tile that never repeats (the 2023 hat), the Penrose tili
 status: In progress
 order: 7.73
 date: 2026-12-07T16:30:00-05:00
-updated: 2026-12-07T18:10:00-05:00
+updated: 2026-12-07T18:34:00-05:00
 links:
-  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Shapes-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Shapes-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Shapes-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Shapes-Paper-v1.2-source.tar.gz" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/SHAPES.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/shapes/results.json" }
   - { label: "Emergence onset study", href: "/n-prime/emergence/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T18:34:00-05:00
+    pdf: /downloads/science/n-prime/Shapes-Paper-v1.2.pdf
+    changes:
+      - "CoNb₂O₆ comparison stated as a consistency check given the E8-based peak labels (Morris et al. 2021 added); earlier assertion of hat hyperuniformity cited (Rieger and Danescu 2023). 8 pages. Part of the verification pass of 7 December 2026 (see /n-prime/verification-physics/)."
+      - "PDF SHA-256 795cbad91a97a7a3358d42c1ff04f5ea6c5603d018a3f72b7258225634bbf128"
+      - "Source bundle SHA-256 254e0a5d52f7027ef868959003430eed9e3b1c7d957c8d6b141026de14a28f55"
   - version: "1.1"
     time: 2026-12-07T18:10:00-05:00
     pdf: /downloads/science/n-prime/Shapes-Paper-v1.1.pdf
@@ -41,7 +48,7 @@ parts:
 
 **The short answer.**
 
-1. **Yes, measurably, for E8.** A real magnet (cobalt niobate, CoNb₂O₆) has particles whose masses follow E8. Our own simulation of the magnet gives the golden-ratio mass ratio to within 1%, and the measured masses fit E8 six times better than any other candidate pattern. E8 is also the best known way to round 8 numbers at once, which is why it is used today to shrink AI language models.
+1. **Yes, measurably, for E8.** A real magnet (cobalt niobate, CoNb₂O₆) has particles whose masses follow E8. Our own simulation of the magnet gives the golden-ratio mass ratio to within 1%, and the measured masses, as labelled in the experiment, fit E8 six times better than any other candidate pattern. E8 is also the best known way to round 8 numbers at once, which is why it is used today to shrink AI language models.
 2. **Yes for the hat and Penrose tilings, as quasicrystals.** Atoms placed on hat tiles would give sharp X-ray spots like a crystal, but at spacings no crystal can have. Their density fluctuations are as small as a crystal's (*hyperuniform*): we did not find this measured for the hat before.
 3. **Nature finds some of these shapes by itself, but not always.** Repelling particles on a sphere build E8 in 38 of 40 tries and the 600-cell in every try for the usual forces, but get stuck in other states for some forces. The 24-cell is not always the winner (a known 2007 result we reproduce exactly).
 4. **No measurable physical role found** for exotic spheres, for the Leech lattice as physics, or for flat electron bands on the hat when each tile is one molecule. These are reported as results too.
@@ -155,7 +162,7 @@ parts:
 
 ![Left: measured mass ratios of CoNb2O6 with error bars against predictions of E8, E7, E6 and D8; E8 passes through the points. Right: bar chart of misfit for 13 diagrams, E8 smallest at 0.046](/n-prime/shapes/e04_e8_vs_experiment.jpg)
 
-**Real data.** Terahertz measurements of cobalt niobate at 4.75 tesla (Amelin et al. 2020) show six peaks. Their ratios fit E8 with error 0.046. The next best pattern (D8) has 0.267. Coldea et al. first saw the golden ratio in this crystal in 2010.
+**Real data.** Terahertz measurements of cobalt niobate at 4.75 tesla (Amelin et al. 2020) show six peaks. Their ratios fit E8 with error 0.046. The next best pattern (D8) has 0.267. Coldea et al. first saw the golden ratio in this crystal in 2010. The six peaks were labelled assuming E8, the third sits at the threshold of two-particle states, and the crystal is closer to a "twisted Kitaev chain" than to the ideal Ising chain (Morris et al. 2021), so this fit is a consistency check rather than an independent test.
 
 ![Bar chart of rounding error for four grids: cube grid 0.0833, D4 0.0766, D8 0.0759, E8 0.0717, each matching the published value](/n-prime/shapes/e05_quantizer_second_moment.jpg)
 
