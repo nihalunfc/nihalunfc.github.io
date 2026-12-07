@@ -4,25 +4,27 @@ summary: "Phase 5, the final phase of N Prime: my own candidate equations, each 
 status: In progress
 order: 7
 date: 2026-12-06T01:28:00-05:00
-updated: 2026-12-06T15:56:00-05:00
+updated: 2026-12-06T20:52:00-05:00
 links:
   - { label: "Code and write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CANDIDATES.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/equations/results.json" }
   - { label: "Fault atlas: why the classics fail", href: "/n-prime/results/" }
   - { label: "Proposal (H7, Section 13)", href: "/n-prime/proposal/" }
+  - { label: "N Prime Bench: the test for new equations", href: "/n-prime/bench/" }
 parts:
   - { name: "Fault catalogue complete", done: true }
   - { name: "First candidates designed and scored (N1–N4)", done: true }
   - { name: "Candidates drawn where they fail", done: true }
   - { name: "Wider search: general quadratics, cubics, symbolic regression", done: false }
-  - { name: "Principal Investigator chooses which candidates to adopt", done: false }
+  - { name: "Principal Investigator chooses which candidates to adopt (all four kept)", done: true }
+  - { name: "Benchmark for machine-learning search (N Prime Bench)", done: true }
   - { name: "Released on GitHub", done: true }
 ---
 **Phase 5 of N Prime.** Nihal Sulaiman, Principal Investigator. First draft, 6 December 2026.
 
 **The idea.** The [fault atlas](/n-prime/results/) showed exactly how every famous prime formula fails: Euler's polynomial starts giving composite numbers, Mills' constant skips almost every prime, Willans' formula is exact but takes forever, and the smooth counting formulas cannot follow the step-by-step count of the primes. Each failure is a design brief. This page takes four of them and asks: if we change one thing to fix that fault, how far does the fix get, and where does it break?
 
-**The short answer.** Every candidate beats the classic it was aimed at, on the measure it was aimed at. None of them escapes its family's deeper limit, and three of the four turn out to be known mathematics rediscovered by the search. The fourth, a constant that stores the primes through their gaps (N4), is the one we could not find in the literature. These are **candidates**: nothing here is adopted until the Principal Investigator decides.
+**The short answer.** Every candidate beats the classic it was aimed at, on the measure it was aimed at. None of them escapes its family's deeper limit, and three of the four turn out to be known mathematics rediscovered by the search. The fourth, a constant that stores the primes through their gaps (N4), is the one we could not find in the literature. **Adopted.** On 6 December 2026 the Principal Investigator kept all four candidates, N1 to N4, under these names. A fifth, **N5**, came out of the [N Prime Bench](/n-prime/bench/) the same evening: n² + n + 231,112,550,010,887, which beats N1 by 19% on numbers it never saw. It is still a candidate.
 
 ## Start here: words used on this page
 
@@ -137,4 +139,4 @@ N4: c = Σ<sub>n≥2</sub> h<sub>n</sub>/(M<sub>2</sub>⋯M<sub>n</sub>), h<sub>
 2. Symbolic regression on what N2 leaves over, to test whether anything beyond the zeta zeros is hiding there (expected: no).
 3. An exact n-th-prime routine (N3 plus a local count), timed against the best software.
 4. An interactive N4 decoder on this site, and a smaller proven radix from stronger gap theorems.
-5. The Principal Investigator decides which candidates to adopt, rename or drop.
+5. Done: all four kept. Next search work happens on the [N Prime Bench](/n-prime/bench/), which tests new equations on numbers far beyond their training data.
