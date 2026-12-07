@@ -4,14 +4,21 @@ summary: "A timeless universe with one particle in a closed cavity. Once the par
 status: In progress
 order: 6.81
 date: 2026-12-07T00:45:00-05:00
-updated: 2026-12-07T13:00:00-05:00
+updated: 2026-12-07T13:15:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.0.pdf" }
-  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1.pdf" }
+  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1-source.tar.gz" }
   - { label: "Code: nprime etime (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ENTROPIC_TIME.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/entropic-time/results.json" }
   - { label: "Time, entropy, structure and observation (study T1)", href: "/n-prime/time-entropy/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T13:15:00-05:00
+    pdf: /downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1.pdf
+    changes:
+      - "Author name set to Nihal Vellaramkallingal Sulaiman (Independent Researcher). Content unchanged."
+      - "PDF SHA-256 3bbee262e5141920324ec358b66c11b60a2a4e21eabc469797c81aa440be304f"
+      - "Source bundle SHA-256 a7bdaeef828e9210ab5465a6d3148a7a00cd5658d71cb925d811dd4bde7c5009"
   - version: "1.0"
     time: 2026-12-07T13:00:00-05:00
     pdf: /downloads/science/n-prime/Entropy-Based-Time-Paper-v1.0.pdf
@@ -31,10 +38,10 @@ parts:
   - { name: "Closed-form spread of entropic time (A1) and quantum results for any cavity (A2)", done: true }
   - { name: "Interacting reversible gas: h_KS from the Lyapunov spectrum (G1)", done: true }
   - { name: "Quantum many-body clock with partial records (Q1)", done: true }
-  - { name: "Paper v1.0, prepared for arXiv", done: true }
+  - { name: "Paper v1.1, prepared for arXiv", done: true }
   - { name: "arXiv submission", done: false }
 ---
-**Study T1b of N Prime.** Nihal Sulaiman (V. S. Nihal), Principal Investigator. The model was first formulated about 2021 under the title "Emergence of Entropy based Time"; this page develops and tests it (7 December 2026: development steps D1–D6 at 1:40 AM ET; next steps A1, A2, G1, Q1 and the paper at 1:00 PM ET). It follows [Time, entropy, structure and observation](/n-prime/time-entropy/).
+**Study T1b of N Prime.** Nihal Vellaramkallingal Sulaiman (Nihal Sulaiman, V. S. Nihal), Principal Investigator. The model was first formulated about 2021 under the title "Emergence of Entropy based Time"; this page develops and tests it (7 December 2026: development steps D1–D6 at 1:40 AM ET; next steps A1, A2, G1, Q1 and the paper at 1:00 PM ET). It follows [Time, entropy, structure and observation](/n-prime/time-entropy/).
 
 **The idea in one line.** If time is nothing more than "something happening", then counting what *could* have happened measures how much time has passed: the entropy of a particle's possible histories grows in exact proportion to time, `$S = C n$`.
 
@@ -252,10 +259,11 @@ with equality for a single particle. Ticks closer than about `$2/(M\varepsilon)$
 
 ## 8. Paper
 
-**Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking.** V. S. Nihal, independent researcher. Version 1.0, 7 December 2026, 9 pages, prepared for arXiv (primary category cond-mat.stat-mech, cross-listed to quant-ph and physics.class-ph).
+**Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. Version 1.1, 7 December 2026, 9 pages, prepared for arXiv (primary category cond-mat.stat-mech, cross-listed to quant-ph and physics.class-ph).
 
-- [Read the paper (PDF)](/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.0.pdf)
-- [LaTeX source and figures (arXiv bundle, .tar.gz)](/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.0-source.tar.gz)
+- [Read the paper (PDF)](/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1.pdf)
+- [LaTeX source and figures (arXiv bundle, .tar.gz)](/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1-source.tar.gz)
+- Earlier version: [v1.0 (PDF)](/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.0.pdf)
 - [Source in the code repository](https://github.com/nihalunfc/nprime/tree/main/docs/paper/entropic-time)
 
 **Contents.** (1) The cavity model and `$S = k_B\, n \ln x$`. (2) Entropic time from a single history and its closed-form spread. (3) Direction from entropy production and the fluctuation theorem. (4) Deterministic chaos and the Lyapunov spectrum of an interacting gas. (5) Records, memory and the cost of ticking. (6) The quantum version: records, distinguishable ticks and partial records. (7) Relation to prior work, limitations and outlook.
