@@ -1,16 +1,30 @@
 ---
 title: "Why is the chakravala so efficient?"
-summary: "Phase 7E. Brahmagupta's and Bhaskara II's cyclic method for x² − dy² = 1, measured exactly against continued fractions for every d up to 50,000,000. Two separate reasons for its speed, which multiply: the nearest-square step needs log₂φ = 69.42% of the continued-fraction steps, and Bhaskara's stopping rule fires at exactly the middle of the cycle for every prime p ≢ 5 (mod 8). Every variant tested, negative results included. Paper draft v1.0."
+summary: "Phase 7E. Brahmagupta's and Bhaskara II's cyclic method for x² − dy² = 1, measured exactly against continued fractions for every d up to 50,000,000. Two separate reasons for its speed, which multiply: the nearest-square step needs log₂φ = 69.42% of the continued-fraction steps, and Bhaskara's stopping rule fires at exactly the middle of the cycle for every prime p ≢ 5 (mod 8). Every variant tested, negative results included. Paper draft v1.1."
 status: Live
 order: 7.65
 date: 2026-12-07T16:30:00-05:00
-updated: 2026-12-07T16:30:00-05:00
+updated: 2026-12-07T17:05:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.1-source.tar.gz" }
   - { label: "Code: nprime chakravala (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CHAKRAVALA.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/chakravala/chakravala.json" }
   - { label: "Ramanujan's open ends (phase 7)", href: "/n-prime/ramanujan/" }
+versions:
+  - version: "1.1"
+    time: 2026-12-07T17:05:00-05:00
+    pdf: /downloads/science/n-prime/Chakravala-Paper-v1.1.pdf
+    changes:
+      - "New section 6: a mirror symmetry of the cycle proves that Bhaskara's stop is exactly in the middle for every prime p ≡ 3 (mod 4), given one condition checked for every d ≤ 200,000. Ties provably re-merge after one step."
+      - "Fluctuations: the palindrome doubling holds; the half-periods are calmer than random; a cap effect and a start effect are identified, and part of the gap stays open."
+      - "PDF SHA-256 28210854ab7ecea3a0c162fd9da8296d423d3e80d6ce120de41cd13ae448b0fd"
+      - "Source bundle SHA-256 bb4b95f7898751df91552ff71f2d2914a8e67eb018aed932f39a8ba3d37a1118"
+  - version: "1.0"
+    time: 2026-12-07T16:30:00-05:00
+    pdf: /downloads/science/n-prime/Chakravala-Paper-v1.0.pdf
+    changes:
+      - "First draft: exact scan to 5×10⁷, log₂φ law, stop-position theorem, all variants."
 parts:
   - { name: "Literature: Ayyangar, Selenius, Matthews–Robertson–White, Williams–Buhr, Bosma", done: true }
   - { name: "Exact scan of every non-square d ≤ 50,000,000", done: true }
@@ -19,8 +33,10 @@ parts:
   - { name: "Every variant of step, start and stop; the RCF with the same shortcuts", done: true }
   - { name: "Negative results: fluctuations, no closed form", done: true }
   - { name: "Paper draft v1.0", done: true }
-  - { name: "Explain the fluctuation drift", done: false }
-  - { name: "Written proof of the exact midpoint index for primes", done: false }
+  - { name: "Proof of the exact middle for p ≡ 3 (mod 4), via the mirror symmetry", done: true }
+  - { name: "Fluctuations: doubling confirmed, cap and start effects found", done: true }
+  - { name: "Prove the mirror condition in general; no tie at the middle for p ≡ 1 (mod 8)", done: false }
+  - { name: "Explain the remaining calm of the half-periods", done: false }
 ---
 **Phase 7E of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the push to find what Indian mathematicians left unexplained.
 
@@ -45,7 +61,7 @@ Together, Bhaskara's method needs about **29%** of the RCF steps for primes and 
 | Pooled ratio tends to log₂φ | Conjectured from data by Matthews, Robertson and White (2010). Extended here to 50,000,000, with a derivation from the Lévy constants |
 | Every single d has 1/2 ≤ C/R ≤ 1, with both ends reached and described | Elementary; we did not find it written down |
 | Bhaskara's stop values can only sit at √ε, √(2ε), 2√ε, 2ε^(1/6) or 2ε^(1/3) | New here as stated, with proof; the tools are classical |
-| For primes p ≡ 1, 3, 7 (mod 8) the stop is exactly at the middle of the cycle | New here as stated. Proved that it cannot come earlier; the exact middle is verified for every prime in range, not yet proved in writing |
+| For primes p ≡ 1, 3, 7 (mod 8) the stop is exactly at the middle of the cycle | New here as stated. Proved for p ≡ 3 (mod 4) through a mirror symmetry of the cycle, given one condition checked for every d ≤ 200,000. For p ≡ 1 (mod 8) one more observed fact is needed. Verified for every prime in range |
 | For p ≡ 5 (mod 8) the stop is near one sixth in 67.6% of cases | Explained by the unit index 3; the fraction drifts toward 2/3 |
 | Composing at any k for which the square divides out stops near the middle for every d | New as a rule; it is the chakravala form of the 2010 midpoint criteria |
 | Full table of step, start and stop variants, and the RCF with the same shortcuts | New |
@@ -80,6 +96,8 @@ Let ε be the final answer x + y√d. If the loop shows k = −1, the current nu
 
 For a prime p ≢ 5 (mod 8) only the first two cases can happen, and Legendre's classical results say one of them does. So Bhaskara can never stop before the middle. In the data he stops exactly at the middle every time.
 
+**Why exactly the middle (new in v1.1).** Fold the cycle with the mirror α ↦ ε·|conjugate of α|. It sends 1 to ε and ε to 1, keeps |k|, and reverses the order. One step of the method, mirrored, is again a step of the method, as long as each multiplier m is also the best choice for the next k as well as for the previous one. We call that the mirror condition; it held at every step of every cycle for all d up to 200,000. When two choices of m tie, the two branches meet again after one step, so ties move no positions. So the mirror maps the cycle onto itself back to front, and the middle element β is its own mirror image: β² = ε·|k|. For a prime p this forces |k| to be 1 or 2. That is exactly Bhaskara's stopping value, so he stops at the middle. For p ≡ 3 (mod 4) the argument is complete apart from the mirror condition (no ties can happen, and an odd-length cycle is ruled out). For p ≡ 1 (mod 8) it also needs that no tie sits at the middle, which held for every one of the 750,019 such primes in range but is not proved.
+
 For p ≡ 5 (mod 8) there is a second, earlier place. It is used when the unit (x + y√p)/2 with odd x, y exists; then the stop comes near one sixth of the cycle. That happens for 67.6% of these primes (750,432 of them). A simple model gives 2/3, and the data drift toward it slowly. **Bhaskara's own example, d = 61, is one of these:** 8² − 61 = 3, then 39² − 61·5² = −4 with 39 and 5 odd, and one cube and one squaring finish it. The example he chose to show off is exactly the case where his shortcut is strongest.
 
 **Pushing his idea further.** Compose at any k where (a + b√d)²/k comes out whole. That result also solves the equation. For every d up to 200,000 this always gave the right answer, stopped within one step of the middle for 98.1% of d, and needed 34.2% of the RCF steps.
@@ -110,7 +128,7 @@ Pooled over all non-square d ≤ 20,000, steps divided by plain RCF steps. Colum
 
 ## What did not work
 
-* **Fluctuations.** Periods of √d read the same backwards (they are palindromes). A model in which each half behaves like a typical random number predicts a scatter of about 0.40·√ℓ in the number of skipped steps at period length ℓ. The data say otherwise: the scatter falls from 0.39·√ℓ at ℓ ≈ 20 to 0.28·√ℓ at ℓ ≈ 15,043, down to the value 0.284·√ℓ for a single random number with no palindrome. We have no explanation yet.
+* **Fluctuations.** Periods of √d read the same backwards (they are palindromes). A model in which each half behaves like a typical random number predicts a scatter of about 0.40·√ℓ in the number of skipped steps at period length ℓ. The data say otherwise: the scatter falls from 0.39·√ℓ at ℓ ≈ 20 to 0.28·√ℓ at ℓ ≈ 15,000. **Second look (v1.1):** the doubling itself is right, but each half-period is calmer than random digits: 0.22 to 0.25 times √(ℓ/2) against 0.284. Two causes are measurable. Long periods sit near the largest size the answer can have, which squeezes the count of 1s (0.237 against 0.260). And just after the big quotient 2⌊√d⌋ the next quotient is 1 half the time (0.4996 measured), against 41.5% for random digits. The rest of the gap is still unexplained.
 * **No formula for the step count.** Outside short families such as d = n² ± 1, n² ± 2, n² ± 4, we have no closed form for C(d), and none is expected: C(d) carries the size of the answer, which has no known formula.
 
 ## Credits
