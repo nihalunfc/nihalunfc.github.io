@@ -4,11 +4,11 @@ summary: "The Collatz rule (halve if even, 3n+1 if odd) studied as a system with
 status: In progress
 order: 7.57
 date: 2026-12-07T16:10:00-05:00
-updated: 2026-12-07T16:14:00-05:00
+updated: 2026-12-07T18:06:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ.md" }
   - { label: "Tests fixed before each run (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ_PREREG.md" }
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Collatz-Family-Paper-v1.0.pdf" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Collatz-Family-Paper-v1.1.pdf" }
   - { label: "All verdicts (JSON)", href: "/n-prime/collatz/results.json" }
   - { label: "Related: when does a crowd become more than its members?", href: "/n-prime/emergence/" }
 parts:
@@ -30,7 +30,7 @@ parts:
 
 1. The Collatz rule is one point (θ = 3/2) on a family of rules, *halve if even, multiply by θ and round up if odd*. The same family contains 5x+1 (θ = 5/2) and 7x+1 (θ = 7/2). It has a **tipping point at θ = 2**: below it orbits come down, above it they fly off.
 2. **One coin-flip model predicts both sides**: how long orbits take to come down (2/ln(2/θ) steps per factor e), and, above the tipping point, how rare it is for an orbit to come back (a power law n^−r). For 5x+1 it reproduces a known exponent of Kontorovich and Lagarias; for the whole family it is new.
-3. **Loops are born at every number 2^(L/a)**, such as √2, ∛2 and 2^(2/3). Just above such a number, loops of that kind cannot exist (proven, elementary). Just below it, their number grows like 1/distance (measured at five resonances). It looks like a whole staircase of tipping points.
+3. **Loops are born at every number 2^(L/a)**, such as √2, ∛2 and 2^(2/3). Just above such a number, loops of that kind cannot exist (proven, elementary). Just below it, their number grows like 1/distance (measured at 21 resonances, 16 of them fixed in advance, including four above θ = 2). It looks like a whole staircase of tipping points.
 4. The odd/even pattern is a **fair coin** while the number is large, and loses entropy only in the final funnel where all orbits merge.
 5. Run backwards, 3x+1 is a tree with **highways**: 94% of all starts pass through 5.
 6. **Primes are ordinary** to this rule. A useful negative.
@@ -89,6 +89,12 @@ So every number 2^(L/a) is a birth point. Just above it, that kind of loop is im
 
 **The new measurement.** The number of loops actually present also grows like 1/δ, at all five resonances we tested (slopes −0.80 to −1.09), and is zero just above. **Measured**, candidate-new. The size of the constant in front, and why it falls for longer loops, is open.
 
+**More tests (fixed before measuring).** After nihal asked for more tests, a second, larger test was written down and committed before any of it was run: all 17 resonances 2^(L/a) with L smaller than a and a up to 7 (12 of them never looked at before), plus four resonances **above** the tipping point (2^(4/3), 2^(3/2), 2^(5/3) and 4), each at distances from 0.00001 to 0.01 on both sides, with every start below a million. Because of the proven bound, these counts are complete: every loop of each kind was found, not a sample.
+
+![Left: fitted exponent for each of 21 resonances, labelled L/a, all between 0.94 and 1.12, blue below θ = 2 and red above it, inside a ±15% band around 1. Right: the constant C(a, L) on a log scale, falling from 0.5 for a = 1 to below 0.01 for a = 7](/n-prime/collatz/k10_resonances.jpg)
+
+**Result.** All 21 exponents lie between 0.94 and 1.12, so the 1/distance law held at every resonance tested (the bar was 80% within 15%). It holds above θ = 2 too, where almost every orbit escapes: loops are still born at the resonances there. Of 144,589 loops, none breaks the bound and none appears just above a resonance. **Measured.** The number in front, C(a, L), falls fast as loops get longer (0.5 for one odd step, about 0.09 for two, 0.0006 to 0.005 for seven) and grows with L. Its exact form is open.
+
 **Why it matters.** The Collatz rule sits at θ = 3/2. The resonances closest above it are 2^(3/5), 2^(10/17), 2^(17/29), ... which come ever closer to 3/2. A loop in 3x+1 would have to be one of these, with its smallest member below 1/(2^(L/a) − 3/2). The computer checks to 2⁷¹ already rule out every such loop up to enormous lengths. This page re-derives that picture from the family; it does not add a new bound for 3x+1.
 
 ## 5. Order and disorder in the odd/even pattern
@@ -135,6 +141,9 @@ So every number 2^(L/a) is a birth point. Just above it, that kind of loop is im
 | Loop bound | no loop breaks it | 0 of 1,378 | pass |
 | Loops grow like 1/δ | 4 of 5 slopes within 20% of −1 | 4 of 5 | pass |
 | No loops just above 2^(L/a) | none | none | pass |
+| Loop law, 17 more resonances below 2 (fixed in advance) | 80% within 15% of 1/δ | 17 of 17 | pass |
+| Loop law, 4 resonances above 2 | 3 of 4 within 15% | 4 of 4 | pass |
+| Bound and one-sidedness, second test | no exception | 0 of 144,589 | pass |
 | Traffic ∝ N/m, single numbers | slope −1 ± 3% | −0.71 | **fail** |
 | Traffic ∝ N/m, averaged | slope −1 ± 5% | −1.053 | **fail** (just) |
 | Highway tail | exponent 2 ± 15% | 1.65 | **fail** |
