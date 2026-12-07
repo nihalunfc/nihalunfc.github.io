@@ -1,0 +1,49 @@
+---
+title: "Synthesis paper: where formulas for the primes fail"
+summary: "One paper for the whole N Prime study. Every classic prime formula measured on one harness against exact data, a taxonomy of the four ways they fail, the candidate equations N1–N6 with an honest status for each, natural systems shown to be either a sieve or a resonance on the zeta zeros, why primes resist a useful formula, constants and numerology, and Ramanujan's open ends. Prepared for arXiv."
+status: In progress
+order: 1.5
+date: 2026-12-07T13:35:00-05:00
+updated: 2026-12-07T13:35:00-05:00
+links:
+  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0.pdf" }
+  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0-source.tar.gz" }
+  - { label: "Source in the code repository", href: "https://github.com/nihalunfc/nprime/tree/main/docs/paper/synthesis" }
+  - { label: "Research proposal", href: "/n-prime/proposal/" }
+versions:
+  - version: "1.0"
+    time: 2026-12-07T13:35:00-05:00
+    pdf: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0.pdf
+    changes:
+      - "Paper v1.0: Where formulas for the primes fail: a computational fault atlas, two natural mechanisms, and the limits of a useful formula (Nihal Vellaramkallingal Sulaiman), 15 pages, 4 figures, 62 references."
+      - "PDF SHA-256 7b42f4a170c2d607761ff0d72dd20a72a02832d463155d1dfa0649bd0d61ccb4"
+      - "Source bundle SHA-256 1a97d26c285542d6d1d87f9ecdbd02a20f5bdcc9d408059ad447fadb83e874da"
+parts:
+  - { name: "Fault atlas and taxonomy of failure", done: true }
+  - { name: "Candidate equations N1–N6 and the benchmark, each with its status", done: true }
+  - { name: "Natural systems: sieve or resonance", done: true }
+  - { name: "Why primes resist a useful formula", done: true }
+  - { name: "Constants, Ramanujan's open ends, side results", done: true }
+  - { name: "arXiv submission (needs an endorser)", done: false }
+---
+**The N Prime study in one paper.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. Version 1.0, 7 December 2026.
+
+- [Read the paper (PDF)](/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0.pdf)
+- [LaTeX source and figures (arXiv bundle, .tar.gz)](/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0-source.tar.gz)
+- [Source in the code repository](https://github.com/nihalunfc/nprime/tree/main/docs/paper/synthesis)
+
+## What the paper says
+
+1. **Every classic formula fails in one of four ways.** It produces composites (every polynomial, proven by Goldbach in 1752), it misses almost all primes (Mills, Rowland), it costs more than a sieve (Willans, the 26-variable polynomial of Jones et al.), or it is circular because its constant is the list of primes in disguise (Mills, Fridman et al., and our N4). In short, an exact formula either hides a primality test or hides the list.
+2. **The pictures are the sieve.** Ulam diagonals follow the Bateman–Horn constant (r = 0.99989), polar spirals are residue classes, and the prime gaps show no hidden low-dimensional manifold. The only "manifold" the primes live on is the residue torus.
+3. **Six candidate equations, with an honest status.** N1, N2 and N3 rediscover known mathematics. N5 uses a known method with a new coefficient. N4 (a gap-coded constant that needs 2.4 to 2.8 times fewer digits than the 2019 constant of Fridman et al.) and the normalisation of N6 were not found in the literature we searched. Pure machine learning cannot extrapolate the primes on held-out ranges.
+4. **Nature uses two mechanisms.** Cicadas, clocks, wave interference and crystals are sieves (a rhythm that crosses out multiples). Quantum-chaos spectra are a resonance on the zeta zeros (the zeros act like the notes of a drum). Each has a measured size where it breaks. A spectrum with the right statistics but the wrong positions finds nothing.
+5. **Why no useful formula is known.** Primes are defined by multiplication but counted by addition, and the two barely talk. Every simple kind of formula meets a proven wall (polynomials, automata, the parity barrier of sieves, weak circuits). Whether a fast formula exists is open in both directions.
+
+## Labels
+
+Every statement carries a label: **Proven** (published theorem), **Exact** (exact computation), **Empirical** (measured or fitted), **Known** (already in the literature; replicated here) or **Candidate** (not found in the literature searched; needs a specialist check). Most of the paper is Known, and it says so line by line.
+
+## Submission
+
+Suggested arXiv categories: math.NT (primary), with a cross-list to math.HO. arXiv asks first-time submitters for an endorsement from an established author in the category.
