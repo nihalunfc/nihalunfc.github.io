@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import rehypeFigures from './src/plugins/rehype-figures.mjs';
+import rehypeMathCode from './src/plugins/rehype-math-code.mjs';
 
 // Static pages in public/ that Astro doesn't build, so the sitemap lists them too.
 const STATIC_PAGES = [
@@ -44,6 +45,6 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   markdown: {
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
-    rehypePlugins: [rehypeFigures],
+    rehypePlugins: [rehypeMathCode, rehypeFigures],
   },
 });
