@@ -1,0 +1,115 @@
+---
+title: "Record time: time as the number of records"
+summary: "A candidate new definition of time from the entropy-based time studies: the time that has passed is the number of instants the universe's records can tell apart. For records that form with probability p per tick this is 1 + N p, and in continuous time it accumulates at twice the decoherence rate. Applied to Loschmidt's paradox: a perfect reversal returns a system and lowers its entropy, but cannot lower record time without erasing records."
+status: In progress
+order: 6.82
+date: 2026-12-07T15:50:00-05:00
+links:
+  - { label: "Draft paper v0.1 (PDF)", href: "/downloads/science/n-prime/Record-Time-Paper-v0.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Record-Time-Paper-v0.1-source.tar.gz" }
+  - { label: "Code: nprime rtime (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/record_time.py" }
+  - { label: "All numbers (JSON)", href: "/n-prime/record-time/results.json" }
+  - { label: "Emergence of entropy-based time (study T1b)", href: "/n-prime/entropic-time/" }
+versions:
+  - version: "0.1"
+    time: 2026-12-07T15:50:00-05:00
+    pdf: /downloads/science/n-prime/Record-Time-Paper-v0.1.pdf
+    changes:
+      - "Draft paper v0.1: Record time: elapsed time as the expected number of records, and what it says about Loschmidt's paradox (Nihal Vellaramkallingal Sulaiman), 6 pages."
+      - "PDF SHA-256 1ea4455322121b70d7069ef71acce9bf2e81e360a116d927140d486bc6aaf51e"
+      - "Source bundle SHA-256 1c7971c5239a5e1e1952aa3d8b98f9665f1b77a75f96ccf0d1c4212d5f96f99a"
+parts:
+  - { name: "Definition: time = distinguishable instants", done: true }
+  - { name: "Record-probability law with proof (R1) and a collision model (R2)", done: true }
+  - { name: "Mixed record strengths (R3) and continuous time (R4)", done: true }
+  - { name: "Loschmidt's paradox: classical gas (L1) and quantum echo (L2)", done: true }
+  - { name: "Draft paper v0.1", done: true }
+  - { name: "General formula when the system's own motion also tells time", done: false }
+  - { name: "Experimental test (photonic or superconducting qubit)", done: false }
+---
+**Study T1c of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 3:50 PM ET. It builds on [Emergence of entropy-based time](/n-prime/entropic-time/), where the entropy of a universe's history grows in proportion to time, `$S = k_B\, n \ln x$`, and where records turned out to be what makes quantum ticks distinguishable.
+
+**The idea in one line.** Time is not what a coordinate measures; it is how many moments the universe's records can tell apart.
+
+## 1. The definition
+
+A closed quantum universe with a clock is described by a single, unchanging *history state* (the Page–Wootters picture):
+
+```math
+|\Psi\rangle = \frac{1}{\sqrt{N+1}} \sum_{k=0}^{N} |k\rangle_{\text{clock}} \otimes |\psi_k\rangle .
+```
+
+The entanglement `$E$` between the clock and the rest measures how many instants are distinguishable: `$e^{E}$` runs from 1 (no instant can be told from any other) to `$N+1$` (every tick is distinct).
+
+> **Record time.** The time elapsed over a history is `$T = e^{E} - 1$`, the number of distinguishable instants after the first.
+
+Two facts from study T1b fix its range: a system with `$d$` states and no records can tell apart at most `$d$` instants, however long it runs, and one perfect record per tick gives `$T = N$` exactly.
+
+## 2. The record-probability law
+
+![Left: distinguishable instants against the probability that a tick leaves a record, for 30, 100 and 400 ticks, on log–log axes: computed points lie on the dashed lines 1 + N p. Middle: a collision model in which a qubit meets 1 or 2 fresh environment qubits per tick: computed points lie on 1 + N p. Right: 40 universes with records of mixed strengths: the points lie just below the line 1 + Σp.](/n-prime/record-time/rt01_record_law.jpg)
+
+**Setup.** Each tick writes a record into a fresh register that starts blank. Call `$p$` the **record probability**: the chance that the register is found written rather than blank, `$p = 1 - |\langle \text{blank} | \text{record} \rangle|^2$`.
+
+**The result.** If the rest of the universe carries no other information about which tick it is, then
+
+```math
+e^{E} \;\simeq\; 1 + N p ,
+```
+
+**the number of distinguishable instants is one plus the expected number of ticks that left a record.** As the number of ticks grows the law becomes exact. The overlaps between instants form a Toeplitz matrix, `$G_{kl} = (1-p)^{|k-l|/2}$`, whose spectrum is governed by the Poisson kernel; Szegő's theorem and the mean-value property of harmonic functions give `$E \to \ln[(N+1)p]$`. At finite size the law is accurate to 0.3% for 30 ticks and 1.4% for 400 ticks (whenever `$Np \ge 10$`). *(Proven.)*
+
+**Fragments.** If each tick leaves `$M$` independent fragments of strength `$\varepsilon$`, then `$p = 1 - (1-\varepsilon)^M$`.
+
+**A physical model.** A qubit meets fresh environment qubits through a standard decoherence coupling with strength `$\theta$`. Built qubit by qubit (up to 13 qubits), the universe obeys the law exactly with `$p = 1 - \cos^{2M}\theta$` (middle panel). *(Proven.)* If the qubit also moves on its own, its motion adds a few more instants, at most a factor of its number of states.
+
+**Mixed strengths.** When record strengths vary from tick to tick, `$1 + \sum_k p_k$` still predicts the count to within 11% (mean 4%), always slightly high. *(Model.)*
+
+## 3. Continuous time: time runs at twice the decoherence rate
+
+If the overlap between the universe at two moments decays as `$e^{-\Gamma |t - t'|}$` (dephasing at rate `$\Gamma$`), the law becomes
+
+```math
+T \;\simeq\; 2\,\Gamma\, t ,
+```
+
+checked to within 3.2% for `$\Gamma t$` from 0.1 to 20. **Record time accumulates at the rate records form, not at the rate the system moves.** A coherent system can pass through many states per second (the Margolus–Levitin limit `$2\bar{E}/\pi\hbar$`), but without records only `$d$` of them can ever be told apart. *(Proven for this model.)*
+
+## 4. Loschmidt's paradox
+
+**The paradox (1876).** The laws of motion are reversible: reverse every velocity in a gas that has spread out and it will gather itself back. So why does time have a direction?
+
+**What record time says.** Reversing velocities is an operation on the gas. No operation on the gas alone can change records that were already written, so it cannot lower record time. Undoing records means erasing them, and erasing costs at least `$k_B T \ln 2$` of heat per bit (Landauer). **The arrow of time is the direction in which records accumulate.** *(Proven.)*
+
+![Left: a gas of 144 disks spreads (entropy rises from 2.87 to 3.51), its velocities are reversed exactly at time 20, and it returns to the start (entropy back to 2.87), while the number of records written climbs steadily from 0 to 14,575 through both halves. Middle: the same with records that nudge the recorded particles by 1 to 16 integer units (2×10⁻⁷ to 4×10⁻⁶ diameters): after the reversal the entropy stays near its maximum. Right: quantum echo: the fidelity with the starting universe follows (1 − p)⁶, falling from 1 to 0 as records strengthen; the chance that the particle is back where it began falls from 1 to 0.25.](/n-prime/record-time/rt02_loschmidt.jpg)
+
+**L1. A reversible gas.** 144 soft disks move under exactly reversible integer arithmetic. Every 10 steps the pairs in contact are written to a log: these are the records. The gas spreads, its velocities are reversed exactly, and it returns to its starting arrangement with zero error. Its coarse-grained entropy falls back from 3.51 to 2.874, just as Loschmidt said it could. But the log never shrinks: 7,264 entries on the way out and 14,575 by the end (64,736 bits compressed). The system went back; record time did not.
+
+**Records that touch the gas.** A physical record needs an interaction, so it nudges what it records. If each recorded collision moves the particles by a single integer unit (2.4 × 10⁻⁷ of a diameter), the reversal fails completely: the particles end about 5.3 diameters from where they started and the entropy stays high. Chaos amplifies the tiny back-action at the Lyapunov rate. *(Proven by simulation.)*
+
+**L2. A quantum echo.** A quantum particle on 4 places writes a partial record at each of 6 ticks, then the exact inverse dynamics is applied to the particle alone. The overlap with the starting universe is exactly `$(1-p)^6$`: 0.735 for `$p = 0.05$`, 0.262 for 0.2, 0.016 for 0.5, and 0 for perfect records. The records hold 1.4 to 6.6 nats, the minimum heat (in units of `$k_B T$`) needed to erase them and truly run time backwards. *(Proven.)*
+
+**Why it matters.** Loschmidt is right that the reversed motion is allowed, and it does lower the system's entropy. It does not reverse time, because time in this definition is carried by records, and records are only ever written by the dynamics and removed by paying free energy.
+
+## 5. Predictions and what is new
+
+1. **P1.** In a Page–Wootters experiment (as in Moreva and colleagues, 2014) with a weak measurement of tunable strength at each tick, the clock–system entanglement follows `$E \simeq \ln[1 + N(1-(1-\varepsilon)^M)]$`.
+2. **P2.** A system that dephases at rate `$\Gamma$` has `$1 + 2\Gamma t$` distinguishable instants after time `$t$`, whatever its oscillation frequency, once its own coherent contribution (at most a factor `$d$`) is used up.
+3. **P3.** After an exact reversal of a system, the echo fidelity with the initial universe is at most `$\prod_k (1-p_k)$`.
+4. **P4.** Any process that lowers record time must erase records and dissipate at least `$k_B T \ln 2$` per bit.
+
+**What is new, and what is not.** None of these contradicts established physics: P3 and P4 follow from quantum mechanics and Landauer's principle, and P1 and P2 follow from the Page–Wootters picture with a standard model of decoherence. What is new, as far as a literature search on 7 December 2026 found, is the **definition** of elapsed time as the number of distinguishable instants and the closed-form **record-probability law** `$e^{E} \simeq 1 + Np$` with its continuous form `$T \simeq 2\Gamma t$`. Together they turn "time needs records" and "decoherence makes moments distinct" into numbers. Closest related work: system–time entanglement (Boette, Rossignoli and colleagues, 2016), records in isolated quantum systems (Strasberg, Schindler, Wang and Winter, 2026), the quantum arrow-of-time argument of Maccone (2009) and its critique (Jennings and Rudolph, 2010), and the Loschmidt-echo literature (Peres 1984; Jalabert and Pastawski 2001).
+
+**Real data.** No public data set tests P1 or P2 directly. A photonic or superconducting-qubit version of the history state with a tunable weak measurement at each tick would.
+
+## 6. Status and next steps
+
+- **Proven.** The definition's range, the record-probability law (exact for many ticks, within 1.4% at finite size), the collision model, the continuous-time law, the monotonicity of record time under any operation on the system, and the echo law.
+- **Model.** The mixed-strength law (within 11%).
+- **Open.** A general formula when the system's own motion also distinguishes instants; larger simulations; an experimental test.
+
+**Paper.** *Record time: elapsed time as the expected number of records, and what it says about Loschmidt's paradox.* Nihal Vellaramkallingal Sulaiman, Independent Researcher. Draft v0.1, 6 pages. [PDF](/downloads/science/n-prime/Record-Time-Paper-v0.1.pdf) · [LaTeX source](/downloads/science/n-prime/Record-Time-Paper-v0.1-source.tar.gz).
+
+## Sources
+
+Loschmidt 1876; Mandelstam and Tamm 1945; Landauer 1961; Bennett 1982; Page and Wootters 1983 (Physical Review D 27, 2885); Peres 1984 (Physical Review A 30, 1610); Grenander and Szegő 1958; Gell-Mann and Hartle 1993; Lebowitz 1993; Margolus and Levitin 1998 (Physica D 120, 188); Jalabert and Pastawski 2001 (Physical Review Letters 86, 2490); Gorin, Prosen, Seligman and Žnidarič 2006; Maccone 2009 (Physical Review Letters 103, 080401); Zurek 2009; Jennings and Rudolph 2010 (Physical Review Letters 104, 148901); Moreva et al. 2014; Giovannetti, Lloyd and Maccone 2015; Boette, Rossignoli, Gigena and Cerezo 2016 (Physical Review A 93, 062127); Strasberg, Schindler, Wang and Winter 2026 (arXiv:2601.19703).

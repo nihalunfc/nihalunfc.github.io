@@ -8,6 +8,7 @@ updated: 2026-12-07T13:15:00-05:00
 links:
   - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1.pdf" }
   - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1-source.tar.gz" }
+  - { label: "Follow-up: record time (study T1c)", href: "/n-prime/record-time/" }
   - { label: "Code: nprime etime (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ENTROPIC_TIME.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/entropic-time/results.json" }
   - { label: "Time, entropy, structure and observation (study T1)", href: "/n-prime/time-entropy/" }
