@@ -6,7 +6,7 @@ order: 7.65
 date: 2026-12-07T16:10:00-05:00
 updated: 2026-12-07T16:20:00-05:00
 links:
-  - { label: "Draft paper v1.0 (PDF)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1.pdf" }
+  - { label: "Draft paper v1.1 (PDF)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1-source.tar.gz" }
   - { label: "Code: nprime meaning (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MEANING.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/meaning/results.json" }
