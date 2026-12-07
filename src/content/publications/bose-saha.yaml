@@ -1,0 +1,27 @@
+title: "Integers with many prime factors are a Bose–Einstein condensate: the ground level 2, the occupation law 2/(p−2), a Saha ladder, and a null test on ionisation energies"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T16:10:00-05:00
+abstract: >-
+  Euler's product makes the Riemann zeta function the partition function of an ideal Bose gas whose levels are the primes (the primon gas).
+  We test this reading on exact factorisations of every integer up to 10^10. The mean exponent of p is the Bose–Einstein occupation 1/(p−1)
+  with bosonic fluctuations. Fixing the number of prime factors Ω(n) = k introduces a chemical potential, and past k = 2 log log x the gas condenses
+  into the ground level p = 2. An exact bijection shows that the odd parts form a microcanonical Bose gas with levels log(p/2), the chemical
+  potential pinned at log 2: counts and the law of the odd part depend only on Y = x/2^k (exact equalities in the data), and the mean exponent
+  of each odd prime tends to 2/(p−2). We derive N_k(x) ~ (Y/4C₂)(log Y + 2 log 2 log log Y + c) with C₂ the twin-prime constant; with c fitted
+  to the counts, predicted occupations of 3, 5 and 7 match within 1.2%. N_{k+1}/N_k is a Saha ladder (Poisson ratio below the transition,
+  Boltzmann factor ½ above). Squarefree integers fill a Fermi sea. A search of all 5,847 NIST ionisation energies finds no prime structure;
+  an apparent signal at prime electron counts is shell structure. Code is open.
+keywords: [primon gas, Bose–Einstein condensation, number of prime factors, Selberg–Delange method, Saha equation, ionisation energies, computational number theory]
+subjects: [math.NT, math-ph, cond-mat.stat-mech]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/bose-saha
+page: n-prime/bose-saha
+bibkey: sulaiman2026bosesaha
+order: 5
+pdfSha256: 343c1314931d464f4b32ae5455e87e563a63e7022c43d9d875ec3aeba489f1b2
