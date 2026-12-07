@@ -4,8 +4,9 @@ summary: "A phase 7 study on one of the famous open problems of physics. Why do 
 status: In progress
 order: 7.7
 date: 2026-12-07T16:36:00-05:00
-updated: 2026-12-07T16:36:00-05:00
+updated: 2026-12-07T16:42:00-05:00
 links:
+  - { label: "Paper draft (PDF, v1.0)", href: "/downloads/science/n-prime/Turbulence-Bridge-Paper-v1.0.pdf" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TURBULENCE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/turbulence/results.json" }
   - { label: "Public data used: NREL OEDI Multiple Scalar Mixing", href: "https://data.openei.org/submissions/8763" }
@@ -125,6 +126,10 @@ The standard formulas imagine the cascade as independent random steps. In the sh
 - **Not solved:** nobody, including this page, has derived ζ_p from the fluid equations.
 - **Adds:** a one-command, public-data pipeline that reproduces the anomalous exponents to 0.003; a cheap test (the bridge) that separates formulas the usual fit cannot; the onset at Re_λ ≈ 6.6; a measured entropy–flatness relation that the standard model misses.
 - **Negative results:** visibility graphs do not see intermittency; exponents up to p = 8 cannot measure the shape of the violent structures.
+
+## Paper
+
+A paper draft (v1.0, physics.flu-dyn) with the bridge test, the onset and the entropy–flatness relation is on the [Publications page](/publications/) as a Draft.
 
 ## Next
 
