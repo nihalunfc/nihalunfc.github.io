@@ -1,0 +1,145 @@
+---
+title: "Collatz as an emergent system: where the 3x+1 rule changes behaviour"
+summary: "The Collatz rule (halve if even, 3n+1 if odd) studied as a system with a control knob. One family of rules contains 3x+1, 5x+1 and 7x+1; a single random-walk model predicts both sides of its tipping point at θ = 2; cycles are born at every number 2^(L/a); and the 3x+1 tree has traffic highways. Tests fixed in advance, failures shown. No proof is claimed."
+status: In progress
+order: 7.57
+date: 2026-12-07T16:10:00-05:00
+links:
+  - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ.md" }
+  - { label: "Tests fixed before each run (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ_PREREG.md" }
+  - { label: "All verdicts (JSON)", href: "/n-prime/collatz/results.json" }
+  - { label: "Related: when does a crowd become more than its members?", href: "/n-prime/emergence/" }
+parts:
+  - { name: "3x+1 run for every start below 10⁹ (steps, spread, record)", done: true }
+  - { name: "The θ family: 181 rules either side of the tipping point θ = 2", done: true }
+  - { name: "Where cycles are born (resonances at 2^(L/a))", done: true }
+  - { name: "Entropy and information in the odd/even pattern", done: true }
+  - { name: "The 3x+1 tree as a network (traffic, highways)", done: true }
+  - { name: "Paper draft", done: false }
+  - { name: "Constant C(a, L) of the cycle law, and the highway exponent at larger sizes", done: false }
+---
+**N Prime study C.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run, 7 December 2026.
+
+**The rule.** Pick a whole number. If it is even, halve it. If it is odd, triple it and add one. Repeat. Start at 27 and you climb to 9,232 before falling to 1 after 111 steps. The Collatz conjecture says every start ends at 1. It has been checked by computer up to about 2.4 × 10²¹ (2⁷¹), and Terence Tao proved in 2019 that almost every orbit gets almost as low as you like, but nobody has a proof. **This page does not claim one.**
+
+**The question here is different.** Physicists study a system by turning a knob and watching where its behaviour changes. The Collatz rule has no knob, so this study gives it one, and asks: where does the behaviour change, what creates loops, and is there a law that predicts all of it?
+
+**The short answer.**
+
+1. The Collatz rule is one point (θ = 3/2) on a family of rules, *halve if even, multiply by θ and round up if odd*. The same family contains 5x+1 (θ = 5/2) and 7x+1 (θ = 7/2). It has a **tipping point at θ = 2**: below it orbits come down, above it they fly off.
+2. **One coin-flip model predicts both sides**: how long orbits take to come down (2/ln(2/θ) steps per factor e), and, above the tipping point, how rare it is for an orbit to come back (a power law n^−r). For 5x+1 it reproduces a known exponent of Kontorovich and Lagarias; for the whole family it is new.
+3. **Loops are born at every number 2^(L/a)**, such as √2, ∛2 and 2^(2/3). Just above such a number, loops of that kind cannot exist (proven, elementary). Just below it, their number grows like 1/distance (measured at five resonances). It looks like a whole staircase of tipping points.
+4. The odd/even pattern is a **fair coin** while the number is large, and loses entropy only in the final funnel where all orbits merge.
+5. Run backwards, 3x+1 is a tree with **highways**: 94% of all starts pass through 5.
+6. **Primes are ordinary** to this rule. A useful negative.
+
+## Start here: words used on this page
+
+- **Orbit:** the list of numbers you get by applying the rule again and again.
+- **Steps to 1:** how long the orbit takes to reach 1. Here we use the *shortcut* rule, which does "3n+1, then halve" as one step, so 27 takes 70 steps.
+- **θ (theta):** the multiplier for odd numbers. θ = 3/2 is the Collatz rule, because (3n+1)/2 is 3n/2 rounded up.
+- **Cycle (loop):** an orbit that returns to where it started, like 1 → 2 → 1.
+- **Labels:** **Proven** = a theorem (with the reference). **Known** = published before, reproduced here. **Measured** = computed here, could change with more data. **Model** = agrees with the coin-flip model. **Failed** = a test we set in advance that did not pass.
+
+**Colour key.** Cream is the Collatz rule, orange is the model's prediction, blue and red are measurements below and above the tipping point.
+
+## 1. One knob, three famous rules
+
+![Line chart: size of the number (log scale) against step, for the start 27 under four rules. The cream 3x+1 line climbs to about 10^4 and falls to 1 after 70 steps; θ = 1.9 wanders and comes down later; θ = 2.1 and 5x+1 climb off the top of the chart](/n-prime/collatz/k01_orbits.jpg)
+
+**What you see.** The same start, 27, under four rules. Each odd step multiplies by θ (rounded up), each even step halves.
+
+**Why it happens.** Roughly half the steps are odd and half are even, like coin flips. An odd step multiplies by θ, an even step by ½. Over two steps the number changes by θ/2 on average. If θ is below 2 that shrinks, if above it grows. So θ = 2 is the tipping point. This coin-flip picture is a standard heuristic (Lagarias and Weiss, 1992), **not a proof**.
+
+## 2. The known part, checked at scale
+
+![Left: scatter of steps to reach 1 against the start, up to 10^9, with an orange line 6.95 ln n through the middle. Right: histogram of steps for starts between 10^8 and 10^9, with an orange bell curve on top](/n-prime/collatz/k02_stopping.jpg)
+
+**What we did.** Ran every start below one billion to 1 (13.5 seconds, using the answers for smaller starts).
+
+**What to notice.** The average number of steps grows as 6.966 · ln n, against the model's 6.952 (0.2% off). The spread is a bell curve, and its width is 7% below the model value but closing in as n grows. The longest orbit below a billion starts at 670,617,279. **Known** (Borovkov and Pfeifer 2000; Kontorovich and Lagarias 2009). We reproduced it to make sure the code is right.
+
+## 3. The model predicts the whole family
+
+![Left: steps needed per factor e of the start, against θ from 1 to 2, log scale. Blue dots follow the orange model curve 2/ln(2/θ), which shoots up near θ = 2. Right: the exponent r against θ from 2 to 3.6; red dots follow the orange model curve, with 5x+1 and 7x+1 marked](/n-prime/collatz/k03_family.jpg)
+
+**Left, below the tipping point.** For 140 rules between θ = 1.02 and 1.995, we ran two million starts each. The steps needed follow the model, 2/ln(2/θ), and blow up at θ = 2, the same "critical slowing down" seen in physical phase transitions. **Model.** But our pre-set bar (90% of rules within 5%) was **failed**: 79% passed, and the misses sit near θ = 2, where two million starts are too few and some orbits get caught in the loops of section 4.
+
+![Log-log chart: share of orbits that ever fall below 64, against the start n up to 10^12, for four rules above θ = 2, with straight-line predictions of slope −r](/n-prime/collatz/k04_fall.jpg)
+
+**Right, above the tipping point.** Most orbits escape for ever (as far as we can follow them). The share that ever comes back falls as a power of the start, about n^−r. The coin-flip model gives r exactly: it is the positive solution of ½θ^−r + ½·2^r = 1. Across 41 rules, 90% matched within 15%. For 5x+1: measured 0.354, model 0.349. For 7x+1: 0.623 against 0.626. **Model.** For 5x+1, 1 − r = 0.6505 is the exponent Kontorovich and Lagarias found for 5x+1 in 2009 from the backwards tree; seeing it as one point of a family is, as far as we can tell, new.
+
+**A consequence.** Just above θ = 2, the start size where escape becomes the rule grows like e^(c/ε), much faster than the power law found for crowds on the [emergence page](/n-prime/emergence/). Model only; not tested separately.
+
+## 4. Where loops are born (flagged)
+
+![Number of distinct cycles against θ from 1 to 2. Most rules have only a few. Tall spikes stand just left of dotted lines at 2^(1/4), 2^(1/3), 2^(1/2) and 2^(2/3). Near θ = 2 an orange staircase of proven 2-cycles rises](/n-prime/collatz/k05_cycles.jpg)
+
+**What we found.** Most rules have 0 to 3 loops besides 1 → 2 → 1. A few have many: 66 at θ = 1.41284, 18 at 1.2585, 11 at 1.1882. Those sit just below √2, ∛2 and 2^(1/4). That was a surprise, so we stopped, wrote down why, fixed a new test, and only then ran it.
+
+**Why.** A loop with *a* odd steps and *L* halvings multiplies by θ (plus a little from rounding up) *a* times and halves *L* times, and must end where it started. Rounding up only ever adds. So
+
+> θ^a < 2^L, and the smallest odd number in the loop is below 1 / (2^(L/a) − θ).
+
+So every number 2^(L/a) is a birth point. Just above it, that kind of loop is impossible. Just below it, the loops are allowed up to a size that grows like 1/distance. **Proven** (elementary; for 3x+1 it is the classical loop inequality of Steiner 1977 and Eliahou 1993). All 1,378 loops we found obey it.
+
+![Log-log chart: number of loops of each kind against the distance δ below 2^(L/a), for five resonances. All five lines fall with slope near −1, parallel to a dashed line for the proven 2-cycle case](/n-prime/collatz/k09_resonance.jpg)
+
+**The new measurement.** The number of loops actually present also grows like 1/δ, at all five resonances we tested (slopes −0.80 to −1.09), and is zero just above. **Measured**, candidate-new. The size of the constant in front, and why it falls for longer loops, is open.
+
+**Why it matters.** The Collatz rule sits at θ = 3/2. The resonances closest above it are 2^(3/5), 2^(10/17), 2^(17/29), ... which come ever closer to 3/2. A loop in 3x+1 would have to be one of these, with its smallest member below 1/(2^(L/a) − 3/2). The computer checks to 2⁷¹ already rule out every such loop up to enormous lengths. This page re-derives that picture from the family; it does not add a new bound for 3x+1.
+
+## 5. Order and disorder in the odd/even pattern
+
+![Left: entropy per step against block length; the blue line for orbits above about a million stays at 1 bit, the red line for whole orbits drops to 0.95. Right: share of the variance of the step count explained by the lowest k binary digits of n, rising in a straight line along an orange model line](/n-prime/collatz/k06_information.jpg)
+
+**Left.** Write each orbit as a string of odd (1) and even (0). While the number is above about a million, that string is as random as fair coin flips (0.997 bits per step for blocks of 12, and 49.98% odd). Over whole orbits it drops to 0.954 bits per step, because every orbit ends in the same few paths (… 40, 20, 10, 5, 8, 4, 2, 1). Order emerges only at the end, where orbits merge. Our pre-set test on whole orbits **failed** for that reason; the test on the large part **passed**.
+
+**Right.** If you know the last k binary digits of a start, you know its first k odd/even moves exactly (Terras, 1976). Each extra digit explains the same small slice of the step count: 0.79% per digit at n near 5 × 10⁸, against 0.73% from the model. **Model.**
+
+## 6. The tree of all orbits
+
+![Left: log-log scatter of how many starts below 10^8 pass through each number m, coloured by m mod 3, around an orange line 6.95·N/m. Right: share of numbers whose traffic exceeds w, falling with slope near −2 at the end](/n-prime/collatz/k07_tree.jpg)
+
+**What you see.** Run backwards, every number m comes from 2m, and also from (2m − 1)/3 when that is a whole number. So the orbits form a tree with 1 at the root. We counted, for every m below a million, how many of the 100 million starts pass through it.
+
+**What to notice.**
+- On average a number of size m is visited by 6.95 · N/m starts. That 6.95 is the same constant as in section 2. It has to be: adding up all visits adds up all steps.
+- Numbers of the form 3k+2 carry twice the traffic of numbers 3k+1 (13.6 against 6.84), as a two-type branching model predicts. Multiples of 3 carry almost none: you can only reach them by halving.
+- There are **highways**: 94% of all starts pass through 5, 48% through 13, 46% through 40 and 17.
+
+**What failed.** We predicted (in advance) that the heaviest highways thin out with tail exponent 2. On the planned range we measured 1.65: **failed**. A follow-up on larger numbers moves it to 1.95 to 2.1, so it may hold in the limit, but we did not plan that follow-up, so it stays a hint.
+
+## 7. Things that gave nothing
+
+![Number of loops of the rule 3n + b against b for odd b below 1000. Most b have 1 to 15 loops; b = 499 stands out with 53](/n-prime/collatz/k08_affine.jpg)
+
+- **Primes are not special.** Primes take 0.005 ± 0.007 more steps than odd non-primes of the same size and the same last binary digits. Nothing.
+- **3n + b.** Prime b have far fewer loops than other b (4.6 against 12.0 on average), but only because a loop of 3n + d, scaled up, is a loop of 3n + b whenever d divides b. Counting only new loops, prime and other b are the same (3.6 against 3.8). The outlier b = 499, with 53 loops mostly 16 or 32 steps long, comes from 13 × 499 = 2¹⁶ − 3¹⁰. **Known** mechanism (Lagarias 1990).
+- **No escapes** for any 3n + b with b below 1000 and start below a million.
+
+## Every pre-set test
+
+| Test | Prediction | Result | Verdict |
+|---|---|---|---|
+| Steps to 1 | 6.952 · ln n | 6.966 · ln n | pass |
+| Spread | variance 101.4 · ln n | 94.4 · ln n, rising | pass |
+| Coin-fair pattern, whole orbits | ≥ 0.99 bit/step | 0.954 | **fail** |
+| Coin-fair pattern, large part | ≥ 0.995 bit/step | 0.997 | pass |
+| Digits know a fixed slice | 0.0073 per digit | 0.0079 | pass |
+| Steps below θ = 2 | 90% of rules within 5% | 79% | **fail** |
+| 2-cycles n → 2n → n | exactly odd n < 1/(2 − θ) | exact at all 140 rules | pass |
+| Escape exponent above θ = 2 | 80% of rules within 15% | 90% | pass |
+| Loop bound | no loop breaks it | 0 of 1,378 | pass |
+| Loops grow like 1/δ | 4 of 5 slopes within 20% of −1 | 4 of 5 | pass |
+| No loops just above 2^(L/a) | none | none | pass |
+| Traffic ∝ N/m, single numbers | slope −1 ± 3% | −0.71 | **fail** |
+| Traffic ∝ N/m, averaged | slope −1 ± 5% | −1.053 | **fail** (just) |
+| Highway tail | exponent 2 ± 15% | 1.65 | **fail** |
+
+## What is new and what is not
+
+**Known, reproduced:** the step count and its spread, the 5x+1 exponent, the loop inequality for 3x+1, the 3n + b inheritance and the case b = 499.
+**Candidate-new** (checked by literature searches, not by an expert yet): the continuous family with one escape law for every θ above 2; loops born at every 2^(L/a) with a 1/δ count law; the digit-information line; the traffic sum rule, the factor-2 split and the highway tail of the tree.
+
+**References.** Terras (1976) Acta Arithmetica 30; Steiner (1977); Lagarias (1985) American Mathematical Monthly 92; Lagarias (1990) Acta Arithmetica 56; Lagarias and Weiss (1992) Annals of Applied Probability 2; Eliahou (1993) Discrete Mathematics 118; Borovkov and Pfeifer (2000); Simons and de Weger (2005) Acta Arithmetica 117; Kontorovich and Lagarias (2009) arXiv:0910.1944; Tao (2022) Forum of Mathematics Pi 10, arXiv:1909.03562; Barina (2025) Journal of Supercomputing; Vasilyev (2026) arXiv:2611.10311.
