@@ -4,9 +4,9 @@ summary: "Random puzzles flip from almost-always-solvable to almost-never at a r
 status: In progress
 order: 6.76
 date: 2026-12-07T17:15:00-05:00
-updated: 2026-12-07T17:15:00-05:00
+updated: 2026-12-07T18:40:00-05:00
 links:
-  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/P-vs-NP-Phase-Transitions-Paper-v1.0.pdf" }
+  - { label: "Paper draft (PDF, v1.1)", href: "/downloads/science/n-prime/P-vs-NP-Phase-Transitions-Paper-v1.1.pdf" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/SATPHASE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/p-vs-np/results.json" }
   - { label: "The Clay problems, with data (baseline)", href: "/n-prime/clay/" }
@@ -42,17 +42,18 @@ parts:
 
 ![Probability a puzzle is solvable against clause density, for 2-SAT, 3-SAT and 3-XORSAT. Each curve sits at 1, then falls steeply to 0 across a narrow band. Dotted vertical lines mark the known thresholds at density 1, 4.267 and 0.918.](/n-prime/p-vs-np/s01_transition.jpg)
 
-Turn the knob and every family does the same thing: solvable, then a cliff, then unsolvable. The cliffs sit at the known thresholds — 2-SAT at density 1 (**proven**), 3-XORSAT at 0.918 (**proven**), 3-SAT near 4.267 (**conjecture**, proven for large clause sizes). The surprise is what it is *not*: the cliff is exactly as sharp for the easy problems (2-SAT, 3-XORSAT) as for the hard one (3-SAT). **The phase transition is not a detector for how hard a problem is.** That is the first honest lesson — the sharp edge is a feature of random puzzles, not a signature of NP-completeness.
+Turn the knob and every family does the same thing: solvable, then a cliff, then unsolvable. The cliffs sit at the known thresholds — 2-SAT at density 1 (**proven**), 3-XORSAT at 0.918 (**proven**), 3-SAT near 4.267 (**conjecture**, proven for large clause sizes). At a fixed puzzle size the cliff looks just as sharp for the easy problems as for the hard one — but that is only what the eye sees. As the next section shows, the *rate* at which each cliff sharpens as the puzzle grows is governed by a different, class-dependent number. The sharp edge itself is a feature of random puzzles; the exponent that measures it is not.
 
-## 2. The easy problem's window closes exactly as the textbook law says (figure s02)
+## 2. Two textbook laws, one subtle trap (figure s02)
 
-![Two panels. Left: 2-SAT solvability curves for sizes from 2,000 to 400,000 switches; the bigger the puzzle, the sharper the step at density 1. Right: the width of the step against size, on a log-log plot, lying on a straight line of slope -0.306, next to a reference line of slope -1/3.](/n-prime/p-vs-np/s02_window.jpg)
+![Two panels. Left: 2-SAT solvability curves for sizes from 2,000 to 128,000 switches; the bigger the puzzle, the sharper the step at density 1. Right: the width of the step against size, on a log-log plot, with two straight lines — 2-SAT at slope -0.30 and 3-XORSAT at slope -0.61.](/n-prime/p-vs-np/s02_window.jpg)
 
-A small puzzle flips gradually; a big one flips sharply. The width of the flip (the **scaling window**) shrinks as a power of the size. Measured across five sizes up to 400,000 switches, the 2-SAT window closes as
+A small puzzle flips gradually; a big one flips sharply. The width of the flip (the **scaling window**) shrinks as a power of the size. One trap decides whether you measure the right power: the density grid has to be *finer than the window itself*, or the measured width just sticks at the grid spacing and the answer is garbage. On a fine grid, both easy families give clean power laws — but **different** ones:
 
-> **width ∝ (size)^(−0.306)** — against the **proven** law (size)^(−1/3) of Bollobás and co-authors (2001).
+> **2-SAT: width ∝ (size)^(−0.30)** — the **proven** law (size)^(−1/3) of Bollobás and co-authors (2001).
+> **3-XORSAT: width ∝ (size)^(−0.61)** — the **proven** (size)^(−1/2) law for parity puzzles.
 
-A measurement from scratch landing on a rigorously known exponent (**empirical, matching proven**). The same exponent 1/3 governs the sudden appearance of a giant cluster in a random network — 2-SAT is a percolation transition wearing a disguise. For 3-XORSAT the same recipe does *not* fit a single power law (its transition is a different, abrupt kind): a negative result, and an informative one.
+Both are measurements from scratch landing on rigorously known exponents. The 1/3 of 2-SAT is shared with the sudden appearance of a giant cluster in a random network (2-SAT is a percolation transition in disguise); the 1/2 of 3-XORSAT is a different number for a different kind of transition. The lesson corrects an earlier version of this page, which reported "no power law" for 3-XORSAT — that was only the coarse-grid trap. And because the two exponents differ, the sharpening *does* depend on the kind of problem, even though the fixed-size curves in Section 1 looked alike.
 
 ## 3. The solutions freeze and shatter before the puzzle becomes impossible (figures s03, s04)
 
@@ -82,9 +83,9 @@ Letting a real, modern solver (MiniSat) loose across the density range gives the
 
 ![Two panels. Left: for 3-SAT, the effort of a simple "fix-a-broken-rule" search rising steeply as density approaches the threshold. Right: for 3-XORSAT, that same search solving everything below density 0.6 then failing completely above it, while the exact linear-algebra method (a flat green line) solves every case in milliseconds.](/n-prime/p-vs-np/s07_localsearch.jpg)
 
-This is the sharpest lesson, and it warns against the easy misreading of the last section. 3-XORSAT is **easy** — the schoolbook method of solving linear equations cracks every instance in a few **milliseconds**, even at the threshold. But the *natural guess-and-fix heuristic* — repeatedly repair a broken rule — solves instances only up to about density 0.6, then **fails outright** above it (0 of 10 solved within a generous budget), near the point where the solutions shatter into clusters. The same instances the heuristic cannot touch, the exact method solves instantly.
+This is the sharpest lesson, and it warns against the easy misreading of the last section. 3-XORSAT is **easy** — the schoolbook method of solving linear equations cracks every instance in a few **milliseconds**, even at the threshold. But the *natural guess-and-fix heuristic* — repeatedly repair a broken rule — solves instances only up to about density 0.6, then **fails outright** above it (0 of 10 solved within a generous budget). The same instances the heuristic cannot touch, the exact method solves instantly. The stall sets in *below* the density (≈ 0.818) where the solutions split into far-apart clusters, so it is not that splitting that stops it — it is the simpler "whitening" transition where a guess-and-fix search loses its guide (Semerjian–Monasson 2003). (An earlier version blamed the clustering; corrected here.)
 
-**"Hard for this method" and "hard in principle" are different things.** An exponential-looking wall can be an artefact of the solution space breaking apart, not proof that the problem is difficult. It is a standing caution for anyone who points at a stuck algorithm and declares a problem intractable.
+**"Hard for this method" and "hard in principle" are different things.** A problem that is genuinely easy can still stop the obvious algorithm cold. It is a standing caution for anyone who points at a stuck algorithm and declares a problem intractable.
 
 ## 6. Factoring as a puzzle: no shortcut past the square root (figure s08)
 
@@ -94,13 +95,13 @@ Online security rests on the hardness of **factoring** a large number into its t
 
 > **effort ∝ N^0.46** (fit quality r² = 0.99) — against schoolbook trial division's √N = N^0.5.
 
-The two are almost indistinguishable, not only in the exponent but in the raw count: at 40 bits the solver needed about 56,000 steps and trial division tries about 58,000 primes. A general-purpose solver on this encoding gets **no real speedup over the method a child could use** (**empirical**). That is exactly how a problem believed to sit *between* easy and hardest should behave: factoring's yes/no form is in both NP and co-NP (a factor proves "yes"; a primality certificate proves "no"), so it is not expected to be NP-complete at all.
+(Trial division tries the primes up to √N, about √N/ln√N of them, so its own effort grows a touch slower than exactly √N over this range — close to N^0.45.) The two are almost indistinguishable, not only in the exponent but in the raw count: at 40 bits the solver needed about 56,000 steps and trial division tries about 58,000 primes. A general-purpose solver on this encoding gets **no real speedup over the method a child could use** (**empirical**). That is exactly how a problem believed to sit *between* easy and hardest should behave: factoring's yes/no form is in both NP and co-NP (a factor proves "yes"; the full list of prime factors, each with a certificate that it is prime, proves "no"), so it is not expected to be NP-complete at all.
 
 ## 7. What was learned, and the honest caveat
 
-**Data-backed positives:** the 2-SAT window closes as the proven N^(−1/3); solutions freeze, cluster and run out below the threshold (three independent exact measurements that agree); solver cost peaks at the threshold and grows exponentially; factoring-as-a-puzzle tracks trial division to within about 15% at 40 bits.
+**Data-backed positives:** the 2-SAT window closes as the proven N^(−1/3) and the 3-XORSAT window as the proven N^(−1/2) (both on fine grids); solutions freeze, cluster and run out below the threshold (three agreeing measurements, exact at size 18 and read as trends); solver cost peaks at the threshold and grows exponentially; factoring-as-a-puzzle tracks trial division's √N count to within about 15% at 40 bits.
 
-**Informative negatives:** the sharpness of the transition does not depend on the complexity class; a problem in P (3-XORSAT) can completely defeat its natural heuristic; a single power-law window does not fit the abrupt 3-XORSAT transition.
+**Informative negatives:** the sharpening exponent *differs* by family (so the transition's sharpness is not the same across complexity classes, though the fixed-size curves look alike); and a problem in P (3-XORSAT) can completely defeat its natural heuristic, through the whitening transition, below the clustering density.
 
 **The caveat, stated plainly.** Everything here is about *random* puzzles — the **average case**. P vs NP is about the **worst case**, and three deep results (relativization, natural proofs, algebrization) show that the usual tools cannot settle it even in principle. Measured hardness of random instances is **not** evidence that P ≠ NP. This page maps the terrain; it does not claim to have crossed it.
 

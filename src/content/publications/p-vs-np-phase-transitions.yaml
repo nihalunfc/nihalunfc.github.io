@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
-date: 2026-12-07T17:15:00-05:00
+version: "1.1"
+date: 2026-12-07T18:40:00-05:00
 abstract: >-
   Random constraint satisfaction problems pass sharply from almost-surely satisfiable to almost-surely unsatisfiable
   at a critical clause density. We study this transition computationally across four families chosen to span
@@ -25,10 +25,10 @@ abstract: >-
 keywords: [random k-SAT, satisfiability threshold, finite-size scaling, XORSAT, backbone, integer factorization, P vs NP, phase transitions]
 subjects: [cs.CC, cond-mat.dis-nn, math.CO]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/P-vs-NP-Phase-Transitions-Paper-v1.0.pdf
-source: /downloads/science/n-prime/P-vs-NP-Phase-Transitions-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/P-vs-NP-Phase-Transitions-Paper-v1.1.pdf
+source: /downloads/science/n-prime/P-vs-NP-Phase-Transitions-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/p-vs-np
 page: n-prime/p-vs-np
 bibkey: sulaiman2026satphase
 order: 10
-pdfSha256: 31e479b9fe12517aac21b1351f4e657b55b6a4494afa439b2e6d348835990a7b
+pdfSha256: 64e47638c110eda7597e3d7403bc907a9c0464117176967c45488d71063e4fa4
