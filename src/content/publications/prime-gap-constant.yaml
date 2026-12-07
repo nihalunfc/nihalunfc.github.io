@@ -1,10 +1,14 @@
 title: "The entropy deficit of prime gaps: the even-gap limit, a three-point correction, and exact counts to 10^30"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.0"
 date: 2026-12-07T14:10:00-05:00
+published: 2026-12-07T15:30:00-05:00
+doi: "10.5281/zenodo.24951176"
+conceptDoi: "10.5281/zenodo.24951175"
+zenodo: "https://zenodo.org/records/24951176"
 abstract: >-
   Gaps between consecutive primes carry less Shannon entropy than a geometric (maximum-entropy) law with the same mean. Kerr measured this
   shortfall from 10^6 to 10^16 in a normalisation over all positive integers and conjectured the limit κ = 0.762747… nats, which he identified with
