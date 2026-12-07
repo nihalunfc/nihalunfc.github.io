@@ -1,17 +1,24 @@
 ---
 title: "Kaprekar's unexplained patterns: 6174 in every base, self numbers, and where the primes enter"
-summary: "Phase 7. D. R. Kaprekar's digit routine (6174), self numbers and Kaprekar numbers, tested exhaustively in every base. Results: a complete two-digit theorem; the one place primes enter (2 or −2 a primitive root, share 3A/2 = 0.5609, checked on 11 million primes); a rule for four digits in even bases that holds on all 3,000 bases tested and explains a 2026 open remark; new infinite families of unique cycles for five and seven digits; and a rational formula for the density of self numbers (22/225 in base 10). Plus the null results."
+summary: "Phase 7. D. R. Kaprekar's digit routine (6174), self numbers and Kaprekar numbers, tested exhaustively in every base. Results: a complete two-digit theorem; the one place primes enter (2 or −2 a primitive root, share 3A/2 = 0.5609, checked on 11 million primes); a rule for four digits in even bases that holds on all 3,000 bases tested and explains a 2026 open remark; new infinite families of unique cycles for five and seven digits; and the density of self numbers as an exact carry series, which shows that the near-perfect fit 22/225 in base 10 is not the true value. Plus the null results."
 status: Live
 order: 7.62
 date: 2026-12-07T16:12:00-05:00
-updated: 2026-12-07T16:12:00-05:00
+updated: 2026-12-07T18:07:00-05:00
 links:
-  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Kaprekar-Paper-v1.0.pdf" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Kaprekar-Paper-v1.1.pdf" }
+  - { label: "Self-number density bounds (JSON)", href: "/n-prime/kaprekar/selfdensity.json" }
   - { label: "Code: nprime kaprekar (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/KAPREKAR.md" }
   - { label: "All check results (JSON)", href: "/n-prime/kaprekar/results.json" }
   - { label: "Ramanujan's open ends", href: "/n-prime/ramanujan/" }
   - { label: "Publications", href: "/publications/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T18:07:00-05:00
+    pdf: /downloads/science/n-prime/Kaprekar-Paper-v1.1.pdf
+    changes:
+      - "Round 2: the self-number density as an exact carry series. The rational value 22/225 is refuted: the true base-10 density is higher by at least 1.028·10⁻¹¹."
+      - "PDF SHA-256 595382dfbeca79ae06cafa0e025438779f0f8b8893ce87b0164026ef71d4b99c"
   - version: "1.0"
     time: 2026-12-07T16:12:00-05:00
     pdf: /downloads/science/n-prime/Kaprekar-Paper-v1.0.pdf
@@ -23,10 +30,10 @@ parts:
   - { name: "Where primes enter: Artin-type density 3A/2 (GRH), checked on 11M primes", done: true }
   - { name: "Four digits, even bases: decomposition rule, all 3,000 bases", done: true }
   - { name: "Five and seven digits: new unique-cycle families (existence proved)", done: true }
-  - { name: "Self numbers: density formula for even bases ≥ 8", done: true }
+  - { name: "Self numbers: density as an exact carry series (rational guess refuted)", done: true }
   - { name: "Null results: self primes, Harshad, Demlo, Kaprekar numbers", done: true }
   - { name: "Proof of the even-base rule", done: false }
-  - { name: "Proof of the self-number density formula", done: false }
+  - { name: "Self-number density: is it irrational for every base?", done: false }
 ---
 **Phase 7.** Nihal Vellaramkallingal Sulaiman. 7 December 2026.
 
@@ -37,7 +44,7 @@ What came out:
 1. **Primes enter in exactly one place.** For two digits, the routine in base B has a single loop only when B + 1 is a prime p for which 2 or −2 is a "primitive root" (repeated doubling, with signs, reaches every remainder mod p). That is the same condition that decides the longest four-digit loops in odd bases (Chen, Ono, Schwartz and Thakur, 2026). The share of primes that qualify is predicted to be **3A/2 = 0.560934** (A = Artin's constant, assuming the generalised Riemann hypothesis). Measured on all 11,078,936 odd primes below 200 million: **0.560921**.
 2. **Even bases are odd bases plus a 2-adic correction.** For four digits in an even base B = 2ᵉ·u, the loops are the loops of the odd base u plus a short, explicit list that depends only on e. The rule was read off bases up to 1,500 and then held, unchanged, on **all 750 even bases from 1,502 to 3,000**. It explains a pattern the 2026 paper had left as a numerical remark: which even bases have one single loop (10 with 6174, 40, 160, 640, 2560, …; 6, 24, 96, 384, 1536, …; 14, 28, 112, 224, 896, 1792, …).
 3. **New infinite families of "6174-like" constants.** With five digits, every odd base B ≡ 3 (mod 6) has one fixed point, (2B/3, B/3), that every number reaches; bases B ≡ 5 (mod 6) have one 4-step loop. With seven digits, bases ≡ 2 (mod 4) have one 4-step loop and bases ≡ 3 (mod 4) one 8-step loop. That these loops exist in **every** such base is proved; that every number falls into them is checked for every base up to 800 (five digits) and 130 (seven digits).
-4. **Self numbers have a rational density.** In every even base b ≥ 8 the share of self numbers appears to be exactly **(b − 2)(b + 1) / (b²(b − 1))**. In base 10 that is **22/225 = 0.09777…**, matching the long-known 0.0977778. The formula was found on four bases and then confirmed to eight digits on six others, up to one billion. Bases 2, 4 and 6 do not follow it; base 2 is known to be transcendental.
+4. **Self numbers: a near miss, explained.** Counting to one billion, the share of self numbers in every even base from 8 up matched **(b − 2)(b + 1) / (b²(b − 1))** to eight digits, which is **22/225** in base 10. In the second round this was tested by an exact method, and it turned out to be a near miss. The density is an exact series of carry probabilities. Its "two-digit" part adds up to exactly 22/225, but the true density is higher by **at least 1.028·10⁻¹¹** (between 0.0977777777880577 and 0.0977777777896397).
 5. **What does not connect to primes.** Self primes occur exactly as often as their remainders predict (no special link). Harshad primes, Demlo numbers and the decimal constants 495 and 6174 carry no prime structure.
 
 ## Start here: four ideas used on this page
@@ -99,7 +106,17 @@ Three digits always have one loop (known). Beyond that, two clean stripes appear
 
 **What you see:** the share of self numbers below one billion in each base (dots) and the formula (b − 2)(b + 1)/(b²(b − 1)) (line). Blue bases were used to find the formula, green ones were tested afterwards, grey ones are outside it (odd bases are exactly 1/2; bases 2, 4, 6 have other values).
 
-The density in base 10 has been quoted as 0.0977778 since Guaraldo (1978). We find it equals 22/225 to within 10⁻⁸, and the same closed form fits every even base from 8 to 30 (base 100 agrees to 5·10⁻⁸, as its slower convergence allows). Odd bases give exactly 1/2 (known). Base 2 (0.25266…) is transcendental (Troi and Zannier), and bases 4 (0.20947…) and 6 (0.155559…, which misses 7/45 by 4·10⁻⁶, four hundred times the scatter of the other bases) break the pattern too, so the rational form starts at base 8. Base 6 looked like 7/45 at first; the full-precision run separated them. We could not read Finch's *Mathematical Constants* §2.24 or the 1995 Troi–Zannier note, so the formula may already be recorded there. **Label: conjecture.**
+The density in base 10 has been quoted as 0.0977778 since Guaraldo (1978). The first round found that every even base from 8 to 30 matches (b − 2)(b + 1)/(b²(b − 1)) to about 10⁻⁸ (22/225 in base 10). Bases 2, 4 and 6 do not.
+
+**Second round: the exact answer, and why the guess was so close.** A number x has two "parents" m and m + d (both with m + digit sum = x) only if adding d to m carries exactly (d + s(d))/(b − 1) times. So every collision is a carry pattern, and its frequency is an exact fraction. The share of self numbers equals the share of x with two parents, minus a small correction for x with three. For gaps of up to two digits the pair frequency has a closed form: P_j = (b − 1) j b^−(j+2) ((b − j) + (j − 1)/b). Summed over all j, that expression gives exactly (b − 2)(b + 1)/(b²(b − 1)), which is where the rational number came from. For gaps of three or more digits the true terms are different. The exact bounds are:
+
+| Base | Lower bound | Upper bound | (b−2)(b+1)/(b²(b−1)) |
+|---|---|---|---|
+| 8 | 0.1205357220564377 | 0.1205357234279559 | 0.1205357142857143 |
+| 10 | 0.0977777777880577 | 0.0977777777896397 | 0.0977777777777777 (22/225) |
+| 12 | 0.0820707070707166 | 0.0820707070707179 | 0.0820707070707070 |
+
+So the base-10 density is **not** 22/225, by about one part in ten billion, far too small for a count to a billion to see. The same picture explains bases 4 and 6: there, x with three parents are common enough (2·10⁻⁴ and 4·10⁻⁷) and the long-gap terms large enough to move the density visibly. **Labels: the carry-series identity is a theorem; "δ₁₀ ≠ 22/225" is a computer-assisted theorem; whether δ is irrational for b ≥ 8 (as it is for b = 2) is open.**
 
 ![Self primes z-scores](/n-prime/kaprekar/k05_self_primes.jpg)
 
@@ -115,6 +132,6 @@ The density in base 10 has been quoted as 0.0977778 since Guaraldo (1978). We fi
 
 ## What this adds, and what is next
 
-The new mathematics here is the two-digit theorem, the even-base rule, the five- and seven-digit families and the self-number formula. The prime link is a corollary of known Artin-conjecture methods, stated here for this routine for the first time as far as we found. Open next steps: a proof of the even-base rule (it should follow from the projective-doubling method of the 2026 paper with a 2-adic layer), a proof of the self-number formula, and the same reduced-state method for 8 and more digits.
+The new mathematics here is the two-digit theorem, the even-base rule, the five- and seven-digit families, and the carry series for self numbers (which corrected the first-round guess). The prime link is a corollary of known Artin-conjecture methods, stated here for this routine for the first time as far as we found. Open next steps: a proof of the even-base rule (it should follow from the projective-doubling method of the 2026 paper with a 2-adic layer), whether the self-number density is irrational in every base, and the same reduced-state method for 8 and more digits.
 
 A paper draft is on the [Publications](/publications/) page.
