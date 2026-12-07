@@ -4,7 +4,7 @@ summary: "Four open Erdős problems that a finite search can settle against: Gri
 status: In progress
 order: 7.72
 date: 2026-12-07T16:16:00-05:00
-updated: 2026-12-07T18:30:00-05:00
+updated: 2026-12-07T18:40:00-05:00
 links:
   - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.2-source.tar.gz" }
@@ -77,7 +77,7 @@ Let lcm(1…n) be the least common multiple of 1, 2, …, n. Each time n reaches
 
 ![Exponent budgets: which combinations of prime powers could break the inequality](/n-prime/erdos/e2_exponent_budget.png)
 
-**Computation.** Every gap around a prime power up to 10¹², and every gap around a cube or higher prime power up to 10²⁴, was examined exactly. Combined with the known fact that no prime gap below 4×10¹⁸ is longer than 1476, this proves the inequality **for every prime up to 4×10¹⁸**, and up to 10²⁴ if Legendre's conjecture holds there.
+**Computation.** Every gap around a prime power up to 10¹², and every gap around a cube or higher prime power up to 10²⁴, was examined exactly. Combined with the known fact that no prime gap below 4×10¹⁸ is longer than 1476, this proves the inequality **for every prime up to 4×10¹⁸**, and up to 10²⁴ if Legendre's conjecture holds for n ≤ 10¹². It does: Sorenson and Webster verified it to 3.33 × 10¹³, so the 10²⁴ range is unconditional ([study L1](/n-prime/legendre/), 7 Dec 2026, 6:40 PM ET).
 
 **Unexpected finding.** Only five prime gaps up to 4×10¹⁸ contain two prime powers, all tiny: (7, 11) with 8 and 9; (23, 29) with 25 and 27; (113, 127) with 121 and 125; (2179, 2203) with 2187 = 3⁷ and 2197 = 13³; and (32749, 32771) with 32761 = 181² and 32768 = 2¹⁵. After 32,771, **no prime gap holds more than one prime power** in the whole checked range. Each of the five is a famous near-miss between perfect powers: 9 − 8 = 1 (Catalan), 27 − 25 = 2 (Fermat), 125 − 121 = 4, 2197 − 2187 = 10, and **2¹⁵ − 181² = 7, the largest solution of Ramanujan's equation 2ⁿ − 7 = x²** (Ramanujan asked in 1913, Nagell proved the list complete in 1948). So the last prime gap that holds two prime powers is Ramanujan's. So the lcm never grows across a gap by more than the square root of the next prime there, far below the bound Erdős asked for.
 
@@ -110,7 +110,7 @@ Can two different numbers x and y be such that x and y have the same prime facto
 - Grimm below 10¹² and Erdős–Woods triples had already been searched further in 2026; our runs there are replications.
 - #647 (divisor function, n > 24) already has a 2026 machine-checked certificate and a long forum record; no extendable range was found in the time available.
 - #779 (primorial plus a prime) is verified to n = 1000; each further n needs hundreds of tests on numbers with thousands of digits, too slow to extend meaningfully here.
-- For #458, removing the Legendre assumption above 4×10¹⁸ needs either a gap bound or a direct scan of every prime square, which grows too fast; this is where the method stops.
+- For #458, the Legendre assumption is now covered to 10²⁴ by published verification ([study L1](/n-prime/legendre/)); going beyond 10²⁴ needs either a gap bound or a direct scan of every prime square, which grows too fast; this is where the method stops.
 
 ## Reproduce
 
