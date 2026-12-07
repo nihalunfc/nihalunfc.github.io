@@ -4,9 +4,11 @@ summary: "The Collatz rule (halve if even, 3n+1 if odd) studied as a system with
 status: In progress
 order: 7.57
 date: 2026-12-07T16:10:00-05:00
+updated: 2026-12-07T16:14:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ.md" }
   - { label: "Tests fixed before each run (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ_PREREG.md" }
+  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Collatz-Family-Paper-v1.0.pdf" }
   - { label: "All verdicts (JSON)", href: "/n-prime/collatz/results.json" }
   - { label: "Related: when does a crowd become more than its members?", href: "/n-prime/emergence/" }
 parts:
@@ -15,7 +17,7 @@ parts:
   - { name: "Where cycles are born (resonances at 2^(L/a))", done: true }
   - { name: "Entropy and information in the odd/even pattern", done: true }
   - { name: "The 3x+1 tree as a network (traffic, highways)", done: true }
-  - { name: "Paper draft", done: false }
+  - { name: "Paper draft (on Publications as Draft)", done: true }
   - { name: "Constant C(a, L) of the cycle law, and the highway exponent at larger sizes", done: false }
 ---
 **N Prime study C.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run, 7 December 2026.
@@ -63,7 +65,7 @@ parts:
 
 ![Left: steps needed per factor e of the start, against θ from 1 to 2, log scale. Blue dots follow the orange model curve 2/ln(2/θ), which shoots up near θ = 2. Right: the exponent r against θ from 2 to 3.6; red dots follow the orange model curve, with 5x+1 and 7x+1 marked](/n-prime/collatz/k03_family.jpg)
 
-**Left, below the tipping point.** For 140 rules between θ = 1.02 and 1.995, we ran two million starts each. The steps needed follow the model, 2/ln(2/θ), and blow up at θ = 2, the same "critical slowing down" seen in physical phase transitions. **Model.** But our pre-set bar (90% of rules within 5%) was **failed**: 79% passed, and the misses sit near θ = 2, where two million starts are too few and some orbits get caught in the loops of section 4.
+**Left, below the tipping point.** For 140 rules between θ = 1.02 and 1.995, we ran two million starts each. The steps needed follow the model, 2/ln(2/θ), and blow up at θ = 2, the same "critical slowing down" seen in physical phase transitions. **Model.** But our pre-set bar (90% of rules within 5%) was **failed**: 79% passed, and the misses sit at two loop-rich multipliers (1.188 and 1.413, see section 4) and near θ = 2, where two million starts are too few and some orbits get caught in the loops of section 4.
 
 ![Log-log chart: share of orbits that ever fall below 64, against the start n up to 10^12, for four rules above θ = 2, with straight-line predictions of slope −r](/n-prime/collatz/k04_fall.jpg)
 
