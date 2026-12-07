@@ -1,18 +1,27 @@
 ---
 title: "Hearing the Riemann zeros in class numbers: Harish-Chandra's tools on the modular surface"
-summary: "Phase 7H. Harish-Chandra's Plancherel theory, through the Selberg trace formula, links the quantum energies of the modular surface to its closed geodesics, whose counts are class numbers of quadratic forms. We count every geodesic exactly up to x = 3.6 billion and test the formula term by term. The quantum energies come back out of the class numbers, and so do the Riemann zeros, with the predicted size and phase. The count also runs 2√x below its main term on average. Paper v1.0 (draft)."
+summary: "Phase 7H. Harish-Chandra's Plancherel theory, through the Selberg trace formula, links the quantum energies of the modular surface to its closed geodesics, whose counts are class numbers of quadratic forms. We count every geodesic exactly up to x = 3.6 billion and test the formula term by term. The quantum energies come back out of the class numbers, and so do the Riemann zeros, with the predicted size and phase. The count also runs exactly 2√x below its main term on average, and v1.1 derives why: the scattering coefficient of the surface at its centre is −1. Paper v1.1 (draft)."
 status: In progress
 order: 7.65
 date: 2026-12-07T16:00:00-05:00
-updated: 2026-12-07T16:00:00-05:00
+updated: 2026-12-07T18:05:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF, draft)", href: "/downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF, draft)", href: "/downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.1-source.tar.gz" }
   - { label: "Code: nprime harish (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/HARISH.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/harish-chandra/harish-results.json" }
   - { label: "Ramanujan's open ends", href: "/n-prime/ramanujan/" }
   - { label: "Where the primes enter physics", href: "/n-prime/zeta-physics/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T18:05:00-05:00
+    pdf: /downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.1.pdf
+    changes:
+      - "The bias constant derived: B = −(1 − φ(½)) = −2, from the h(0) term of the trace formula, with φ(½) = −1 for the modular surface."
+      - "Second route: the integrated count gives B = −2.0009 (prediction −2), noise 100 times lower than the direct count."
+      - "Arithmetic form: the class-number L-values average to N − log N + O(1)."
+      - "PDF SHA-256 3c3602fb714cfc6e6989ab06063e74d7b3bca40cadd885c462024b03c48969d5"
+      - "Source bundle SHA-256 afbf096bcdc3cf21035cef762c4f71b0764efaa318cc44e34c2f64bf0341c1da"
   - version: "1.0"
     time: 2026-12-07T16:00:00-05:00
     pdf: /downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.0.pdf
@@ -26,7 +35,9 @@ parts:
   - { name: "Explicit formula tested term by term with 50 Maass forms", done: true }
   - { name: "Riemann zeros found as resonances in the class-number data", done: true }
   - { name: "Bias of −2√x measured", done: true }
-  - { name: "Derivation of the −2 from the trace formula", done: false }
+  - { name: "Derivation of the −2 from the trace formula", done: true }
+  - { name: "Second route: integrated count confirms B = −2.0009", done: true }
+  - { name: "Test B = −(cusps − Tr Φ(½)) on congruence groups", done: false }
   - { name: "Larger range (T = 200,000) to reach higher zeros", done: false }
 ---
 **Phase 7H of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the phase 7 series on under-used work by Indian mathematicians, after [Ramanujan](/n-prime/ramanujan/).
@@ -88,9 +99,29 @@ We tested this without fitting anything. We subtracted −2 and all 50 quantum-e
 
 **Why it matters.** The input is whole-number arithmetic on quadratic forms. The only outside input is the list of quantum energies. Out comes the Riemann zeta function's zeros, at their predicted size and phase. Run backwards, this reads ζ's first zero from geodesics as 2 × 7.063 = 14.126 (true 14.1347). *(The theory is classical. As far as we could find, this is the first time the zeros have been measured in the class-number data.)*
 
-## Result 3. A bias: geodesics run 2√x short
+## Result 3. A bias: geodesics run 2√x short, and why
 
-On average the count sits 2.003 ± 0.020 times √*x* below *x*. This holds in every range from 10³ to 3.6 × 10⁹. For ordinary primes the Chebyshev count ψ(*x*) − *x* has no such term, so this bias belongs to the surface. It is what the Selberg zeta function would give with residue −1 at the centre point *s* = ½, where the surface's scattering phase equals −1. *(Measured. We did not find the constant −2 stated in the sources we checked. Its derivation is left open.)*
+On average the count sits 2.003 ± 0.020 times √*x* below *x*. This holds in every range from 10³ to 3.6 × 10⁹. For ordinary primes the Chebyshev count ψ(*x*) − *x* has no such term, so this bias belongs to the surface.
+
+**Where the −2 comes from (added in v1.1).** The trace formula has one small term that the pure tones cannot account for. It sits at the centre of the spectrum, *s* = ½, and has the size ¼ · *h*(0) · (1 − φ(½)). Here φ is the **scattering coefficient** of the cusp, the factor by which a wave coming in through the horn returns:
+
+```math
+\varphi(s)=\sqrt{\pi}\,\frac{\Gamma(s-\tfrac12)\,\zeta(2s-1)}{\Gamma(s)\,\zeta(2s)},\qquad \varphi(\tfrac12)=-1 .
+```
+
+At the centre, the infinity of the Γ-function cancels the infinity of ζ(2*s*), and ζ(0) = −½ leaves exactly −1: the wave comes back inverted. For the test function that turns the geodesic side into our count, *h*(0) grows like 4√*x*. So the term contributes
+
+```math
+-\tfrac14\,(1-\varphi(\tfrac12))\cdot 4\sqrt{x} \;=\; -2\sqrt{x}.
+```
+
+No other term is that large. Harish-Chandra's Plancherel term and the elliptic terms grow only like log *x*, and the scattering integral's nearest singularities are the Riemann-zero resonances of Result 2, which are of size *x*^¼. *(Derivation: the standard sharp-cutoff argument, with the trace formula as in Iwaniec, Theorem 10.2. A fully rigorous version adds the usual smoothing.)*
+
+**A second route.** If the count carries −2√*x*, then its running integral ∫ψ must carry −2 · *x*^(3/2) / (3/2) = −(4/3) *x*^(3/2). Integrating also damps the quantum-energy noise by a factor of about *r*², so this is a much sharper test. Measured: **−1.33393 ± 0.0002**, against **−4/3 = −1.33333**. In terms of the original count this is B = −2.0009. *(Confirmed to 0.05%.)*
+
+**The same fact in arithmetic.** Written in class-number L-values, the result says their running sum up to *N* is *N* − log *N* + O(1). The fitted coefficient of log *N* is −0.984. This uses the same data, so it is a restatement, not a third test.
+
+**A prediction anyone can check.** For a surface with several cusps the same argument gives B = −(number of cusps − trace of the scattering matrix at ½). The congruence surfaces Γ₀(*N*) are the next test.
 
 ![Reconstruction](/n-prime/harish-chandra/h04_reconstruction.png)
 
@@ -107,6 +138,6 @@ On average the count sits 2.003 ± 0.020 times √*x* below *x*. This holds in e
 | Trace formula, prime geodesic theorem, zeros of Selberg's zeta at ρ/2 | Proven (background) |
 | Exact count to 3.6 × 10⁹; explicit formula checked term by term | Numerical, new as far as we checked |
 | Six Riemann zeros measured in class-number data, size and phase | Numerical, new as far as we checked |
-| Bias −2.003 ± 0.020 √*x* | Measured; explanation proposed, derivation open |
+| Bias −2.003 ± 0.020 √*x*; B = −(1 − φ(½)) = −2 | Derived from the trace formula; confirmed by a second route (−2.0009) |
 
-**Reproduce it:** `nprime harish --out DIR` (about 4 minutes on 4 cores). Paper draft v1.0 on [Publications](/publications/).
+**Reproduce it:** `nprime harish --out DIR` (about 4 minutes on 4 cores). Paper draft v1.1 on [Publications](/publications/).
