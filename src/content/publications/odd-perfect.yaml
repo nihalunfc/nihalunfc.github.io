@@ -22,6 +22,7 @@ pdf: /downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf
 source: /downloads/science/n-prime/Odd-Perfect-Paper-v0.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/odd-perfect
 page: n-prime/odd-perfect
+note: "Parity lemma machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026oddperfect
 order: 7
 pdfSha256: 58a77a04ed6d6e6e0d561d0228676ae2f0f180589ca9f9fc45ff1d0bd5fabcf8

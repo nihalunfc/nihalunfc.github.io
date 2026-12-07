@@ -4,7 +4,7 @@ summary: "A candidate new definition of time from the entropy-based time studies
 status: In progress
 order: 6.82
 date: 2026-12-07T15:50:00-05:00
-updated: 2026-12-07T18:34:00-05:00
+updated: 2026-12-07T18:43:00-05:00
 links:
   - { label: "Draft paper v0.2 (PDF)", href: "/downloads/science/n-prime/Record-Time-Paper-v0.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Record-Time-Paper-v0.2-source.tar.gz" }
@@ -36,6 +36,8 @@ parts:
   - { name: "Experimental test (photonic or superconducting qubit)", done: false }
 ---
 **Study T1c of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 3:50 PM ET. It builds on [Emergence of entropy-based time](/n-prime/entropic-time/), where the entropy of a universe's history grows in proportion to time, `$S = k_B\, n \ln x$`, and where records turned out to be what makes quantum ticks distinguishable.
+
+**Not machine-checked.** As part of [machine-checked proofs](/n-prime/proofs/), the law e^E ≃ 1 + Np is an asymptotic statement proved through Szegő's theorem for Toeplitz matrices. Lean's library does not yet contain that theorem, so this result is not machine-checked. The finite identity S = k n ln x it builds on is checked (see [entropic time](/n-prime/entropic-time/)).
 
 **The idea in one line.** Time is not what a coordinate measures; it is how many moments the universe's records can tell apart.
 

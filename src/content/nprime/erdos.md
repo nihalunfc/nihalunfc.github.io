@@ -4,8 +4,9 @@ summary: "Four open Erdős problems that a finite search can settle against: Gri
 status: In progress
 order: 7.72
 date: 2026-12-07T16:16:00-05:00
-updated: 2026-12-07T18:40:00-05:00
+updated: 2026-12-07T18:43:00-05:00
 links:
+  - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Erdos458.lean" }
   - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.2-source.tar.gz" }
   - { label: "Code: nprime.erdos (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/nprime/erdos" }
@@ -45,6 +46,8 @@ parts:
   - { name: "#458: squares part past 10¹² without assuming Legendre", done: false }
 ---
 **N Prime, phase 7.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Paul Erdős left hundreds of open problems, now collected at [erdosproblems.com](https://www.erdosproblems.com). Some of them could be settled by a single counterexample, so a computer search can make honest progress: it can push the range where a statement is known to hold, find new examples, or rule out a counterexample below some size. This study picked four such problems about primes and consecutive integers, checked what was already known (many were attacked with computers in 2026, some with AI help), and then pushed each one as far as an afternoon on a 4-core machine allows.
+
+**✓ Machine-checked (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), for Problem 458, the exponent-budget lemma is checked: a short gap holds at most one d-th power, the exponents in a gap are distinct and pairwise coprime, and a failure needs at least three prime powers in one gap. The 5/6 bound at p = 11 is checked exactly. The lcm reformulation and the computations are not part of the formal check.
 
 **What this page does not claim.** None of the four problems is solved. Every result below is either a proof of a small lemma, stated as such, or a statement that something holds in a finite range. Where a range only repeats someone else's 2026 computation, it says *replication*.
 

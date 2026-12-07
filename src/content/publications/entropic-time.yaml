@@ -27,6 +27,7 @@ pdf: /downloads/science/n-prime/Entropy-Based-Time-Paper-v1.2.pdf
 source: /downloads/science/n-prime/Entropy-Based-Time-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/entropic-time
 page: n-prime/entropic-time
+note: "S = k n ln x machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026entropictime
 order: 1
 pdfSha256: 93ada77340151fa7ef680d21014ef2fc0a29a4e11432d8c84e3aa52463d27f65

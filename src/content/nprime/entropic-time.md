@@ -4,8 +4,9 @@ summary: "A timeless universe with one particle in a closed cavity. Once the par
 status: In progress
 order: 6.81
 date: 2026-12-07T00:45:00-05:00
-updated: 2026-12-07T18:22:00-05:00
+updated: 2026-12-07T18:43:00-05:00
 links:
+  - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/EntropicTime.lean" }
   - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.2.pdf" }
   - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.2-source.tar.gz" }
   - { label: "Follow-up: record time (study T1c)", href: "/n-prime/record-time/" }
@@ -50,6 +51,8 @@ parts:
   - { name: "arXiv submission", done: false }
 ---
 **Study T1b of N Prime.** Nihal Vellaramkallingal Sulaiman (Nihal Sulaiman, V. S. Nihal), Principal Investigator. The model was first formulated about 2021 under the title "Emergence of Entropy based Time"; this page develops and tests it (7 December 2026: development steps D1–D6 at 1:40 AM ET; next steps A1, A2, G1, Q1 and the paper at 1:00 PM ET). It follows [Time, entropy, structure and observation](/n-prime/time-entropy/).
+
+**✓ Machine-checked (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the count W = x^n of jump histories and S = k ln W = k n ln x are checked, in both Boltzmann and Shannon form.
 
 **The idea in one line.** If time is nothing more than "something happening", then counting what *could* have happened measures how much time has passed: the entropy of a particle's possible histories grows in exact proportion to time, `$S = C n$`.
 
