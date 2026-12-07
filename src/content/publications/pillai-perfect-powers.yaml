@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
+version: "1.2"
 date: 2026-12-07T17:12:00-05:00
 abstract: >-
   Pillai's conjecture asserts that each positive integer c is a difference a^x − b^y of perfect powers in only finitely many ways. We report a
@@ -21,10 +21,10 @@ abstract: >-
 keywords: [Pillai's conjecture, perfect powers, Hall's conjecture, Mordell curves, local densities, Diophantine equations, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Pillai-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Pillai-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Pillai-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Pillai-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/pillai
 page: n-prime/pillai
 bibkey: sulaiman2026pillai
 order: 9
-pdfSha256: 8fb2de1e14369240edf3799544802da6ae3924ca0dbf1ef321ea26595ec82724
+pdfSha256: 3a50f1da392b88cfe4dfc8af5047cb247d2ab96e02338f36c428049c96f92670

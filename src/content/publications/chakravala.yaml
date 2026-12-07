@@ -3,18 +3,18 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.2"
+version: "1.3"
 date: 2026-12-07T16:30:00-05:00
 abstract: >-
   The chakravala (cyclic) method of Jayadeva and Bhāskara II (1150) solves Pell's equation x² − dy² = 1 in fewer steps than the regular continued fraction (RCF). We measure this exactly for every non-square d ≤ 50,000,000 and separate what the speed is made of. (i) The step identity C(d) = R(d) − S(d), where S counts the partial quotients equal to 1 that the nearest-square choice skips, holds for every d (the known Ayyangar–Matthews–Robertson accounting, here checked exhaustively). (ii) Pooled over d ≤ X the chakravala needs 0.6942471 of the RCF steps at X = 50,000,000, against log₂φ = 0.6942419…, the limit conjectured by Matthews, Robertson and White; we explain it as the ratio of the Lévy constants π²/(12 ln 2) and π²/(12 ln φ) and note that the ratio converges far faster than either constant. Each single d lies in [1/2, 1], with both bounds sharp and characterised. (iii) The second half of the speed is Bhāskara's own stopping rule, compose as soon as k ∈ {−1, ±2, ±4}. We prove that these values can occur only at positions fixed by the fundamental unit ε, namely √ε, √(2ε), 2√ε and 2ε^(1/6) or 2ε^(1/3). For every prime p ≢ 5 (mod 8), p > 7, the rule therefore can never fire before the middle of the cycle. Using the palindrome of the continued fraction and the description of the chakravala as its nearest-square singularisation, we prove that it fires exactly at the middle for all these primes, confirmed for all 2,250,698 such primes in range. For p ≡ 5 (mod 8) it fires near one sixth of the cycle in a fraction 0.6761 of cases (unit index 3; Bhāskara's showcase d = 61 is one of them). With the rule the method costs 0.291 of the RCF for primes. (iv) Every variant of the step (tie rule, start, ceiling and random choices, anti-backtracking) and of the stop rule is benchmarked, together with the RCF with the same shortcuts; the nearest-square step is best, and the log₂φ advantage survives every shortcut. A generalised stop, composing whenever α²/k is integral, halves the cycle for every d. (v) Negative result: a palindromic Gauss-measure model overestimates the scatter of S at fixed period length. The doubling holds, but the half-periods are calmer than random digits; a cap effect and a start effect are identified. Code is open.
 keywords: [Pell equation, chakravala method, Bhaskara II, Brahmagupta, continued fractions, nearest square continued fraction, Lévy constant, fundamental unit, computational number theory]
 subjects: [math.NT, math.HO]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Chakravala-Paper-v1.2.pdf
-source: /downloads/science/n-prime/Chakravala-Paper-v1.2-source.tar.gz
+pdf: /downloads/science/n-prime/Chakravala-Paper-v1.3.pdf
+source: /downloads/science/n-prime/Chakravala-Paper-v1.3-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/chakravala
 page: n-prime/chakravala
 note: "Preprint draft · DOI pending."
 bibkey: sulaiman2026chakravala
 order: 6
-pdfSha256: 79f5babdcc0838c711884db32f895b7df21f027ed577b02e5802f74c8f2f6572
+pdfSha256: 50abbac05b5f69522ef011293ea1e54ee1a5dcff0b6aa5a8c0acabd76cf54bca

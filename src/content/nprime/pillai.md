@@ -4,16 +4,23 @@ summary: "S. S. Pillai conjectured that each number is a difference of two perfe
 status: In progress
 order: 7.65
 date: 2026-12-07T16:25:00-05:00
-updated: 2026-12-07T17:12:00-05:00
+updated: 2026-12-07T18:22:00-05:00
 links:
-  - { label: "Paper v1.1 (PDF, draft)", href: "/downloads/science/n-prime/Pillai-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Pillai-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/Pillai-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Pillai-Paper-v1.2-source.tar.gz" }
   - { label: "Code: nprime pillai (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PILLAI.md" }
   - { label: "Pre-registration, with dated amendments", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PILLAI_PREREG.md" }
   - { label: "All numbers (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/P8_pillai.json" }
   - { label: "Waldschmidt, Perfect powers: Pillai's works and their developments", href: "https://arxiv.org/abs/0908.4031" }
   - { label: "OEIS A074981 (numbers with no known representation)", href: "https://oeis.org/A074981" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T18:22:00-05:00
+    pdf: /downloads/science/n-prime/Pillai-Paper-v1.2.pdf
+    changes:
+      - "I(2,3) = 3.13981; block-minimum fit described as compatible at the pre-registered level; Luca (2002) and Guy (D9) added as related work. Part of the verification pass of 7 December 2026 (see /n-prime/verification/)."
+      - "PDF SHA-256 3a50f1da392b88cfe4dfc8af5047cb247d2ab96e02338f36c428049c96f92670"
+      - "Source bundle SHA-256 af5ef9b8afb272cafd62b6c4361ee07bf26ee854480cecd9de9e7c118645c99b"
   - version: "1.1"
     time: 2026-12-07T17:12:00-05:00
     pdf: /downloads/science/n-prime/Pillai-Paper-v1.1.pdf

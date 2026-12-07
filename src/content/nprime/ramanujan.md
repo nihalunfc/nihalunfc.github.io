@@ -10,7 +10,7 @@ links:
   - { label: "All entries and check results (JSON)", href: "/n-prime/ramanujan/catalogue.json" }
   - { label: "Where the primes enter physics", href: "/n-prime/zeta-physics/" }
   - { label: "Survey of prime research", href: "/n-prime/survey/" }
-  - { label: "Paper draft: six open problems (PDF)", href: "/downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.0.pdf" }
+  - { label: "Paper draft v1.1: six open problems (PDF)", href: "/downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.1.pdf" }
   - { label: "Open-problem run results (JSON)", href: "/n-prime/ramanujan/open.json" }
 versions:
   - version: "1.1"
