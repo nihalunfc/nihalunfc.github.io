@@ -1,0 +1,29 @@
+title: "The Yang–Mills mass gap on small lattices: a reproducible SU(2) measurement, a fault map of analytic approximations, and the volume at which deconfinement switches on"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T17:06:00-05:00
+abstract: >-
+  The Clay Millennium problem on Yang–Mills theory asks for a mathematical construction of four-dimensional quantum Yang–Mills theory with a
+  positive mass gap. This paper does not address the construction. It reports an open, self-contained numerical study of the two physical facts
+  the problem is about, a gap above the vacuum and confinement, in four-dimensional SU(2) lattice gauge theory with the Wilson action.
+  (i) Reproduction: with open code and about two CPU-hours per coupling we measure the plaquette, the static potential and the lightest scalar
+  and tensor glueballs at β = 2.3, 2.4 and 2.5; the string tension and the scalar glueball mass agree with Teper (1998), and m(0++)/√σ =
+  4.078(88) on the finest lattice against the continuum 3.78(7) (Lucini, Teper and Wenger 2004). (ii) A fault map: leading strong
+  coupling overestimates the lattice spacing about threefold at β = 2.4, and two-loop running predicts a(2.5)/a(2.4) = 0.777 against
+  0.699(14) measured. (iii) A twin test for the onset volume of deconfinement gives N* ∝ ε^−x with x = 1.777(76) and 1.878(59), against
+  2β+γ = 3ν = 1.890 from hyperscaling in the 3D Ising class; the mutual information between time slices decays at exactly twice the gap
+  and adds nothing beyond the correlator (a negative result). No claim is made about the existence proof.
+keywords: [Yang–Mills theory, mass gap, lattice gauge theory, SU(2), glueballs, confinement, deconfinement, finite-size scaling, Millennium Prize Problems]
+subjects: [hep-lat, math-ph]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/yang-mills
+page: n-prime/yang-mills
+note: "Numerical study only; it does not address the Clay existence proof. Reference values from Teper (1998) and Lucini, Teper and Wenger (2004)."
+bibkey: sulaiman2026yangmills
+order: 7
+pdfSha256: 77a344f634eb1caf46bda3de799d623220bf5136fa5729b9adbb3153bf6facea
