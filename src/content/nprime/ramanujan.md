@@ -2,7 +2,7 @@
 title: "Ramanujan's open ends, and maths without a known use"
 summary: "Phase 7. Every Ramanujan result we could find that was left unproven, incomplete or unexplained, with its status today (proven, open, wrong, or hanging on the Riemann hypothesis) and whether anyone knows why it holds. Then the pure mathematics that exists with no known use (exotic spheres, exotic 4-space, the Monster, moonshine, E8), asking which could have physical or prime meaning. 47 entries, 56 computer checks, all pass."
 status: Live
-order: 7.5
+order: 7.6
 date: 2026-12-07T00:10:00-05:00
 updated: 2026-12-07T00:10:00-05:00
 links:
