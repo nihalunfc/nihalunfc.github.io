@@ -4,10 +4,10 @@ summary: "Study T2. Leopard spots, zebrafish stripes and finger bones are though
 status: In progress
 order: 7.56
 date: 2026-12-07T16:14:00-05:00
-updated: 2026-12-07T16:19:00-05:00
+updated: 2026-12-07T18:35:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TURING.md" }
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Turing-Onset-Paper-v1.0.pdf" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Turing-Onset-Paper-v1.1.pdf" }
   - { label: "All numbers (JSON)", href: "/n-prime/turing/results.json" }
   - { label: "Related: when does a crowd become more than its members?", href: "/n-prime/emergence/" }
 parts:
@@ -20,6 +20,14 @@ parts:
   - { name: "Paper draft", done: true }
   - { name: "Real biological data (bacterial colonies, zebrafish, digits)", done: false }
   - { name: "Two-dimensional sheets and growing tissues", done: false }
+versions:
+  - version: "1.1"
+    time: 2026-12-07T18:35:00-05:00
+    pdf: /downloads/science/n-prime/Turing-Onset-Paper-v1.1.pdf
+    changes:
+      - "States that the spectral prediction takes the simulated amplitude above threshold as its only input, and that the random-kinetics noise scan uses white (identity-covariance) noise, which limits the negative result to that noise. Derivations of Ω* ∝ ε^−(2β+γ) and h* ∝ ε^(5/4)–ε^(3/2) and the Turing boundary d_c re-derived; unchanged. Part of the verification pass of 7 December 2026 (see /n-prime/verification-applied/)."
+      - "PDF SHA-256 08cad0f85d0b08aa62d96ef11a8d8530de62f13042dbcbf024dd00865ecf47d7"
+      - "Source bundle SHA-256 ba81aea1fd6d59072d6c4b05399d2af9520963edc1fe2c90a3c0801eb2486025"
 ---
 **Study T2 of N Prime.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run, 7 December 2026.
 

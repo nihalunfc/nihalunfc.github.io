@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
+version: "1.1"
 date: 2026-12-07T16:20:00-05:00
 abstract: >-
   Collective behaviour appears only in large enough groups, but there is no common operational answer to how large. We define the onset size
@@ -14,7 +14,7 @@ abstract: >-
   to 10^6. We then make three additions. (i) A floor correction: if the disordered side keeps a residual order ρ_d, then
   N*_f ≈ (f²−1)/(ρ_o − f²ρ_d), and no onset exists when ρ_o < f²ρ_d. (ii) A controlled test of the hypothesis that the onset size depends on how
   the members' differences are laid out at fixed spread. Thirteen frequency layouts of the Kuramoto model with identical sample variance give
-  onset exponents from 1.15 to 1.95, which track the inverse star-discrepancy exponent (Pearson r = 0.90; 0.98 for the ten constructed layouts),
+  onset exponents from 1.15 to 1.95, which track the inverse star-discrepancy exponent (Pearson r = 0.90 over all 13 layouts),
   with ν̄ ≈ 1/δ_D to within 0.17 on average. Near the threshold, evenly spread populations need up to 5 times fewer members than random ones.
   The disordered twin does not decay as N^−δ_D, so the mechanism is open, and {√n}, whose discrepancy exponent equals that of random draws,
   needs a smaller exponent (1.45): local evenness matters as well. Prime-based layouts ({√p}, {pφ}) behave almost like random draws. (iii) Tests
@@ -25,10 +25,10 @@ abstract: >-
 keywords: [emergence, finite-size scaling, synchronization, Kuramoto model, percolation, social tipping points, discrepancy, low-discrepancy sequences, fireflies, neuronal synchrony]
 subjects: [nlin.AO, cond-mat.stat-mech, physics.soc-ph, q-bio.NC]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Emergence-Onset-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Emergence-Onset-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Emergence-Onset-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Emergence-Onset-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/emergence
 page: n-prime/emergence
 bibkey: sulaiman2026emergenceonset
 order: 4
-pdfSha256: daca918e5fcd2b4720d216956a6206a5280cee40e911f5a214ce9b3a85dcfab8
+pdfSha256: 47745bdc0f08a4698ca3e1c09ef802471469be57dac0d16b72e0976e9d87212f

@@ -4,18 +4,25 @@ summary: "Phase 7M. Twelve experiments that take celebrated but 'useless' mathem
 status: Live
 order: 7.65
 date: 2026-12-07T16:10:00-05:00
-updated: 2026-12-07T16:20:00-05:00
+updated: 2026-12-07T18:35:00-05:00
 links:
-  - { label: "Draft paper v1.1 (PDF)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1-source.tar.gz" }
+  - { label: "Draft paper v1.2 (PDF)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.2-source.tar.gz" }
   - { label: "Code: nprime meaning (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MEANING.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/meaning/results.json" }
   - { label: "Ramanujan's open ends and maths without a known use", href: "/n-prime/ramanujan/" }
   - { label: "Where emergence begins", href: "/n-prime/emergence/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T18:35:00-05:00
+    pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.2.pdf
+    changes:
+      - "E9: a discrepancy rate N^(−1/2+o(1)) would imply RH for all symmetric powers of Δ (Akiyama–Tanigawa); the converse is not known, and the fitted −0.548 is read as pre-asymptotic. E1: the Monster module is within 10% of the Cardy entropy from level 1 (5% from level 18, unchanged). E6 explanation stated as an untested hypothesis. Banach–Tarski spectrum to degree 58 (max 0.8652 at ℓ = 30) and the Pythagorean pair (5 breaks, max 0.890) recomputed independently: identical. Part of the verification pass of 7 December 2026 (see /n-prime/verification-applied/)."
+      - "PDF SHA-256 55887757a7b51be8bc9267dbfee22c1fc644403e3557edaa29c0119be9de700e"
+      - "Source bundle SHA-256 831dc9453fb313863835825ee81ff1536afe33e180d4a0274ed88ca07219e7b7"
   - version: "1.1"
     time: 2026-12-07T16:20:00-05:00
-    pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1.pdf
+    pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.2.pdf
     changes:
       - "New E12: the Banach–Tarski rotations are 2 of the 10 generators of the norm-3 Hecke operator over Z[√2]; the full operator is Ramanujan on every degree 1–40 (max 0.582 ≤ 0.6), as theory predicts. Paper v1.1, 9 pages."
       - "PDF SHA-256 354358893bfd7d0862228aeeb2808c00f122f7b82804d46519d8ad49ec707055"

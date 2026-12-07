@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
+version: "1.1"
 date: 2026-12-07T16:19:00-05:00
 abstract: >-
   The robustness problem of Turing patterns asks why reaction-diffusion patterning is reliable in biology although linear theory confines it
@@ -12,8 +12,8 @@ abstract: >-
   needed to resolve the onset of a Brusselator under intrinsic noise, and the largest frozen cell-to-cell spread h* of a rate constant that
   still allows it. A Brazovskii-type sum over the Laplacian spectrum predicts Ω* ∝ ε^−(2β+γ_eff) with γ_eff = 1/2 when many modes lie in the
   unstable band, crossing over to 1 for an isolated mode, and h* ∝ ε^5/4 to ε^3/2 because frozen disorder couples through the squared
-  susceptibility. Chemical Langevin simulations on rings of 32 and 256 sites give Ω* ∝ ε^−1.62 and ε^−1.55, and the no-fit spectral
-  prediction reproduces all 14 points within 10%; frozen disorder gives h* ∝ ε^1.52 and ε^1.44, within 20% of the static-response
+  susceptibility. Chemical Langevin simulations on rings of 32 and 256 sites give Ω* ∝ ε^−1.62 and ε^−1.55, and the spectral
+  prediction (no fitted constant; the simulated amplitude above threshold is its input) reproduces all 14 points within 10%; frozen disorder gives h* ∝ ε^1.52 and ε^1.44, within 20% of the static-response
   prediction. On an Erdős–Rényi network the onset is subcritical: a patterned state coexists with the uniform one down to 5% below the
   linear threshold. For random two- and three-species kinetics we replicate the scarcity of Turing instabilities at small diffusion ratio,
   find that intrinsic noise adds structure-factor peaks only where deterministic patterns already exist, and give a closed-form law for
@@ -22,11 +22,11 @@ abstract: >-
 keywords: [Turing patterns, reaction-diffusion, robustness, intrinsic noise, Brazovskii fluctuations, finite-size scaling, heterogeneity, network Turing patterns, emergence]
 subjects: [nlin.PS, q-bio.TO, cond-mat.stat-mech]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Turing-Onset-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Turing-Onset-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Turing-Onset-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Turing-Onset-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/turing
 page: n-prime/turing
 note: "Reading copy typeset from the LaTeX source with pandoc and Chromium; the source compiles with pdflatex."
 bibkey: sulaiman2026turingonset
 order: 7
-pdfSha256: 4f79408040d85e2abd4c1906028ecbe74a21f3bf862ed9ebf18dbd408466faf2
+pdfSha256: 08cad0f85d0b08aa62d96ef11a8d8530de62f13042dbcbf024dd00865ecf47d7
