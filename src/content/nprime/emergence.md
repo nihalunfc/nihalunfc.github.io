@@ -4,12 +4,14 @@ summary: "A side study on emergence: at what group size does a new collective be
 status: In progress
 order: 7.5
 date: 2026-12-07T00:35:00-05:00
-updated: 2026-12-07T13:55:00-05:00
+updated: 2026-12-07T16:20:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/EMERGENCE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/emergence/results.json" }
   - { label: "Real-data test: write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/EMERGENCE_REAL.md" }
   - { label: "Real-data numbers (JSON)", href: "/n-prime/emergence/results-real.json" }
+  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Emergence-Onset-Paper-v1.0.pdf" }
+  - { label: "H-E1 test numbers (JSON)", href: "/n-prime/emergence/results-he1.json" }
   - { label: "Related: one law for 25 real swarms", href: "/swarm/universal-swarm-law/" }
 parts:
   - { name: "Survey of known thresholds (percolation, synchronisation, cascades, Erdős–Kac)", done: true }
@@ -17,7 +19,8 @@ parts:
   - { name: "One onset test for every system (the twin test)", done: true }
   - { name: "General rule for the onset size", done: true }
   - { name: "Test the rule on real data (fireflies, neurons, social tipping, power grids)", done: true }
-  - { name: "Test hypothesis H-E1 with more layouts (Halton, Sobol, √n, n√2)", done: false }
+  - { name: "Controlled test of hypothesis H-E1 (13 layouts, spread fixed by hand)", done: true }
+  - { name: "Paper draft (arXiv-ready LaTeX)", done: true }
   - { name: "Swarms and flocks (Vicsek) on the same test", done: false }
 ---
 **Side study of N Prime.** Nihal Sulaiman, Principal Investigator. First run, 7 December 2026.
@@ -146,6 +149,28 @@ Simulations follow their rules exactly. Real fireflies, brains and people don't 
 
 **In short.** Both halves of the rule survive contact with real data in qualitative form. The exact power ν̄ still needs a real system where size and distance to the tipping point can be set separately. H-E1 still needs an experiment where the layout of differences can be chosen.
 
+## 9. Testing H-E1 properly: same spread, different layout
+
+Section 5 suggested that *how* the members' differences are laid out matters, not only how big they are. To test that claim fairly, everything else has to be held fixed. Every population below has the **same bell curve of rhythms, rescaled so its spread is exactly the same**. Only the layout changes, across 13 layouts: random draws; four "block" layouts that sit between random and planned; evenly spaced; golden-ratio and √2 spacing; the Sobol and Halton sequences used in computer graphics and finance; and three layouts built from number theory (√n, √primes, primes × golden ratio).
+
+![Left: onset exponent against one over the unevenness exponent for 13 layouts; the points rise along a diagonal line, with one outlier labelled square root of n below it. Right: bars showing how many times fewer members each layout needs than random draws, from 1 for random up to 5 for evenly spaced](/n-prime/emergence/r03_he1.jpg)
+
+**What we found (measured).**
+
+- The power in N\* ≈ C·ε^−ν̄ ranges from **1.95** (random) down to **1.15** (most even). It follows the layout's unevenness exponent δ_D very closely, with **ν̄ ≈ 1/δ_D**. The correlation is **0.90** over all 13 layouts and **0.98** over the 10 constructed ones.
+- The "block" family is the cleanest test, because it changes nothing but the unevenness. Step by step from random to fully even, ν̄ goes **1.95 → 1.86 → 1.49 → 1.28 → 1.16**.
+- Near the tipping point (ε ≈ 0.13), evenly spaced groups need **5 times fewer** members than random ones. Golden-ratio, Sobol, Halton and stratified groups need 3.6 to 4.6 times fewer.
+
+**Where H-E1 needs refining.**
+
+- The layout built from √n is as unevenly spread overall as random draws, yet its power is only 1.45. Its neighbours are evenly spaced locally even though the whole set is not. So **local evenness counts too**, and the single unevenness number does not see it.
+- The simple mechanism we proposed (the quiet twin calming down as fast as the layout is even) does **not** match the measurements. The rule ν̄ ≈ 1/δ_D works, but why it works is still open.
+- The layouts built from primes (√p, p × golden ratio) behave **almost like random draws**, confirming the section 5 result with a fairer test.
+
+**Status.** H-E1 is upgraded from *hypothesis* to *measured, with one known exception*. The next step is a real laboratory version, with electronic or chemical oscillators whose natural frequencies can be set by hand.
+
+**Paper.** Everything on this page, including the real-data tests and the floor correction, is written up as a paper draft: *How large must a crowd be? A twin test for the onset of emergence, a floor correction, and the role of how differences are laid out* ([PDF](/downloads/science/n-prime/Emergence-Onset-Paper-v1.0.pdf), [LaTeX source](/downloads/science/n-prime/Emergence-Onset-Paper-v1.0-source.tar.gz)). Listed on [Publications](/publications/) as a draft. The DOI is pending.
+
 ## What is new, and what is not
 
 | Finding | Label |
@@ -154,7 +179,7 @@ Simulations follow their rules exactly. Real fireflies, brains and people don't 
 | Gradual emergence forgets its start; sudden emergence needs a size-independent critical mass | established models; size-independence measured here |
 | Even spreading of differences cuts the size needed by 10–16× | measured; evenly spaced case matches published 5/4 |
 | A prime-built layout (√p) acts almost like random | **measured, unexpected** |
-| Onset size is set by the unevenness of the layout (H-E1) | **hypothesis** |
+| Onset power follows the unevenness of the layout, ν̄ ≈ 1/δ_D (H-E1) | **measured** (r = 0.90, 13 layouts, spread fixed); √n is an exception; mechanism open |
 | Erdős–Kac bell curve within 5% only near 10^(10^10) | extrapolation of a proven rate |
 | Firefly beat sharpens as N^−1.15, onset at 10–15 | **measured** on real data |
 | Floor correction: no onset when ρ_o < f²·ρ_d (brain: 4× never reached) | **derived and measured, unexpected** |
@@ -162,6 +187,6 @@ Simulations follow their rules exactly. Real fireflies, brains and people don't 
 
 Nothing here is a new law of nature yet. The result worth following up is H-E1, because if it holds, the size a group needs to act together could be read off from one number that describes how its members differ.
 
-**Next.** Find a real system where size and distance to the tipping point vary separately (neuron cultures of set sizes, firefly playback at fixed density) to measure ν̄ itself; re-run the power-grid test on the raw files; test H-E1 with more layouts (Halton, Sobol, frac(n√2), frac(√n), frac(p·φ)); run flocks (the Vicsek model) through the same twin test to connect with the [swarm study](/swarm/universal-swarm-law/); find the size where the firefly exponent crosses from 2 to 5/2.
+**Next.** Find a real system where size and distance to the tipping point vary separately (neuron cultures of set sizes, firefly playback at fixed density) to measure ν̄ itself; re-run the power-grid test on the raw files; test H-E1 in a laboratory oscillator array and explain the role of local evenness; run flocks (the Vicsek model) through the same twin test to connect with the [swarm study](/swarm/universal-swarm-law/); find the size where the firefly exponent crosses from 2 to 5/2.
 
 *Reproduce:* `nprime emergence --out emergence/` in the [nprime repository](https://github.com/nihalunfc/nprime) (about 25 minutes on 4 cores; `--quick` about 10 seconds). Real-data test: `nprime emergence-real --cache data/ --out er/` (downloads about 1.2 GB of public data, about 8 minutes).
