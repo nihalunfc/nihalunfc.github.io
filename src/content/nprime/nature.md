@@ -222,7 +222,7 @@ versions:
 
 ## Unexpected findings (not about primes)
 
-1. **Emergence at a predictable size.** In X8 the network switches on in one layer, at a depth equal to the wiring distance, which can be computed before training. A concrete case of "at what scale does a new behaviour appear, and from what initial conditions".
+1. **Emergence at a predictable size.** In X8 the network switches on in one layer, at a depth equal to the wiring distance, which can be computed before training. A concrete case of "at what scale does a new behaviour appear, and from what initial conditions". Follow-up study: [When does a deep sparse network start to learn?](/n-prime/onset/) (onset depth from a formula; the prime graph's extra layer came from input placement).
 2. **Why drifting clocks settle at 12–16% wrong calls.** Once the clocks have drifted by more than a step, which numbers they mark has nothing to do with primes any more: being "born" and being prime become independent events. Two independent sparse sets disagree at a rate b + ρ − 2bρ (b = share of numbers that get a clock, ρ ≈ 1/ln n = share that are prime), and this matches every bin from 10⁴ to 10⁶ to within 1.3 points. It is not a true plateau: it falls slowly, like 1.77/ln n.
 
 ![Left: first wrong call against clock jitter on log scales, four blue dots near a falling fit line 2.15 σ^−0.82, above a dashed one-tick line. Right: share of wrong calls against n from 100 to a million, dots for three jitters falling from about 0.2 to 0.12, with thin lines for the independence prediction running through them and a dotted 1.77/ln n curve just above.](/n-prime/nature/n16_clock_plateau.png)
