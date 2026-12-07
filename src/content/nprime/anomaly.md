@@ -4,14 +4,22 @@ summary: "We wrote down 316 tests in advance, counted 4.8 billion primes exactly
 status: In progress
 order: 6.83
 date: 2026-12-07T16:35:00-05:00
-updated: 2026-12-07T16:35:00-05:00
+updated: 2026-12-07T17:30:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.1-source.tar.gz" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ANOMALY_PREREG.md" }
   - { label: "Code and write-up: nprime anomaly", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ANOMALY.md" }
   - { label: "Every test and residual (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/A1_anomaly_search.json" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T17:30:00-05:00
+    pdf: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.1.pdf
+    changes:
+      - "Gap pairs carried to fourth order: no replicated deviation remains in any of the three consecutive-prime families except a uniform offset below 0.13% in small-gap counts."
+      - "New section: the largest gap in each window against Cramér and the Hardy–Littlewood gap law."
+      - "PDF SHA-256 9ad32c87aaafb0d46fbcba40f913165d607b1ec83da4d7f84097f6638266f617"
+      - "Source bundle SHA-256 2d05662dfaa36be8b034081a26923bd1b9962206eceb79ffc027fa3b8b8a7f7e"
   - version: "1.0"
     time: 2026-12-07T16:35:00-05:00
     pdf: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.0.pdf
@@ -25,7 +33,8 @@ parts:
   - { name: "316 tests with Benjamini–Hochberg control and held-out replication", done: true }
   - { name: "Literature check", done: true }
   - { name: "Higher-order Hardy–Littlewood model (post hoc)", done: true }
-  - { name: "Gap pairs to fourth order; zeta zeros; maximal gaps", done: false }
+  - { name: "Gap pairs to fourth order", done: true }
+  - { name: "Largest gaps against Cramér and Hardy–Littlewood", done: true }
   - { name: "arXiv submission (math.NT)", done: false }
 ---
 **Study A1 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.
@@ -87,10 +96,14 @@ Running the full decision rule again with the higher-order model:
 | Family | Replicated deviations, first order | After higher order | Typical z, first → higher |
 |---|---|---|---|
 | Consecutive gaps (order 4) | 40 of 40 | 16 (all under 0.13%) | 196 → 1.8 |
-| Last-digit transitions (order 4) | 107 of 108 | 1 | 50 → 1.0 |
-| Gap pairs (order 2 only) | 89 of 112 | 33 | 5.6 → 1.6 |
+| Last-digit transitions (order 4) | 107 of 108 | 0 | 50 → 1.0 |
+| Gap pairs (order 4) | 89 of 112 | 0 | 5.6 → 1.0 |
 
-A typical z of 1.0 is pure noise: the last-digit biases are fully accounted for by Hardy–Littlewood at fourth order, all the way to 3 × 10¹⁸.
+A typical z of 1.0 is pure noise: the last-digit biases and the pairs of consecutive gaps are fully accounted for by Hardy–Littlewood at fourth order, all the way to 3 × 10¹⁸.
+
+## Result 4: the largest gaps
+
+The biggest gap in each window is a classic test: Cramér's random model predicts larger maximal gaps than are seen at reachable heights. We compared each window's largest gap with the typical maximum of that many gaps under three laws (post hoc). Cramér's model and the first-order model are about **80 too high** on average, and the observed maxima are very unlikely under both. The second-order Hardy–Littlewood law is only **14 too high**. At 10¹⁸ the largest gap is 746; Cramér's typical maximum is 816, the second-order law's is 748. So the shortfall of maximal gaps against Cramér is, in these windows, the same singular-series effect seen everywhere else.
 
 ## What this means
 
@@ -100,7 +113,7 @@ That is a useful negative result for anyone hunting for patterns: a deviation fr
 
 **Credit and prior work.** Turning Hardy–Littlewood into predictions for consecutive primes by inclusion–exclusion is classical: Brent (1974), Odlyzko, Rubinstein and Wolf (1999), Goldston and Ledoan (2012), and Lemke Oliver and Soundararajan (2016), who explained the last-digit bias this way. Wolf (2018) compared simple gap formulas with data to 2⁴⁸, and Freiberg (2026) gave the second-order law for primes in short intervals. What this study adds is the pre-registered design with held-out replication, exact data to 3 × 10¹⁸, and the measurement that four orders of the series fit the whole gap shape and the last-digit biases at the noise level.
 
-**Not tested here:** maximal gaps, long-range correlations, Chebyshev races and the zeros of the zeta function. Gap pairs were carried to second order only.
+**Not tested here:** long-range correlations, Chebyshev races and the zeros of the zeta function (zeta zeros are a separate study).
 
 ## Reproduce it
 
