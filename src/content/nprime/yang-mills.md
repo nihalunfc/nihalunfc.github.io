@@ -4,10 +4,10 @@ summary: "Clay Millennium problem study Y1: the Yang–Mills mass gap and confin
 status: Live
 order: 7.7
 date: 2026-12-07T17:06:00-05:00
-updated: 2026-12-07T17:06:00-05:00
+updated: 2026-12-07T18:34:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.1-source.tar.gz" }
   - { label: "Cite this paper (Publications)", href: "/publications/" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/YANG_MILLS.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/yang-mills/results.json" }
@@ -23,6 +23,13 @@ parts:
   - { name: "Paper v1.0 (arXiv-ready LaTeX)", done: true }
   - { name: "SU(3) and larger lattices", done: false }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T18:34:00-05:00
+    pdf: /downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.1.pdf
+    changes:
+      - "Agreement with Teper (1998) stated as within 1.6 standard deviations; T_c/√σ also given with the string tension interpolated to the peak coupling (0.657(11)); finite-volume note for β = 2.5. 7 pages. Part of the verification pass of 7 December 2026 (see /n-prime/verification-physics/)."
+      - "PDF SHA-256 dff0dda6daab8d26837f042e32bf08ffc43ff71cc8e601f8c88dc1cba5266872"
+      - "Source bundle SHA-256 a7471c194cecc50349cdc72b4308d4c65220899b512ce2b0569124645edeb64a"
   - version: "1.0"
     time: 2026-12-07T17:06:00-05:00
     pdf: /downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.0.pdf
@@ -49,7 +56,7 @@ This page goes one level deeper than the Yang–Mills section of the [Clay probl
 
 ## The short answer
 
-1. **The gap is there and has the right size.** The lightest glueball mass and the string tension each match the published lattice values within about one standard deviation at every grid spacing. On the finest grid their ratio is m₀₊₊/√σ = 4.078(88), against 3.84(14) published at the same spacing and 3.78(7) in the continuum. Our zero-spacing extrapolation overshoots (4.35(12); the same fit through the published numbers gives 3.91(14)). We traced the excess to the string tension on the finest grid, which never settles cleanly because our smoothing was fixed in grid units; this is documented as the first thing to fix. The spin-2 glueball: 5.88(14) (published 5.59(18) at the same spacing, 5.45(11) continuum). *[Reproduced, with one documented systematic]*
+1. **The gap is there and has the right size.** The lightest glueball mass and the string tension each match the published lattice values within 1.6 standard deviations at every grid spacing (the largest gap is the glueball mass at β = 2.4). On the finest grid their ratio is m₀₊₊/√σ = 4.078(88), against 3.84(14) published at the same spacing and 3.78(7) in the continuum. Our zero-spacing extrapolation overshoots (4.35(12); the same fit through the published numbers gives 3.91(14)). We traced the excess to the string tension on the finest grid, which never settles cleanly because our smoothing was fixed in grid units; this is documented as the first thing to fix. The spin-2 glueball: 5.88(14) (published 5.59(18) at the same spacing, 5.45(11) continuum). *[Reproduced, with one documented systematic]*
 2. **Confinement is there.** The energy between two static quarks rises in a straight line, and at all three grid spacings it falls on one curve, close to the free-string shape r − π/(12r) with no fitting. *[Reproduced]*
 3. **Every analytic shortcut fails in exactly the window that matters.** Strong-coupling expansion overestimates the grid spacing by about 3× at β = 2.4. Two-loop perturbation theory predicts a(2.5)/a(2.4) = 0.777; we measure 0.699(14) (published: 0.707). Yet the gap in physical units is already steady there. A proof has to cross this window. *[Known, measured here]*
 4. **Deconfinement switches on at a predictable size.** Using the N Prime "twin test" from our [emergence study](/n-prime/emergence/), the onset volume grows as N* ∝ ε^−x with x = 1.777(76) (2× test) and 1.878(59) (4× test). Our earlier rule says x = 2β + γ, which by hyperscaling is 3ν = 1.890 for this transition. The rule holds for colour deconfinement too. *[New test of a known law]*
@@ -92,7 +99,7 @@ This page goes one level deeper than the Yang–Mills section of the [Clay probl
 
 ![Deconfinement onset](/n-prime/yang-mills/y05_deconfinement.png)
 
-At high temperature (here: time extent of 2 lattice spacings) SU(2) glue stops confining at β_c = 1.880. In a finite box the switch is blurred. The twin test asks: what is the smallest box in which the Polyakov loop just above β_c is 2× (or 4×) its value just below? Our emergence study found this onset size grows as ε^−(2β+γ). For this transition (3D Ising class) that exponent is 3ν = 1.890. Measured: 1.777(76) and 1.878(59). Same rule, a completely different system. At time extent 4 the susceptibility peaks at β = 2.293 (published 2.29895), giving T_c/√σ = 0.673(11) (published 0.694(18)).
+At high temperature (here: time extent of 2 lattice spacings) SU(2) glue stops confining at β_c = 1.880. In a finite box the switch is blurred. The twin test asks: what is the smallest box in which the Polyakov loop just above β_c is 2× (or 4×) its value just below? Our emergence study found this onset size grows as ε^−(2β+γ). For this transition (3D Ising class) that exponent is 3ν = 1.890. Measured: 1.777(76) and 1.878(59). Same rule, a completely different system. At time extent 4 the susceptibility peaks at β = 2.293 (published 2.29895), giving T_c/√σ = 0.673(11) with the string tension at β = 2.3, or 0.657(11) when the string tension is interpolated to the peak coupling (published 0.694(18)); a string tension measured at the peak is the next step.
 
 ## 4. Entropy view of the gap (negative result)
 

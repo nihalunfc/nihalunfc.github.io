@@ -4,14 +4,21 @@ summary: "The Navier–Stokes Millennium problem asks whether a smooth flow of w
 status: In progress
 order: 7.74
 date: 2026-12-07T16:50:00-05:00
-updated: 2026-12-07T17:05:00-05:00
+updated: 2026-12-07T18:34:00-05:00
 links:
-  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.2-source.tar.gz" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/NAVIER_STOKES.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/navier-stokes/results.json" }
   - { label: "Clay Institute: the Navier–Stokes problem", href: "https://www.claymath.org/millennium/navier-stokes-equation/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T18:34:00-05:00
+    pdf: /downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.2.pdf
+    changes:
+      - "Margin definition written as ν(T−t)^−m; ν range 2.5 decades; J. Chen (2020) and Ambrose–Lushnikov–Siegel–Silantyev (2022) added, so viscous blow-up in the CLM family is stated relative to the data size; switch located where γ is close to 1. 10 pages. Part of the verification pass of 7 December 2026 (see /n-prime/verification-physics/)."
+      - "PDF SHA-256 49ca99a2fa5a4c007c2abf9180e93908f2851d5c7e66b1fb7b8850c7801e85bd"
+      - "Source bundle SHA-256 ee18887eba80273abb1c28750ae80b039c35d7dc46cf506ee770399d04616c69"
   - version: "1.1"
     time: 2026-12-07T17:05:00-05:00
     pdf: /downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.1.pdf
@@ -74,11 +81,11 @@ The code reproduces exact answers where they are known (the CLM blow-up time T =
 
 ![Left: with friction, the highest spin reached for a between −1 and −0.05, each a rising straight line on log axes. Right: a map of dial a against 1/viscosity. Green squares (friction stops the growth) fill all a below 0, red squares (blows up anyway) fill a from 0 to 0.7, grey squares mark a = 0.8 and 1 where nothing blows up even without friction.](/n-prime/navier-stokes/ns02_gclm_viscous.jpg)
 
-**2. In the CLM family the rule of thumb fails.** *(Measured, and checked under a sixteen-fold grid refinement.)* For *a* < 0 friction stops the growth, as predicted. But for *a* = 0, 0.02, 0.1 and 0.25 the peak narrows fast enough that the rule says friction should win (γ between 0.7 and 1, margin positive), and **the blow-up survives friction anyway**. The time of blow-up agrees to four or five digits on grids of 4,096, 16,384 and 65,536 points, so it is not a computer artefact. For *a* = 0 this is a known exact result (Schochet 1986, Sakajo 2003); for 0 < *a* ≤ 0.25 we know of no exact solution. **Lesson:** comparing the *sizes* of friction and stretching is not enough. How the terms line up matters, and a coherent singular structure can carry the friction along with it.
+**2. In the CLM family the rule of thumb fails.** *(Measured, and checked under a sixteen-fold grid refinement.)* For *a* < 0 friction stops the growth, as predicted. But for *a* = 0, 0.02, 0.1 and 0.25 the peak narrows fast enough that the rule says friction should win (γ between 0.7 and 1, margin positive), and **the blow-up survives friction anyway**. The time of blow-up agrees to four or five digits on grids of 4,096, 16,384 and 65,536 points, so it is not a computer artefact. For *a* = 0 this is a known exact result (Schochet 1986, Sakajo 2003); for 0 < *a* ≤ 0.25 we know of no exact solution. Two proofs bracket the range: blow-up with full friction is proved for *a* near 1/2 (J. Chen 2020), and small enough starting data relative to the friction never blow up on this periodic domain, for any *a* (Ambrose, Lushnikov, Siegel and Silantyev 2022). So survival here depends on the size of the starting swirl relative to the friction; our runs use friction up to 10^−2. **Lesson:** comparing the *sizes* of friction and stretching is not enough. How the terms line up matters, and a coherent singular structure can carry the friction along with it.
 
 ![Left: highest spin reached with friction, plotted against the distance of the dial a from 0 on log axes, for two viscosities; both sets of points lie on straight lines with slopes about −2. Right: the measured exponent q against a, rising from 0.36 to 1.02, with the rule's prediction below it by about 30 percent.](/n-prime/navier-stokes/ns06_gclm_onset.jpg)
 
-**3. The switch follows a clean power law.** *(Measured; the law is our empirical observation, hypothesis H-NS1.)* The switch from "stopped" to "blows up anyway" lies between *a* = −0.05 and *a* = 0. Approaching it from below, the highest spin reached grows like **|a|^−2** (exponents 2.13 and 1.92 at two viscosities, fit quality R² ≥ 0.9998). So the transition is sharp but continuous, and it sits where γ crosses **1**, not the 1/2 of the rule of thumb. Where friction does stop the growth, the peak follows ν^−q with q tracking the rule's 1/(2γ − 1) but about 30% higher.
+**3. The switch follows a clean power law.** *(Measured; the law is our empirical observation, hypothesis H-NS1.)* The switch from "stopped" to "blows up anyway" lies between *a* = −0.05 and *a* = 0. Approaching it from below, the highest spin reached grows like **|a|^−2** (exponents 2.13 and 1.92 at two viscosities, fit quality R² ≥ 0.9998). So the transition is sharp but continuous, and it sits where γ is close to **1** (1.12 at *a* = −0.05, 1.04 at *a* = 0, each ±0.1), not near the 1/2 of the rule of thumb. Where friction does stop the growth, the peak follows ν^−q with q tracking the rule's 1/(2γ − 1) but about 30% higher.
 
 ![Left: enstrophy of the Taylor–Green vortex against time for Reynolds numbers 100 to 1600, each rising to a peak and falling. Middle: the analyticity width δ against time on a log scale, staying above a floor. Right: spectral entropy against time, rising with Reynolds number.](/n-prime/navier-stokes/ns04_taylor_green.jpg)
 

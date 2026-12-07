@@ -4,13 +4,27 @@ summary: "A phase 7 study on one of the famous open problems of physics. Why do 
 status: In progress
 order: 7.7
 date: 2026-12-07T16:36:00-05:00
-updated: 2026-12-07T16:42:00-05:00
+updated: 2026-12-07T18:34:00-05:00
 links:
-  - { label: "Paper draft (PDF, v1.0)", href: "/downloads/science/n-prime/Turbulence-Bridge-Paper-v1.0.pdf" }
+  - { label: "Paper draft (PDF, v1.1)", href: "/downloads/science/n-prime/Turbulence-Bridge-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Turbulence-Bridge-Paper-v1.1-source.tar.gz" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TURBULENCE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/turbulence/results.json" }
   - { label: "Public data used: NREL OEDI Multiple Scalar Mixing", href: "https://data.openei.org/submissions/8763" }
   - { label: "Related: where emergence begins", href: "/n-prime/emergence/" }
+versions:
+  - version: "1.1"
+    time: 2026-12-07T18:34:00-05:00
+    pdf: /downloads/science/n-prime/Turbulence-Bridge-Paper-v1.1.pdf
+    changes:
+      - "Bridge-test distances stated with their scope (measured-slope error only): log-Poisson and the p-model consistent, K62 about 2σ off, She–Lévêque already misfits Sabra; derivative statistics at k_max·η ≈ 1 read as lower estimates. 6 pages. Part of the verification pass of 7 December 2026 (see /n-prime/verification-physics/)."
+      - "PDF SHA-256 7bb62cb8fd7e2e9da8703efa0a58c081bca765ffc0538b9dbf97252db23263b5"
+      - "Source bundle SHA-256 8c58ae42d545708d06b5e5cd44726976b1c20035eebcbb02c01607012e3bf682"
+  - version: "1.0"
+    time: 2026-12-07T16:42:00-05:00
+    pdf: /downloads/science/n-prime/Turbulence-Bridge-Paper-v1.0.pdf
+    changes:
+      - "Draft paper v1.0."
 parts:
   - { name: "Public DNS read from Amazon S3 (NREL OEDI, 256³) and own DNS (128³)", done: true }
   - { name: "Sabra shell model, Reynolds number 3 to 10⁹", done: true }
@@ -29,7 +43,7 @@ parts:
 
 1. Two simulations that share nothing (a public one from the US National Renewable Energy Laboratory and our own) give the **same correction to Kolmogorov's rule to three decimal places**.
 2. Of six well-known formulas, **only one family (log-Poisson) fits every data set**. Kolmogorov's 1941 rule and the β-model fail everywhere; the famous She–Lévêque formula fits one direction of the flow but not the other.
-3. The usual fit cannot separate the good formulas, but a **"bridge" test can**: the correction measured at middle sizes predicts how violent the smallest sizes get as the flow speeds up. In a shell model the log-Poisson formula predicts this to 1% (0.233 against a measured 0.230 ± 0.011). She–Lévêque misses.
+3. The usual fit cannot separate the good formulas, but a **"bridge" test can**: the correction measured at middle sizes predicts how violent the smallest sizes get as the flow speeds up. In a shell model the log-Poisson formula predicts this to 1% (0.233 against a measured 0.230 ± 0.011). The p-model is also consistent (0.221); Kolmogorov's 1962 formula is about 2σ off and She–Lévêque, which already misfits the shell model's exponents, misses.
 4. The violence **switches on early**: at a Taylor Reynolds number of about **6.6** in our simulations, long before a real cascade exists.
 5. Two new handles tried: **entropy** gives a clean measured relation; **networks** (visibility graphs) do not see the effect at all, a negative result worth recording.
 
@@ -89,7 +103,7 @@ As the Reynolds number grows from 10³ to 10⁹ the shell-model exponents settle
 
 **The idea.** A formula for ζ_p also says, through a standard multifractal argument (Paladin & Vulpiani 1987, Nelkin 1990), how fast the smallest-scale violence must grow as the Reynolds number grows. No new free numbers: fit ζ_p at middle sizes, predict the smallest sizes.
 
-**Measured.** In the shell model the gradient flatness grows as Re^**0.230 ± 0.011**. The predictions: log-Poisson **0.233**, p-model 0.221, K62 0.207, She–Lévêque 0.181. So the formulas that fit the middle sizes equally well **disagree about the smallest sizes**, and the data pick log-Poisson. The prediction itself was first tested on shell models by Benzi and colleagues in 1991; using it to rank the modern formulas is what this page adds.
+**Measured.** In the shell model the gradient flatness grows as Re^**0.230 ± 0.011**. The predictions: log-Poisson **0.233**, p-model 0.221, K62 0.207, She–Lévêque 0.181. So the formulas that fit the middle sizes equally well **disagree about the smallest sizes**, and the data favour log-Poisson and the p-model (within 1σ) over K62 (about 2σ). These distances use only the error of the measured slope, not the uncertainty of each formula's fitted numbers, so K62 is disfavoured rather than excluded. The prediction itself was first tested on shell models by Benzi and colleagues in 1991; using it to rank the modern formulas is what this page adds.
 
 **Not yet possible in DNS.** With the NREL exponents the formula predicts flatness ∝ Re_λ^0.33–0.36. Our simulations only span Re_λ 15–91 and give 0.19, too close to the onset. This needs simulations above Re_λ = 200 (listed as next work).
 

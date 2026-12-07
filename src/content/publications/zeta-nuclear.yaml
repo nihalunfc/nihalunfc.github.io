@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
+version: "1.1"
 date: 2026-12-07T16:01:00-05:00
 abstract: >-
   The pair correlation of the nontrivial zeros of the Riemann zeta function coincides with that of the Gaussian Unitary Ensemble (GUE), the
@@ -12,7 +12,7 @@ abstract: >-
   #10^21, #10^22), 4,224 s-wave neutron resonances on 31 even-even targets from ENDF/B-VIII.1, JENDL-5 and JEFF-4.0, and low-lying ENSDF levels
   of 98 even-even nuclei with Z ≥ 50. Every statistic (spacing likelihood ratio, gap ratio ⟨r⟩, rigidity Δ3, Porter–Thomas widths) is calibrated on
   300 β-Hermite sequences of the same length that undergo the same unfolding. The zeros are GUE at every height (⟨r⟩ = 0.6000, 0.5972, 0.6019;
-  low zeros are more rigid, as known). All 31 resonance sequences reject GUE (29 of 31 at the Monte Carlo floor p ≤ 0.007), 18 are consistent with
+  low zeros are more rigid, as known). 30 of 31 resonance sequences reject GUE in two independent calibration runs (one short sequence is Monte Carlo-marginal), 17–18 are consistent with
   GOE, and the pooled width distribution has ν = 1.10 (1.00–1.15) degrees of freedom (GOE 1, GUE 2). Nuclear sequences lie between GOE and
   Poisson in the way that about 20% missed levels predicts; low-lying levels are close to Poisson in every shape class (⟨r⟩ = 0.41–0.45). Real
   nuclear spectra therefore support the random-matrix universality behind the zeros but belong to the other symmetry class. We also quantify a
@@ -21,10 +21,10 @@ abstract: >-
 keywords: [Riemann zeta zeros, random matrix theory, GUE, GOE, neutron resonances, nuclear data, time-reversal symmetry, Porter–Thomas, spectral statistics]
 subjects: [nucl-th, math.NT, math-ph]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Zeta-Nuclear-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Zeta-Nuclear-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Zeta-Nuclear-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Zeta-Nuclear-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/zeta-nuclear
 page: n-prime/zeta-nuclear
 bibkey: sulaiman2026zetanuclear
 order: 6
-pdfSha256: 528538b1189f6f9dd1fce92309a5c17a9b8a8d1f6b3041b76d8dee0e1048aed5
+pdfSha256: 061454a2e6db3105f7a5f4ba1973444d0111c83f54c1d806ad1e32491e7ec224

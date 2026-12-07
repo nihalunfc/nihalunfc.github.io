@@ -1,16 +1,24 @@
 ---
 title: "Record time: time as the number of records"
-summary: "A candidate new definition of time from the entropy-based time studies: the time that has passed is the number of instants the universe's records can tell apart. For records that form with probability p per tick this is 1 + N p, and in continuous time it accumulates at twice the decoherence rate. Applied to Loschmidt's paradox: a perfect reversal returns a system and lowers its entropy, but cannot lower record time without erasing records."
+summary: "A candidate new definition of time from the entropy-based time studies: the time that has passed is the number of instants the universe's records can tell apart. For records that form with probability p per tick this is 1 + N p, and in continuous time it accumulates at twice the decoherence rate. Applied to Loschmidt's paradox: a perfect reversal returns a system and lowers its entropy, but cannot remove a record or change the record time already written without erasing records."
 status: In progress
 order: 6.82
 date: 2026-12-07T15:50:00-05:00
+updated: 2026-12-07T18:34:00-05:00
 links:
-  - { label: "Draft paper v0.1 (PDF)", href: "/downloads/science/n-prime/Record-Time-Paper-v0.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Record-Time-Paper-v0.1-source.tar.gz" }
+  - { label: "Draft paper v0.2 (PDF)", href: "/downloads/science/n-prime/Record-Time-Paper-v0.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Record-Time-Paper-v0.2-source.tar.gz" }
   - { label: "Code: nprime rtime (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/record_time.py" }
   - { label: "All numbers (JSON)", href: "/n-prime/record-time/results.json" }
   - { label: "Emergence of entropy-based time (study T1b)", href: "/n-prime/entropic-time/" }
 versions:
+  - version: "0.2"
+    time: 2026-12-07T18:34:00-05:00
+    pdf: /downloads/science/n-prime/Record-Time-Paper-v0.2.pdf
+    changes:
+      - "Restated: operations on the system cannot change the records or the record time already written, while record-free ticks dilute record time (new result R5); minimum erasure heat is the records' von Neumann entropy (0.39–1.39 nats), with 1.4–6.6 nats for classical read-out; finite-size accuracy 0.7% / 1.5% on a finer grid; Szegő's theorem fixes the law to leading order. 7 pages. Part of the verification pass of 7 December 2026 (see /n-prime/verification-physics/)."
+      - "PDF SHA-256 15039caa3dbc6c68ed83b7ea2e390d21655303ac5b80cbead63abb27ad714a9c"
+      - "Source bundle SHA-256 5282deae485ea5561fa69b6c1a4fd1d1fe28f41ddcf1cc6b8e27cdec0edc34b4"
   - version: "0.1"
     time: 2026-12-07T15:50:00-05:00
     pdf: /downloads/science/n-prime/Record-Time-Paper-v0.1.pdf
@@ -57,7 +65,7 @@ Two facts from study T1b fix its range: a system with `$d$` states and no record
 e^{E} \;\simeq\; 1 + N p ,
 ```
 
-**the number of distinguishable instants is one plus the expected number of ticks that left a record.** As the number of ticks grows the law becomes exact. The overlaps between instants form a Toeplitz matrix, `$G_{kl} = (1-p)^{|k-l|/2}$`, whose spectrum is governed by the Poisson kernel; Szegő's theorem and the mean-value property of harmonic functions give `$E \to \ln[(N+1)p]$`. At finite size the law is accurate to 0.3% for 30 ticks and 1.4% for 400 ticks (whenever `$Np \ge 10$`). *(Proven.)*
+**the number of distinguishable instants is one plus the expected number of ticks that left a record.** As the number of ticks grows the law holds to leading order. The overlaps between instants form a Toeplitz matrix, `$G_{kl} = (1-p)^{|k-l|/2}$`, whose spectrum is governed by the Poisson kernel; Szegő's theorem and the mean-value property of harmonic functions give `$E - \ln[(N+1)p] \to 0$`, which fixes `$e^E$` to leading order; the form `$1 + Np$` is exact at `$p = 0$` and `$p = 1$` and is the more accurate one at finite size. It is accurate to 0.7% for 30 ticks and 1.5% for 100 and 400 ticks (whenever `$Np \ge 10$`). *(Proven to leading order; finite-size accuracy measured.)*
 
 **Fragments.** If each tick leaves `$M$` independent fragments of strength `$\varepsilon$`, then `$p = 1 - (1-\varepsilon)^M$`.
 
@@ -79,7 +87,9 @@ checked to within 3.2% for `$\Gamma t$` from 0.1 to 20. **Record time accumulate
 
 **The paradox (1876).** The laws of motion are reversible: reverse every velocity in a gas that has spread out and it will gather itself back. So why does time have a direction?
 
-**What record time says.** Reversing velocities is an operation on the gas. No operation on the gas alone can change records that were already written, so it cannot lower record time. Undoing records means erasing them, and erasing costs at least `$k_B T \ln 2$` of heat per bit (Landauer). **The arrow of time is the direction in which records accumulate.** *(Proven.)*
+**What record time says.** Reversing velocities is an operation on the gas. No operation on the gas alone can change records that were already written, so it cannot change the record time of the history already written. Undoing records means erasing them, and erasing costs at least `$k_B T$` times their entropy, `$k_B T \ln 2$` per classical bit (Landauer). **The arrow of time is the direction in which records accumulate.** *(Proven.)*
+
+Record time itself is an average over all the instants of a history, so ticks that leave no record dilute it: six perfectly recorded ticks give `$T = 6$`, and twenty further ticks with no record bring it down to 1.53 although nothing is erased. The quantity that only grows is the number of records.
 
 ![Left: a gas of 144 disks spreads (entropy rises from 2.87 to 3.51), its velocities are reversed exactly at time 20, and it returns to the start (entropy back to 2.87), while the number of records written climbs steadily from 0 to 14,575 through both halves. Middle: the same with records that nudge the recorded particles by 1 to 16 integer units (2×10⁻⁷ to 4×10⁻⁶ diameters): after the reversal the entropy stays near its maximum. Right: quantum echo: the fidelity with the starting universe follows (1 − p)⁶, falling from 1 to 0 as records strengthen; the chance that the particle is back where it began falls from 1 to 0.25.](/n-prime/record-time/rt02_loschmidt.jpg)
 
@@ -87,7 +97,7 @@ checked to within 3.2% for `$\Gamma t$` from 0.1 to 20. **Record time accumulate
 
 **Records that touch the gas.** A physical record needs an interaction, so it nudges what it records. If each recorded collision moves the particles by a single integer unit (2.4 × 10⁻⁷ of a diameter), the reversal fails completely: the particles end about 5.3 diameters from where they started and the entropy stays high. Chaos amplifies the tiny back-action at the Lyapunov rate. *(Proven by simulation.)*
 
-**L2. A quantum echo.** A quantum particle on 4 places writes a partial record at each of 6 ticks, then the exact inverse dynamics is applied to the particle alone. The overlap with the starting universe is exactly `$(1-p)^6$`: 0.735 for `$p = 0.05$`, 0.262 for 0.2, 0.016 for 0.5, and 0 for perfect records. The records hold 1.4 to 6.6 nats, the minimum heat (in units of `$k_B T$`) needed to erase them and truly run time backwards. *(Proven.)*
+**L2. A quantum echo.** A quantum particle on 4 places writes a partial record at each of 6 ticks, then the exact inverse dynamics is applied to the particle alone. The overlap with the starting universe is exactly `$(1-p)^6$`: 0.735 for `$p = 0.05$`, 0.262 for 0.2, 0.016 for 0.5, and 0 for perfect records. Because the universe as a whole is in a pure state, the records' quantum entropy equals the particle's: 0.39, 0.95, 1.33 and 1.39 nats for these `$p$`, never more than ln 4. That is the minimum heat (in units of `$k_B T$`) needed to erase them coherently and truly run time backwards. Once the records have turned into classical marks, erasing their read-out values costs 1.4 to 6.6 nats. *(Proven.)*
 
 **Why it matters.** Loschmidt is right that the reversed motion is allowed, and it does lower the system's entropy. It does not reverse time, because time in this definition is carried by records, and records are only ever written by the dynamics and removed by paying free energy.
 
@@ -95,7 +105,7 @@ checked to within 3.2% for `$\Gamma t$` from 0.1 to 20. **Record time accumulate
 
 1. **P1.** In a Page–Wootters experiment (as in Moreva and colleagues, 2014) with a weak measurement of tunable strength at each tick, the clock–system entanglement follows `$E \simeq \ln[1 + N(1-(1-\varepsilon)^M)]$`.
 2. **P2.** A system that dephases at rate `$\Gamma$` has `$1 + 2\Gamma t$` distinguishable instants after time `$t$`, whatever its oscillation frequency, once its own coherent contribution (at most a factor `$d$`) is used up.
-3. **P3.** After an exact reversal of a system, the echo fidelity with the initial universe is at most `$\prod_k (1-p_k)$`.
+3. **P3.** After an exact reversal of a system, the echo fidelity with the initial universe is at most the probability that every record still reads blank, which is `$\prod_k (1-p_k)$` when each record's strength does not depend on the system's state.
 4. **P4.** Any process that lowers record time must erase records and dissipate at least `$k_B T \ln 2$` per bit.
 
 **What is new, and what is not.** None of these contradicts established physics: P3 and P4 follow from quantum mechanics and Landauer's principle, and P1 and P2 follow from the Page–Wootters picture with a standard model of decoherence. What is new, as far as a literature search on 7 December 2026 found, is the **definition** of elapsed time as the number of distinguishable instants and the closed-form **record-probability law** `$e^{E} \simeq 1 + Np$` with its continuous form `$T \simeq 2\Gamma t$`. Together they turn "time needs records" and "decoherence makes moments distinct" into numbers. Closest related work: system–time entanglement (Boette, Rossignoli and colleagues, 2016), records in isolated quantum systems (Strasberg, Schindler, Wang and Winter, 2026), the quantum arrow-of-time argument of Maccone (2009) and its critique (Jennings and Rudolph, 2010), and the Loschmidt-echo literature (Peres 1984; Jalabert and Pastawski 2001).
@@ -104,7 +114,7 @@ checked to within 3.2% for `$\Gamma t$` from 0.1 to 20. **Record time accumulate
 
 ## 6. Status and next steps
 
-- **Proven.** The definition's range, the record-probability law (exact for many ticks, within 1.4% at finite size), the collision model, the continuous-time law, the monotonicity of record time under any operation on the system, and the echo law.
+- **Proven.** The definition's range, the record-probability law (to leading order for many ticks, within 1.5% at finite size), the collision model, the continuous-time law, the invariance of the records and of the record time already written under any operation on the system, and the echo law.
 - **Model.** The mixed-strength law (within 11%).
 - **Open.** A general formula when the system's own motion also distinguishes instants; larger simulations; an experimental test.
 

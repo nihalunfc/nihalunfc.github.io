@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
+version: "1.1"
 date: 2026-12-07T16:20:00-05:00
 abstract: >-
   We fit six flat dark-energy models to the Pantheon+SH0ES supernova compilation with its full covariance, the DESI DR2 baryon acoustic
@@ -12,8 +12,8 @@ abstract: >-
   with the future event horizon, a Tsallis/Barrow horizon-entropy model with the Hubble cutoff (THDE), and a sign-switching cosmological
   constant. (i) Evolving dark energy is preferred at about 2.2σ (Δχ² = −7.3 for BAO+CMB+SN, w0 = −0.85 ± 0.06, wa = −0.56 ± 0.21), only when
   BAO enter. (ii) HDE is excluded (Δχ² = +47); its best fit is phantom, so the apparent-horizon entropy decreases in its future and it ends in a
-  Big Rip 47 (+8/−6) Gyr from now. (iii) THDE returns δ = 1.99 ± 0.05, the value at which it reduces to Λ; Barrow's range δ ≤ 1.5 is excluded
-  at more than 10σ for this cutoff. (iv) The Hubble tension between SH0ES and BAO+CMB+SN stays at 4.7–5.1σ in all six models. (v) In every fit
+  Big Rip 47 (+8/−6) Gyr from now. (iii) THDE returns δ = 1.99 ± 0.05, the value at which it reduces to Λ; Barrow's range δ ≤ 1.5 lies
+  more than 10σ away for this cutoff (Gaussian extrapolation). (iv) The Hubble tension between SH0ES and BAO+CMB+SN stays at 4.7–5.1σ in all six models. (v) In every fit
   the generalised second law holds in the past, including the w0wa fit whose dark energy is phantom above z ≈ 0.4. (vi) Inside ΛCDM the horizon
   has already reached a fraction S_H/S_dS = Ω_Λ = 0.697 of its maximum entropy 10^122.50 k_B. (vii) Whether the universe approaches a
   finite-entropy de Sitter state, the setting of the Boltzmann-brain problem, differs between the fits: ΛCDM and THDE do, the DESI-preferred
@@ -23,10 +23,10 @@ abstract: >-
 keywords: [dark energy, cosmological constant, DESI, Pantheon+, Hubble tension, holographic dark energy, Tsallis entropy, Barrow entropy, horizon entropy, generalised second law, Boltzmann brains]
 subjects: [astro-ph.CO, gr-qc]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/cosmology
 page: n-prime/cosmology
 bibkey: sulaiman2026einsteinboltzmann
 order: 8
-pdfSha256: d5291218b1ea8215393200c4cca723a4e4568402f9eda2d595cd38f532392e82
+pdfSha256: 4aa511f3aeaa3442a275b23ca0ce0543dd26e5ad21eb34ab5e2f82c718e053d6

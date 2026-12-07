@@ -4,13 +4,27 @@ summary: "Study Z1: the zeros of the zeta function are spaced like the energy le
 status: In progress
 order: 6.65
 date: 2026-12-07T15:45:00-05:00
-updated: 2026-12-07T16:01:00-05:00
+updated: 2026-12-07T18:34:00-05:00
 links:
-  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Zeta-Nuclear-Paper-v1.0.pdf" }
+  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Zeta-Nuclear-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Zeta-Nuclear-Paper-v1.1-source.tar.gz" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ZETA_NUCLEAR.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/zeta-nuclear/results.json" }
   - { label: "Where the primes enter physics", href: "/n-prime/zeta-physics/" }
   - { label: "Primes in nature", href: "/n-prime/nature/" }
+versions:
+  - version: "1.1"
+    time: 2026-12-07T18:34:00-05:00
+    pdf: /downloads/science/n-prime/Zeta-Nuclear-Paper-v1.1.pdf
+    changes:
+      - "Full rerun reproduces every data statistic. GUE is rejected for 30 of 31 nuclei in two independent calibration runs; Dy-162 (68 levels) is Monte Carlo-marginal; 17–18 consistent with GOE. 9 pages. Part of the verification pass of 7 December 2026 (see /n-prime/verification-physics/)."
+      - "PDF SHA-256 061454a2e6db3105f7a5f4ba1973444d0111c83f54c1d806ad1e32491e7ec224"
+      - "Source bundle SHA-256 961cf043fbea63be61b37bf84616eb27caef1363d691c257f2c23f272fbca541"
+  - version: "1.0"
+    time: 2026-12-07T16:01:00-05:00
+    pdf: /downloads/science/n-prime/Zeta-Nuclear-Paper-v1.0.pdf
+    changes:
+      - "Draft paper v1.0."
 parts:
   - { name: "Public data: zeros to height 10²², resonances from three evaluated libraries", done: true }
   - { name: "One unfolding and test pipeline for both, checked against theory", done: true }
@@ -27,7 +41,7 @@ parts:
 **The short answer.**
 
 1. **The zeros match random-matrix theory (GUE) at every height tested**, from the first zero to zero number 10²².
-2. **No nucleus matches the zeros.** All 31 nuclei reject GUE. Most are consistent with GOE, the other random-matrix class.
+2. **No nucleus matches the zeros.** 30 of the 31 nuclei reject GUE, and the last (Dy-162, 68 levels) is too short to decide. Most are consistent with GOE, the other random-matrix class.
 3. **The difference is time-reversal symmetry.** A nucleus runs the same forwards and backwards in time (GOE). The zeros behave like a system that does not (GUE). The neutron widths confirm it in a second, independent way.
 4. **So nuclei support the random-matrix picture behind the zeros, but they are not a copy of them.** A physical system whose levels match the zeros would need broken time-reversal symmetry, which no nucleus has.
 5. **Near the ground state, nuclei are almost random (Poisson)**, whatever their shape. Chaos (GOE) only appears high up, where neutrons are captured. GUE appears nowhere.
@@ -80,7 +94,7 @@ Why even-even nuclei: their spin is 0, so every s-wave resonance has the same sp
 
 ![For each of 31 nuclei, a dot with a bar showing the fitted beta and its 68 percent range, sorted from 1.2 (dysprosium-162) down to 0.05. Blue dots: GOE not rejected; cream: between GOE and Poisson; grey: only Poisson fits. Hollow dots mark nuclei whose level density drifts by more than 25 percent. Four orange squares at the top for the zeros sit at beta 2.0 to 2.3, on the GUE line](/n-prime/zeta-nuclear/zn03_beta.jpg)
 
-**What to notice.** All 31 nuclei lie between Poisson (0) and a little above GOE (1). GUE is rejected for every one (29 of 31 at the strongest level 300 simulations can give). GOE is not rejected for 18 of 31. The four blocks of zeros sit on GUE. Yellow ticks show the lower-energy half of each nucleus, where instruments resolve best: there the values are usually closer to GOE.
+**What to notice.** All 31 nuclei lie between Poisson (0) and a little above GOE (1). GUE is rejected for 30 of them (28–29 at the strongest level 300 simulations can give, in two independent runs); the 31st, Dy-162 with only 68 levels, sits at p = 0.04–0.06 and is undecided. GOE is not rejected for 17–18 of 31. The four blocks of zeros sit on GUE. Yellow ticks show the lower-energy half of each nucleus, where instruments resolve best: there the values are usually closer to GOE.
 
 **How to read hollow dots.** The true level density hardly changes over a few thousand electron-volts, so a list whose average gap grows by more than 25% from its bottom to its top is missing levels. This screen uses only the average, not the fluctuations being tested.
 

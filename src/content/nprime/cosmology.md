@@ -4,10 +4,10 @@ summary: "Study C1: is Einstein's cosmological constant really constant, can ent
 status: In progress
 order: 6.83
 date: 2026-12-07T16:20:00-05:00
-updated: 2026-12-07T16:20:00-05:00
+updated: 2026-12-07T18:34:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.1-source.tar.gz" }
   - { label: "Cite this paper (Publications)", href: "/publications/" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COSMOLOGY.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/cosmology/results.json" }
@@ -24,6 +24,13 @@ parts:
   - { name: "Full Planck likelihood and growth data (next)", done: false }
   - { name: "arXiv submission (astro-ph.CO)", done: false }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T18:34:00-05:00
+    pdf: /downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.1.pdf
+    changes:
+      - "Fits unchanged (full rerun reproduces them). HDE's future stated as a shrinking horizon area under the horizon-only second law; de Sitter fluctuation odds labelled as Penrose-style; matter entropy is for the observable universe; Barrow's range '>10σ' as a Gaussian extrapolation, with Hsu (2004). 7 pages. Part of the verification pass of 7 December 2026 (see /n-prime/verification-physics/)."
+      - "PDF SHA-256 4aa511f3aeaa3442a275b23ca0ce0543dd26e5ad21eb34ab5e2f82c718e053d6"
+      - "Source bundle SHA-256 ad7504106221c6cd04b0c6285be5fcf4d8dbd0f7475b83e659c97d94c6593108"
   - version: "1.0"
     time: 2026-12-07T16:20:00-05:00
     pdf: /downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.0.pdf
@@ -68,7 +75,7 @@ The table shows how much better (negative) or worse (positive) each model fits t
 
 - **Evolving dark energy (w0wa) is preferred at about 2.2σ** when DESI's BAO meet the CMB: w0 = −0.85 ± 0.06, wa = −0.56 ± 0.21. Without BAO the preference disappears. This reproduces DESI's finding with our own code.
 - **Holographic dark energy is ruled out** (Δχ² = +47). The best-known entropy-based model of dark energy cannot fit BAO and the CMB together.
-- **Tsallis/Barrow horizon entropy returns δ = 1.99 ± 0.05**, exactly the value where the model *is* Einstein's Λ. Barrow's range (δ ≤ 1.5) is excluded by more than 10σ with this horizon choice.
+- **Tsallis/Barrow horizon entropy returns δ = 1.99 ± 0.05**, exactly the value where the model *is* Einstein's Λ. Barrow's range (δ ≤ 1.5) lies more than 10σ away with this horizon choice (Gaussian extrapolation). With δ = 1 this is the original holographic proposal with the Hubble cutoff, already known not to accelerate (Hsu 2004).
 - **Sign-switching Λ** fits a little better (switch at z = 3.0 ± 0.4) but does not change H0.
 
 ## Result 2. The Hubble tension survives every model (Measured, a negative result)
@@ -96,7 +103,7 @@ Changing dark energy late in cosmic history does not close the gap: **4.7 to 5.1
 - Entropy of the horizon today: 2.20 × 10¹²² (in units of Boltzmann's constant). Final de Sitter maximum: 3.16 × 10¹²².
 - **Identity (Proven, inside ΛCDM): S(today) / S(max) = Ω_Λ = 0.697.** The horizon has already used 70% of its final entropy.
 - Everything inside the horizon, mostly supermassive black holes: 3.1 × 10¹⁰⁴, about 10¹⁸ times less.
-- **Past hypothesis.** The chance of fluctuating from maximum entropy into a universe like ours is about 10^(−1.37 × 10¹²²), Penrose's famous number recomputed with today's data.
+- **Past hypothesis.** The chance of fluctuating from maximum entropy into a universe like ours is about 10^(−1.37 × 10¹²²), a Penrose-style number that uses the de Sitter entropy measured today in place of Penrose's black-hole bound.
 - The horizon-entropy "clock" ticks at 4.4 × 10¹⁰⁴ units per second today.
 
 ## Result 4. The second law and the futures of each fitted universe (Measured + Model)
@@ -108,7 +115,7 @@ The horizon's entropy grows as long as the deceleration parameter stays above �
 - **In the past, every model obeys the second law (100% of samples).** Even DESI's w0wa does: its dark energy alone is "phantom" (w < −1) before about z = 0.4, but matter keeps the total above the line. The phantom phase is hidden from the second law.
 - **In the future they part ways.** Λ and Tsallis/Barrow settle at the de Sitter maximum. DESI-style w0wa fits never stop growing (99.7% of samples, whichever way the formula is extended). **Holographic dark energy is phantom: its horizon entropy falls and it ends in a Big Rip 47 (+8/−6) billion years from now.**
 
-**Unexpected (flagged):** the one model built from the horizon-entropy bound is the one that breaks the second law for the horizon, on top of being ruled out by the data.
+**Unexpected (flagged):** the one model built from the horizon-entropy bound is the one whose horizon area shrinks in the future, breaking the horizon-only second law used here, on top of being ruled out by the data. Whether the phantom fluid's own entropy restores a generalised second law is debated, so this is stated for the horizon, not for total entropy.
 
 ## Result 5. Boltzmann brains depend on an extrapolation (Model)
 
