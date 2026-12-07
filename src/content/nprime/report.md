@@ -14,7 +14,7 @@ versions:
     pdf: /downloads/science/n-prime/N-Prime-Progress-Report-4.pdf
     changes:
       - "Phase 7 and the papers: primes in nature, N6 adopted and tested in 4G/5G, radar and sonar, why primes resist a formula, Ramanujan's open ends, time and entropy, emergence (with real data), learning onset, N Prime Bench, entropy-based time developed and written up, the synthesis paper, the prime-gap entropy paper (companion to Kerr 2026) and the Publications page."
-      - "PDF SHA-256 218cd3d37ca7adb0ede3e88f3d72ac85fd271f5ab024d84a5284126c6a395072"
+      - "PDF SHA-256 83335655f2cabe8d219d938dca6aca75ed71758b54e39356465815cd1fa3fbe0"
   - version: "3"
     time: 2026-12-06T18:05:00-05:00
     pdf: /downloads/science/n-prime/N-Prime-Progress-Report-3.pdf
@@ -75,6 +75,7 @@ Since report 3 the study has moved from testing formulas to asking where primes 
 - **2:00 PM** [Publications](/publications/) page, with citations in APA and BibTeX for every paper.
 - **2:10 PM** [Prime-gap entropy paper](/n-prime/gap-entropy/) v1.0, a companion to Kerr (2026), with exact counts to 10<sup>30</sup>.
 - **2:25 PM** [Learning onset](/n-prime/onset/) (side study S1): when a deep sparse network starts to learn.
+- **3:15 PM** [N Prime explained](/n-prime/explained/): a plain-language article on the whole study, and the starting point for arXiv endorsers.
 
 ## Key results
 
