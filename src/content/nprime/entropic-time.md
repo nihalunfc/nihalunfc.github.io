@@ -1,10 +1,10 @@
 ---
 title: "Emergence of entropy-based time"
-summary: "A timeless universe with one particle in a closed cavity. Once the particle starts to move, the entropy of its possible histories grows in exact proportion to the number of time units: S = C n. This study develops the model, places it beside related physics (entropy rate, entropic time, thermal time, Page–Wootters, the thermodynamics of clocks), tests it with four simulations and sets out the path to a paper."
+summary: "A timeless universe with one particle in a closed cavity. Once the particle starts to move, the entropy of its possible histories grows in exact proportion to the number of time units: S = C n. This study develops the model, places it beside related physics (entropy rate, entropic time, thermal time, Page–Wootters, the thermodynamics of clocks), tests it with four simulations, develops it in six further steps (no background clock, direction, chaos, records, quantum, heat death) and sets out the path to a paper."
 status: In progress
 order: 6.81
 date: 2026-12-07T00:45:00-05:00
-updated: 2026-12-07T01:25:00-05:00
+updated: 2026-12-07T01:40:00-05:00
 links:
   - { label: "Code: nprime etime (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ENTROPIC_TIME.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/entropic-time/results.json" }
@@ -13,15 +13,18 @@ parts:
   - { name: "Cavity model and the result S = C n", done: true }
   - { name: "Placed beside related work", done: true }
   - { name: "Four simulations (history vs state entropy, clocks, direction, cost of a tick)", done: true }
-  - { name: "Version without background ticks: continuous time, single-history clock", done: false }
-  - { name: "Interacting many-particle and quantum (Page–Wootters) versions", done: false }
-  - { name: "Paper draft", done: false }
+  - { name: "Version without background ticks: continuous time, single-history clock (D1)", done: true }
+  - { name: "Direction from entropy production (D2)", done: true }
+  - { name: "Deterministic chaos: C becomes the Kolmogorov–Sinai entropy (D3)", done: true }
+  - { name: "Records, memory and energy cost (D4); heat death (D6)", done: true }
+  - { name: "Quantum (Page–Wootters) version (D5)", done: true }
+  - { name: "Analytic proofs, interacting gas, paper draft", done: false }
 ---
-**Study T1b of N Prime.** Nihal Sulaiman (V S. Nihal), Principal Investigator. The model was first formulated about 2021 under the title "Emergence of Entropy based Time"; this page develops and tests it (7 December 2026). It follows [Time, entropy, structure and observation](/n-prime/time-entropy/).
+**Study T1b of N Prime.** Nihal Sulaiman (V S. Nihal), Principal Investigator. The model was first formulated about 2021 under the title "Emergence of Entropy based Time"; this page develops and tests it (7 December 2026; development steps D1–D6 added 1:40 AM ET). It follows [Time, entropy, structure and observation](/n-prime/time-entropy/).
 
 **The idea in one line.** If time is nothing more than "something happening", then counting what *could* have happened measures how much time has passed: the entropy of a particle's possible histories grows in exact proportion to time, *S* = *C n*.
 
-**The result.** In the cavity model the entropy of the history after *n* time units is *S* = *k n* ln *x*. Every tick adds the same amount of entropy, ln *x* in units of Boltzmann's constant *k* (log₂ *x* bits). So elapsed time can be *defined* as accumulated history entropy, and a theorem of information theory guarantees that this entropic time agrees with the tick count for almost every single history. Real clocks show the same link from the other side: every tick of a physical clock must produce entropy, and better clocks produce more. The direction of time is a separate ingredient, supplied by entropy production; developing that is the next step.
+**The result.** In the cavity model the entropy of the history after *n* time units is *S* = *k n* ln *x*. Every tick adds the same amount of entropy, ln *x* in units of Boltzmann's constant *k* (log₂ *x* bits). So elapsed time can be *defined* as accumulated history entropy, and a theorem of information theory guarantees that this entropic time agrees with the tick count for almost every single history. Real clocks show the same link from the other side: every tick of a physical clock must produce entropy, and better clocks produce more. The direction of time is a separate ingredient, supplied by entropy production. The development (section 4) shows the model holds without any background clock, gains a direction when driven, carries over to deterministic chaos and to quantum mechanics, and has a definite memory and energy cost.
 
 ## 1. The cavity model
 
@@ -97,28 +100,89 @@ parts:
 
 **Why it matters.** It is the physical counterpart of the model's central claim: **measurable time is paid for in entropy, tick by tick, in proportion.** The model reaches the proportionality by counting histories; the uncertainty relation reaches it from the physics of real clocks.
 
-## 4. Status
+## 4. Developing the model
+
+Six steps take the model from a counting argument toward physics. Each removes an assumption or adds an ingredient the original model left open.
+
+### D1. Time without a background clock
+
+![Left: on log–log axes, the spread between 400 histories of entropic time (orange) falls from 6% at 10 events to 0.18% at 20,000, along the dashed 1/√n line; an outside random clock (blue) falls from 32% to 0.71%. Right: histogram after 20,000 events: entropic time divided by events is a narrow peak at 1 (spread 0.18%), the outside clock a wider one (0.71%).](/n-prime/entropic-time/et05_no_clock.jpg)
+
+**Setup.** The original model counts ticks, so a clock is assumed before time has emerged. Here the ticks are removed: the particle in a 6 × 6 × 6 cavity jumps to a neighbouring site at random moments, and an inhabitant sees only the sequence of places, never a clock. Time is defined from that sequence alone as τ = −ln *P*(sequence) / *h*, where *h* = 1.623 is the cavity's entropy rate.
+
+**What to notice.** Across 400 histories, τ ÷ (number of events) averages 1.0001 and its spread shrinks like 1/√*n*: 6.2% after 10 events, 0.18% after 20,000. That is the Shannon–McMillan–Breiman theorem with its central-limit correction (variance 0.165 per event). An outside clock running at random moments would be four times noisier (0.71%). *(Proven.)*
+
+**Why it matters.** No background time is needed. A sufficiently long history carries its own clock, and that clock becomes sharp as events accumulate. Time here is *defined* by what happened, as the model intends.
+
+### D2. Direction from entropy production
+
+![Left: four histograms of the forward-versus-reversed log-likelihood of 400-jump histories for drives 0, 0.05, 0.1 and 0.2: the undriven case is a single line at 0; with more drive the histogram moves further right, centred near 0.5, 2 and 8. Right: ln of P(a)/P(−a) against a falls on the diagonal of slope 1 for all drives (fitted slopes 0.995, 0.984, 0.96).](/n-prime/entropic-time/et06_direction.jpg)
+
+**Setup.** The cavity is now a ring of 9 places and is slightly driven: the jump to the next place gets weight 1 + *e*, to the previous 1 − *e*, all others 1. For each single history of 400 jumps the log-ratio *a* = ln[*P*(history) / *P*(history played backwards)] is computed.
+
+**What to notice.** The history entropy rate hardly changes (2.0794 → 2.0744, about ln 8), so the *amount* of time is the same in all four universes. What changes is the entropy production σ = 0, 0.00125, 0.0050 and 0.0203 per jump. The average log-ratio equals *n*σ exactly as theory requires (0.50, 1.99, 8.12 against 0.50, 2.01, 8.11), With no drive every history is exactly as likely as its reverse; with drive, the share of histories that look backward falls to 32.6%, 16.1% and 2.5%. The fluctuation theorem *P*(−*a*)/*P*(*a*) = e^(−*a*) holds, with measured slopes 0.995, 0.984, 0.96 against 1. *(Proven.)*
+
+**Why it matters.** The model gains its missing ingredient. History entropy says *how much* time passes; entropy production says *which way*. A universe without drive has time but no arrow.
+
+### D3. Deterministic chaos instead of random jumps
+
+![Left: coarse-grained entropy of a tiny blob under four chaotic maps rises in straight lines after a short delay, then levels off at the maximum ln(256²) ≈ 11.1. Right: measured growth per step against the Kolmogorov–Sinai entropy; the four points lie close to the diagonal.](/n-prime/entropic-time/et07_chaos.jpg)
+
+**Setup.** Randomness is replaced by fully deterministic, reversible laws: two baker's maps (stretch, cut into 2 or 3 strips, stack) and two cat maps. 400,000 points start in a tiny blob, and entropy is measured on a 256 × 256 grid.
+
+**What to notice.** The entropy grows in a straight line, *S* = *C n* again, until the blob fills the space. The slope is the Kolmogorov–Sinai entropy of the law: 0.676 against 0.693, 1.057 against 1.099, 0.922 against 0.962, 1.311 against 1.317 (measured slopes sit slightly low because the grid is finite). *(Established physics: Latora and Baranger 1999; Pesin's formula.)*
+
+**Why it matters.** The constant ln *x* of the model generalises to *h*_KS, the sum of the positive Lyapunov exponents. The model does not need dice: any chaotic deterministic universe produces entropy-based time at a rate fixed by its laws.
+
+### D4. Records and their cost
+
+![Left: bars of memory per event for recording 200,000 events: 7.755 bits writing full positions, 2.776 bits with a general-purpose compressor, 2.342 bits as the theoretical minimum, the entropy rate.](/n-prime/entropic-time/et08_records_heat_death.jpg)
+
+**Setup.** The record-keeper is made part of the universe. 200,000 events of the 6 × 6 × 6 cavity are written to memory three ways.
+
+**What to notice.** Writing full positions costs 7.755 bits per event, a general compressor gets to 2.776, and no method can go below the entropy rate, 2.342 bits per event (Shannon's source-coding theorem). Erasing those records costs at least 6.7 × 10⁻²¹ joules per event at room temperature (Landauer's limit). *(Proven.)*
+
+**Why it matters.** The constant *C* has a physical meaning: it is the minimum memory each tick of time occupies, and so the minimum heat paid to forget it.
+
+### D6. Heat death: which clocks keep running
+
+**Setup (right panel above).** An illustrative universe that reaches equilibrium after 400 events, with three clocks: a state clock (spread of matter), a record clock with 2,000 bits of memory and no free energy, and the same record clock with free energy to erase 3,000 bits.
+
+**What to notice.** The state clock stops at 400. The record clock outlasts it but stops at 833 events, when its memory is full. Free energy extends it to 2,083, and then it stops too. *(Speculative: the numbers are illustrative.)*
+
+**Why it matters.** In this picture, time continues only where there is free energy to keep writing and erasing records. At heat death, measurable time ends, not because nothing happens but because nothing can be recorded.
+
+### D5. Quantum version
+
+![Left: clock–universe entanglement against clock ticks: with records (green) it rises from 0.69 to 2.08 along the maximum ln(ticks + 1); without records (red) it stays near 0.69. Right: the entropy of the records lies exactly on the line S = n ln 3.](/n-prime/entropic-time/et09_quantum.jpg)
+
+**Setup.** A quantum cavity with 4 places, where each jump sends the particle to each of the other 3 places with probability exactly 1/3. The whole universe is a single static Page–Wootters "history state": a clock entangled with the cavity, with no external time at all.
+
+**What to notice.** If the particle leaves no record, the jumps undo themselves (two jumps return the quantum state up to sign), and the clock–universe entanglement stays at ln 2 or below however many ticks the clock has: the clock can only tell "even" from "odd". If each jump leaves a record, the entanglement reaches its maximum, ln(*N* + 1), so every tick is distinguishable, and the entropy of the records is exactly *n* ln 3, the model's *S* = *C n* with *x* = 3. *(Model; the record entropy is exact.)*
+
+**Why it matters.** In the quantum version, time is the entanglement between a clock and the rest of a static universe, and it is as fine-grained as the records are distinguishable. This connects the model to decoherence and to the observation question of [study T1](/n-prime/time-entropy/): no observer is needed, only records.
+
+## 5. Status
 
 - **Established by the model and tests.** In a closed system that changes at random, elapsed time can be defined as accumulated history entropy, τ = *S*/(*k* ln *x*), and this agrees with any ordinary clock for almost every history (Shannon–McMillan–Breiman). Consistent with experiments on the entropy cost of timekeeping. **Proven / Established.**
-- **Open.** Deriving the ticks themselves from the statistics (rather than counting them), and the direction of time. **Speculative until developed.**
+- **Developed (section 4).** Ticks are not needed: entropic time can be read from the history alone, with spread ∝ 1/√*n* (D1, **Proven**). Direction comes from entropy production and obeys the fluctuation theorem (D2, **Proven**). The rate *C* becomes the Kolmogorov–Sinai entropy for deterministic chaos (D3, **Established physics**). *C* is the minimum memory per tick and sets the erasure cost (D4, **Proven**). A quantum version exists in which time is clock–record entanglement (D5, **Model**).
+- **Open.** Whether time ends with free energy at heat death (D6, **Speculative**); an interacting many-particle quantum version; an analytic proof of the D5 entanglement result for any *x*.
 
-## 5. Next steps
+## 6. Next steps
 
-1. **No background ticks.** Let jumps happen at random moments (a continuous-time Markov process) and define time only through accumulated history entropy. Show that entropic time and the jump count agree, with fluctuations shrinking like 1/√*n* (central limit theorem for the log-likelihood).
-2. **The arrow.** Drive the cavity slightly (a temperature difference or a bias) and show that the direction of entropic time is fixed by entropy production, as in ET3.
-3. **Many particles and interactions.** Replace the single random particle by a deterministic chaotic gas (like the reversible gas in [study T1](/n-prime/time-entropy/)); the history entropy rate then becomes the Kolmogorov–Sinai entropy, the sum of positive Lyapunov exponents (Pesin's formula).
-4. **Records and cost.** Make the record-keeper part of the universe and charge it Landauer's price; compare with the clock bound of ET4.
-5. **Quantum version.** In a Page–Wootters universe, let a clock subsystem's entanglement entropy with the rest play the role of *S*, and test whether it grows linearly with the clock's reading.
-6. **Cosmology (speculative).** If the universe's state entropy saturates (heat death), state-based clocks stop (ET2); ask whether time continues only for record-keeping subsystems.
+1. **Analytic results.** Prove the D5 result, entanglement = ln(*N* + 1) with records, for any number of places *x*, and give the D1 spread in closed form (variance of ln *P* per event).
+2. **Interacting gas.** Many particles with collisions, deterministic and reversible, measuring *h*_KS directly from Lyapunov exponents.
+3. **A quantum many-body clock.** Several quantum particles with partial records (weak decoherence), to see how time becomes fine-grained as records sharpen.
+4. **Paper draft** (section 7).
 
-## 6. Toward a paper
+## 7. Toward a paper
 
 **Working title.** *Entropy-based time in a minimal cavity universe: history entropy, records and the cost of ticking.* Nihal Sulaiman.
 
-**Outline.** (1) The timeless cavity model and *S* = *C n*. (2) Entropic time τ = *S*/(*k* ln *x*) and its agreement with the jump count. (3) State versus history entropy: why state-based clocks stop (ET1, ET2). (4) Direction from entropy production (ET3). (5) The cost of ticking and the uncertainty bound (ET4). (6) Relation to entropic time, thermal time, Page–Wootters and causal sets. (7) Open questions.
+**Outline.** (1) The timeless cavity model and *S* = *C n*. (2) Entropic time τ = *S*/(*k* ln *x*) and its agreement with the jump count. (3) State versus history entropy: why state-based clocks stop (ET1, ET2). (4) Time without a background clock (D1). (5) Direction from entropy production and the fluctuation theorem (ET3, D2). (6) Deterministic chaos and the Kolmogorov–Sinai rate (D3). (7) Records, memory and the cost of ticking (ET4, D4). (8) Quantum version: time as clock–record entanglement (D5). (9) Relation to entropic time, thermal time, Page–Wootters and causal sets; heat death and open questions (D6).
 
-**Venues.** A teaching-and-insight journal such as the *American Journal of Physics* or the *European Journal of Physics*, or an arXiv preprint (physics.gen-ph or cond-mat.stat-mech). A research journal such as *Entropy* once step 1 or step 5 is complete.
+**Venues.** A teaching-and-insight journal such as the *American Journal of Physics* or the *European Journal of Physics*, or an arXiv preprint (physics.gen-ph or cond-mat.stat-mech). A research journal such as *Entropy* once the analytic D5 result is in place.
 
 ## Sources
 
-Boltzmann 1877; Shannon 1948; Kolmogorov 1958; Sinai 1959; Landauer 1961; Page and Wootters 1983 (Physical Review D 27, 2885); Bombelli, Lee, Meyer and Sorkin 1987; Connes and Rovelli 1994 (Classical and Quantum Gravity 11, 2899); Barbour 1999; Latora and Baranger 1999; Kawai, Parrondo and Van den Broeck 2007 (Physical Review Letters 98, 080602); Caticha 2010; Seifert 2012 (Reports on Progress in Physics 75, 126001); Moreva et al. 2014 (Physical Review A 89, 052122); Barato and Seifert 2015 (Physical Review Letters 114, 158101); Erker et al. 2017; Gingrich and Horowitz 2017 (Physical Review Letters 119, 170601); Pearson et al. 2021.
+Boltzmann 1877; Shannon 1948; Kolmogorov 1958; Sinai 1959; Landauer 1961; Page and Wootters 1983 (Physical Review D 27, 2885); Bombelli, Lee, Meyer and Sorkin 1987; Connes and Rovelli 1994 (Classical and Quantum Gravity 11, 2899); Barbour 1999; Latora and Baranger 1999; Kawai, Parrondo and Van den Broeck 2007 (Physical Review Letters 98, 080602); Caticha 2010; Seifert 2012 (Reports on Progress in Physics 75, 126001); Moreva et al. 2014 (Physical Review A 89, 052122); Barato and Seifert 2015 (Physical Review Letters 114, 158101); Erker et al. 2017; Gingrich and Horowitz 2017 (Physical Review Letters 119, 170601); Pearson et al. 2021; Shannon–McMillan 1953 and Breiman 1957; Pesin 1977; Crooks 1999; Zurek 2003 (Reviews of Modern Physics 75, 715); Giovannetti, Lloyd and Maccone 2015 (Physical Review D 92, 045033).
