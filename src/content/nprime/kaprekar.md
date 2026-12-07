@@ -18,7 +18,7 @@ versions:
     pdf: /downloads/science/n-prime/Kaprekar-Paper-v1.1.pdf
     changes:
       - "Round 2: the self-number density as an exact carry series. The rational value 22/225 is refuted: the true base-10 density is higher by at least 1.028·10⁻¹¹."
-      - "PDF SHA-256 595382dfbeca79ae06cafa0e025438779f0f8b8893ce87b0164026ef71d4b99c"
+      - "PDF SHA-256 ab0a5e8ba8fd1c3e2350cb94ccd4861ec039171f8c27fd998b03cb9bf59b3c51"
   - version: "1.0"
     time: 2026-12-07T16:12:00-05:00
     pdf: /downloads/science/n-prime/Kaprekar-Paper-v1.0.pdf
