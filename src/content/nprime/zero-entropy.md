@@ -1,0 +1,95 @@
+---
+title: "How much information is in a gap between Riemann zeros?"
+summary: "The zeros of the Riemann zeta function repel each other like the energy levels of a large random matrix. At finite height they repel a little more, and their gaps carry less information. This study computes the information (Shannon entropy) of the gaps, derives how much it should fall short at each height, and measures it on 1,301,779 zeros computed here from zero number 10⁴ to 10¹². The shortfall is real (up to 29 standard errors), but smaller than random-matrix theory with Bogomolny's effective size predicts, by a term that falls like 1/N³. Paper v1.0 (Draft, PDF and LaTeX source)."
+status: In progress
+order: 6.81
+date: 2026-12-07T16:35:00-05:00
+updated: 2026-12-07T16:35:00-05:00
+links:
+  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.0.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.0-source.tar.gz" }
+  - { label: "Code: nprime rzeros (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ZERO_ENTROPY.md" }
+  - { label: "All numbers and histograms (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/Z2_zero_entropy.json" }
+  - { label: "Predictions stored before analysis (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/Z2_preregistration.json" }
+  - { label: "Companion: the entropy deficit of prime gaps", href: "/n-prime/gap-entropy/" }
+versions:
+  - version: "1.0"
+    time: 2026-12-07T16:35:00-05:00
+    pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.0.pdf
+    changes:
+      - "Paper v1.0 (Draft): The entropy of Riemann zero spacings at finite height."
+      - "PDF SHA-256 b832ed93ea5cd72240b1a1558659a028064a6f188288226a70fa79cb6b38168e"
+      - "Source bundle SHA-256 e1d27a7e2e055f06d3dc458338b0b3591775368b227e163517865169c490eb44"
+parts:
+  - { name: "Literature check (Bogomolny 2006, Forrester–Mays 2015, Bornemann–Forrester–Mays 2017, Nishigaki 2025)", done: true }
+  - { name: "Entropy of the GUE spacing law and its finite-size constant κ", done: true }
+  - { name: "Zeros computed at nine heights (Arb + Riemann–Siegel, cross-checked)", done: true }
+  - { name: "Predictions stored before analysing 10⁸–10¹²", done: true }
+  - { name: "Entropy deficit, close pairs, gap ratio, neighbour information", done: true }
+  - { name: "Test at 10²³ on Odlyzko's zeros (needs his data set)", done: false }
+  - { name: "Derive the 1/N³ coefficient from theory", done: false }
+  - { name: "arXiv submission (math.NT, cross-list math-ph)", done: false }
+---
+**Study Z2 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the work on famous open problems with data. Subject: the zeros of the Riemann zeta function, the objects behind the Riemann Hypothesis. **This study does not claim anything about the truth of the Riemann Hypothesis.** It measures a new statistic of the zeros and tests a theory of how they behave.
+
+## The question in one paragraph
+
+The Riemann zeta function has infinitely many zeros of the form ½ + *i*γ. Since the 1970s (Montgomery, Dyson, Odlyzko) we know that the gaps between consecutive γ's, rescaled to average 1, behave like the gaps between energy levels of a large random quantum system (the GUE of random-matrix theory): zeros avoid each other, and very small or very large gaps are rare. How much **information** does one gap carry? The Shannon entropy answers that with one number. For the GUE limit it is **H = 0.53303100 nats**. At any real height the zeros are not yet at the limit. How far short is their entropy, and why?
+
+## The prediction
+
+Bogomolny, Bohigas, Leboeuf and Monastra (2006) showed that at height *T* the zeros look like eigenvalues of a random unitary matrix of a **non-integer size**
+
+```math
+N_{\rm eff}=\frac{\log(T/2\pi)}{\sqrt{12\Lambda}},\qquad \Lambda=1.57314\ldots
+```
+
+(at the 10¹²-th zero, *N*<sub>eff</sub> ≈ 5.6). We computed how the entropy of such a matrix's gaps depends on its size:
+
+```math
+H(N)=H_{\rm GUE}-\frac{\kappa}{N^2}+\dots,\qquad \kappa=0.41007.
+```
+
+*(Numerical: κ from Fredholm determinants, checked against 1.2 million simulated spacings per size.)* Put together, the zeros should fall short of the GUE entropy by **κ/N<sub>eff</sub>² = 7.741/log²(T/2π)** nats. A refined version (Bogomolny's own next-order rescaling) predicts a slightly smaller shortfall. Both predictions have no free parameter, and for the heights 10⁸ to 10¹² they were written to a time-stamped file before those zeros were analysed.
+
+## The zeros
+
+We computed **1,301,779 consecutive zeros** in 9 windows that start at the 10⁴-th, 10⁵-th, …, 10¹²-th zero. The two lowest windows use Arb's certified zeros. The others use a Riemann–Siegel solver written for this study; it finds the same zeros as Arb, and at the 10¹²-th zero agrees with Arb to within the precision of ordinary double-precision numbers (a ten-thousandth of a gap). Nothing is downloaded and no zero list is stored: `nprime rzeros` recomputes everything in about 45 minutes on a laptop-class 4-core machine.
+
+## What we found
+
+![Left: entropy shortfall against effective size. Black points (the zeros) lie between zero and the dashed blue curve of the first prediction, closer to zero; orange squares (refined prediction) lie between. A green curve, prediction plus a 1/N³ term, runs through the black points. Right: the same data multiplied by N² against 1/N lie on a straight line that ends at −κ at the left edge.](/n-prime/zero-entropy/fig1_entropy.png)
+
+1. **The shortfall is real.** In every window above 10⁵ the gaps carry less information than the GUE limit, by 4 to 29 standard errors. *(Numerical.)*
+2. **It is smaller than predicted.** The zeros fall short by only 58%–73% of κ/N<sub>eff</sub>², and the ratio climbs towards 1 with height. The refined prediction closes less than half of the gap. All pre-stored predictions missed in the same direction. *(Numerical.)*
+3. **One extra term fits everything.** Shortfall = κ/N² − c₃/N³ with **c₃ = 0.47 ± 0.02** fits all windows with χ² = 1.4 for 6 degrees of freedom. On the right panel this is the straight line that meets −κ at infinite height: the data are consistent with the theory in the limit, with a correction twice as large as the known one. *(Fit; not yet derived from theory.)*
+
+![Two panels: the scaled difference between the measured gap density and the GUE law at the 10⁶-th and the highest window, with the two theory curves. The measured bump near s ≈ 1 to 1.5 is lower than both curves at 10⁶.](/n-prime/zero-entropy/fig3_density.png)
+
+**Where the difference sits.** The measured gap law matches the theory for tiny and for large gaps. The excess sits in the typical gaps around 1 to 1.5 times the average, exactly where entropy weighs most.
+
+## Three more tests
+
+![Left: the rate of close pairs of zeros relative to GUE follows the curve 1 − 1/N². Middle: the average ratio of neighbouring gaps follows Nishigaki's 2025 fit. Right: the information shared by neighbouring gaps for the zeros stays far below that of small random matrices.](/n-prime/zero-entropy/fig2_other.png)
+
+- **Close pairs (Lehmer pairs).** Theory says close pairs of zeros should be rarer than in GUE by exactly the factor 1 − 1/N<sub>eff</sub>². They are, at every height, within the 2–3% precision our counts allow. *(Numerical; confirms the theory.)*
+- **Gap ratios.** The average ratio of neighbouring gaps follows the 1/N³ law found by Nishigaki (2025) from Odlyzko's zeros. Our independent zeros reproduce it, which also checks our zero lists. *(Numerical; replication.)*
+- **Information between neighbours.** How much one gap tells about the next: 0.067 nats at the 10⁶-th zero, 0.057 at the 10¹²-th, slowly approaching the random-matrix limit of 0.051. *(Numerical.)*
+
+## Unexpected: neighbouring gaps forget each other slowly
+
+The extra information shared by neighbouring gaps (above the limit) shrinks like **1/N<sub>eff</sub>**, while in random matrices it shrinks like 1/N^2.4 (right panel above). At our heights the zeros are much closer to the limit than random matrices of the same effective size, yet they approach it more slowly. Extrapolated, the two laws meet near N ≈ 10, close to the size where Nishigaki found the two agree at the 10²³-th zero. Theory for pairs of zeros has no 1/N term, so if this holds it has to come from triples of zeros. *(Empirical; flagged for checking.)*
+
+## What would settle it
+
+Odlyzko's billion zeros near the 10²³-th zero (*N*<sub>eff</sub> ≈ 11.3) would decide whether the extra term is a true 1/N³ law, and test the 1/N law for neighbouring gaps: our fit predicts a shortfall of **0.0029** nats there, the first-order theory **0.0032**, a difference about ten times the statistical error of that data set. Deriving c₃ from the Hardy–Littlewood conjectures is the open theoretical step.
+
+## Honest limits
+
+- The heights are low (*N*<sub>eff</sub> from 2.7 to 5.6), so a 1/N³ and a 1/N⁴ term are hard to tell apart; with both free, c₃ = 0.58 ± 0.14.
+- κ is computed numerically (no closed form found; it is close to, but not, π²/24).
+- Everything assumes the computed zeros are on the critical line, as all computed zeros are. Nothing here proves or disproves the Riemann Hypothesis.
+
+## Credits and prior work
+
+E. Bogomolny, O. Bohigas, P. Leboeuf, A. G. Monastra, J. Phys. A 39 (2006) 10743 (effective size, Λ, the rescaling α); P. J. Forrester, A. Mays, Proc. R. Soc. A 471 (2015); F. Bornemann, P. J. Forrester, A. Mays, Stud. Appl. Math. 138 (2017) (finite-size CUE corrections, Odlyzko's 10²³ data); S. M. Nishigaki, arXiv:2507.10193 (2025) (gap ratios); A. M. Odlyzko, Math. Comp. 48 (1987); H. L. Montgomery (1973); F. Bornemann, Math. Comp. 79 (2010) (Fredholm determinants); F. Johansson, Arb/FLINT; D. J. Platt, Math. Comp. 86 (2017).
