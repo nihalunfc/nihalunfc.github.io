@@ -1,17 +1,25 @@
 ---
 title: "Meaning for maths with no known use"
-summary: "Phase 7M. Eleven experiments that take celebrated but 'useless' mathematics (the Monster, the Banach–Tarski rotations, primes as knots, p-adic numbers, octonions, sporadic groups, irregular primes, unprovable theorems, Ramanujan's tau) and test one physical meaning for each through emergence, networks and entropy. Three candidate-new measurements, three honest negatives, and a draft paper."
+summary: "Phase 7M. Twelve experiments that take celebrated but 'useless' mathematics (the Monster, the Banach–Tarski rotations, primes as knots, p-adic numbers, octonions, sporadic groups, irregular primes, unprovable theorems, Ramanujan's tau) and test one physical meaning for each through emergence, networks and entropy. Three candidate-new measurements, three honest negatives, and a draft paper."
 status: Live
 order: 7.65
 date: 2026-12-07T16:10:00-05:00
+updated: 2026-12-07T16:20:00-05:00
 links:
-  - { label: "Draft paper v1.0 (PDF)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.0-source.tar.gz" }
+  - { label: "Draft paper v1.0 (PDF)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1-source.tar.gz" }
   - { label: "Code: nprime meaning (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MEANING.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/meaning/results.json" }
   - { label: "Ramanujan's open ends and maths without a known use", href: "/n-prime/ramanujan/" }
   - { label: "Where emergence begins", href: "/n-prime/emergence/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T16:20:00-05:00
+    pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1.pdf
+    changes:
+      - "New E12: the Banach–Tarski rotations are 2 of the 10 generators of the norm-3 Hecke operator over Z[√2]; the full operator is Ramanujan on every degree 1–40 (max 0.582 ≤ 0.6), as theory predicts. Paper v1.1, 9 pages."
+      - "PDF SHA-256 354358893bfd7d0862228aeeb2808c00f122f7b82804d46519d8ad49ec707055"
+      - "Source bundle SHA-256 21efb9ce90e9aa82a8eff5c04411669102bdf7f6a8c3326f3b41d46b13bba475"
   - version: "1.0"
     time: 2026-12-07T16:10:00-05:00
     pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.0.pdf
@@ -25,10 +33,11 @@ parts:
   - { name: "Primes as knots: the linking matrix, with a non-prime control (E3, E11)", done: true }
   - { name: "p-adic entropy clock, octonions, sporadic groups, irregular primes, Goodstein, Sato–Tate (E4–E9)", done: true }
   - { name: "Draft paper v1.0", done: true }
-  - { name: "Explain the Banach–Tarski pair (is it a Hecke operator?)", done: false }
+  - { name: "Find the Hecke operator behind the Banach–Tarski pair (E12)", done: true }
+  - { name: "Explain why the two-rotation walk inherits the bound", done: false }
   - { name: "Edge deficit of quadratic-symbol matrices to n = 20,000", done: false }
 ---
-**Phase 7M of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 4:10 PM ET. It follows [Ramanujan's open ends and maths without a known use](/n-prime/ramanujan/), which listed the structures, and asks the next question: can each of them be given a *meaning* that a measurement can confirm or refute?
+**Phase 7M of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 4:10 PM ET; updated 4:20 PM ET (E12). It follows [Ramanujan's open ends and maths without a known use](/n-prime/ramanujan/), which listed the structures, and asks the next question: can each of them be given a *meaning* that a measurement can confirm or refute?
 
 **The short answer.** Yes for six of the nine structures, in the sense that each behaves measurably differently from a random object of the same size; no for three. The clearest results:
 
@@ -54,6 +63,7 @@ The other results are a logarithmic clock in p-adic numbers, a worse-than-random
 | E1 | Monster module, partitions, mock theta | When does counting become thermodynamics? | Monster level 18; free bosons 11,239; partitions 8,030; mock theta 7,058 | Empirical (asymptotics Proven) |
 | E2 | Banach–Tarski rotations | Optimal mixer on the sphere? | 0 of 58 degrees above the Ramanujan bound; random pairs 6–19 of 40 | Empirical |
 | E10 | Other rotation sets (control) | Is it because the rotations are arithmetic? | LPS control passes; Pythagorean pair breaks 5 of 40 | Empirical |
+| E12 | The Hecke operator behind the pair | Is the pair part of a known optimal mixer? | Yes: 2 of 10 generators of the norm-3 Hecke operator over Z[√2], which is Ramanujan (max 0.582 ≤ 0.6) | Proven by theorem, measured |
 | E3 | Primes as knots | Is the link of primes random? | Bulk random, edge 4% inside random | Empirical, **unexpected** |
 | E11 | Square-free integers (control) | Is the E3 edge about primes? | No: square-free gives 1.877 vs primes 1.923 | Empirical |
 | E4 | p-adic numbers | What clock does p-adic diffusion keep? | Entropy grows as (1/α) ln t for every p | Established; reading Speculative |
@@ -86,6 +96,10 @@ The Banach–Tarski paradox cuts a ball into pieces and reassembles two balls. I
 **E10, the control.** Is it because the rotations come from arithmetic? A set that is proven Ramanujan (Lubotzky–Phillips–Sarnak, p = 5) passes our test, as it must. But the **Pythagorean pair** (rotations by `$\arccos\tfrac35$`, also arithmetic) breaks the bound at 5 of 40 degrees, and moving the Banach–Tarski angle by 0.01 radian gives 3 breaks.
 
 ![Five rotation sets against the Ramanujan bound](/n-prime/meaning/m10_rotation_sets.jpg)
+
+**E12, where the pair comes from.** The two rotations are the quaternions √2 + i and √2 + k, whose "size" (norm) is 3 in the number system Z[√2]. All quaternions of norm 3 there give 40 rotations, which together form a *Hecke operator*: a 10-way branching network on the sphere whose best possible rate is 0.6. Averaged over all 40, the largest eigenvalue is at most 0.582 on every degree from 1 to 40, so the full operator is Ramanujan, just as deep theorems (Jacquet–Langlands and the Ramanujan conjecture for Hilbert modular forms, proven by Blasius in 2006) predict. The Banach–Tarski pair is 2 of its 10 generators. What no theorem covers is why the pair *on its own* also stays under its bound, when the Pythagorean pair does not.
+
+![The pair alone and the full Hecke operator](/n-prime/meaning/m12_hecke.jpg)
 
 **Meaning (Empirical).** The rotations used only for a paradox are, as far as we can measure, as good a mixer as the "golden gates" used to compile quantum-computer gates. Why this pair and not the Pythagorean one is not explained. Each random step creates `$\tfrac12\ln 3 = 0.549$` nats of information (exact).
 
@@ -149,7 +163,7 @@ Key references: Cardy (1986); Witten (2007); Hartman, Keller & Stoica (2014); Ś
 
 ## Paper
 
-**Draft v1.0:** *Meaning for mathematics without a known use: emergence onset, spectral gaps and entropy clocks in nine structures*, Nihal Vellaramkallingal Sulaiman (Independent Researcher), 8 pages. [PDF](/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.0.pdf) · [LaTeX source](/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.0-source.tar.gz). Suggested arXiv category: math.NT, cross-list math-ph and hep-th. Listed on [Publications](/publications/) as a draft.
+**Draft v1.1:** *Meaning for mathematics without a known use: emergence onset, spectral gaps and entropy clocks in nine structures*, Nihal Vellaramkallingal Sulaiman (Independent Researcher), 9 pages. [PDF](/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1.pdf) · [LaTeX source](/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1-source.tar.gz) · earlier [v1.0](/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.0.pdf). Suggested arXiv category: math.NT, cross-list math-ph and hep-th. Listed on [Publications](/publications/) as a draft.
 
 ## Reproduce
 
