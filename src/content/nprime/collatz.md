@@ -4,11 +4,11 @@ summary: "The Collatz rule (halve if even, 3n+1 if odd) studied as a system with
 status: In progress
 order: 7.57
 date: 2026-12-07T16:10:00-05:00
-updated: 2026-12-07T18:06:00-05:00
+updated: 2026-12-07T18:30:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ.md" }
   - { label: "Tests fixed before each run (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ_PREREG.md" }
-  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Collatz-Family-Paper-v1.1.pdf" }
+  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Collatz-Family-Paper-v1.2.pdf" }
   - { label: "All verdicts (JSON)", href: "/n-prime/collatz/results.json" }
   - { label: "Related: when does a crowd become more than its members?", href: "/n-prime/emergence/" }
 parts:
@@ -19,6 +19,24 @@ parts:
   - { name: "The 3x+1 tree as a network (traffic, highways)", done: true }
   - { name: "Paper draft (on Publications as Draft)", done: true }
   - { name: "Constant C(a, L) of the cycle law, and the highway exponent at larger sizes", done: false }
+versions:
+  - version: "1.2"
+    time: 2026-12-07T18:30:00-05:00
+    pdf: /downloads/science/n-prime/Collatz-Family-Paper-v1.2.pdf
+    changes:
+      - "At θ = 5/2 the random-walk law gives 1 − r = 0.65092, within 0.07% of the Kontorovich–Lagarias exponent η₅ ≈ 0.65049. The family n/2, ⌈θn⌉ is credited to Mignosi (1995), with Brocco (1995). Part of the verification pass of 7 December 2026 (see /n-prime/verification-b/)."
+      - "PDF SHA-256 ff6dc4c983d1b53034a8aebea066d96d1e898c300206d53b1eae65b4e48c097f"
+      - "Source bundle SHA-256 e2a907396c11f3573a02c41bf8c94c706ebd23ea2f0f09469a3f2e00fc372aad"
+  - version: "1.1"
+    time: 2026-12-07T18:06:00-05:00
+    pdf: /downloads/science/n-prime/Collatz-Family-Paper-v1.1.pdf
+    changes:
+      - "Second, larger pre-registered test of the loop law: 21 resonances, complete counts."
+  - version: "1.0"
+    time: 2026-12-07T16:14:00-05:00
+    pdf: /downloads/science/n-prime/Collatz-Family-Paper-v1.0.pdf
+    changes:
+      - "First draft."
 ---
 **N Prime study C.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run, 7 December 2026.
 
@@ -29,7 +47,7 @@ parts:
 **The short answer.**
 
 1. The Collatz rule is one point (θ = 3/2) on a family of rules, *halve if even, multiply by θ and round up if odd*. The same family contains 5x+1 (θ = 5/2) and 7x+1 (θ = 7/2). It has a **tipping point at θ = 2**: below it orbits come down, above it they fly off.
-2. **One coin-flip model predicts both sides**: how long orbits take to come down (2/ln(2/θ) steps per factor e), and, above the tipping point, how rare it is for an orbit to come back (a power law n^−r). For 5x+1 it reproduces a known exponent of Kontorovich and Lagarias; for the whole family it is new.
+2. **One coin-flip model predicts both sides**: how long orbits take to come down (2/ln(2/θ) steps per factor e), and, above the tipping point, how rare it is for an orbit to come back (a power law n^−r). For 5x+1 it comes within 0.07% of a known exponent of Kontorovich and Lagarias; for the whole family it is new.
 3. **Loops are born at every number 2^(L/a)**, such as √2, ∛2 and 2^(2/3). Just above such a number, loops of that kind cannot exist (proven, elementary). Just below it, their number grows like 1/distance (measured at 21 resonances, 16 of them fixed in advance, including four above θ = 2). It looks like a whole staircase of tipping points.
 4. The odd/even pattern is a **fair coin** while the number is large, and loses entropy only in the final funnel where all orbits merge.
 5. Run backwards, 3x+1 is a tree with **highways**: 94% of all starts pass through 5.
@@ -69,7 +87,7 @@ parts:
 
 ![Log-log chart: share of orbits that ever fall below 64, against the start n up to 10^12, for four rules above θ = 2, with straight-line predictions of slope −r](/n-prime/collatz/k04_fall.jpg)
 
-**Right, above the tipping point.** Most orbits escape for ever (as far as we can follow them). The share that ever comes back falls as a power of the start, about n^−r. The coin-flip model gives r exactly: it is the positive solution of ½θ^−r + ½·2^r = 1. Across 41 rules, 90% matched within 15%. For 5x+1: measured 0.354, model 0.349. For 7x+1: 0.623 against 0.626. **Model.** For 5x+1, 1 − r = 0.6505 is the exponent Kontorovich and Lagarias found for 5x+1 in 2009 from the backwards tree; seeing it as one point of a family is, as far as we can tell, new.
+**Right, above the tipping point.** Most orbits escape for ever (as far as we can follow them). The share that ever comes back falls as a power of the start, about n^−r. The coin-flip model gives r exactly: it is the positive solution of ½θ^−r + ½·2^r = 1. Across 41 rules, 90% matched within 15%. For 5x+1: measured 0.354, model 0.349. For 7x+1: 0.623 against 0.626. **Model.** For 5x+1, 1 − r = 0.6509, within 0.07% of the exponent 0.6505 that Kontorovich and Lagarias found for 5x+1 in 2009 from the backwards tree (their model also tracks residue classes, which accounts for the small difference). Seeing it as one point of a curve over the family is, as far as we can tell, new.
 
 **A consequence.** Just above θ = 2, the start size where escape becomes the rule grows like e^(c/ε), much faster than the power law found for crowds on the [emergence page](/n-prime/emergence/). Model only; not tested separately.
 
@@ -150,7 +168,7 @@ So every number 2^(L/a) is a birth point. Just above it, that kind of loop is im
 
 ## What is new and what is not
 
-**Known, reproduced:** the step count and its spread, the 5x+1 exponent, the loop inequality for 3x+1, the 3n + b inheritance and the case b = 499.
-**Candidate-new** (checked by literature searches, not by an expert yet): the continuous family with one escape law for every θ above 2; loops born at every 2^(L/a) with a 1/δ count law; the digit-information line; the traffic sum rule, the factor-2 split and the highway tail of the tree.
+**Known, reproduced:** the family itself (Mignosi's map T_β, 1995, with Brocco's 1995 result that it has infinitely many loops when β is a Pisot or Salem number), the step count and its spread, the 5x+1 exponent (to 0.07%), the loop inequality for 3x+1, the 3n + b inheritance and the case b = 499.
+**Candidate-new** (checked by literature searches, not by an expert yet): one escape law for every θ above 2; loops born at every 2^(L/a) with a 1/δ count law; the digit-information line; the traffic sum rule, the factor-2 split and the highway tail of the tree.
 
-**References.** Terras (1976) Acta Arithmetica 30; Steiner (1977); Lagarias (1985) American Mathematical Monthly 92; Lagarias (1990) Acta Arithmetica 56; Lagarias and Weiss (1992) Annals of Applied Probability 2; Eliahou (1993) Discrete Mathematics 118; Borovkov and Pfeifer (2000); Simons and de Weger (2005) Acta Arithmetica 117; Kontorovich and Lagarias (2009) arXiv:0910.1944; Tao (2022) Forum of Mathematics Pi 10, arXiv:1909.03562; Barina (2025) Journal of Supercomputing; Vasilyev (2026) arXiv:2611.10311.
+**References.** Terras (1976) Acta Arithmetica 30; Steiner (1977); Lagarias (1985) American Mathematical Monthly 92; Lagarias (1990) Acta Arithmetica 56; Lagarias and Weiss (1992) Annals of Applied Probability 2; Eliahou (1993) Discrete Mathematics 118; Borovkov and Pfeifer (2000); Simons and de Weger (2005) Acta Arithmetica 117; Kontorovich and Lagarias (2009) arXiv:0910.1944; Tao (2022) Forum of Mathematics Pi 10, arXiv:1909.03562; Barina (2025) Journal of Supercomputing; Vasilyev (2026) arXiv:2611.10311; Mignosi (1995) Journal of Number Theory 55; Brocco (1995) Journal of Number Theory 52.

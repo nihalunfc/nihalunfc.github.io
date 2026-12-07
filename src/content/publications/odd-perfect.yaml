@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "0.1"
+version: "0.2"
 date: 2026-12-07T16:29:00-05:00
 abstract: >-
   We do not decide whether an odd perfect number exists; we measure how close odd numbers come, with tests written down before they were run.
@@ -18,10 +18,10 @@ abstract: >-
 keywords: [odd perfect numbers, spoof perfect numbers, Descartes number, abundancy index, sum of divisors, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Odd-Perfect-Paper-v0.1.pdf
-source: /downloads/science/n-prime/Odd-Perfect-Paper-v0.1-source.tar.gz
+pdf: /downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf
+source: /downloads/science/n-prime/Odd-Perfect-Paper-v0.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/odd-perfect
 page: n-prime/odd-perfect
 bibkey: sulaiman2026oddperfect
 order: 7
-pdfSha256: 318c3ec3e903def821defe8cbe1be19df647a3212b976a03979ea73a67f3b5a5
+pdfSha256: 58a77a04ed6d6e6e0d561d0228676ae2f0f180589ca9f9fc45ff1d0bd5fabcf8

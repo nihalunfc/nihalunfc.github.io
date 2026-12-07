@@ -4,15 +4,22 @@ summary: "Phase 7H. Harish-Chandra's Plancherel theory, through the Selberg trac
 status: In progress
 order: 7.65
 date: 2026-12-07T16:00:00-05:00
-updated: 2026-12-07T18:05:00-05:00
+updated: 2026-12-07T18:30:00-05:00
 links:
-  - { label: "Paper v1.1 (PDF, draft)", href: "/downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.2-source.tar.gz" }
   - { label: "Code: nprime harish (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/HARISH.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/harish-chandra/harish-results.json" }
   - { label: "Ramanujan's open ends", href: "/n-prime/ramanujan/" }
   - { label: "Where the primes enter physics", href: "/n-prime/zeta-physics/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T18:30:00-05:00
+    pdf: /downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.2.pdf
+    changes:
+      - "Sarnak (1982) credited for the correspondence between geodesics and classes of indefinite forms; Kaneko's proven exponent 9/13 stated. Part of the verification pass of 7 December 2026 (see /n-prime/verification-b/)."
+      - "PDF SHA-256 24a71494e46d694b2b0731dc99ff4f8ff7173a68f9f97546318fd50572e87f2c"
+      - "Source bundle SHA-256 ff8b1eade2f082a2ef0da3b28cdda58b0fe44e3b885e646b2f33525b7891712f"
   - version: "1.1"
     time: 2026-12-07T18:05:00-05:00
     pdf: /downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.1.pdf

@@ -4,14 +4,21 @@ summary: "Four open Erdős problems that a finite search can settle against: Gri
 status: In progress
 order: 7.72
 date: 2026-12-07T16:16:00-05:00
-updated: 2026-12-07T17:47:00-05:00
+updated: 2026-12-07T18:30:00-05:00
 links:
-  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.2-source.tar.gz" }
   - { label: "Code: nprime.erdos (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/nprime/erdos" }
   - { label: "All numbers (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/erdos.json" }
   - { label: "Erdős problems database", href: "https://www.erdosproblems.com" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T18:30:00-05:00
+    pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.2.pdf
+    changes:
+      - "The Grimm range below 10¹² is stated as resting on the unrefereed 2026 run to 10¹², with the stretch [2.5×10¹⁰, 10¹²) named. Part of the verification pass of 7 December 2026 (see /n-prime/verification-b/)."
+      - "PDF SHA-256 b31a599c071791e10b00844f7fb4ecb81949c144a9198977e8b9fec80c1c76e1"
+      - "Source bundle SHA-256 c937d926ddfef5835e2871e7f864c5997761790b8461139fd8c5fd853206cf2a"
   - version: "1.1"
     time: 2026-12-07T17:47:00-05:00
     pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.1.pdf

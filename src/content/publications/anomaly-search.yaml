@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
+version: "1.2"
 date: 2026-12-07T16:35:00-05:00
 abstract: >-
   We searched exact prime data for statistics that differ from the best available predictions, using a design fixed in advance: a public
@@ -18,10 +18,10 @@ abstract: >-
 keywords: [prime numbers, Hardy–Littlewood conjecture, prime gaps, Lemke Oliver–Soundararajan bias, pre-registration, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/anomaly
 page: n-prime/anomaly
 bibkey: sulaiman2026anomaly
 order: 9
-pdfSha256: 9ad32c87aaafb0d46fbcba40f913165d607b1ec83da4d7f84097f6638266f617
+pdfSha256: 161f1b2b6693c0cb19758c3060e51ba261919990be34e20d4df5c958c6f600c4

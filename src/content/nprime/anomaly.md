@@ -4,14 +4,21 @@ summary: "We wrote down 316 tests in advance, counted 4.8 billion primes exactly
 status: In progress
 order: 6.83
 date: 2026-12-07T16:35:00-05:00
-updated: 2026-12-07T17:30:00-05:00
+updated: 2026-12-07T18:30:00-05:00
 links:
-  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.2-source.tar.gz" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ANOMALY_PREREG.md" }
   - { label: "Code and write-up: nprime anomaly", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ANOMALY.md" }
   - { label: "Every test and residual (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/A1_anomaly_search.json" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T18:30:00-05:00
+    pdf: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.2.pdf
+    changes:
+      - "The data reach about four orders of magnitude beyond the largest published comparison of gap formulas with counts (Wolf, to 2⁴⁸). Part of the verification pass of 7 December 2026 (see /n-prime/verification-b/)."
+      - "PDF SHA-256 161f1b2b6693c0cb19758c3060e51ba261919990be34e20d4df5c958c6f600c4"
+      - "Source bundle SHA-256 a8b7d9337336eb09ebfa9cc151ac06d4733587d49f09c06f717dcfb2da03a670"
   - version: "1.1"
     time: 2026-12-07T17:30:00-05:00
     pdf: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.1.pdf
