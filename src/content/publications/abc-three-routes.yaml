@@ -1,0 +1,28 @@
+title: "The abc conjecture by three routes: exhaustive triples to 10^9, the failure of prime-by-prime heuristics, and the Hall–Pillai side"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T18:42:00-05:00
+abstract: >-
+  For coprime a + b = c the abc conjecture bounds the quality q = ln c / ln rad(abc): for each ε > 0 only finitely many triples have q > 1 + ε.
+  A claimed proof by Mochizuki is published but not accepted by the wider community, and we treat the conjecture as open. We report a
+  pre-registered computational study that approaches it by three independent routes. (i) An exhaustive search finds all 22,316 abc hits with
+  c ≤ 10^9 and reproduces the published ABC@Home counts exactly at every decade. (ii) Three prime-by-prime probability models for
+  D = ln(abc / rad(abc)), none fitted to abc data, all fail their pre-registered tolerance against the reference counts to 10^18; the level they
+  predict changes by a factor between 15 and 100 with the treatment of the primes 2 and 3 and of size limits, yet all reproduce the falling local
+  growth exponent (0.78 to 0.27 over 18 decades). (iii) Fitted on 10^4–10^12, the law N(X) = A exp(κ √(ln X / ln ln X)) predicts the hold-out
+  counts 10^13–10^18 within 0.5%, while the best power law misses by a factor 6.6; it predicts about 26.5 million hits below 10^19. (iv) Every
+  0 < |x^3 − y^2| ≤ √x with x ≤ 10^9 is an abc hit meeting a proven lower bound on its quality, and these qualities fall towards 1. No triple up
+  to 10^9 comes within a factor two of the Robert–Stewart–Tenenbaum bound. Nothing here proves or disproves abc.
+keywords: [abc conjecture, abc triples, radical, Hall's conjecture, Pillai's conjecture, probabilistic heuristics, computational number theory]
+subjects: [math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/ABC-Three-Routes-Paper-v1.0.pdf
+source: /downloads/science/n-prime/ABC-Three-Routes-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/abc
+page: n-prime/abc
+bibkey: sulaiman2026abc
+order: 9
+pdfSha256: 318b543266df96a1829deb15fcf2e9883de450b466a5fe8fbcc023852bbf3340
