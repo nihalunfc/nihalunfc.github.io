@@ -1,0 +1,31 @@
+title: "Kaprekar's routine and self numbers in every base: where the primes enter, an even-base decomposition, new unique-cycle families, and a rational self-number density"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T16:12:00-05:00
+abstract: >-
+  D. R. Kaprekar's digit routine (sort the digits down, sort them up, subtract) and his self numbers are classical recreations whose structure in
+  general bases is only partly understood. We study both by exhaustive computation on a reduced state space, with every test fixed before its
+  confirmatory run. (i) For two digits in base B we give the complete cycle structure: with B+1 = 2^e u, u odd, the nonzero cycles are, for each
+  divisor d > 1 of u, exactly φ(d)/(2λ(d)) cycles of length λ(d), where λ(d) is the least m with 2^m ≡ ±1 (mod d). (ii) Hence the routine in base
+  p−1 has a single cycle exactly when 2 or −2 is a primitive root modulo p; under GRH the share of such primes is 3A/2 = 0.560934… (A Artin's
+  constant), measured 0.560921 on all 11,078,936 odd primes below 2·10^8. The same condition governs the longest four-digit cycles in odd bases
+  (Chen–Ono–Schwartz–Thakur 2026). (iii) For four digits in even bases B = 2^e u we conjecture an explicit decomposition into the cycles of the odd
+  base u plus a short list of 2-adic cycles; it holds for every even B ≤ 3000 (confirmatory range 1502–3000) and implies the 2026 numerical remark
+  on which even bases have a unique cycle. (iv) We find infinite families of unique Kaprekar cycles for five digits in odd bases B ≡ 3, 5 (mod 6)
+  and seven digits in bases B ≡ 2, 3 (mod 4), prove that the cycles exist in every such base, and verify uniqueness for B ≤ 800 and B ≤ 130.
+  (v) The density of self numbers in every even base b ≥ 8 appears to be (b−2)(b+1)/(b^2(b−1)), which is 22/225 in base ten; found on four bases and
+  confirmed to eight digits on six more up to 10^9. (vi) Null results: self primes are prime-blind beyond congruences; Harshad primes, Demlo numbers
+  and the base-ten Kaprekar constants carry no prime structure.
+keywords: [Kaprekar routine, Kaprekar constant, "6174", self numbers, Colombian numbers, Artin's primitive root conjecture, digit dynamics, computational number theory]
+subjects: [math.NT, math.DS]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Kaprekar-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Kaprekar-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/kaprekar
+page: n-prime/kaprekar
+bibkey: sulaiman2026kaprekar
+order: 5
+pdfSha256: cbc344cc60c999773e47ab832894f2bdbac8ddcb15611a005dba9f8ca01c9af8
