@@ -1,11 +1,14 @@
 ---
 title: "Primes in nature"
-summary: "Phase 7: can nature derive the primes? Cicadas, living clocks, interfering waves, crystals and quantum chaos, each modelled, reverse-engineered into the function it really computes, and drawn where it fails. Then the reverse question: where do primes do real physical work, in networks, neural wiring, concert-hall diffusers, telescopes, radar and 4G/5G phones? Plus N6 (adopted), a literature check, and the unexpected findings."
+summary: "Phase 7: can nature derive the primes? Cicadas, living clocks, interfering waves, crystals and quantum chaos, each modelled, reverse-engineered into the function it really computes, and drawn where it fails. Then the reverse question: where do primes do real physical work, in networks, neural wiring, concert-hall diffusers, telescopes, radar and 4G/5G phones? Plus N6 (adopted), a literature check, the unexpected findings, and the paper (v1.0, PDF and LaTeX source)."
 status: In progress
 order: 7.5
 date: 2026-12-06T23:59:00-05:00
-updated: 2026-12-07T00:45:00-05:00
+updated: 2026-12-07T15:44:00-05:00
 links:
+  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Primes-in-Nature-Paper-v1.0.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Primes-in-Nature-Paper-v1.0-source.tar.gz" }
+  - { label: "Cite this paper (Publications)", href: "/publications/" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/NATURE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/nature/results.json" }
   - { label: "New equations (N1–N5)", href: "/n-prime/equations/" }
@@ -19,6 +22,17 @@ parts:
   - { name: "N6 adopted by the Principal Investigator", done: true }
   - { name: "Literature check of the fitted laws", done: true }
   - { name: "More primes at work: radar, codes, 4G/5G", done: true }
+  - { name: "Clock-sieve plateau explained", done: true }
+  - { name: "Paper v1.0 (arXiv-ready LaTeX)", done: true }
+  - { name: "arXiv submission (math.NT)", done: false }
+versions:
+  - version: "1.0"
+    time: 2026-12-07T15:44:00-05:00
+    pdf: /downloads/science/n-prime/Primes-in-Nature-Paper-v1.0.pdf
+    changes:
+      - "Paper v1.0: Primes in nature are a sieve or a resonance: fault lines of natural prime detectors, the drifting clock sieve, and where primes do physical work. 11 pages, 4 figures. Suggested arXiv math.NT, cross-lists nlin.CD and eess.SP."
+      - "PDF SHA-256 bd7cdefbf358576834b44a6b31b99623f68c8871bc93525e81cd3e914ecd8808"
+      - "Source bundle SHA-256 4e34e0b80fcdeaa5f0cc4a40aec455797ff3be5b3b742702c89409e39e7feff8"
 ---
 **Phase 7 of N Prime.** Nihal Sulaiman, Principal Investigator. First version 6 December 2026; round 2 (literature check, radar, codes and phone signals; N6 adopted) 7 December 2026.
 
@@ -32,6 +46,8 @@ parts:
 4. **Primes do real work in engineered systems.** A concert-hall diffuser and an X-ray telescope mask built from primes work perfectly; the same design with a non-prime size fails. Prime-built networks are very stable, but a random network is almost as good.
 5. **N6, now adopted**, uses both tricks together and doubles the range of the resonance trick alone. It is made of known parts and labelled as such.
 6. **Something unexpected, not about primes:** a deep network learns nothing until it has exactly enough layers for the signal to cross it, then switches on in a single layer. The switch-on size can be computed before training.
+
+**The paper (7 December).** This study is written up as an arXiv-ready paper, *Primes in nature are a sieve or a resonance: fault lines of natural prime detectors, the drifting clock sieve, and where primes do physical work* (v1.0, 11 pages): [PDF](/downloads/science/n-prime/Primes-in-Nature-Paper-v1.0.pdf) · [LaTeX source](/downloads/science/n-prime/Primes-in-Nature-Paper-v1.0-source.tar.gz) · [cite](/publications/). It credits Ebrahem (2026) for the random-spectrum test and the ranking law, and claims as new only the clock-sieve law and its decorrelation, the separation law T* ≈ 4.9 x, and the N6 normalisation. Status: draft.
 
 **Round 2 (7 December).** We checked every law on this page against published work. One study came very close to ours: a preprint by Ebrahem posted on 25 November 2026 ran the same "random spectrum finds nothing" test as X5 and found the same resonance law as X6 (ranking form). We credit it; those two parts are replications. Three more places where primes do engineering work are added: radar, error-correcting codes and 4G/5G phones.
 
@@ -207,7 +223,9 @@ parts:
 ## Unexpected findings (not about primes)
 
 1. **Emergence at a predictable size.** In X8 the network switches on in one layer, at a depth equal to the wiring distance, which can be computed before training. A concrete case of "at what scale does a new behaviour appear, and from what initial conditions".
-2. **A universal error plateau** in drifting clock sieves (12–15%, whatever the jitter). Unexplained.
+2. **Why drifting clocks settle at 12–16% wrong calls.** Once the clocks have drifted by more than a step, which numbers they mark has nothing to do with primes any more: being "born" and being prime become independent events. Two independent sparse sets disagree at a rate b + ρ − 2bρ (b = share of numbers that get a clock, ρ ≈ 1/ln n = share that are prime), and this matches every bin from 10⁴ to 10⁶ to within 1.3 points. It is not a true plateau: it falls slowly, like 1.77/ln n.
+
+![Left: first wrong call against clock jitter on log scales, four blue dots near a falling fit line 2.15 σ^−0.82, above a dashed one-tick line. Right: share of wrong calls against n from 100 to a million, dots for three jitters falling from about 0.2 to 0.12, with thin lines for the independence prediction running through them and a dotted 1.77/ln n curve just above.](/n-prime/nature/n16_clock_plateau.png)
 3. **Stability is not robustness.** The network best at spreading signals (scale-free) is the most fragile under attack.
 
 ## Literature check (round 2)
@@ -220,11 +238,11 @@ parts:
 | Random spectra find no primes (X5) | Ebrahem 2026, same test | replication |
 | Crystal fails at the next prime's square | sieve theory | known |
 | Clock sieve fails at n ≈ 2.1 · σ^−0.82 | nothing found. Animal timing error is 10–30% (the scalar property, Gibbon 1977) | ours: a living clock sieve would fail by about 5–15 |
-| Clock error plateau 12–15% | nothing found | ours, unexplained |
+| Clock error share after the fault line ≈ b + ρ − 2bρ ≈ 1.77/ln n | nothing found (the drifted clocks act like Hawkins' random sieve, 1958) | ours: explained as decorrelation |
 
 ## What comes next
 
-1. Explain the clock plateau, and test the emergence threshold on other wirings and tasks.
+1. Test the emergence threshold on other wirings and tasks, and prove the clock-sieve decorrelation.
 2. Push N6 further with more zeros (the limit grows in proportion to the number of zeros used).
 3. Quantum codes built from Ramanujan graphs: simulate a small quantum Tanner code.
 

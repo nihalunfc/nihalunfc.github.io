@@ -4,11 +4,12 @@ summary: "One readable article on the whole study so far: why the primes resist 
 status: Live
 order: 0.5
 date: 2026-12-07T15:15:00-05:00
-updated: 2026-12-07T15:15:00-05:00
+updated: 2026-12-07T15:44:00-05:00
 links:
   - { label: "Synthesis paper (PDF)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1.pdf" }
   - { label: "Entropy-based time paper (PDF)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1.pdf" }
   - { label: "Prime-gap entropy paper (PDF)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.0.pdf" }
+  - { label: "Primes in nature paper (PDF)", href: "/downloads/science/n-prime/Primes-in-Nature-Paper-v1.0.pdf" }
   - { label: "All papers and how to cite them", href: "/publications/" }
   - { label: "Code and data (GitHub)", href: "https://github.com/nihalunfc/nprime" }
 ---
@@ -132,11 +133,12 @@ None of this proves or disproves the Riemann hypothesis, and none of it is a fas
 
 ## 8. For researchers
 
-Three papers are written up as preprints, each with its LaTeX source and the code that regenerates every figure:
+Four papers are written up as preprints, each with its LaTeX source and the code that regenerates every figure:
 
 1. **"Where formulas for the primes fail: a computational fault atlas, two natural mechanisms, and the limits of a useful formula."** The synthesis of the whole study. Suggested arXiv category math.NT (cross-list math.HO). [PDF](/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1.pdf) · [page](/n-prime/paper/)
 2. **"Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking."** Suggested category cond-mat.stat-mech (cross-lists quant-ph, physics.class-ph). [PDF](/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1.pdf) · [page](/n-prime/entropic-time/)
 3. **"The entropy deficit of prime gaps: the even-gap limit, a three-point correction, and exact counts to 10³⁰."** A companion to Kerr (2026). Suggested category math.NT (cross-list cs.IT). [PDF](/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.0.pdf) · [page](/n-prime/gap-entropy/)
+4. **"Primes in nature are a sieve or a resonance: fault lines of natural prime detectors, the drifting clock sieve, and where primes do physical work."** Credits Ebrahem (2026) for the random-spectrum test. Suggested category math.NT (cross-lists nlin.CD, eess.SP). [PDF](/downloads/science/n-prime/Primes-in-Nature-Paper-v1.0.pdf) · [page](/n-prime/nature/)
 
 I work independently, without a university affiliation, so I need an endorser to post on arXiv. If you work in one of these areas and are willing to look at a paper, I would be grateful; my details are on the [contact page](/contact/). Citation details are on [Publications](/publications/), and all code and data are in the [N Prime repository](https://github.com/nihalunfc/nprime). The computations and drafting were done with the help of an AI assistant (Claude); every number above can be rerun from the public code.
 
