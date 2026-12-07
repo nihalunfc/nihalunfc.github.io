@@ -1,19 +1,27 @@
 ---
 title: "Pillai's conjecture with data: gaps between perfect powers, and which numbers are differences of them"
-summary: "S. S. Pillai conjectured that each number is a difference of two perfect powers (like 3² − 2³ = 1) in only finitely many ways. A pre-registered computation over 16 exponent pairs and every c up to 4·10⁸ tests a counting law for near-misses, the growth of the gaps, and a new picture of which numbers are differences at all: they cluster by the arithmetic of the curves y² = x³ + c. Failures reported alongside passes. Paper v1.0 (draft)."
+summary: "S. S. Pillai conjectured that each number is a difference of two perfect powers (like 3² − 2³ = 1) in only finitely many ways. A pre-registered computation over 16 exponent pairs and every c up to 4·10⁸ tests a counting law for near-misses, the growth of the gaps, and a new picture of which numbers are differences at all: they cluster by the arithmetic of the curves y² = x³ + c. Failures reported alongside passes. Paper v1.1 (draft)."
 status: In progress
 order: 7.65
 date: 2026-12-07T16:25:00-05:00
-updated: 2026-12-07T16:25:00-05:00
+updated: 2026-12-07T17:12:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF, draft)", href: "/downloads/science/n-prime/Pillai-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Pillai-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF, draft)", href: "/downloads/science/n-prime/Pillai-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Pillai-Paper-v1.1-source.tar.gz" }
   - { label: "Code: nprime pillai (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PILLAI.md" }
   - { label: "Pre-registration, with dated amendments", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PILLAI_PREREG.md" }
   - { label: "All numbers (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/P8_pillai.json" }
   - { label: "Waldschmidt, Perfect powers: Pillai's works and their developments", href: "https://arxiv.org/abs/0908.4031" }
   - { label: "OEIS A074981 (numbers with no known representation)", href: "https://oeis.org/A074981" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T17:12:00-05:00
+    pdf: /downloads/science/n-prime/Pillai-Paper-v1.1.pdf
+    changes:
+      - "Second hold-out, fixed before counting: every number 4k + 2 in a window of 4·10⁸ at 10¹⁰ (2.87 million pairs). The rule \"primes up to c^(1/6)\" fits (+1.7σ, +1.9σ); fixed cutoffs at 13 and 19 fail. No fixed cutoff fits every range, so the cutoff has to grow with c."
+      - "New residual figure for the occupancy law."
+      - "PDF SHA-256 8fb2de1e14369240edf3799544802da6ae3924ca0dbf1ef321ea26595ec82724"
+      - "Source bundle SHA-256 b28220acdb52ba75d89c082e0530e0e6615cbc1edff68874a605add9d9b711c6"
   - version: "1.0"
     time: 2026-12-07T16:25:00-05:00
     pdf: /downloads/science/n-prime/Pillai-Paper-v1.0.pdf
@@ -25,7 +33,7 @@ parts:
   - { name: "Literature check (Elkies, Aanderaa–Kristensen–Ruud, Waldschmidt, Bennett–Siksek, OEIS A074981)", done: true }
   - { name: "Tests written down and committed before each count", done: true }
   - { name: "Census of every c up to 4·10⁸; counting law on 16 exponent pairs to 10⁴⁰", done: true }
-  - { name: "Occupancy law with two hold-out ranges", done: true }
+  - { name: "Occupancy law with hold-out ranges up to 10¹⁰", done: true }
   - { name: "Derive the c^(1/6) cutoff instead of fitting it", done: false }
   - { name: "arXiv submission (math.NT)", done: false }
 ---
@@ -67,13 +75,15 @@ Every odd number from 5 on, and every multiple of 4 from 8 on, is a difference o
 
 ## 4. Unexpected: the differences cluster by arithmetic
 
-![Left: the share of numbers 4k + 2 that are differences of perfect powers, from 10³ to 4·10⁸, falling from 40% to about 6%. Points with error bars are data; a red dashed line (independent placement) runs visibly above them; a green line (local densities from primes up to c^(1/6)) runs through them, including the grey hold-out ranges computed after the rule was fixed. Right: how often each remainder mod 9 is hit: remainders 0, 1 and 8 about 5/3 as often as average, the others about 2/3, matching the local density of y² = x³ + c.](/n-prime/pillai/p05_occupancy.png)
+![Left: for each range of c from 10³ to 10¹⁰, how far the data sit from three models, in standard errors. Orange (primes up to 13) stays near zero up to 10⁷ and then drops to −6. Blue (primes up to 31) runs at +3 to +4 between 4·10⁶ and 6·10⁷. Green (primes up to c^(1/6)) stays inside the ±3 band everywhere, including two shaded hold-out ranges counted after the rule was fixed. Independent placement is off the scale, down to −33. Right: how often each remainder mod 9 is hit: remainders 0, 1 and 8 about 5/3 as often as average, the others about 2/3, matching the local density of y² = x³ + c.](/n-prime/pillai/p05_occupancy.png)
 
 If the differences landed independently, the share of numbers 4k + 2 that are hit would be 1 − e^(−λ), with λ the number of pairs per number. They are not: the data sit up to 33 standard errors below that line (**pre-registered test failed**). Some numbers are hit several times and others never, more than chance allows.
 
 The reason is arithmetic. Most differences are b² − a³, and whether b² − a³ can equal *c* depends on *c* modulo small numbers. Cubes modulo 9 are only 0, 1 and 8, so numbers that are 0, 1 or 8 mod 9 are hit **5/3 times** as often as average and the rest 2/3 as often. The same happens, more weakly, modulo 13, 25 and 49. These are the local densities of the elliptic curves y² = x³ + c.
 
-**Only small primes count, and the cutoff grows.** Using the local densities from every prime up to 151 overshoots by up to 19 standard errors. Primes up to 13 fit everything to 4·10⁶ (a hold-out fixed in advance: **pass**), then drift off by 10⁸ (second hold-out: **fail**). A scan over the cutoff shows the right cutoff rising with *c*, and the rule **"primes up to c^(1/6)"** fits every range. We fixed that rule, committed it, and only then counted the new range 10⁸ to 4·10⁸: the four new ranges sit at +0.3, −0.0, −0.6 and −1.4 standard errors: **pass**. A fixed cutoff at 13 misses them by up to 6.4 standard errors; a fixed cutoff at 31 stays within 2.9, so a somewhat larger cutoff is not yet ruled out. Counts near 10¹⁰ would separate the two. *(Numerical, unexpected. The cutoff is fitted, not derived. A plausible reason: the differences near c come from bases a up to about c^(1/3), and a pattern modulo p² can only show once that range covers p² remainders, that is p ≤ c^(1/6).)*
+**Only small primes count, and the cutoff grows.** Using the local densities from every prime up to 151 overshoots by up to 19 standard errors. Primes up to 13 fit everything to 4·10⁶ (a hold-out fixed in advance: **pass**), then drift off by 10⁸ (second hold-out: **fail**). A scan over the cutoff shows the right cutoff rising with *c*, and the rule **"primes up to c^(1/6)"** fits every range. We fixed that rule, committed it, and only then counted the new range 10⁸ to 4·10⁸: the four new ranges sit at +0.3, −0.0, −0.6 and −1.4 standard errors: **pass**. A fixed cutoff at 13 misses them by up to 6.4 standard errors; a fixed cutoff at 31 stays within 2.9, so a somewhat larger cutoff is not yet ruled out. So we counted again, further out.
+
+**Second hold-out at 10¹⁰.** With the rule fixed and committed first, we counted every number 4k + 2 between 10¹⁰ and 10¹⁰ + 4·10⁸: 2.87 million pairs of perfect powers. The rule (primes up to 43 here) lands at +1.7 and +1.9 standard errors: **pass**. Fixed cutoffs at 13 and 19 now miss by −6.7 and −3.7. Over all ranges, **no fixed cutoff fits**: 13 fails above 10⁷, 19 fails at 10¹⁰, 31 fails between 4·10⁶ and 6·10⁷, and larger ones overshoot. The number of primes that matter has to grow with *c*, and c^(1/6) fits every range from 10³ to 10¹⁰. *(Numerical, unexpected. The cutoff is fitted, not derived. A plausible reason: the differences near c come from bases a up to about c^(1/3), and a pattern modulo p² can only show once that range covers p² remainders, that is p ≤ c^(1/6).)*
 
 ## 5. Pillai and Waring's problem
 
@@ -91,9 +101,10 @@ Pillai also worked on Waring's problem: how many k-th powers are needed to write
 | Local densities, primes ≤ 13, hold-out to 4·10⁶ | **Pass** |
 | Same, hold-out to 10⁸ | **Fail** (drift to 3.8σ) |
 | Primes ≤ c^(1/6), hold-out 10⁸ to 4·10⁸ | **Pass** |
+| Same rule, hold-out window at 10¹⁰ | **Pass** (+1.7σ, +1.9σ) |
 
 ## What this does not show
 
 No finite search can confirm Pillai's conjecture. The model itself predicts that some solutions hide above the 10²¹ search bound: about 0.06 for differences up to 100 and about 6 for differences up to 10,000. Elkies searched cubes against squares far higher by lattice reduction, and Fiorentini checked A074981 to 10²⁷. What this study adds is breadth (every exponent pair, every *c* to 4·10⁸), the counting law across exponent pairs, the density-¼ conjecture with its explicit pair count, and the clustering with its growing cutoff.
 
-**Reproduce:** `pip install -e . && nprime pillai --out pillai/` (about 5 minutes on 4 cores; `--quick` takes 20 seconds). No data set needed.
+**Reproduce:** `pip install -e . && nprime pillai --out pillai/` (about 7 minutes on 4 cores; `--quick` takes 20 seconds). No data set needed.

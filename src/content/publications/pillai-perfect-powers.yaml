@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
-date: 2026-12-07T16:25:00-05:00
+version: "1.1"
+date: 2026-12-07T17:12:00-05:00
 abstract: >-
   Pillai's conjecture asserts that each positive integer c is a difference a^x − b^y of perfect powers in only finitely many ways. We report a
   pre-registered computational study of the equation in exact integer arithmetic. (i) For distinct primes p, q we test the counting law
@@ -17,14 +17,14 @@ abstract: >-
   the integers which are not differences of perfect powers have natural density exactly 1/4. (iv) The represented c ≡ 2 (mod 4) do not fall
   independently: independent placement misses by up to 33 standard errors. The clustering follows the local densities of the Mordell curves
   y^2 = x^3 + c, but only from primes p up to about c^(1/6); with that cutoff, fixed before the run, the model predicts a hold-out range
-  [10^8, 4·10^8] within 1.4 standard errors. (v) Pillai's condition for Waring's g(k) holds for all k ≤ 10^4 (a reproduction). Code is open.
+  [10^8, 4·10^8] within 1.4 standard errors and a second hold-out window at 10^10 within 1.9, while every fixed cutoff fails somewhere between 10^3 and 10^10. (v) Pillai's condition for Waring's g(k) holds for all k ≤ 10^4 (a reproduction). Code is open.
 keywords: [Pillai's conjecture, perfect powers, Hall's conjecture, Mordell curves, local densities, Diophantine equations, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Pillai-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Pillai-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Pillai-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Pillai-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/pillai
 page: n-prime/pillai
 bibkey: sulaiman2026pillai
 order: 9
-pdfSha256: 76963497eda12265f393505070a1d629d0f72094cb4d835a06df3c3d5374cb57
+pdfSha256: 8fb2de1e14369240edf3799544802da6ae3924ca0dbf1ef321ea26595ec82724
