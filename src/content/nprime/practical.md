@@ -4,18 +4,25 @@ summary: "Phase 7D: the adopted prime detector N6 taken into real systems. Can i
 status: In progress
 order: 7.55
 date: 2026-12-07T13:40:00-05:00
-updated: 2026-12-07T15:50:00-05:00
+updated: 2026-12-07T18:35:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/N6-Practical-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/N6-Practical-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/N6-Practical-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/N6-Practical-Paper-v1.1-source.tar.gz" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PRACTICAL.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/practical/results.json" }
   - { label: "Primes in nature (where N6 comes from)", href: "/n-prime/nature/" }
   - { label: "Every real use of primes", href: "/n-prime/applications/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T18:35:00-05:00
+    pdf: /downloads/science/n-prime/N6-Practical-Paper-v1.1.pdf
+    changes:
+      - "Fixed standard sizes below 37²: N6 as defined still applies the zero test there; every such size passes from K = 250 on, and a variant that trusts the sieve below Q′² is exact at any K. Table 2 (first wrong call 173, 331, 653, 1,259, 3,061 and the 0.0705 law) recomputed with independent code: identical. Part of the verification pass of 7 December 2026 (see /n-prime/verification-applied/)."
+      - "PDF SHA-256 fcc7cbc45d3e56c6a683337f83adac3032281a88890d90efc3c7d0f510434d2c"
+      - "Source bundle SHA-256 76444c45386e6e0a35c66e7414dc871eea2d12e24bf193f24ec329f6e0d2c694"
   - version: "1.0"
     time: 2026-12-07T15:50:00-05:00
-    pdf: /downloads/science/n-prime/N6-Practical-Paper-v1.0.pdf
+    pdf: /downloads/science/n-prime/N6-Practical-Paper-v1.1.pdf
     changes:
       - "Paper v1.0: Prime sizes in real signal-processing systems: a spectral (zeta-zero) primality detector, its fail-safe errors, and what a composite size costs. 9 pages. Suggested arXiv categories eess.SP, cs.IT, math.NT."
       - "PDF SHA-256 79464059babcb46312aa4f385106f8b6e1bda9480e752a177a061ca2bd366ded"

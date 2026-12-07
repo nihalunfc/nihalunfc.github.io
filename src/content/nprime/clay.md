@@ -4,9 +4,9 @@ summary: "Four of the seven Millennium Prize problems, probed with real data and
 status: In progress
 order: 6.75
 date: 2026-12-07T16:56:00-05:00
-updated: 2026-12-07T16:56:00-05:00
+updated: 2026-12-07T18:35:00-05:00
 links:
-  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Clay-Data-Paper-v1.0.pdf" }
+  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Clay-Data-Paper-v1.1.pdf" }
   - { label: "Code and technical write-ups (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/docs/research" }
   - { label: "All numbers (JSON)", href: "/n-prime/clay/results.json" }
   - { label: "The Hodge census (deeper Hodge study)", href: "/n-prime/hodge/" }
@@ -19,6 +19,14 @@ parts:
   - { name: "Yang-Mills: SU(2) glueball gap in 2+1D, U(1) gap vs no gap in 4D", done: true }
   - { name: "Hodge: exact counts on Fermat varieties (cross-check of the Hodge census)", done: true }
   - { name: "Riemann and Navier-Stokes (separate studies)", done: false }
+versions:
+  - version: "1.1"
+    time: 2026-12-07T18:35:00-05:00
+    pdf: /downloads/science/n-prime/Clay-Data-Paper-v1.1.pdf
+    changes:
+      - "Hodge: the residual fourfold characters counted by 144(m − 5) are Aoki's standard characters, and the conjecture for these fourfolds is known (da Silva Jr. for gcd(m,6) = 1, m ≤ 100; Jumagulov 2026 for every odd m ≤ 199); the count is what is new. Fermat-surface degrees listed exactly; semiprime SAT rate compared with study C1; the Sha square check and the entropy bound described as consistency checks. Rank census, Delaunay shares, U(1) photon energies re-derived; unchanged. Part of the verification pass of 7 December 2026 (see /n-prime/verification-applied/)."
+      - "PDF SHA-256 e01c1b2101909fcabdd253e2b0310bea60663eb8955035d99ccaec6903269be5"
+      - "Source bundle SHA-256 6a3b8f226313004f0cd9dd585a2ec7ab90c47d480520f5977ec7d40fb699035f"
 ---
 **Clay problem track of N Prime.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version, 7 December 2026.
 

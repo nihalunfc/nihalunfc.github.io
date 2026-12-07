@@ -4,10 +4,10 @@ summary: "Phase 7: can nature derive the primes? Cicadas, living clocks, interfe
 status: In progress
 order: 7.5
 date: 2026-12-06T23:59:00-05:00
-updated: 2026-12-07T15:44:00-05:00
+updated: 2026-12-07T18:35:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Primes-in-Nature-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Primes-in-Nature-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Primes-in-Nature-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Primes-in-Nature-Paper-v1.1-source.tar.gz" }
   - { label: "Cite this paper (Publications)", href: "/publications/" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/NATURE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/nature/results.json" }
@@ -26,9 +26,16 @@ parts:
   - { name: "Paper v1.0 (arXiv-ready LaTeX)", done: true }
   - { name: "arXiv submission (math.NT)", done: false }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T18:35:00-05:00
+    pdf: /downloads/science/n-prime/Primes-in-Nature-Paper-v1.1.pdf
+    changes:
+      - "Clock-sieve fault law re-measured over 30 seeds: n* ≈ 2.5 σ^−0.82 (exponent −0.8 ± 0.2; the single seeded run gave 2.15). The bandwidth statement now separates the windowed ranking criterion (T ≳ 4.9x) from the plain threshold (first error at T/3.4–T/3.9), with the scatter of the six windows stated. All other numbers recomputed with independent code and unchanged. Part of the verification pass of 7 December 2026 (see /n-prime/verification-applied/)."
+      - "PDF SHA-256 5740842587018a3118d7347c08c50f5772afc3ac301f138da49130e4e6b4b993"
+      - "Source bundle SHA-256 f8f397cdd05d26fcccd0a860dd701b25333cd4f63906ffc63c29fbf4add62951"
   - version: "1.0"
     time: 2026-12-07T15:44:00-05:00
-    pdf: /downloads/science/n-prime/Primes-in-Nature-Paper-v1.0.pdf
+    pdf: /downloads/science/n-prime/Primes-in-Nature-Paper-v1.1.pdf
     changes:
       - "Paper v1.0: Primes in nature are a sieve or a resonance: fault lines of natural prime detectors, the drifting clock sieve, and where primes do physical work. 11 pages, 4 figures. Suggested arXiv math.NT, cross-lists nlin.CD and eess.SP."
       - "PDF SHA-256 bd7cdefbf358576834b44a6b31b99623f68c8871bc93525e81cd3e914ecd8808"

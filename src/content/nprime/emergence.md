@@ -4,13 +4,13 @@ summary: "A side study on emergence: at what group size does a new collective be
 status: In progress
 order: 7.5
 date: 2026-12-07T00:35:00-05:00
-updated: 2026-12-07T16:20:00-05:00
+updated: 2026-12-07T18:35:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/EMERGENCE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/emergence/results.json" }
   - { label: "Real-data test: write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/EMERGENCE_REAL.md" }
   - { label: "Real-data numbers (JSON)", href: "/n-prime/emergence/results-real.json" }
-  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Emergence-Onset-Paper-v1.0.pdf" }
+  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Emergence-Onset-Paper-v1.1.pdf" }
   - { label: "H-E1 test numbers (JSON)", href: "/n-prime/emergence/results-he1.json" }
   - { label: "Related: one law for 25 real swarms", href: "/swarm/universal-swarm-law/" }
 parts:
@@ -22,6 +22,14 @@ parts:
   - { name: "Controlled test of hypothesis H-E1 (13 layouts, spread fixed by hand)", done: true }
   - { name: "Paper draft (arXiv-ready LaTeX)", done: true }
   - { name: "Swarms and flocks (Vicsek) on the same test", done: false }
+versions:
+  - version: "1.1"
+    time: 2026-12-07T18:35:00-05:00
+    pdf: /downloads/science/n-prime/Emergence-Onset-Paper-v1.1.pdf
+    changes:
+      - "Percolation: the onset rule now uses the subcritical largest component ε^−2 ln(Nε³)/N, which gives exponent 3 exactly (independent rerun: N* ≈ 2.0×10³ at ε = 0.1). H-E1: the 0.98 correlation is marked as a post-hoc subgroup and the 13-layout value 0.90 is the headline. Erdős–Kac scale stated as x ≈ 10^(4×10^9); firefly exponent and neuron onset sizes described with their limits. Part of the verification pass of 7 December 2026 (see /n-prime/verification-applied/)."
+      - "PDF SHA-256 47745bdc0f08a4698ca3e1c09ef802471469be57dac0d16b72e0976e9d87212f"
+      - "Source bundle SHA-256 c82b86871a2591e79b0df3d87c6ed70e2ba3f899f8605fdc35c71e053640810a"
 ---
 **Side study of N Prime.** Nihal Sulaiman, Principal Investigator. First run, 7 December 2026.
 

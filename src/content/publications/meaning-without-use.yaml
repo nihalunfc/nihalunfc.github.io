@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
+version: "1.2"
 date: 2026-12-07T16:10:00-05:00
 abstract: >-
   Many celebrated mathematical structures have no known application. We give nine of them one concrete, falsifiable reading in a physical
@@ -20,10 +20,10 @@ abstract: >-
 keywords: [Monster module, Cardy formula, Banach–Tarski paradox, Ramanujan bound, spectral gap, Legendre symbol, arithmetic topology, p-adic diffusion, entropy, emergence, Sato–Tate]
 subjects: [math.NT, math-ph, hep-th]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/meaning
 page: n-prime/meaning
 bibkey: sulaiman2026meaning
 order: 7
-pdfSha256: 354358893bfd7d0862228aeeb2808c00f122f7b82804d46519d8ad49ec707055
+pdfSha256: 55887757a7b51be8bc9267dbfee22c1fc644403e3557edaa29c0119be9de700e
