@@ -1,6 +1,6 @@
 ---
 time: 2026-12-07T16:10:00-05:00
-title: "N Prime 7E: meanings for maths with no known use"
+title: "N Prime 7M: meanings for maths with no known use"
 project: N Prime
 status: done
 ref: n-prime/meaning

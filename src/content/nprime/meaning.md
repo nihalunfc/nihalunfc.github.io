@@ -1,6 +1,6 @@
 ---
 title: "Meaning for maths with no known use"
-summary: "Phase 7E. Eleven experiments that take celebrated but 'useless' mathematics (the Monster, the Banach–Tarski rotations, primes as knots, p-adic numbers, octonions, sporadic groups, irregular primes, unprovable theorems, Ramanujan's tau) and test one physical meaning for each through emergence, networks and entropy. Three candidate-new measurements, three honest negatives, and a draft paper."
+summary: "Phase 7M. Eleven experiments that take celebrated but 'useless' mathematics (the Monster, the Banach–Tarski rotations, primes as knots, p-adic numbers, octonions, sporadic groups, irregular primes, unprovable theorems, Ramanujan's tau) and test one physical meaning for each through emergence, networks and entropy. Three candidate-new measurements, three honest negatives, and a draft paper."
 status: Live
 order: 7.65
 date: 2026-12-07T16:10:00-05:00
@@ -17,8 +17,8 @@ versions:
     pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.0.pdf
     changes:
       - "First version: 11 experiments (E1–E11), 12 computer checks (all pass), draft paper v1.0 (Nihal Vellaramkallingal Sulaiman), 8 pages."
-      - "PDF SHA-256 aaf78c4d5e53a00e1bd0c1b6b1a77c3762c324ae3e3e32f05abfae7f9a9302eb"
-      - "Source bundle SHA-256 9f0ffec4ca045fdb920b71f122c5e07f3e3f56adf38e614e8060eb19f015deec"
+      - "PDF SHA-256 4dd215af0c2609b79f1533d5303dd11ed75ab695c56574cefe1d06d374610603"
+      - "Source bundle SHA-256 d1047a04e5a0c49864409c794a9e41c379e339d485a167fa776880d3fc556b36"
 parts:
   - { name: "Monster, partitions and mock theta as thermodynamics (E1)", done: true }
   - { name: "Banach–Tarski rotations as a network, with controls (E2, E10)", done: true }
@@ -28,7 +28,7 @@ parts:
   - { name: "Explain the Banach–Tarski pair (is it a Hecke operator?)", done: false }
   - { name: "Edge deficit of quadratic-symbol matrices to n = 20,000", done: false }
 ---
-**Phase 7E of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 4:10 PM ET. It follows [Ramanujan's open ends and maths without a known use](/n-prime/ramanujan/), which listed the structures, and asks the next question: can each of them be given a *meaning* that a measurement can confirm or refute?
+**Phase 7M of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 4:10 PM ET. It follows [Ramanujan's open ends and maths without a known use](/n-prime/ramanujan/), which listed the structures, and asks the next question: can each of them be given a *meaning* that a measurement can confirm or refute?
 
 **The short answer.** Yes for six of the nine structures, in the sense that each behaves measurably differently from a random object of the same size; no for three. The clearest results:
 
