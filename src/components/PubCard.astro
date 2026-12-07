@@ -11,6 +11,9 @@ const label = { 'In preparation': 'In preparation', Draft: 'Preprint draft · DO
 const cls = { 'In preparation': 'prep', Draft: 'draft', Preprint: 'pre', Published: 'pub' }[d.status];
 const hasFiles = d.status !== 'In preparation';
 const id = `pub-${pub.id}`;
+// Display only: 10^30 → 10<sup>30</sup> (citations keep the plain form; BibTeX gets \textsuperscript).
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const sup = (t: string) => esc(t).replace(/\^\(([^)]*)\)|\^([\w.−-]+)/g, (_m, a, b) => `<sup>${a ?? b}</sup>`);
 ---
 <section class={`pubcard ${cls}`} id={id} aria-labelledby={`${id}-t`}>
   <div class="pc-top">
@@ -19,8 +22,8 @@ const id = `pub-${pub.id}`;
       <a class="doi-badge" href={doiUrl(d.doi)} title="Digital Object Identifier"><span>DOI</span><span>{d.doi}</span></a>
     )}
   </div>
-  {heading ? <h2 id={`${id}-t`} class="pc-h">{heading}</h2> : <h3 id={`${id}-t`} class="pc-t">{d.page ? <a href={`/${d.page}/`}>{d.title}</a> : d.title}</h3>}
-  {heading && <p class="pc-title">{d.title}</p>}
+  {heading ? <h2 id={`${id}-t`} class="pc-h">{heading}</h2> : <h3 id={`${id}-t`} class="pc-t">{d.page ? <a href={`/${d.page}/`} set:html={sup(d.title)} /> : <Fragment set:html={sup(d.title)} />}</h3>}
+  {heading && <p class="pc-title" set:html={sup(d.title)} />}
   <p class="pc-auth">{d.authors.map((a, i) => <>{i > 0 && ', '}<b>{a.name}</b>{a.affiliation && <span class="muted"> ({a.affiliation})</span>}{a.orcid && <> <a class="orcid" href={`https://orcid.org/${a.orcid}`} title={`ORCID ${a.orcid}`}>ORCID</a></>}</>)}</p>
   <dl class="pc-meta">
     <div><dt>Type</dt><dd>{d.type}</dd></div>
@@ -46,7 +49,7 @@ const id = `pub-${pub.id}`;
   {full && (
     <details class="pc-abs" open={!!heading}>
       <summary>Abstract</summary>
-      <p>{d.abstract}</p>
+      <p set:html={sup(d.abstract)} />
       {d.keywords.length > 0 && <p class="muted"><b>Keywords:</b> {d.keywords.join('; ')}</p>}
     </details>
   )}
