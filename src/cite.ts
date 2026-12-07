@@ -18,12 +18,14 @@ export const year = (p: Pub) => (p.published ?? p.date).getUTCFullYear();
 export const doiUrl = (doi: string) => `https://doi.org/${doi}`;
 export function pdfUrl(p: Pub) { return p.pdf ? (p.pdf.startsWith('http') ? p.pdf : SITE + p.pdf) : undefined; }
 
+const SUP: Record<string, string> = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+const plain = (s: string) => s.replace(/\^(\d+)/g, (_m, d: string) => [...d].map((c) => SUP[c]).join(''));
 export function apa(p: Pub) {
   const ver = p.version ? ` (Version ${p.version})` : '';
-  if (p.doi) return `${apaAuthors(p.authors)} (${year(p)}). ${p.title}${ver} [${p.type}]. Zenodo. ${doiUrl(p.doi)}`;
-  if (p.arxiv) return `${apaAuthors(p.authors)} (${year(p)}). ${p.title}${ver} [${p.type}]. arXiv. https://arxiv.org/abs/${p.arxiv}`;
+  if (p.doi) return `${apaAuthors(p.authors)} (${year(p)}). ${plain(p.title)}${ver} [${p.type}]. Zenodo. ${doiUrl(p.doi)}`;
+  if (p.arxiv) return `${apaAuthors(p.authors)} (${year(p)}). ${plain(p.title)}${ver} [${p.type}]. arXiv. https://arxiv.org/abs/${p.arxiv}`;
   const where = pdfUrl(p) ? ` ${pdfUrl(p)}` : '';
-  return `${apaAuthors(p.authors)} (${year(p)}). ${p.title}${ver} [Preprint draft; DOI pending].${where}`;
+  return `${apaAuthors(p.authors)} (${year(p)}). ${plain(p.title)}${ver} [Preprint draft; DOI pending].${where}`;
 }
 
 const tex = (s: string) => s.replace(/([&%#_$])/g, '\\$1').replace(/–/g, '--').replace(/—/g, '---').replace(/\^(\d+)/g, '\\textsuperscript{$1}');
