@@ -1,6 +1,6 @@
 ---
 title: "Bose and Saha in the integers: prime factors condense into 2"
-summary: "S. N. Bose's counting and Meghnad Saha's ionisation ladder, applied to the whole numbers and tested on every integer up to 10¹⁰. Integers with many prime factors behave exactly like a Bose–Einstein condensate: past k = 2 log log x every extra factor is a 2, the odd primes settle at the occupation 2/(p − 2), and everything depends on x/2^k alone. Squarefree numbers fill a Fermi sea. A search of all 5,847 NIST ionisation energies for prime structure comes back empty, and we show why the one near-miss was shell structure. Paper v1.0 (draft)."
+summary: "S. N. Bose's counting and Meghnad Saha's ionisation ladder, applied to the whole numbers and tested on every integer up to 10¹⁰. Integers with many prime factors behave exactly like a Bose–Einstein condensate: past k = 2 log log x every extra factor is a 2, the odd primes settle at the occupation 2/(p − 2), and everything depends on x/2^k alone. Squarefree numbers fill a Fermi sea. A search of all 5,847 NIST ionisation energies for prime structure comes back empty, and the one weak tendency is explained by atomic shell structure. Paper v1.1 (draft): the Bose–Einstein law is now proven."
 status: In progress
 order: 7.65
 date: 2026-12-07T16:10:00-05:00
@@ -19,8 +19,8 @@ versions:
     changes:
       - "New section 4: the Bose–Einstein law 2/(p−2) proven outright in the canonical ensemble (Karamata Tauberian theorem), and in the microcanonical ensemble given the leading-order count."
       - "A second route to the log log term (saddle point over the number of odd prime factors) and a direct count of 166 million states: fitted coefficient 1.40 against the predicted 2 log 2 = 1.386."
-      - "PDF SHA-256 127b7210cff3c54aceeccf027dd4cee913aad2c2d92081dc1a2bcbf4396bc0d0"
-      - "Source bundle SHA-256 32f7bf336723cf557e79b2c4657d4a1a44c7ed4fff40ed7410d4d26fdbe811e4"
+      - "PDF SHA-256 f60a321bd5a92118a67c321db8850245a8b55d96ef016aeddad33877293a10f6"
+      - "Source bundle SHA-256 40882f1055f9d49577d575bddda364aed4175e56991de1732386efccebb4190a"
   - version: "1.0"
     time: 2026-12-07T16:10:00-05:00
     pdf: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.0.pdf
@@ -45,7 +45,7 @@ parts:
 ---
 **Phase 7 of N Prime, Indian physics track.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Two of the great Indian results in statistical physics are Satyendra Nath Bose's way of counting identical particles (1924) and Meghnad Saha's ionisation equation (1920). This study asks what each one says about the prime numbers, and checks every answer on exact data: the full prime factorisation of every whole number up to **10¹⁰**.
 
-**The short version.** Bose's counting turns out to describe the primes very precisely, and it predicts something sharp: whole numbers with unusually many prime factors are a *Bose–Einstein condensate*, with the prime 2 as the ground state. Saha's ionisation data, on the other hand, contain no trace of the primes. A promising early signal was the shell structure of atoms.
+**The short version.** Bose's counting turns out to describe the primes very precisely, and it predicts something sharp: whole numbers with unusually many prime factors are a *Bose–Einstein condensate*, with the prime 2 as the ground state. Saha's ionisation data, on the other hand, contain no trace of the primes. A weak early tendency turned out to be the shell structure of atoms.
 
 ## 1. Why Bose's counting fits the primes
 
@@ -83,7 +83,7 @@ So the odd parts are spread evenly over the states of a Bose gas on the odd prim
 
 ![Mean exponents of 3 (blue), 5 (orange) and 7 (green) against k. Points rise until the dashed transition line and then level off near 1.8, 0.6 and 0.35; solid theory lines run through the points from about k = 13 onward; dotted lines mark the limits 2, 0.667 and 0.4](/n-prime/bose-saha/b03_excited_levels.png)
 
-**How good is the theory?** We fitted the one remaining constant (*c* = 1.33) to the counts only, then predicted the exponents of 3, 5 and 7 with nothing left to adjust. For *k* from 16 to 21 at *x* = 10¹⁰ the predictions match within **1.2%**, and within 3.4% from 14 to 23. Nearer the transition the condensate has not formed yet, and the theory is not meant to apply there; at the largest *k* only a few thousand numbers are left and the asymptotic count loses accuracy.
+**How good is the theory?** We fitted the one remaining constant (*c* = 1.33) to the counts only, then predicted the exponents of 3, 5 and 7 with nothing left to adjust. For *k* from 16 to 21 at *x* = 10¹⁰ the predictions match within **1.2%**, and within 3.4% from 14 to 23. (At 10¹⁰ the exact identity behind the theory holds only from *k* = 21; below that it is an approximation, accurate because the numbers it leaves out are few.) Nearer the transition the condensate has not formed yet, and the theory is not meant to apply there; at the largest *k* only a few thousand numbers are left and the asymptotic count loses accuracy.
 
 ![Mean exponent of 3 against Y = x/2^k on a log axis, for eight values of x from 1.25×10⁸ to 10¹⁰. At small Y the points from all x sit on one curve next to a black theory line rising slowly toward the dotted limit 2; each colour peels away downward at its own largest Y, near its transition](/n-prime/bose-saha/b04_collapse.png)
 
@@ -130,12 +130,12 @@ Saha's equation runs on ionisation energies, so we searched all **5,847** ionisa
 |---|---|
 | First ionisation energy, prime atomic number vs not | no effect (*p* = 0.17) |
 | All energies, prime atomic number | no effect (*p* = 0.10) |
-| All energies, prime number of electrons | looked like a signal (*p* = 0.080) |
+| All energies, prime number of electrons | weak, not significant (*p* = 0.080) |
 | Same, without the 10 counts just past a closed shell | **no effect** (*p* = 0.98) |
 | Big jumps in each element's ladder | sit at closed shells 2, 10, 18, 36, 54, 86; only 2 is prime |
 | First digits | follow Benford's law (*p* = 0.50); known since Pain (2008), a scale effect |
 
-**The near-miss, explained.** An electron just outside a closed shell is weakly bound (that is why sodium and potassium are reactive). Those electron counts are 3, 11, 19, 29, 37, 47, 55, 69, 79 and 87, and seven of the ten happen to be prime. Take them out and the "prime signal" disappears completely. *(Negative result: no prime structure in atomic ionisation energies.)*
+**The weak tendency, explained.** An electron just outside a closed shell is weakly bound (that is why sodium and potassium are reactive). Those electron counts are 3, 11, 19, 29, 37, 47, 55, 69, 79 and 87, and seven of the ten happen to be prime. Take them out and the "prime signal" disappears completely. *(Negative result: no prime structure in atomic ionisation energies.)*
 
 ## What is new, and what is not
 

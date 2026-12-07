@@ -15,7 +15,7 @@ abstract: >-
   to the counts, predicted occupations of 3, 5 and 7 match within 1.2%. N_{k+1}/N_k is a Saha ladder (Poisson ratio below the transition,
   Boltzmann factor ½ above). The Bose–Einstein law is proven in the canonical ensemble (Karamata) and in the microcanonical one given the
   leading-order count; a second derivation and a direct count of 1.66×10^8 states support the log log term. Squarefree integers fill a Fermi sea. A search of all 5,847 NIST ionisation energies finds no prime structure;
-  an apparent signal at prime electron counts is shell structure. Code is open.
+  a weak, non-significant tendency at prime electron counts is shell structure. Code is open.
 keywords: [primon gas, Bose–Einstein condensation, number of prime factors, Selberg–Delange method, Saha equation, ionisation energies, computational number theory]
 subjects: [math.NT, math-ph, cond-mat.stat-mech]
 license: CC BY 4.0
@@ -25,4 +25,4 @@ code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/bose-saha
 page: n-prime/bose-saha
 bibkey: sulaiman2026bosesaha
 order: 5
-pdfSha256: 127b7210cff3c54aceeccf027dd4cee913aad2c2d92081dc1a2bcbf4396bc0d0
+pdfSha256: f60a321bd5a92118a67c321db8850245a8b55d96ef016aeddad33877293a10f6
