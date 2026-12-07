@@ -1,10 +1,10 @@
 ---
 title: "Primes in nature"
-summary: "Phase 7: can nature derive the primes? Cicadas, living clocks, interfering waves, crystals and quantum chaos, each modelled, reverse-engineered into the function it really computes, and drawn where it fails. Then the reverse question: where do primes do real physical work, in networks, neural wiring, concert-hall diffusers and telescopes? Plus candidate N6, and the unexpected findings."
+summary: "Phase 7: can nature derive the primes? Cicadas, living clocks, interfering waves, crystals and quantum chaos, each modelled, reverse-engineered into the function it really computes, and drawn where it fails. Then the reverse question: where do primes do real physical work, in networks, neural wiring, concert-hall diffusers, telescopes, radar and 4G/5G phones? Plus N6 (adopted), a literature check, and the unexpected findings."
 status: In progress
 order: 7.5
 date: 2026-12-06T23:59:00-05:00
-updated: 2026-12-06T23:59:00-05:00
+updated: 2026-12-07T00:45:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/NATURE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/nature/results.json" }
@@ -16,10 +16,11 @@ parts:
   - { name: "Candidate N6 (Bragg-spectral detector)", done: true }
   - { name: "Where primes do physical work: networks, neural wiring, diffusers, telescopes", done: true }
   - { name: "Dark energy and LHC: honest check", done: true }
-  - { name: "Principal Investigator decides on N6", done: false }
-  - { name: "Literature check of the fitted laws", done: false }
+  - { name: "N6 adopted by the Principal Investigator", done: true }
+  - { name: "Literature check of the fitted laws", done: true }
+  - { name: "More primes at work: radar, codes, 4G/5G", done: true }
 ---
-**Phase 7 of N Prime.** Nihal Sulaiman, Principal Investigator. First version, 6 December 2026.
+**Phase 7 of N Prime.** Nihal Sulaiman, Principal Investigator. First version 6 December 2026; round 2 (literature check, radar, codes and phone signals; N6 adopted) 7 December 2026.
 
 **Why this phase.** The candidate equations N1 to N5 turned out to be close relatives of equations that already exist. So this phase starts somewhere else: not from formulas, but from nature. Many systems are said to "know" the primes. If we build a faithful model of each one and read off what it is really computing, do we get a new way to derive the primes? And, turning it around: if the primes have no physical meaning, what are they for? Where does a real system work *better because it is built from primes*?
 
@@ -29,10 +30,15 @@ parts:
 2. **Each one breaks at a size we can predict**, and the breaking points follow simple laws.
 3. **The primes are hidden in exact positions, not in statistics.** A random spectrum with the same statistics as the zeta zeros finds no primes at all.
 4. **Primes do real work in engineered systems.** A concert-hall diffuser and an X-ray telescope mask built from primes work perfectly; the same design with a non-prime size fails. Prime-built networks are very stable, but a random network is almost as good.
-5. **A new candidate, N6**, uses both tricks together and doubles the range of the resonance trick alone. It is made of known parts and labelled as such.
+5. **N6, now adopted**, uses both tricks together and doubles the range of the resonance trick alone. It is made of known parts and labelled as such.
 6. **Something unexpected, not about primes:** a deep network learns nothing until it has exactly enough layers for the signal to cross it, then switches on in a single layer. The switch-on size can be computed before training.
 
+**Round 2 (7 December).** We checked every law on this page against published work. One study came very close to ours: a preprint by Ebrahem posted on 25 November 2026 ran the same "random spectrum finds nothing" test as X5 and found the same resonance law as X6 (ranking form). We credit it; those two parts are replications. Three more places where primes do engineering work are added: radar, error-correcting codes and 4G/5G phones.
+
 ## Start here: words used on this page
+
+- **Sieve** (rhythm): cross out every multiple of 2, then of 3, then of 5... whatever survives is prime.
+- **Resonance** (frequency): the zeta zeros act like the notes of a drum. Play them all together and the sound spikes exactly at the primes.
 
 - **Sieve:** a filter that crosses out every multiple of 2, 3, 5 and so on. What is left is prime.
 - **Resonance / spectrum:** the set of frequencies a system rings at. The zeros of the Riemann zeta function behave like the frequencies of a drum whose "sound" is the primes.
@@ -50,9 +56,9 @@ parts:
 | X2 | Living clocks | a sieve in time | n ≈ 2.1 · σ^−0.82 for clock jitter σ | new model, empirical law |
 | X3 | Interfering waves | a divisibility test | needs about 0.81 · N^0.27 pulses | known (NMR, cold atoms 2007–08), law measured |
 | X4 | Crystal diffraction | "no factor up to Q" | the square of the next prime after Q | known (Hardy 1921; Torquato et al. 2018) |
-| X5 | Quantum chaos | the zeta zeros as resonances | only the exact zeros work | known (Riemann 1859; Berry–Keating 1999) |
-| X6 | How many resonances? | — | T* ≈ 4.9 · x: about 0.8 x ln x zeros | law measured |
-| **N6** | Crystal + resonance together | sieve by primes ≤ Q, then the zeros | **exact below 3,061** with 5,000 zeros (zeros alone: 1,428) | empirical, known parts |
+| X5 | Quantum chaos | the zeta zeros as resonances | only the exact zeros work | known (Riemann 1859; Berry–Keating 1999); surrogate test also in Ebrahem 2026 |
+| X6 | How many resonances? | — | every neighbour apart: T ≈ 4.9 · x; ranking only: T ≈ 2.1 · 2πx / ln x | ranking law found first by Ebrahem 2026 |
+| **N6** | Crystal + resonance together | sieve by primes ≤ Q, then the zeros | **exact below 3,061** with 5,000 zeros (zeros alone: 1,428) | **adopted**; empirical, known parts |
 
 ## Part A. Does nature derive the primes?
 
@@ -118,7 +124,7 @@ parts:
 
 ![Left: precision against the number of zeros used, one curve per size of number, larger numbers needing more zeros. Right: highest zero needed against size on log scales; red dots follow a straight line with slope 1](/n-prime/nature/n07_bandwidth.jpg)
 
-**What to notice.** To pick out the primes near x you need zeros up to about 4.9 × x. The slope is 1.00. That is about 0.8 · x ln x zeros, more work than simply sieving. This is the deep reason the resonance route cannot beat a sieve: it is a version of the uncertainty principle.
+**What to notice.** There are two answers, depending on how strict you are. To tell *every* prime apart from its neighbours near x (red dots) you need zeros up to about 4.9 × x, which is about 0.8 · x ln x zeros, more work than simply sieving. Just to *rank* primes above other numbers on average (blue squares) needs less: about 2.1 × 2πx / ln x. Ebrahem (2026) found the same ranking law with constant 1.03; ours is twice that because our smooth window uses only about half of the zeros' range. Either way, this is the deep reason the resonance route cannot beat a sieve: it is a version of the uncertainty principle.
 
 ### N6. Using both tricks together
 
@@ -128,7 +134,7 @@ parts:
 
 **What to notice.** With 5,000 zeros, the zeros alone are exact below 1,428 (close to the predicted T/4 = 1,362). N6 is exact below **3,061**, for any Q from 7 up.
 
-**Honest status.** Empirical. It is Riemann's explicit formula with a smooth window and a wheel, both known. What is ours is the normalisation and the measurement. N6 is a candidate: the Principal Investigator decides whether to adopt it.
+**Status.** **Adopted** by the Principal Investigator on 7 December 2026. Empirical. It is Riemann's explicit formula with a smooth window and a wheel, both known. What is ours is the normalisation (a prime scores about 1, a prime power p^k about 1/k) and the measurement.
 
 ## Part B. Where primes do real physical work
 
@@ -160,6 +166,30 @@ parts:
 
 **Why it matters.** Here primality is essential, and it has a physical meaning you can hear.
 
+### X11. Radar and sonar
+
+![Top row: three dot patterns of 30 time slots by 30 frequencies: a scattered prime-built pattern, a random pattern, and a straight diagonal sweep. Bottom row: their echo-ambiguity maps; the prime pattern shows only single overlaps around one bright centre, the random one has several brighter spots, the sweep has a bright diagonal ridge](/n-prime/nature/n13_costas.jpg)
+
+**What you see.** A radar or sonar hops between frequencies over time. When an echo comes back shifted in time (distance) and in frequency (Doppler, speed), the receiver must not confuse it with another shift. Costas (1984) asked for hopping patterns where every shift overlaps the original in at most one dot. Welch's recipe builds one from a *primitive root modulo a prime*: here g^i mod 31.
+
+**What to notice.** The prime-built pattern never overlaps itself in more than 1 dot. A random pattern overlaps in up to 4 (3.9 on average), and a straight sweep in 29 (it cannot tell distance from speed). Patterns like this are very rare by chance: only 0.05% of random patterns of size 10, and 0.005% of size 12, have the property. The prime recipe gives one instantly for every prime.
+
+### X12. Error-correcting codes on prime graphs
+
+![Left: bars of minimum distance, 8 and 9 for the prime graphs and 3 for random graphs of the same size. Right: share of messages fully recovered against share of bits erased; the prime graph stays at 1 up to 15 percent, the random graph starts failing at 10 percent, both reach 0 by 22.5 percent](/n-prime/nature/n14_codes.jpg)
+
+**What you see.** Put one bit on every link of a network and one parity check at every node. The smallest error the code cannot catch is the network's shortest loop (its *girth*). The prime-built (LPS) networks are proven to have long shortest loops.
+
+**What to notice.** The prime graphs have shortest loops of 8 and 9; random networks of the same size have loops of 3. When bits are erased, the prime code recovers every message up to 15% erased; the random one already loses some at 10%. On average both break down at the same point (about 20%). The same idea, with much stronger local codes, underlies expander codes (Sipser–Spielman 1996) and the new quantum Tanner codes (Leverrier–Zémor 2022).
+
+### X13. Mobile phones (4G/5G)
+
+![Worst cross-talk between two signals against sequence length from 15 to 79; prime lengths sit exactly on the falling ideal curve 1 over root N, composite lengths sit far above at 0.38 to 0.58](/n-prime/nature/n15_zadoff_chu.jpg)
+
+**What you see.** When your phone first contacts a 4G or 5G mast it sends a Zadoff–Chu signal, and many phones may do so at once. Each phone picks a different "root". The question is how much two phones' signals interfere.
+
+**What to notice.** With a prime length, every pair of roots interferes by exactly 1/√N, the smallest possible, and every root can be used. With a composite length some pairs interfere 3 to 5 times more. That is why LTE uses length **839**, a prime: worst interference 0.035, while 841 = 29² would give 0.186.
+
 ### X10. Telescope masks
 
 ![Three rows: a prime 61 by 61 mask gives a single bright dot and a clean image of 12 stars; a composite mask gives a grid of ghosts; a random mask gives a faint haze and a noisier image](/n-prime/nature/n12_aperture.jpg)
@@ -180,14 +210,25 @@ parts:
 2. **A universal error plateau** in drifting clock sieves (12–15%, whatever the jitter). Unexplained.
 3. **Stability is not robustness.** The network best at spreading signals (scale-free) is the most fragile under attack.
 
+## Literature check (round 2)
+
+| Our law | What is published | Verdict |
+|---|---|---|
+| Interference pulses ≈ 0.81 · N^0.27 | about N^¼ (Štefaňák et al.; Mahesh et al. 2008) | agrees; known |
+| Resonances to rank primes ≈ 2.1 · 2πx / ln x | constant 1.03 (Ebrahem, preprint, 25 Nov 2026) | same law; our factor 2 comes from our smoother window. Not new |
+| Resonances to separate every neighbour ≈ 4.9 · x | implied by Ebrahem's noise law, not stated | consistent |
+| Random spectra find no primes (X5) | Ebrahem 2026, same test | replication |
+| Crystal fails at the next prime's square | sieve theory | known |
+| Clock sieve fails at n ≈ 2.1 · σ^−0.82 | nothing found. Animal timing error is 10–30% (the scalar property, Gibbon 1977) | ours: a living clock sieve would fail by about 5–15 |
+| Clock error plateau 12–15% | nothing found | ours, unexplained |
+
 ## What comes next
 
-1. Decide on N6 (adopt, rename or drop).
-2. Check the fitted laws (clock 2.1 σ^−0.82, pulses 0.81 N^0.27, resonances 4.9 x) against the literature, and test them on larger ranges.
-3. Explain the clock plateau, and test the emergence threshold on other wirings and tasks.
-4. More "primes at work": error-correcting codes, Costas arrays for radar and sonar, and quantum codes built from Ramanujan graphs.
+1. Explain the clock plateau, and test the emergence threshold on other wirings and tasks.
+2. Push N6 further with more zeros (the limit grows in proportion to the number of zeros used).
+3. Quantum codes built from Ramanujan graphs: simulate a small quantum Tanner code.
 
 <details><summary>For the maths-curious</summary>
 
-X1: meetings per emergence = Σ_k gcd(c,k)/k; with k = 2..c−1, Σ (gcd(c,k) − 1) = P(c) − (2c − 1), P Pillai's function. X2: tick intervals p(1 + σε), ε ~ N(0,1), a tick covers n if it rounds to n; silence at n spawns a clock. X3: A(ℓ) = |(M+1)⁻¹ Σ_{m≤M} e^{2πi m² N/ℓ}|, odd ℓ ≤ √N, threshold 1/√2. X4: φ(n)/n · Λ(n) = Σ_q μ(q)/φ(q) c_q(n) (Hardy 1921), truncated at q ≤ Q. X5: ψ′_T(x) = 1 − 2 Σ_γ e^{−4γ²/T²} cos(γ ln x)/√x; GUE via the Dumitriu–Edelman tridiagonal model, unfolded to the zeta density N(T) = T/2π · ln(T/2πe) + 7/8. N6: S_T(n) = (ψ′_T(n) − 1) · n · 4√π / (T ln n). X7: LPS X^{5,29} on PSL(2,29), 6-regular, all nontrivial eigenvalues |λ| ≤ 2√5; normalised Laplacian gap μ₂, eigenratio μ_max/μ₂. X9: lobe energies |N⁻¹ Σ_n e^{−2πi(h s_n + m n)/N}|², s_n = n² mod N. X10: MURA A_ij = 1 if C_i C_j = 1 (C = Legendre symbol), decoder G = 2A − 1, G₀₀ = 1.
+X1: meetings per emergence = Σ_k gcd(c,k)/k; with k = 2..c−1, Σ (gcd(c,k) − 1) = P(c) − (2c − 1), P Pillai's function. X2: tick intervals p(1 + σε), ε ~ N(0,1), a tick covers n if it rounds to n; silence at n spawns a clock. X3: A(ℓ) = |(M+1)⁻¹ Σ_{m≤M} e^{2πi m² N/ℓ}|, odd ℓ ≤ √N, threshold 1/√2. X4: φ(n)/n · Λ(n) = Σ_q μ(q)/φ(q) c_q(n) (Hardy 1921), truncated at q ≤ Q. X5: ψ′_T(x) = 1 − 2 Σ_γ e^{−4γ²/T²} cos(γ ln x)/√x; GUE via the Dumitriu–Edelman tridiagonal model, unfolded to the zeta density N(T) = T/2π · ln(T/2πe) + 7/8. N6: S_T(n) = (ψ′_T(n) − 1) · n · 4√π / (T ln n). X7: LPS X^{5,29} on PSL(2,29), 6-regular, all nontrivial eigenvalues |λ| ≤ 2√5; normalised Laplacian gap μ₂, eigenratio μ_max/μ₂. X9: lobe energies |N⁻¹ Σ_n e^{−2πi(h s_n + m n)/N}|², s_n = n² mod N. X11: Welch f(i) = g^i mod p, g primitive, i = 1..p−1. X12: girth by BFS from every vertex; erasure peeling on the cycle code (40 trials per point). X13: x_u(n) = e^{−iπ u n(n+1)/N}; periodic cross-correlation of roots u, v has constant magnitude √N when gcd(u − v, N) = 1. X10: MURA A_ij = 1 if C_i C_j = 1 (C = Legendre symbol), decoder G = 2A − 1, G₀₀ = 1.
 </details>
