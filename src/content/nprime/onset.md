@@ -4,7 +4,9 @@ summary: "A side study grown out of phase 7. A network wired by one sparse graph
 status: In progress
 order: 7.55
 date: 2026-12-07T14:25:00-05:00
+updated: 2026-12-07T16:00:00-05:00
 links:
+  - { label: "Paper draft (PDF, v1.0)", href: "/downloads/science/n-prime/Learning-Onset-Paper-v1.0.pdf" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ONSET.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/onset/results.json" }
   - { label: "Where it started: primes at work, X8", href: "/n-prime/nature/" }
@@ -16,7 +18,8 @@ parts:
   - { name: "Six tasks, including single-input and XOR", done: true }
   - { name: "Literature check: what is known, what is new", done: true }
   - { name: "MNIST and CIFAR-10 at full size", done: false }
-  - { name: "Explain the one-layer XOR delay", done: false }
+  - { name: "Explain the one-layer XOR delay", done: true }
+  - { name: "Paper draft (arXiv-ready, cs.LG)", done: true }
 ---
 **Side study S1 of N Prime.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run, 7 December 2026.
 
@@ -85,7 +88,9 @@ For s inputs scattered over a random network of n neurons with k links each, the
 
 **Unexpected (Proven).** XOR (is x_i · x_j positive?) never switches on without bias terms, even with both inputs wired straight to the read-out. The reason is symmetry: flip the signs of all inputs and a bias-free tanh network flips the sign of its output, but XOR's answer stays the same. No depth can fix that. The X8 network had no biases, so it could read digits but could never have learned this kind of interaction.
 
-**Measured, not explained yet.** With bias terms, XOR switches on **one layer after** the first read-out neuron can see both inputs (7 → 8 and 5 → 6), although at the earlier depth 22 read-out neurons already see both.
+**Measured.** With bias terms, XOR switches on **one layer after** the first read-out neuron can see both inputs (7 → 8 and 5 → 6), although at the earlier depth 22 read-out neurons already see both.
+
+**Why one layer late (Measured, follow-up of the same day).** We trained XOR on 10 pairs of inputs, three runs each, with every other input switched off. At the depth where the two inputs first meet, **10 of 30** runs learned it; one layer later, **24 of 30**. How many read-out neurons see both inputs did not predict which runs worked. What did is how strongly the two inputs reach the meeting neuron before training starts: runs with a strong start succeeded 23 times out of 31, runs with a weak start 3 times out of 16. At the first meeting depth each input arrives along shortest paths only, as a product of many random weights, so the signal is often tiny. One layer later, every route that pauses once at a neuron's self-link also arrives, the signals add up, and the typical strength is about 28 times larger. So the delay is mainly a training bottleneck: with longer training or without the other inputs, the first meeting depth can already work.
 
 ## 7. The ceiling: how deep before training breaks?
 
@@ -99,18 +104,19 @@ So a sparse network has a **trainable window**: it opens at the depth set by the
 
 **Known and confirmed here:** a network cannot use information more than its depth away (under-reaching); expander wiring shortens that distance (Prabhu et al., *Deep Expander Networks*, 2018; Kepner & Robinett, *RadiX-Net*, 2019; Deac et al. 2022); narrow paths compress information (over-squashing); cutting every input-to-output path stops training (Tanaka et al. 2020; Devlin & Sanders; Pasande et al. 2026); sparse nets and Ramanujan graphs (Pal et al. 2022; Hoang et al. 2023; Biswas et al. 2024); accuracy changes smoothly with path length and clustering (You et al. 2020); the order-to-chaos depth limit (Poole et al. 2016; Schoenholz et al. 2017).
 
+**Paper.** The results are written up as an arXiv-ready paper: [When does a deep sparse network start to learn?](/downloads/science/n-prime/Learning-Onset-Paper-v1.0.pdf) (draft v1.0, cs.LG; [LaTeX source](/downloads/science/n-prime/Learning-Onset-Paper-v1.0-source.tar.gz)). It is listed on [Publications](/publications/) as a draft; the DOI follows when it is archived.
+
 **Not found in the literature searched (candidate contributions):**
 
 1. A formula for the onset depth from three numbers, right on 16 of 16 networks.
 2. Predicting the accuracy after the onset before training, from the pixels the read-out can see, and using the shortfall as a measured over-squashing cost.
 3. Input placement as a variable as strong as the wiring, which accounts for the prime graph's lag in X8.
-4. The symmetry that forbids XOR in bias-free sparse tanh networks, and the one-layer XOR delay with biases.
+4. The symmetry that forbids XOR in bias-free sparse tanh networks (at most 75% accuracy), and the explanation of the one-layer XOR delay with biases.
 
 **Limits.** Small images (8×8 digits), a small medical dataset and synthetic tasks; at most 12,180 neurons; one training method. Full-size MNIST and CIFAR-10 could not be downloaded in the cloud sandbox and are the first next step.
 
 ## Next
 
 - MNIST and CIFAR-10 at full size, to test the formula and the coverage prediction at scale.
-- Explain the one-layer XOR delay.
 - Which input placement opens the window earliest for a given wiring (linked to the layout question H-E1 on [Emergence](/n-prime/emergence/)).
 - Pruned real networks: compute the onset depth layer by layer from the pruning mask.
