@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
+version: "1.1"
 date: 2026-12-07T16:08:00-05:00
 abstract: >-
   Two classical open problems, whether there are infinitely many Mersenne primes 2^p − 1 and whether any Fermat number 2^(2^m) + 1 beyond
@@ -17,16 +17,18 @@ abstract: >-
   conditioning on which numbers 2kp + 1, k ≤ 1000, are prime. On today's 40 large exponents it carries no information beyond Euler's k = 1 theorem,
   and we show the data cannot yet distinguish it. (iv) We replicate the recently reported excess of divisors of p − 1 among Mersenne exponents
   (mean percentile 0.604 against 0.513, p = 0.021), show that the sieve does not explain it, and find in exploratory analysis that it is carried by
-  the power of 2 dividing p − 1. (v) For Fermat primes, the sieve heuristic conditioned on known factor searches gives an expected 2.8 × 10^−8 new
+  the power of 2 dividing p − 1, an excess of exponents p ≡ 1 (mod 8). A second pre-registered round re-tested that lead
+  on fresh data, 29 Wagstaff-prime exponents and 34 repunit-prime exponents in seven bases from our own scan: it does not replicate
+  (p = 0.43, 0.74 and 0.77), so we regard it as a fluctuation. (v) For Fermat primes, the sieve heuristic conditioned on known factor searches gives an expected 2.8 × 10^−8 new
   Fermat primes, 34 times the Boklan–Conway bound; both are negligible. Code and data are open.
 keywords: [Mersenne primes, Fermat primes, Wagstaff conjecture, prime heuristics, factor distribution, pre-registration, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/mersenne-fermat
 page: n-prime/mersenne-fermat
 note: "No proof is claimed. Tests pre-registered before any computation; exploratory analyses labelled."
 bibkey: sulaiman2026mersennefermat
 order: 7
-pdfSha256: c3bd35762975eaee39e088b79268c6aabae0a0ac34d6cd52002f06a8e15cabb3
+pdfSha256: f48e1e331797cec0a472676454184dac04c04f7062976650d420392d3032e11f
