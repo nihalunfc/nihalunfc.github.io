@@ -4,7 +4,7 @@ summary: "Why time has a direction, how entropy measures the order of matter, wh
 status: In progress
 order: 6.8
 date: 2026-12-07T00:05:00-05:00
-updated: 2026-12-07T00:45:00-05:00
+updated: 2026-12-07T13:40:00-05:00
 links:
   - { label: "Code: nprime arrow (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_ENTROPY.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/time-entropy/results.json" }
@@ -17,7 +17,7 @@ parts:
   - { name: "Observer and measurement: coarse-graining, decoherence, quantum limits", done: true }
   - { name: "Emergence: how sharp behaviour grows with the number of parts", done: true }
   - { name: "Primes: primon gas, cat-map recurrence, prime-gap entropy to 10¹⁸", done: true }
-  - { name: "Prove the prime-gap constant D rigorously and check the literature", done: false }
+  - { name: "Literature check of the prime-gap constant D (found first by Kerr 2026)", done: true }
   - { name: "Prime-gap entropy past 10¹⁸ and in larger windows", done: false }
 ---
 **Study T1 of N Prime.** Nihal Sulaiman, Principal Investigator. Started 7 December 2026. Nihal asked four questions: how is time related to entropy, how is entropy related to the structure of matter, how does structure relate to position, movement, time and observation, and why does observation change the quantum world if observers are a human idea. Nihal also asked to watch for anything new and unexpected, prime-related or not, and to think about the scale at which new behaviour emerges.
@@ -194,7 +194,7 @@ parts:
 
   D = Σ over primes *p* ≥ 3 of [ (1/(*p*−1)) log₂(*p*/(*p*−1)) + ((*p*−2)/(*p*−1)) log₂(*p*(*p*−2)/(*p*−1)²) ] = **0.1004119 bits** (0.0696002 nats),
 
-  summed over all 5,761,454 primes below 10⁸ (the rest add less than 10⁻⁹). It is the average of *s* log₂ *s* over even gaps, where *s* is the Hardy–Littlewood factor scaled to average 1. We have **not found D in the literature** (searched 7 December 2026); treat it as a candidate new constant until a specialist checks it. *(The sum is exact; that the primes reach it is a conjecture.)*
+  summed over all 5,761,454 primes below 10⁸ (the rest add less than 10⁻⁹). It is the average of *s* log₂ *s* over even gaps, where *s* is the Hardy–Littlewood factor scaled to average 1. **D was found first by J. C. Kerr, ["The entropy deficit of prime gaps"](https://doi.org/10.5281/zenodo.24866487), Zenodo, 5 December 2026**: his κ − ln 2 equals D to 13 digits. Our computation is an independent rediscovery and a check up to 10¹⁸. *(The sum is exact; that the primes reach it is a conjecture.)*
 - **Something unexpected.** The measured order per gap sits almost perfectly flat at 0.083 bits from 10⁶ to 10¹², while the model's prediction keeps rising, then starts to climb itself (0.0835 at 10¹³, 0.0851 at 10¹⁸) with the gap to the model shrinking from 0.013 to 0.002 bits. So the data are consistent with a very slow approach to D, with corrections that shrink like 1/ln *x*, but they do not prove it. We flag the long flat stretch as an open observation.
 - **The last digit remembers, less and less.** A prime ending in 1 is less likely to be followed by one ending in 1 (Lemke Oliver and Soundararajan 2016). In bits, that memory is 0.12 at 10⁴ and 0.008 at 10¹⁸, shrinking steadily, as their Hardy–Littlewood-based conjecture predicts.
 
@@ -204,7 +204,7 @@ parts:
 
 Nihal asked to flag anything new, prime-related or not.
 
-1. **Candidate new constant D = 0.1004119 bits per prime gap** (E12): the information the Hardy–Littlewood structure puts into each gap, as an explicit sum over primes. Not found in our literature search. *(New to us; needs a specialist check.)*
+1. **Constant D = 0.1004119 bits per prime gap** (E12): the information the Hardy–Littlewood structure puts into each gap, as an explicit sum over primes. Found first by J. C. Kerr, ["The entropy deficit of prime gaps"](https://doi.org/10.5281/zenodo.24866487), Zenodo, 5 December 2026 (his κ − ln 2); our result is an independent rediscovery.
 2. **A long plateau** in the measured order of prime gaps, flat at 0.083 bits from 10⁶ to 10¹², then rising. *(Observation; cause open.)*
 3. **Un-scrambling time is arithmetic, not size** (E3): a 199 × 199 picture returns in 11 steps, a 257 × 257 one in 258. Known to mathematicians (Dyson and Falk 1992) but rarely shown as a physical recurrence time. *(Proven, known.)*
 4. **The cost of reversing time, in digits** (E1): about 0.74 extra correct decimal digits per particle for every unit of time you want to undo, in this gas. *(Established physics, measured here.)*
