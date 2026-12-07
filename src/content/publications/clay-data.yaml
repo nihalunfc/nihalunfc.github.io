@@ -17,7 +17,7 @@ abstract: >-
   dimensions gives m/√σ = 4.64(18), 4.82(12), 4.80(9) (Teper: 4.718(43)); compact U(1) in 4D shows a massless photon in the Coulomb phase and a gap
   in the confined phase. Hodge: exact character counts on Fermat varieties reproduce known Picard numbers and Shioda's prime-degree theorem; for
   all m ≤ 199 coprime to 6 the number of Hodge characters on the Fermat fourfold not reached by one-step reductions is 144(m−5) when 5 divides m
-  and 0 otherwise (exact count, no proof).
+  and 0 otherwise (exact count; the lower bound has since been proved in the companion Hodge study).
 keywords: [Birch and Swinnerton-Dyer conjecture, elliptic curves, murmurations, random 3-SAT, lattice gauge theory, mass gap, Hodge conjecture, Fermat varieties]
 subjects: [math.NT, cs.CC, hep-lat, math.AG]
 license: CC BY 4.0
@@ -27,4 +27,4 @@ code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/clay
 page: n-prime/clay
 bibkey: sulaiman2026claydata
 order: 9
-pdfSha256: 862b301d780ecdef7280940b9bcd741d84ecc802f265ae9ebb7558bbb2e3c706
+pdfSha256: 91ffc2b49f4e848813560e0ce53210d07115130407b1b1b24a787b9e66d531b8
