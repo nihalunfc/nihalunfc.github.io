@@ -25,6 +25,7 @@ pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.2.pdf
 source: /downloads/science/n-prime/Erdos-Problems-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/erdos
 page: n-prime/erdos
+note: "#458 exponent-budget lemma machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026erdos
 order: 8
 pdfSha256: b31a599c071791e10b00844f7fb4ecb81949c144a9198977e8b9fec80c1c76e1

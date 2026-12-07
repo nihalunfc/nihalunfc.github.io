@@ -4,8 +4,9 @@ summary: "Phase 7E. Brahmagupta's and Bhaskara II's cyclic method for x² − dy
 status: Live
 order: 7.65
 date: 2026-12-07T16:30:00-05:00
-updated: 2026-12-07T18:22:00-05:00
+updated: 2026-12-07T18:43:00-05:00
 links:
+  - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Chakravala.lean" }
   - { label: "Paper draft v1.3 (PDF)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.3.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.3-source.tar.gz" }
   - { label: "Code: nprime chakravala (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CHAKRAVALA.md" }
@@ -53,6 +54,8 @@ parts:
   - { name: "Explain the remaining calm of the half-periods", done: false }
 ---
 **Phase 7E of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the push to find what Indian mathematicians left unexplained.
+
+**✓ Machine-checked in part (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the arithmetic steps of the first (v1.1) proof of the exact-middle stop are checked: the middle element has |k| = 1 or 2, there are no ties for p ≡ 3 (mod 4), and the odd-length case can only happen for p = 3 or 5. The check confirms why the law is stated for p > 7. At p = 3 the method stops at its first step (2² − 3 = 1), which is the one prime ≡ 3 (mod 4) the v1.1 argument did not cover. The current v1.3 proof goes through the continued-fraction palindrome and is not yet machine-checked.
 
 ## The question
 

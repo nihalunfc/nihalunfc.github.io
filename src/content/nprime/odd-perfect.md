@@ -4,8 +4,9 @@ summary: "No one knows if an odd perfect number exists. This study does not sett
 status: In progress
 order: 6.45
 date: 2026-12-07T16:29:00-05:00
-updated: 2026-12-07T18:30:00-05:00
+updated: 2026-12-07T18:43:00-05:00
 links:
+  - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/OddPerfect.lean" }
   - { label: "Draft paper v0.2 (PDF)", href: "/downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Odd-Perfect-Paper-v0.2-source.tar.gz" }
   - { label: "Code: nprime opn (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/opn.py" }
@@ -39,6 +40,8 @@ parts:
   - { name: "Spoofs with two fake primes", done: false }
 ---
 **A famous-problems study of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026.
+
+**✓ Machine-checked (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the parity lemma (an odd Descartes-type spoof with odd x needs m to be a perfect square, d(m) ∣ m and x ≡ 1 mod 4) is checked in full. The check also shows the conditions |x| ≥ 2 and m > 1 are not needed.
 
 **The question.** A number is *perfect* when its divisors other than itself add up to it: 6 = 1 + 2 + 3, and 28 = 1 + 2 + 4 + 7 + 14. Every perfect number found so far is even. Whether an **odd** perfect number exists is one of the oldest open questions in mathematics; Euler, Descartes and Sylvester all worked on it. We know a lot about what one would have to look like: it would be larger than 10<sup>1500</sup>, have at least 101 prime factors, at least nine different ones, and one of them bigger than 100 million.
 

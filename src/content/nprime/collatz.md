@@ -4,8 +4,9 @@ summary: "The Collatz rule (halve if even, 3n+1 if odd) studied as a system with
 status: In progress
 order: 7.57
 date: 2026-12-07T16:10:00-05:00
-updated: 2026-12-07T18:30:00-05:00
+updated: 2026-12-07T18:43:00-05:00
 links:
+  - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Collatz.lean" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ.md" }
   - { label: "Tests fixed before each run (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ_PREREG.md" }
   - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Collatz-Family-Paper-v1.2.pdf" }
@@ -39,6 +40,8 @@ versions:
       - "First draft."
 ---
 **N Prime study C.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run, 7 December 2026.
+
+**✓ Machine-checked (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the cycle theorem is checked in full (θ^a < 2^L, the smallest odd member is below 1/(2^(L/a) − θ), and so no cycle exists just above 2^(L/a)), together with the exact 2-cycle count. The condition that θy is never a whole number is proved for irrational θ and for every θ = p/2^k used in the runs.
 
 **The rule.** Pick a whole number. If it is even, halve it. If it is odd, triple it and add one. Repeat. Start at 27 and you climb to 9,232 before falling to 1 after 111 steps. The Collatz conjecture says every start ends at 1. It has been checked by computer up to about 2.4 × 10²¹ (2⁷¹), and Terence Tao proved in 2019 that almost every orbit gets almost as low as you like, but nobody has a proof. **This page does not claim one.**
 

@@ -4,8 +4,9 @@ summary: "Study H1 (Clay problem track): the Hodge conjecture is one of the seve
 status: In progress
 order: 6.7
 date: 2026-12-07T16:15:00-05:00
-updated: 2026-12-07T18:25:00-05:00
+updated: 2026-12-07T18:43:00-05:00
 links:
+  - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Hodge.lean" }
   - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Hodge-Census-Paper-v1.3.pdf" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/HODGE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/hodge/results.json" }
@@ -24,6 +25,8 @@ parts:
   - { name: "A(d) for every degree to 100", done: false }
 ---
 **Study H1 of N Prime (Clay problem track).** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version, 7 December 2026.
+
+**✓ Machine-checked (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the coset lower bound is checked as a statement about characters. Each coset character is non-zero, has distinct entries, sums to zero, meets the Hodge condition for every unit t and contains no pair. There are exactly (p+1)!(m−p)/p of them, which is 144(m − 5) for p = 5. The step from characters to Hodge classes uses Shioda's and Ran's theorems, which are cited and are not in Lean's library.
 
 **Why this study.** The Hodge conjecture is one of the seven Clay Millennium Prize problems. Roughly: on a nice geometric shape defined by polynomial equations, some "holes" in the shape are measured by special classes called Hodge classes, and the conjecture says each of them is really made of smaller shapes cut out by equations (algebraic cycles). Nobody can test the conjecture on a general shape by computer. But for some very symmetric shapes, every Hodge class can be listed exactly by arithmetic modulo a number d. This study does that at large scale, checks every number against the literature, and asks where the easy constructions stop.
 

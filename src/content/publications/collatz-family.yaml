@@ -25,6 +25,7 @@ pdf: /downloads/science/n-prime/Collatz-Family-Paper-v1.2.pdf
 source: /downloads/science/n-prime/Collatz-Family-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/collatz
 page: n-prime/collatz
+note: "Cycle theorem machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026collatz
 order: 4
 pdfSha256: ff6dc4c983d1b53034a8aebea066d96d1e898c300206d53b1eae65b4e48c097f

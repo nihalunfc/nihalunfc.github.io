@@ -26,7 +26,7 @@ pdf: /downloads/science/n-prime/Hodge-Census-Paper-v1.3.pdf
 source: /downloads/science/n-prime/Hodge-Census-Paper-v1.3-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/hodge
 page: n-prime/hodge
-note: "Preprint draft · DOI pending."
+note: "Preprint draft · DOI pending · Coset lower bound machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026hodgecensus
 order: 7
 pdfSha256: efd63ced46f322c5c2d67bc6a6628f7178d2760c0c7fe0816d8fb9dfe34e699f
