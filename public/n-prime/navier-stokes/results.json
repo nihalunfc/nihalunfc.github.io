@@ -812,7 +812,7 @@
    "kmax_delta_min": 3.6285253513761857
   },
   "tg_0.00125_128_10": {
-   "spectra": false,
+   "spectra": true,
    "nu": 0.00125,
    "Re": 800.0,
    "N": 128,
@@ -820,8 +820,8 @@
    "tZmax": 8.899999999999984,
    "winfmax": 27.552663803100586,
    "Smax": 3.5332469940185547,
-   "delta_min": 0.0006509163649752736,
-   "kmax_delta_min": 0.027338488027453423
+   "delta_min": 0.05840043217545202,
+   "kmax_delta_min": 2.452818151368985
   },
   "tg_0.000625_128_10": {
    "spectra": false,
@@ -1679,8 +1679,9 @@
   "S_slope": 0.6094700887323417,
   "kolmogorov_delta_exponent": -0.75,
   "kolmogorov_S_slope": 0.75,
-  "delta_exponent": -0.7562579886728323,
+  "delta_exponent": -0.7346658629085024,
   "delta_runs": [
+   800.0,
    400.0,
    200.0,
    100.0

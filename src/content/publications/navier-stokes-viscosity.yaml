@@ -3,29 +3,29 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
-date: 2026-12-07T16:50:00-05:00
+version: "1.1"
+date: 2026-12-07T17:05:00-05:00
 abstract: >-
   Most candidate singularities of incompressible flow are found for the inviscid (Euler) equations, and the question for the Navier–Stokes
   Millennium problem is whether viscosity stops them. A standard scaling argument compares the viscous and stretching terms near the singular
   time: if the peak vorticity grows like (T−t)^(−c_ω) while its width shrinks like (T−t)^(c_ℓ), viscosity should win when the margin 2c_ℓ − c_ω is
   positive (γ = c_ℓ/c_ω > 1/2). We test this numerically, with resolved pseudo-spectral computations, on three model problems where both the
   inviscid and viscous dynamics can be computed. (i) In the one-dimensional Hou–Luo wall model viscosity always stops the collapse, and the
-  highest vorticity reached grows only like ν^(−0.185), between the scaling predictions 0.144 and 0.207; the smallest width shrinks like ν^0.62.
+  highest vorticity reached grows only like ν^(−0.187), between the scaling predictions 0.144 and 0.207; the smallest width shrinks like ν^0.62.
   (ii) In the generalised Constantin–Lax–Majda family the argument fails: for 0 ≤ a ≤ 0.25 the margin is positive, yet the viscous equation
   still blows up, at a time that agrees to four digits or better under a sixteen-fold grid refinement. For a < 0 viscosity stops the collapse,
   with an arrest exponent about 30% above the scaling prediction, and the stopped peak diverges as |a|^(−2) when a → 0⁻: the switch sits where
-  γ crosses 1, not 1/2. (iii) The 3D Taylor–Green vortex at Reynolds numbers 100–1600 shows no sign of a singularity; the analyticity-strip width stays open and its minimum shrinks like Re^(−0.76) (Kolmogorov: −3/4). (iv) The Shannon entropy
+  γ crosses 1, not 1/2. (iii) The 3D Taylor–Green vortex at Reynolds numbers 100–1600 shows no sign of a singularity; the analyticity-strip width stays open and its minimum shrinks like Re^(−0.73) (Kolmogorov: −3/4). (iv) The Shannon entropy
   of the enstrophy spectrum counts active scales well for spread-out turbulence but under-reports a localised collapse (a negative result).
   All claims are numerical and concern model problems; nothing here proves or disproves regularity of the Navier–Stokes equations. Code is open.
 keywords: [Navier–Stokes, Euler equations, finite-time blow-up, Constantin–Lax–Majda model, De Gregorio model, Hou–Luo scenario, viscosity, self-similarity, Taylor–Green vortex, spectral entropy]
 subjects: [physics.flu-dyn, math.AP, nlin.CD]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/navier-stokes
 page: n-prime/navier-stokes
 note: "Numerical study of model problems; makes no claim about the Navier–Stokes Millennium problem. The viscous blow-up of the CLM equation (a = 0) is classical (Schochet 1986, Sakajo 2003)."
 bibkey: sulaiman2026navierviscosity
 order: 10
-pdfSha256: 8dda0c437d9366c976afbe1ff755c856521fc1f3d54277cd61ce2e2a66226a27
+pdfSha256: dc48a203e5bc7b4cc67c7753a8c8a8634307b9011e5c5c0e9894b21679b1d0f0
