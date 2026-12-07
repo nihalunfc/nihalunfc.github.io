@@ -1,0 +1,27 @@
+title: "A pre-registered search for deviations from the Hardy–Littlewood conjectures in 4.8 billion primes up to 3·10^18"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T16:35:00-05:00
+abstract: >-
+  We searched exact prime data for statistics that differ from the best available predictions, using a design fixed in advance: a public
+  pre-registration, 316 testable statistics, Benjamini–Hochberg control at q = 0.01, and replication in held-out windows. The data are all
+  4,834,016,652 primes in sixteen windows of 10^10 integers, eight at 10^11, …, 10^18 (discovery) and eight at 3·10^11, …, 3·10^18 (held out).
+  None of 56 tests of the Hardy–Littlewood k-tuple conjecture (pairs with h ≤ 100, triples, quadruples) deviates; twin-prime counts at 10^18 agree
+  to 1.3·10^-4. Against the first-order consecutive-prime model, in which a gap is empty with probability exp(−A(g)/log x), 236 of 260 tests
+  (gap distribution, Lemke Oliver–Soundararajan residue transitions, pairs of gaps) deviate and replicate. A post hoc analysis traces these
+  deviations to the truncation of the factorial-cumulant expansion of the same conjecture, each term a finite sum of singular series with no free
+  parameter: orders two to four lower the gap misfit at 10^18 from χ²/dof = 11,247 to 2.5 and the residue transitions from rms z = 50 to 1.0. The
+  answer to the registered question is negative.
+keywords: [prime numbers, Hardy–Littlewood conjecture, prime gaps, Lemke Oliver–Soundararajan bias, pre-registration, computational number theory]
+subjects: [math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/anomaly
+page: n-prime/anomaly
+bibkey: sulaiman2026anomaly
+order: 9
+pdfSha256: 55e25534c9ab31d8a39ff78ab71388a968bdfc531126f8c313b589789f2349ba
