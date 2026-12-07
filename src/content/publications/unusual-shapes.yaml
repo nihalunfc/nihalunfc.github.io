@@ -1,0 +1,32 @@
+title: "What unusual shapes do physically: a computational audit of the hat monotile, the Penrose tiling, E8, the Leech lattice, four-dimensional polytopes, random knots and exotic spheres"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T16:30:00-05:00
+abstract: >-
+  Several geometric objects are famous for a mathematical property: the 2023 hat tile covers the plane only aperiodically, E8 and the Leech
+  lattice are the densest sphere packings in 8 and 24 dimensions, the 600-cell is the most symmetric arrangement of 120 points on the 3-sphere,
+  and there are 28 smooth structures on the 7-sphere. We ask, object by object, whether the property does measurable physical work, and answer
+  with open computations checked against theorems and, where available, measured data. Hat patches of up to 54,289 tiles reproduce the
+  hat:anti-hat ratio φ⁴; scatterers at tile centroids give Bragg peaks whose intensity per atom grows linearly with sample size, no 2D lattice
+  indexes more than 25% of the strong peaks, and the number variance grows like the window perimeter (exponent 0.89), so the hat point pattern is
+  hyperuniform within our resolution. The Penrose vertex model has local zero-mode density 0.0980–0.0983 (exact 81−50τ = 0.0983), while a
+  one-orbital-per-tile hat model has no zero modes and GOE-like spacings. Exact diagonalisation of the critical Ising chain in a longitudinal
+  field to L = 20 gives m₂/m₁ = 1.600–1.611 (E8: φ), and the terahertz masses of CoNb₂O₆ fit the E8 Perron–Frobenius vector with RMS 0.046
+  against ≥ 0.27 for every other Dynkin diagram tested. E8 quantizes with normalised second moment 0.071681 ± 0.000008, and 240 repelling points
+  on S⁷ assemble into the E8 roots from 38 of 40 random starts. We reproduce the non-universal optimality of the 24-cell, the 600-cell as
+  attractor of Coulomb descent, Frank's icosahedral cluster and the knotting length N₀ = 246 of equilateral random polygons. The orders |bP₄ₖ|
+  factor as a power of 2, a Mersenne number and the irregular primes dividing B₂ₖ; we found no measured physical role for exotic spheres.
+  Every claim is labelled Proven, Empirical, Negative or Speculative; code is open.
+keywords: [aperiodic monotile, quasicrystal diffraction, hyperuniformity, E8, Ising chain, lattice quantization, universal optimality, random knots, exotic spheres]
+subjects: [cond-mat.stat-mech, math-ph, math.MG]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Shapes-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Shapes-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/shapes
+page: n-prime/shapes
+bibkey: sulaiman2026shapes
+order: 8
+pdfSha256: 47a32f6f4e669cb001c6c9e0f56c8f808d6a379406833177134348a6526f105d
