@@ -1,0 +1,36 @@
+title: "Prime sizes in real signal-processing systems: a spectral (zeta-zero) primality detector, its fail-safe errors, and what a composite size costs"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T15:50:00-05:00
+abstract: >-
+  Many deployed systems need a length that is prime: the Zadoff–Chu sequences of LTE and 5G NR (random-access lengths 139, 571, 839 and 1151,
+  and reference-signal lengths chosen as the largest prime below the allocation), Schroeder quadratic-residue diffusers, MURA masks for
+  coded-aperture imaging, Welch–Costas frequency-hopping arrays, and Reed–Solomon codes over prime fields. We evaluate a primality detector, N6,
+  built from two classical halves: a sieve by the primes up to Q and a Gaussian-tapered sum over the first K nontrivial zeros of the Riemann zeta
+  function (Riemann's explicit formula). (i) With Q = 31 and K ≥ 1,000 zeros, N6 classifies every prime size fixed in these standards correctly;
+  with K = 5,000 it picks the correct LTE/NR Zadoff–Chu length for 96% of allocations from 3 to 275 resource blocks. Its exact range obeys
+  X ≈ c T ln X with c = 0.0705 ± 0.0005, where T is the height of the last zero. (ii) Past its exact range N6 fails safe: errors are almost all
+  missed primes, which turn "largest prime below M" into a smaller but still valid prime; with 5,000 zeros it never returns a composite below
+  3,500. The reason is an asymmetry: near the edge of the range the normalised score of a prime averages about 0.7 and that of a surviving
+  composite about −0.3, so composites sit much farther from the threshold 1/2; the only systematic false primes are squares p², whose score tends
+  to exactly 1/2 and which a neighbouring prime can lift over it. (iii) The detector is not competitive: it costs
+  about 100× a Miller–Rabin test, and its zero table is about twelve times longer than the list of primes it can certify. (iv) A composite size
+  breaks every system: the worst Zadoff–Chu cross-correlation rises from 1/√N to 1/√p_min(N), diffusers lose 83–94% of their diffusion, MURA
+  side-lobes rise from 0 to 0.57–0.94 of the peak, and Reed–Solomon decoding over Z/N fails for every erasure pattern tested. Used directly as
+  designs, the two halves do not beat standard practice: prime pulse positions are worse than random ones, only pairwise coprimality matters for
+  multi-PRF ranging (and coprime sets fail under ±1-bin noise while common-factor robust-CRT sets survive), and zeta-zero chirps are
+  hyperbolic-FM chirps, Doppler-tolerant for any rate. Most system facts are known; the contribution is a reproducible benchmark, the fail-safe
+  analysis and the exact-range law of the spectral detector. Code and data are open.
+keywords: [Zadoff–Chu sequences, LTE, 5G NR, primality testing, Riemann zeta zeros, explicit formula, coded aperture, Costas arrays, robust Chinese remainder theorem, hyperbolic FM]
+subjects: [eess.SP, cs.IT, math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/N6-Practical-Paper-v1.0.pdf
+source: /downloads/science/n-prime/N6-Practical-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/practical
+page: n-prime/practical
+bibkey: sulaiman2026n6practical
+order: 4
+pdfSha256: 79464059babcb46312aa4f385106f8b6e1bda9480e752a177a061ca2bd366ded

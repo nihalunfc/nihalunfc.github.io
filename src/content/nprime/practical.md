@@ -4,12 +4,22 @@ summary: "Phase 7D: the adopted prime detector N6 taken into real systems. Can i
 status: In progress
 order: 7.55
 date: 2026-12-07T13:40:00-05:00
-updated: 2026-12-07T13:40:00-05:00
+updated: 2026-12-07T15:50:00-05:00
 links:
+  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/N6-Practical-Paper-v1.0.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/N6-Practical-Paper-v1.0-source.tar.gz" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PRACTICAL.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/practical/results.json" }
   - { label: "Primes in nature (where N6 comes from)", href: "/n-prime/nature/" }
   - { label: "Every real use of primes", href: "/n-prime/applications/" }
+versions:
+  - version: "1.0"
+    time: 2026-12-07T15:50:00-05:00
+    pdf: /downloads/science/n-prime/N6-Practical-Paper-v1.0.pdf
+    changes:
+      - "Paper v1.0: Prime sizes in real signal-processing systems: a spectral (zeta-zero) primality detector, its fail-safe errors, and what a composite size costs. 9 pages. Suggested arXiv categories eess.SP, cs.IT, math.NT."
+      - "PDF SHA-256 79464059babcb46312aa4f385106f8b6e1bda9480e752a177a061ca2bd366ded"
+      - "Source bundle SHA-256 f145d6a45ddf026cc08cf2e5c1d312dc3e426825bb325b756084765e963c8b0c"
 parts:
   - { name: "N6 as a size-picker for 4G/5G, radar, codes, diffusers, telescopes", done: true }
   - { name: "Cost of a wrong call, system by system", done: true }
