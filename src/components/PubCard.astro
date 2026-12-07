@@ -34,7 +34,7 @@ const sup = (t: string) => esc(t).replace(/\^\(([^)]*)\)|\^([\w.−-]+)/g, (_m, 
     {hasFiles && <div><dt>Licence</dt><dd>{d.license}</dd></div>}
     {d.conceptDoi && <div><dt>All versions</dt><dd><a href={doiUrl(d.conceptDoi)}>{d.conceptDoi}</a></dd></div>}
   </dl>
-  {d.status === 'Draft' && <p class="pc-note">This is the exact version that is being archived on Zenodo. Its DOI and citation details will appear here as soon as the record is live.</p>}
+  {d.status === 'Draft' && <p class="pc-note">Draft: this is the exact version posted for reading. It is archived on Zenodo with a DOI only after the author approves it; the DOI and citation details then appear here.</p>}
   {d.status === 'In preparation' && <p class="pc-note">Being written. The paper will appear here as a draft first, then with its DOI.</p>}
   {d.note && <p class="pc-note">{d.note}</p>}
   {hasFiles && (
