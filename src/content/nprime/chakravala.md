@@ -1,17 +1,24 @@
 ---
 title: "Why is the chakravala so efficient?"
-summary: "Phase 7E. Brahmagupta's and Bhaskara II's cyclic method for x² − dy² = 1, measured exactly against continued fractions for every d up to 50,000,000. Two separate reasons for its speed, which multiply: the nearest-square step needs log₂φ = 69.42% of the continued-fraction steps, and Bhaskara's stopping rule fires at exactly the middle of the cycle for every prime p ≢ 5 (mod 8). Every variant tested, negative results included. Paper draft v1.1."
+summary: "Phase 7E. Brahmagupta's and Bhaskara II's cyclic method for x² − dy² = 1, measured exactly against continued fractions for every d up to 50,000,000. Two separate reasons for its speed, which multiply: the nearest-square step needs log₂φ = 69.42% of the continued-fraction steps, and Bhaskara's stopping rule fires at exactly the middle of the cycle for every prime p ≢ 5 (mod 8). Every variant tested, negative results included. Paper draft v1.2."
 status: Live
 order: 7.65
 date: 2026-12-07T16:30:00-05:00
-updated: 2026-12-07T17:05:00-05:00
+updated: 2026-12-07T17:56:00-05:00
 links:
-  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.2-source.tar.gz" }
   - { label: "Code: nprime chakravala (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CHAKRAVALA.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/chakravala/chakravala.json" }
   - { label: "Ramanujan's open ends (phase 7)", href: "/n-prime/ramanujan/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T17:56:00-05:00
+    pdf: /downloads/science/n-prime/Chakravala-Paper-v1.2.pdf
+    changes:
+      - "Section 6 rewritten: the exact-middle stop is now proved for every prime p ≢ 5 (mod 8), and for p ≡ 5 (mod 8) with unit index 1, from the palindrome of the continued fraction and Ayyangar's nearest-square description of the chakravala. Checked element by element for every d below 10⁶. The v1.1 mirror condition is no longer needed."
+      - "PDF SHA-256 79f5babdcc0838c711884db32f895b7df21f027ed577b02e5802f74c8f2f6572"
+      - "Source bundle SHA-256 75ef487b1864374fd00f1caa9af63a5fda23195542f026acbbbc03fd0af9cb86"
   - version: "1.1"
     time: 2026-12-07T17:05:00-05:00
     pdf: /downloads/science/n-prime/Chakravala-Paper-v1.1.pdf
@@ -33,9 +40,9 @@ parts:
   - { name: "Every variant of step, start and stop; the RCF with the same shortcuts", done: true }
   - { name: "Negative results: fluctuations, no closed form", done: true }
   - { name: "Paper draft v1.0", done: true }
-  - { name: "Proof of the exact middle for p ≡ 3 (mod 4), via the mirror symmetry", done: true }
+  - { name: "Proof of the exact middle for every prime p ≢ 5 (mod 8) (v1.2)", done: true }
   - { name: "Fluctuations: doubling confirmed, cap and start effects found", done: true }
-  - { name: "Prove the mirror condition in general; no tie at the middle for p ≡ 1 (mod 8)", done: false }
+  - { name: "Intrinsic proof of the mirror condition (no longer needed for the theorem)", done: false }
   - { name: "Explain the remaining calm of the half-periods", done: false }
 ---
 **Phase 7E of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the push to find what Indian mathematicians left unexplained.
@@ -61,7 +68,7 @@ Together, Bhaskara's method needs about **29%** of the RCF steps for primes and 
 | Pooled ratio tends to log₂φ | Conjectured from data by Matthews, Robertson and White (2010). Extended here to 50,000,000, with a derivation from the Lévy constants |
 | Every single d has 1/2 ≤ C/R ≤ 1, with both ends reached and described | Elementary; we did not find it written down |
 | Bhaskara's stop values can only sit at √ε, √(2ε), 2√ε, 2ε^(1/6) or 2ε^(1/3) | New here as stated, with proof; the tools are classical |
-| For primes p ≡ 1, 3, 7 (mod 8) the stop is exactly at the middle of the cycle | New here as stated. Proved for p ≡ 3 (mod 4) through a mirror symmetry of the cycle, given one condition checked for every d ≤ 200,000. For p ≡ 1 (mod 8) one more observed fact is needed. Verified for every prime in range |
+| For primes p ≡ 1, 3, 7 (mod 8) the stop is exactly at the middle of the cycle | New here as stated. Proved in v1.2, using Ayyangar's nearest-square description of the method (checked element by element for every d below a million). Verified for every prime in range |
 | For p ≡ 5 (mod 8) the stop is near one sixth in 67.6% of cases | Explained by the unit index 3; the fraction drifts toward 2/3 |
 | Composing at any k for which the square divides out stops near the middle for every d | New as a rule; it is the chakravala form of the 2010 midpoint criteria |
 | Full table of step, start and stop variants, and the RCF with the same shortcuts | New |
@@ -96,7 +103,7 @@ Let ε be the final answer x + y√d. If the loop shows k = −1, the current nu
 
 For a prime p ≢ 5 (mod 8) only the first two cases can happen, and Legendre's classical results say one of them does. So Bhaskara can never stop before the middle. In the data he stops exactly at the middle every time.
 
-**Why exactly the middle (new in v1.1).** Fold the cycle with the mirror α ↦ ε·|conjugate of α|. It sends 1 to ε and ε to 1, keeps |k|, and reverses the order. One step of the method, mirrored, is again a step of the method, as long as each multiplier m is also the best choice for the next k as well as for the previous one. We call that the mirror condition; it held at every step of every cycle for all d up to 200,000. When two choices of m tie, the two branches meet again after one step, so ties move no positions. So the mirror maps the cycle onto itself back to front, and the middle element β is its own mirror image: β² = ε·|k|. For a prime p this forces |k| to be 1 or 2. That is exactly Bhaskara's stopping value, so he stops at the middle. For p ≡ 3 (mod 4) the argument is complete apart from the mirror condition (no ties can happen, and an odd-length cycle is ruled out). For p ≡ 1 (mod 8) it also needs that no tie sits at the middle, which held for every one of the 750,019 such primes in range but is not proved.
+**Why exactly the middle (proved in v1.2).** Line up the chakravala next to the continued fraction. The chakravala keeps exactly the continued-fraction convergents, except that in every run of m quotients equal to 1 it drops ⌊(m+1)/2⌋ of them. This is Ayyangar's description of the method as the nearest-square continued fraction; we also checked it element by element for every d below a million. The continued fraction reads the same backwards, so every run of 1s before the centre has a twin of the same length after it, and both lose the same number of steps. The central quotient is never 1, so the centre is never dropped and lands exactly in the middle of the chakravala. For a prime p the centre is the solution of x² − py² = −1 (p ≡ 1 mod 4) or ±2 (p ≡ 3 mod 4), which is Bhaskara's stopping value, and nothing earlier can stop him. That proves the law for every prime p ≢ 5 (mod 8), and for p ≡ 5 (mod 8) whenever the early one-sixth stop is not available. It no longer needs the v1.1 "mirror condition", and ties play no role.
 
 For p ≡ 5 (mod 8) there is a second, earlier place. It is used when the unit (x + y√p)/2 with odd x, y exists; then the stop comes near one sixth of the cycle. That happens for 67.6% of these primes (750,432 of them). A simple model gives 2/3, and the data drift toward it slowly. **Bhaskara's own example, d = 61, is one of these:** 8² − 61 = 3, then 39² − 61·5² = −4 with 39 and 5 odd, and one cube and one squaring finish it. The example he chose to show off is exactly the case where his shortcut is strongest.
 
