@@ -20,6 +20,8 @@ const all = (await getCollection('nprime')).sort((a, b) => a.data.order - b.data
 const isLog = p.id === 'research-log';
 // Pages with a full-width interactive (the constants map) put the side links below the article.
 const wide = ['constants-map'].includes(p.id);
+// Pages that write LaTeX (`$...$` code spans or ```math blocks, see src/plugins/rehype-math-code.mjs) load KaTeX's stylesheet.
+const hasMath = /`\$|```math/.test(p.body ?? '');
 const entries = (await getLog()).filter((e) => e.data.project === 'N Prime' && (isLog || e.data.ref === `n-prime/${p.id}`));
 // Last updated: the latest of the page's own `updated`, its newest version and its newest log entry.
 const versions = [...d.versions].sort((a, b) => b.time.valueOf() - a.time.valueOf());
@@ -34,6 +36,7 @@ const fmtV = (t: Date) => t.toLocaleString('en-CA', { year: 'numeric', month: 's
     {d.parts.length > 0 && <Progress parts={d.parts} />}
     {latest && (latest.pdf || latest.html) && <div class="btns">{latest.pdf && <a class="btn primary" href={latest.pdf}>Download v{latest.version} (PDF)</a>}{latest.html && <a class="btn ghost" href={latest.html}>Read v{latest.version} in the browser</a>}</div>}
   </PageHero>
+  {hasMath && <link rel="stylesheet" href="/assets/katex/katex.min.css" />}
   <main>
     <div class={`detail${wide ? ' wide' : ''}`}>
       <article class="prose"><Content />
