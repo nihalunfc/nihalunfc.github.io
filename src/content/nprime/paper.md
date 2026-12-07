@@ -4,13 +4,20 @@ summary: "One paper for the whole N Prime study. Every classic prime formula mea
 status: In progress
 order: 1.5
 date: 2026-12-07T13:35:00-05:00
-updated: 2026-12-07T13:35:00-05:00
+updated: 2026-12-07T13:40:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0.pdf" }
-  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1.pdf" }
+  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1-source.tar.gz" }
   - { label: "Source in the code repository", href: "https://github.com/nihalunfc/nprime/tree/main/docs/paper/synthesis" }
   - { label: "Research proposal", href: "/n-prime/proposal/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T13:40:00-05:00
+    pdf: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1.pdf
+    changes:
+      - "The gap-information constant D is relabelled Known and credited to J. C. Kerr, The entropy deficit of prime gaps (Zenodo, 5 December 2026), whose κ − ln 2 equals D to 13 digits. Our computation is an independent rediscovery."
+      - "PDF SHA-256 b0e56ac89b03ea0e20eb4756c4e258a743c93a776b0acf440cc072e1b4cdc86a"
+      - "Source bundle SHA-256 c3141c8884a0b3b371a67d0b303374f377b82d5d9d1a3321576ef52e74a9d518"
   - version: "1.0"
     time: 2026-12-07T13:35:00-05:00
     pdf: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0.pdf
@@ -26,10 +33,11 @@ parts:
   - { name: "Constants, Ramanujan's open ends, side results", done: true }
   - { name: "arXiv submission (needs an endorser)", done: false }
 ---
-**The N Prime study in one paper.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. Version 1.0, 7 December 2026.
+**The N Prime study in one paper.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. Version 1.1, 7 December 2026.
 
-- [Read the paper (PDF)](/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0.pdf)
-- [LaTeX source and figures (arXiv bundle, .tar.gz)](/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0-source.tar.gz)
+- [Read the paper (PDF)](/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1.pdf)
+- [LaTeX source and figures (arXiv bundle, .tar.gz)](/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1-source.tar.gz)
+- Earlier version: [v1.0 (PDF)](/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.0.pdf)
 - [Source in the code repository](https://github.com/nihalunfc/nprime/tree/main/docs/paper/synthesis)
 
 ## What the paper says
