@@ -4,15 +4,22 @@ summary: "A timeless universe with one particle in a closed cavity. Once the par
 status: In progress
 order: 6.81
 date: 2026-12-07T00:45:00-05:00
-updated: 2026-12-07T13:15:00-05:00
+updated: 2026-12-07T18:22:00-05:00
 links:
-  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1.pdf" }
-  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.2.pdf" }
+  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/Entropy-Based-Time-Paper-v1.2-source.tar.gz" }
   - { label: "Follow-up: record time (study T1c)", href: "/n-prime/record-time/" }
   - { label: "Code: nprime etime (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ENTROPIC_TIME.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/entropic-time/results.json" }
   - { label: "Time, entropy, structure and observation (study T1)", href: "/n-prime/time-entropy/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T18:22:00-05:00
+    pdf: /downloads/science/n-prime/Entropy-Based-Time-Paper-v1.2.pdf
+    changes:
+      - "Section 3: the entropic clock is compared with the event count it measures, not with a Poisson clock in physical time (the earlier 'four times sharper' comparison is replaced). Proposition 1 now covers periodic cavities such as cubic lattices; all numbers unchanged. Part of the verification pass of 7 December 2026 (see /n-prime/verification/)."
+      - "PDF SHA-256 93ada77340151fa7ef680d21014ef2fc0a29a4e11432d8c84e3aa52463d27f65"
+      - "Source bundle SHA-256 e8991c9ad1889c4313d82db5e97654e33dcbe14110445ebd748109611f5264ec"
   - version: "1.1"
     time: 2026-12-07T13:15:00-05:00
     pdf: /downloads/science/n-prime/Entropy-Based-Time-Paper-v1.1.pdf
@@ -136,7 +143,7 @@ Six steps take the model from a counting argument toward physics. Each removes a
 
 **Setup.** The original model counts ticks, so a clock is assumed before time has emerged. Here the ticks are removed: the particle in a 6 × 6 × 6 cavity jumps to a neighbouring site at random moments, and an inhabitant sees only the sequence of places, never a clock. Time is defined from that sequence alone as `$\tau = -\ln P(\text{sequence})/h$`, where `$h = 1.623$` is the cavity's entropy rate.
 
-**What to notice.** Across 400 histories, `$\tau/n$` averages 1.0001 and its spread shrinks like `$1/\sqrt{n}$`: 6.2% after 10 events, 0.18% after 20,000. That is the Shannon–McMillan–Breiman theorem with its central-limit correction (variance 0.165 per event). An outside clock running at random moments would be four times noisier (0.71%). *(Proven.)*
+**What to notice.** Across 400 histories, `$\tau/n$` averages 1.0001 and its spread shrinks like `$1/\sqrt{n}$`: 6.2% after 10 events, 0.18% after 20,000. That is the Shannon–McMillan–Breiman theorem with its central-limit correction (variance 0.165 per event). This measures how faithfully the entropy of one history tracks the number of events in it. Against physical time the events themselves arrive at random moments, so their count scatters by 0.71% at 20,000 events, and entropic time inherits that scatter. *(Proven.)*
 
 **Why it matters.** No background time is needed. A sufficiently long history carries its own clock, and that clock becomes sharp as events accumulate. Time here is *defined* by what happened, as the model intends.
 
@@ -205,7 +212,7 @@ Four further steps turn the developed model into results that can be stated prec
 
 where `$g = \ln d - h$`, `$Z = (I - P + \mathbf{1}\pi^{\top})^{-1}$` is the fundamental matrix of the chain and `$\langle u, v\rangle_\pi = \sum_s \pi_s u_s v_s$`.
 
-**What to notice.** If every place has the same number of moves (the original model, or the 2 × 2 × 2 cube), `$g = 0$` and entropic time equals the number of events **exactly, for every history**. In the 6 × 6 × 6 cavity, `$\sigma_\tau^2 = 0.171$` per event (the D1 simulation measured 0.165, within its sampling error), so `$\sigma_\tau/h = 0.255$`: entropic time is about **four times sharper** than a clock ticking at random moments, whose value is 1. *(Proven.)*
+**What to notice.** If every place has the same number of moves (the original model, or the 2 × 2 × 2 cube), `$g = 0$` and entropic time equals the number of events **exactly, for every history**. In the 6 × 6 × 6 cavity, `$\sigma_\tau^2 = 0.171$` per event (the D1 simulation measured 0.165, within its sampling error), so `$\sigma_\tau/h = 0.255$`: the entropy of one history tracks the number of events to a relative precision of `$0.255/\sqrt{n}$`. This holds for any irreducible cavity, including the bipartite cubic lattices. *(Proven.)*
 
 ### A2. The quantum clock for any cavity
 

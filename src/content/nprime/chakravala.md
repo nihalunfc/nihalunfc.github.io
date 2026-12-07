@@ -4,14 +4,21 @@ summary: "Phase 7E. Brahmagupta's and Bhaskara II's cyclic method for x² − dy
 status: Live
 order: 7.65
 date: 2026-12-07T16:30:00-05:00
-updated: 2026-12-07T17:56:00-05:00
+updated: 2026-12-07T18:22:00-05:00
 links:
-  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.2.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.2-source.tar.gz" }
+  - { label: "Paper draft v1.3 (PDF)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.3.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.3-source.tar.gz" }
   - { label: "Code: nprime chakravala (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CHAKRAVALA.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/chakravala/chakravala.json" }
   - { label: "Ramanujan's open ends (phase 7)", href: "/n-prime/ramanujan/" }
 versions:
+  - version: "1.3"
+    time: 2026-12-07T18:22:00-05:00
+    pdf: /downloads/science/n-prime/Chakravala-Paper-v1.3.pdf
+    changes:
+      - "Theorem 4, case 4 stated in full: an odd ±4 (d ≡ 5 mod 8) sits at 2ε^(i/6) with i in {1, 2, 4, 5} (or 2ε^(1/3), 2ε^(2/3)), up to four times per cycle; the first occurrence, where Bhaskara's rule fires, is unchanged. Verified for every d ≤ 60,000. Part of the verification pass of 7 December 2026 (see /n-prime/verification/)."
+      - "PDF SHA-256 50abbac05b5f69522ef011293ea1e54ee1a5dcff0b6aa5a8c0acabd76cf54bca"
+      - "Source bundle SHA-256 e4c7842a84fa75f4eee5c2cd85b301beabb45b33006b6e0f7d53b1264f7c84db"
   - version: "1.2"
     time: 2026-12-07T17:56:00-05:00
     pdf: /downloads/science/n-prime/Chakravala-Paper-v1.2.pdf

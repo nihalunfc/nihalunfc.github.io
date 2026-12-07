@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
+version: "1.2"
 date: 2026-12-07T13:40:00-05:00
 abstract: >-
   Many formulas have been proposed that produce prime numbers, count them or locate the n-th one. Each fails somewhere, and the way it fails is
@@ -25,11 +25,11 @@ abstract: >-
 keywords: [prime numbers, prime-generating formulas, prime-representing constants, sieve methods, Bateman–Horn conjecture, Riemann zeta zeros, parity barrier, computational number theory, Ulam spiral]
 subjects: [math.NT, math.HO]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1.pdf
-source: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.2.pdf
+source: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/synthesis
 page: n-prime/paper
 note: "The prime-gap information constant D is credited to J. C. Kerr (Zenodo, 2026, doi:10.5281/zenodo.24866487); our computation is an independent rediscovery."
 bibkey: sulaiman2026primefail
 order: 2
-pdfSha256: b0e56ac89b03ea0e20eb4756c4e258a743c93a776b0acf440cc072e1b4cdc86a
+pdfSha256: b3ee415ccb8d174ac4b02ab89a866e881e735f4f3fc6c18caf49e047b8e1dac7

@@ -4,13 +4,20 @@ summary: "One paper for the whole N Prime study. Every classic prime formula mea
 status: In progress
 order: 1.5
 date: 2026-12-07T13:35:00-05:00
-updated: 2026-12-07T13:40:00-05:00
+updated: 2026-12-07T18:22:00-05:00
 links:
-  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1.pdf" }
-  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.2.pdf" }
+  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.2-source.tar.gz" }
   - { label: "Source in the code repository", href: "https://github.com/nihalunfc/nprime/tree/main/docs/paper/synthesis" }
   - { label: "Research proposal", href: "/n-prime/proposal/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T18:22:00-05:00
+    pdf: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.2.pdf
+    changes:
+      - "The constant D now cites its proof in the companion paper; the remark on gap ratios beyond 2^64 no longer assumes a bound below 2. Part of the verification pass of 7 December 2026 (see /n-prime/verification/)."
+      - "PDF SHA-256 b3ee415ccb8d174ac4b02ab89a866e881e735f4f3fc6c18caf49e047b8e1dac7"
+      - "Source bundle SHA-256 653bb7f668f1533a19e4a6b495c4d9061f07d1b96423516323a2c012951a55ad"
   - version: "1.1"
     time: 2026-12-07T13:40:00-05:00
     pdf: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1.pdf

@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
+version: "1.1"
 date: 2026-12-07T15:50:00-05:00
 abstract: >-
   Almost every result Ramanujan stated without proof has since been proved or corrected. Of 33 results and the questions they raised, six remain
@@ -20,11 +20,11 @@ abstract: >-
 keywords: [Ramanujan tau function, Lehmer conjecture, non-ordinary primes, Atkin–Serre conjecture, Sato–Tate, Robin inequality, colossally abundant numbers, Brocard problem, partition function parity]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/ramanujan-open
 page: n-prime/ramanujan
 note: "Preprint draft · DOI pending."
 bibkey: sulaiman2026ramanujanopen
 order: 5
-pdfSha256: 0feac6aa97d9bb347a44eee79c84a0d9d124252ee048f5734441e88418fd1464
+pdfSha256: 6277492f8e2c62bb2f5430056b5b08402a535860977f8641dec2bc6c2075ac11
