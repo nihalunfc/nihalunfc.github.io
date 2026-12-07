@@ -4,9 +4,9 @@ summary: "Study H1 (Clay problem track): the Hodge conjecture is one of the seve
 status: In progress
 order: 6.7
 date: 2026-12-07T16:15:00-05:00
-updated: 2026-12-07T16:45:00-05:00
+updated: 2026-12-07T17:55:00-05:00
 links:
-  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Hodge-Census-Paper-v1.1.pdf" }
+  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Hodge-Census-Paper-v1.2.pdf" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/HODGE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/hodge/results.json" }
   - { label: "Publications", href: "/publications/" }
@@ -19,7 +19,8 @@ parts:
   - { name: "Physics: Calabi–Yau Hodge numbers and G-flux on the Fermat sextic", done: true }
   - { name: "Proof of the lower bound in the 144(m − 5) law and its extension to every prime p ≥ 5", done: true }
   - { name: "CM fields with φ(m) = 18, 20", done: true }
-  - { name: "Proof that the coset classes are all of them (equality in the law)", done: false }
+  - { name: "Proof that the coset classes are all of them, for m a prime power", done: true }
+  - { name: "The same for m with two or more prime factors", done: false }
   - { name: "A(d) for every degree to 100", done: false }
 ---
 **Study H1 of N Prime (Clay problem track).** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version, 7 December 2026.
@@ -34,7 +35,7 @@ parts:
 2. **Prime degrees are the easy case** (Proven, reproduced). When the degree d is prime, every Hodge class comes from flat pieces (linear subspaces). In all computed cases this happens exactly when d is prime, d = 4, or d has no prime factor up to n+1 (Observation).
 3. **The atom length A(d)** (Computed, new as far as we know). Every Hodge class of degree d, in every dimension, is built from "atoms" of length at most A(d), so the conjecture for degree d reduces to dimensions below A(d). A(d) = 2 for primes. For prime powers it follows a clean pattern, A(p^k) = p^(k−1) + 1 for odd p and 2^(k−1) + 2 for powers of 2 (Observation). The rule correctly predicted five values (64, 81, 121, 125, 169) before they were computed.
 4. **Honest negative result.** Below degree 65 the conjecture is still open only for degrees 44, 51 and 52. A(d) does not single them out: A(44) = A(52) = 34, the same as for the settled degrees 40 and 64, and A(51) = 18, as for the settled degree 57. Counting alone does not see where the problem is hard; constructing cycles does.
-5. **A counting law, explained and extended** (Proven lower bound; equality Observation). The baseline Clay study found that certain Fermat fourfolds have exactly 144(m − 5) Hodge classes not made of flat pieces. Here that number is explained: each such class is an explicit "coset" pattern {x, x + m/5, x + 2m/5, x + 3m/5, x + 4m/5, −5x}, and 144 = 6!/5. The same construction works for every prime p ≥ 5, giving (p+1)!(m − p)/p classes, for example 5,760(m − 7) on sixfolds. It matches the computer count exactly in all 108 cases tested, up to degree 255; proving that nothing else exists is the remaining step.
+5. **A counting law, explained and extended** (Proven lower bound; equality Observation). The baseline Clay study found that certain Fermat fourfolds have exactly 144(m − 5) Hodge classes not made of flat pieces. Here that number is explained: each such class is an explicit "coset" pattern {x, x + m/5, x + 2m/5, x + 3m/5, x + 4m/5, −5x}, and 144 = 6!/5. The same construction works for every prime p ≥ 5, giving (p+1)!(m − p)/p classes, for example 5,760(m − 7) on sixfolds. It matches the computer count exactly in every case tested, up to degree 295. **Completeness is now proved when m is a power of a single prime** (so X_{5^k}^4 has exactly 144(5^k − 5) such classes): any other class would have to contain a full coset, and there is no room for one. For m with two or more prime factors (35, 55, 77, …) the proof does not go through, and equality rests on the computer check only.
 6. **Unexpected: the first "exceptional" classes on cyclotomic CM abelian varieties are in dimension 6** (Computed; flagged). Among all 394 CM types computed (φ(m) ≤ 20), the simple abelian varieties with CM by Q(ζ₂₁), Q(ζ₂₈) and Q(ζ₃₆) carry Hodge classes that do not come from divisors, two-dimensional in each case. Six is exactly the first dimension where the Hodge conjecture for abelian varieties is open. We did not find a reference that settles these particular varieties.
 
 ## Start here: words used on this page
