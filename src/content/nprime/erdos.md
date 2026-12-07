@@ -1,17 +1,24 @@
 ---
 title: "Erdős problems by computation: Grimm past 10¹², prime powers in prime gaps, equal lcms"
-summary: "Four open Erdős problems that a finite search can settle against: Grimm's conjecture (#375), the lcm jump across a prime gap (#458), equal lcms of blocks of consecutive integers (#677) and the Erdős–Woods question (#850). New: Grimm checked on [10¹², 1.15×10¹²), a proof that a failure of #458 needs three prime powers in one prime gap, the fact that no prime gap between 32,771 and 4×10¹⁸ holds two prime powers, and two lcm coincidences beyond Erdős's list. Nothing is solved; every range is labelled new or replicated. Paper draft v1.0."
+summary: "Four open Erdős problems that a finite search can settle against: Grimm's conjecture (#375), the lcm jump across a prime gap (#458), equal lcms of blocks of consecutive integers (#677) and the Erdős–Woods question (#850). New: Grimm checked on [10¹², 2.675×10¹²), a proof that a failure of #458 needs three prime powers in one prime gap, the fact that no prime gap between 32,771 and 4×10¹⁸ holds two prime powers, and two lcm coincidences beyond Erdős's list. Nothing is solved; every range is labelled new or replicated. Paper draft v1.1."
 status: In progress
 order: 7.72
 date: 2026-12-07T16:16:00-05:00
-updated: 2026-12-07T16:16:00-05:00
+updated: 2026-12-07T17:47:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.1-source.tar.gz" }
   - { label: "Code: nprime.erdos (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/nprime/erdos" }
   - { label: "All numbers (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/erdos.json" }
   - { label: "Erdős problems database", href: "https://www.erdosproblems.com" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T17:47:00-05:00
+    pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.1.pdf
+    changes:
+      - "Paper draft v1.1, 8 pages: Grimm's conjecture checked on [10¹², 2.675×10¹²); Erdős's stronger form of #677 (blocks with the same prime factors), complete lists to 10⁸ for k = 3 to 6; remark that the last prime gap holding two prime powers is the Ramanujan–Nagell solution 2¹⁵ − 181² = 7."
+      - "PDF SHA-256 a56a88edcf0cb81a74945b67ad69d9f5f9b790acd736b575ca1a1a3fead10ffb"
+      - "Source bundle SHA-256 c1ba32897bbd59d8a30359d6bc442039cc944f95f1d56568919c15dc9dabec86"
   - version: "1.0"
     time: 2026-12-07T16:16:00-05:00
     pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.0.pdf
@@ -21,12 +28,13 @@ versions:
       - "Source bundle SHA-256 5882a4a0583e5c1d8aef5ccbfd1edc169367d0ad4d5c89bf7b68cd9ed6ba5b9f"
 parts:
   - { name: "Status check of every candidate problem (database, 2026 computations, claimed proofs)", done: true }
-  - { name: "#375 Grimm: replicated to 2.5×10¹⁰, new range [10¹², 1.15×10¹²)", done: true }
+  - { name: "#375 Grimm: replicated to 2.5×10¹⁰, new range [10¹², 2.675×10¹²)", done: true }
   - { name: "#458: reformulation, exponent-budget lemma, verified to 4×10¹⁸ (10²⁴ under Legendre)", done: true }
   - { name: "#677: every lcm coincidence up to 10²¹", done: true }
+  - { name: "#677 stronger form: same prime factors, complete lists to 10⁸ for k = 3…6", done: true }
   - { name: "#850: pairs to 10¹⁰, triples to 10¹⁰ (replication)", done: true }
-  - { name: "Paper draft v1.0", done: true }
-  - { name: "Grimm beyond 1.15×10¹²", done: false }
+  - { name: "Paper draft v1.1", done: true }
+  - { name: "Grimm beyond 2.675×10¹²", done: false }
   - { name: "#458: squares part past 10¹² without assuming Legendre", done: false }
 ---
 **N Prime, phase 7.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Paul Erdős left hundreds of open problems, now collected at [erdosproblems.com](https://www.erdosproblems.com). Some of them could be settled by a single counterexample, so a computer search can make honest progress: it can push the range where a statement is known to hold, find new examples, or rule out a counterexample below some size. This study picked four such problems about primes and consecutive integers, checked what was already known (many were attacked with computers in 2026, some with AI help), and then pushed each one as far as an afternoon on a 4-core machine allows.
@@ -37,7 +45,7 @@ parts:
 
 | Problem | Question | Before | This study |
 |---|---|---|---|
-| #375 Grimm | Can each number in a run of composites get its own prime divisor? | checked to 1.9×10¹⁰ (2006); 10¹² (2026, unrefereed) | replicated to 2.5×10¹⁰; **new: [10¹², 1.15×10¹²)**, 0 failures |
+| #375 Grimm | Can each number in a run of composites get its own prime divisor? | checked to 1.9×10¹⁰ (2006); 10¹² (2026, unrefereed) | replicated to 2.5×10¹⁰; **new: [10¹², 2.675×10¹²)**, 0 failures |
 | #458 | Does the lcm of 1…n grow less across a prime gap than at the prime before it? | conditional claim to 10²⁰ (2026) | **proof** that a failure needs ≥ 3 prime powers in one gap; **verified to 4×10¹⁸**, to 10²⁴ under Legendre's conjecture |
 | #677 | Can two separate blocks of consecutive numbers have the same lcm? | Erdős knew 210 and 420 | **all cases up to 10²¹**: two more, 1980 and 1,861,860; none with equal block lengths |
 | #850 Erdős–Woods | Can x, x+1, x+2 have the same prime factors as y, y+1, y+2? | triples to 4.6×10¹¹ (2026) | pairs to 10¹⁰ (only the known ones), triples to 10¹⁰ (replication) |
@@ -48,7 +56,7 @@ Take a run of consecutive composite numbers, such as 24, 25, 26, 27, 28. Grimm (
 
 **How the check works.** A prime bigger than the run's length can divide only one member, so any member with such a prime factor simply takes it. Only the members whose prime factors are all small ("smooth" numbers) compete, and for those the program solves the assignment exactly, as a matching problem.
 
-**Result.** No failure for any n below 2.5×10¹⁰ (repeating the published 2006 bound and part of a 2026 run to 10¹²) and none on **[10¹², 1.15×10¹²)**, a range nobody had checked: 5,414,677,314 runs, of which only 5,796 needed a real choice between competing members. The figure shows why the conjecture gets easier in practice as numbers grow: members that need a choice become rare, roughly as fast as smooth numbers thin out.
+**Result.** No failure for any n below 2.5×10¹⁰ (repeating the published 2006 bound and part of a 2026 run to 10¹²) and none on **[10¹², 2.675×10¹²)**, a range not checked before as far as we could find: 59,397,832,524 runs, of which only 44,805 needed a real choice between competing members. The figure shows why the conjecture gets easier in practice as numbers grow: members that need a choice become rare, roughly as fast as smooth numbers thin out.
 
 ![Members that need a choice, per run, at heights 10⁷ to 10¹²](/n-prime/erdos/e4_grimm_profile.png)
 
@@ -79,6 +87,8 @@ lcm(5, 6, 7) = 210 = lcm(14, 15): two separate blocks of consecutive numbers wit
 **Result.** Listing every block with lcm up to 10²¹ finds exactly two more coincidences: **lcm(9, 10, 11, 12) = 1980 = lcm(44, 45)** and **lcm(154, 155, 156) = 1,861,860 = lcm(1364, 1365)**. Every coincidence pairs a longer block with two consecutive numbers, and none has blocks of equal length. These two were not in the pages we could read (the database page, OEIS A399050), but may be known from the problem's forum.
 
 ![lcm of blocks of length 2 to 5; red lines join equal values](/n-prime/erdos/e5_lcm_blocks.png)
+
+**Erdős's stronger version.** He also conjectured that two separate blocks of k ≥ 3 consecutive numbers have products with *the same prime factors* only finitely often. Listing every case up to 10⁸ gives 16 pairs for k = 3, 5 for k = 4, 2 for k = 5 and none for k = 6, all small. The largest, for k = 3, is 2650, 2651, 2652 against 58563, 58564, 58565: both blocks use exactly the primes 2, 3, 5, 11, 13, 17, 53 and 241. For k = 5: 13…17 against 48…52. The full lists are in the paper (Table 3) and the JSON.
 
 ## #850 Erdős–Woods
 
