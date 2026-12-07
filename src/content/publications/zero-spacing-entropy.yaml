@@ -3,27 +3,27 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T16:52:00-05:00
+version: "1.2"
+date: 2026-12-07T18:15:00-05:00
 abstract: >-
   At large height the normalised spacings between consecutive zeros of the Riemann zeta function follow the Gaudin (GUE) distribution, whose
   differential entropy is H_GUE = 0.53303100 nats. Bogomolny, Bohigas, Leboeuf and Monastra showed that at height T the spacing law agrees to order
   N_eff^-2 with that of the circular unitary ensemble of size N_eff = log(T/2π)/√(12Λ), Λ = 1.57314…. We turn this into a statement about
-  information: H(T) = H_GUE − κ N_eff^-2 + O(N_eff^-3) with κ = 0.41007, i.e. H_GUE − 7.741/log²(T/2π). We test it on 1,351,798 zeros computed for
-  this study in 10 windows from zero number 10^4 to 10^13 (Arb's certified zeros at the lowest heights, a Riemann–Siegel solver checked against
-  Arb elsewhere). The deficit is detected at 3–29 standard errors, but it is only 58%–75% of the predicted size, rising with height. One
-  extra term c₃ N_eff^-3 with c₃ = 0.47 ± 0.02 fits all windows (χ² = 1.4 for 7 d.o.f.); Bogomolny et al.'s own rescaling accounts for less than half
+  information: H(T) = H_GUE − κ N_eff^-2 + O(N_eff^-3) with κ = 0.41007, i.e. H_GUE − 7.741/log²(T/2π). We test it on 1,701,855 zeros computed for
+  this study in 13 windows from zero number 10^4 to 10^13 (Arb's certified zeros at the lowest heights, a Riemann–Siegel solver checked against
+  Arb elsewhere). The deficit is detected at 3–29 standard errors, but it is only 58%–91% of the predicted size, rising with height. One
+  extra term c₃ N_eff^-3 with c₃ = 0.47 ± 0.02 fits all windows (χ² = 2.0 for 10 d.o.f.); Bogomolny et al.'s own rescaling accounts for less than half
   of it. Controls behave as published: the rate of close (Lehmer-type) pairs follows the factor 1 − N_eff^-2, and the mean gap ratio follows
   Nishigaki's N_eff^-3 law. The mutual information of neighbouring spacings stays far below that of CUE at size N_eff. We give a falsifiable
   prediction for Odlyzko's zeros near 10^23. Nothing here bears on the truth of the Riemann Hypothesis.
 keywords: [Riemann zeta function, zeros, random matrix theory, GUE, finite-size corrections, Shannon entropy, Lehmer pairs]
 subjects: [math.NT, math-ph]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/zero-entropy
 page: n-prime/zero-entropy
 note: "Builds on Bogomolny, Bohigas, Leboeuf and Monastra (2006) for the effective size N_eff; the new quantity is the entropy and its finite-height constant κ."
 bibkey: sulaiman2026zeroentropy
 order: 6
-pdfSha256: 6d0371a52555d80d640a43e818ea58e634be5f31339895165e4d7072698b7dbc
+pdfSha256: b2302641eda99ecce349d102e70ec238df186c4e85e106643fd033e05839178c
