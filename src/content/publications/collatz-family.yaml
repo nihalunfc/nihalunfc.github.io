@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
+version: "1.2"
 date: 2026-12-07T16:14:00-05:00
 abstract: >-
   For odd n, (3n+1)/2 = ⌈3n/2⌉, so the shortcut Collatz map is the member θ = 3/2 of the family T_θ(n) = n/2 for even n and ⌈θn⌉ for odd n,
@@ -11,7 +11,7 @@ abstract: >-
   arithmetic and tests registered before each run. (i) The random-walk heuristic has drift ½ ln(θ/2) and threshold θ_c = 2. Below it, the steps per
   unit of ln n follow 2/ln(2/θ) for 140 values of θ (median error −0.7%; the pre-registered 5% bar was met by 79%). Above it, the probability that
   an orbit from n ever returns to small values decays as n^(−r(θ)), with r the Cramér–Lundberg root of ½θ^(−r) + ½·2^r = 1; 37 of 41 values agree
-  within 15%, and at θ = 5/2 the law gives 1 − r = 0.6505, the exponent η₅ of Kontorovich and Lagarias for 5x+1. (ii) We prove that a cycle with
+  within 15%, and at θ = 5/2 the law gives 1 − r = 0.6509, within 0.07% of the exponent η₅ ≈ 0.6505 of Kontorovich and Lagarias for 5x+1. (ii) We prove that a cycle with
   a odd steps and L halvings exists only if θ^a < 2^L, with smallest odd member below 1/(2^(L/a) − θ); for a = L = 1 this counts the 2-cycles exactly.
   Every 2^(L/a) is a one-sided birth point for a class of cycles; at 21 resonances (16 fixed in advance, four above θ_c; complete counts, 144,589 cycles) the number of
   cycles present grows as δ^(−1) (21 of 21 exponents in 0.94–1.12) and is zero just above. (iii) For 3x+1 we verify the known stopping-time laws for every n < 10^9, show that the parity sequence is a fair
@@ -21,10 +21,10 @@ abstract: >-
 keywords: [Collatz problem, 3x+1, 5x+1, random walk, Cramér–Lundberg, cycles, pre-registration, computational number theory]
 subjects: [math.NT, math.DS]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Collatz-Family-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Collatz-Family-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Collatz-Family-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Collatz-Family-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/collatz
 page: n-prime/collatz
 bibkey: sulaiman2026collatz
 order: 4
-pdfSha256: c1f23f0412d3a34871dadadcb75b26927aec6c71794feeb0298a39059118c25a
+pdfSha256: ff6dc4c983d1b53034a8aebea066d96d1e898c300206d53b1eae65b4e48c097f

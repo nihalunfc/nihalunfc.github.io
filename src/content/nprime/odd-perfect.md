@@ -4,14 +4,22 @@ summary: "No one knows if an odd perfect number exists. This study does not sett
 status: In progress
 order: 6.45
 date: 2026-12-07T16:29:00-05:00
+updated: 2026-12-07T18:30:00-05:00
 links:
-  - { label: "Draft paper v0.1 (PDF)", href: "/downloads/science/n-prime/Odd-Perfect-Paper-v0.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Odd-Perfect-Paper-v0.1-source.tar.gz" }
+  - { label: "Draft paper v0.2 (PDF)", href: "/downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Odd-Perfect-Paper-v0.2-source.tar.gz" }
   - { label: "Code: nprime opn (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/opn.py" }
   - { label: "Pre-registered tests OP1–OP7 (written before running)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/OPN_PREREG.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/odd-perfect/results.json" }
   - { label: "Why primes resist a formula", href: "/n-prime/resist/" }
 versions:
+  - version: "0.2"
+    time: 2026-12-07T18:30:00-05:00
+    pdf: /downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf
+    changes:
+      - "Tóth's 2025 work on odd spoof multiperfect numbers cited as related work. Part of the verification pass of 7 December 2026 (see /n-prime/verification-b/)."
+      - "PDF SHA-256 58a77a04ed6d6e6e0d561d0228676ae2f0f180589ca9f9fc45ff1d0bd5fabcf8"
+      - "Source bundle SHA-256 3514b9c45656b0e438e3bfc54b19b545b7699e138e13fe04a57309cd3e40ee3a"
   - version: "0.1"
     time: 2026-12-07T16:29:00-05:00
     pdf: /downloads/science/n-prime/Odd-Perfect-Paper-v0.1.pdf

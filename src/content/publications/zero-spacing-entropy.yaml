@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.2"
+version: "1.3"
 date: 2026-12-07T18:15:00-05:00
 abstract: >-
   At large height the normalised spacings between consecutive zeros of the Riemann zeta function follow the Gaudin (GUE) distribution, whose
@@ -19,11 +19,11 @@ abstract: >-
 keywords: [Riemann zeta function, zeros, random matrix theory, GUE, finite-size corrections, Shannon entropy, Lehmer pairs]
 subjects: [math.NT, math-ph]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.2.pdf
-source: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.2-source.tar.gz
+pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.3.pdf
+source: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.3-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/zero-entropy
 page: n-prime/zero-entropy
 note: "Builds on Bogomolny, Bohigas, Leboeuf and Monastra (2006) for the effective size N_eff; the new quantity is the entropy and its finite-height constant κ."
 bibkey: sulaiman2026zeroentropy
 order: 6
-pdfSha256: b2302641eda99ecce349d102e70ec238df186c4e85e106643fd033e05839178c
+pdfSha256: 3f0a763ee253e50efbb066cb5d4c1e2b4338dea081b1db031adc2a86f398e6e6

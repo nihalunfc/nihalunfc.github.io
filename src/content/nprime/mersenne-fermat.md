@@ -4,10 +4,10 @@ summary: "Are there infinitely many Mersenne primes 2^p − 1? Is there any Ferm
 status: Live
 order: 7.7
 date: 2026-12-07T16:08:00-05:00
-updated: 2026-12-07T18:06:00-05:00
+updated: 2026-12-07T18:30:00-05:00
 links:
-  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.1.pdf" }
-  - { label: "Paper source v1.1 (.tar.gz)", href: "/downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.2.pdf" }
+  - { label: "Paper source v1.2 (.tar.gz)", href: "/downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.2-source.tar.gz" }
   - { label: "Code: nprime mersenne (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MERSENNE_FERMAT.md" }
   - { label: "Pre-registered tests", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MERSENNE_FERMAT_PREREG.md" }
   - { label: "Round 2 pre-registration", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MERSENNE_FERMAT_PREREG2.md" }
@@ -15,6 +15,13 @@ links:
   - { label: "All numbers (JSON)", href: "/n-prime/mersenne-fermat/mersenne_fermat.json" }
   - { label: "Why primes resist a formula", href: "/n-prime/resist/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-07T18:30:00-05:00
+    pdf: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.2.pdf
+    changes:
+      - "Separating the two M4 hypotheses at three standard deviations needs about eight times as many exponents; Domínguez's own caveat about powers of two is credited, with the corrected title of his paper. Part of the verification pass of 7 December 2026 (see /n-prime/verification-b/)."
+      - "PDF SHA-256 fd2276b8c83a5ea5b14e037238d010609347ca4e926b9bfc95bd835de7bc7a04"
+      - "Source bundle SHA-256 9baba86d983e621543dc5291cadf2d59d00186a547bda32e1eb5fb1e4a217a87"
   - version: "1.1"
     time: 2026-12-07T18:06:00-05:00
     pdf: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.1.pdf
@@ -82,11 +89,11 @@ The classical heuristic averages over all exponents of a given size. But for a p
 
 ![Log-likelihood gain of S_K and the tau(p-1) percentile](/n-prime/mersenne-fermat/u03_sharper.png)
 
-**Result.** The pre-registered test was passed narrowly (*p* = 0.048), but taking it apart shows the whole gain is Euler's *k* = 1 theorem. The part from *k* = 2 to 1000 (left panel, red line) sits right on the "no information" distribution (grey, *p* = 0.54). With only 40 large exponents the two hypotheses differ by about one standard deviation, so roughly four times as many exponents would be needed to tell them apart. *(Neither supported nor refuted beyond Euler.)*
+**Result.** The pre-registered test was passed narrowly (*p* = 0.048), but taking it apart shows the whole gain is Euler's *k* = 1 theorem. The part from *k* = 2 to 1000 (left panel, red line) sits right on the "no information" distribution (grey, *p* = 0.54). With only 40 large exponents the two hypotheses differ by about one standard deviation, so roughly about eight times as many exponents would be needed to tell them apart at three standard deviations. *(Neither supported nor refuted beyond Euler.)*
 
 ## 4. A pattern in p − 1 replicates, and it is about the power of 2 (M5)
 
-In March 2026 J. Domínguez ([arXiv:2603.08994](https://arxiv.org/abs/2603.08994)) reported that *p* − 1 has more divisors for Mersenne exponents than for nearby primes. In our own matched design it replicates: mean percentile **0.604** against 0.513 ± 0.045 (*p* = 0.021). These are the same exponents, so this is a re-analysis rather than independent confirmation.
+In March 2026 J. Domínguez ([arXiv:2603.08994](https://arxiv.org/abs/2603.08994)) reported that *p* − 1 has more divisors for Mersenne exponents than for nearby primes. In our own matched design it replicates: mean percentile **0.604** against 0.513 ± 0.045 (*p* = 0.021). These are the same exponents, so this is a re-analysis rather than independent confirmation. Domínguez himself noted that his data do not establish an association beyond the contribution of powers of two to the divisor count; the analysis below measures that contribution.
 
 We had predicted in advance that the sharper model *S*_K would explain it. **That prediction failed** (right panel above: *S*_K predicts almost no shift).
 

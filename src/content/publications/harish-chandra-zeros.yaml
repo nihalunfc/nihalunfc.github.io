@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
+version: "1.2"
 date: 2026-12-07T16:00:00-05:00
 abstract: >-
   The Selberg trace formula for PSL(2,Z) is Harish-Chandra's Plancherel theorem for SL(2,R) transplanted to the modular surface. Its primes are
@@ -20,10 +20,10 @@ abstract: >-
 keywords: [prime geodesic theorem, Selberg trace formula, Harish-Chandra, Maass forms, Riemann zeta zeros, class numbers, quantum chaos, modular surface]
 subjects: [math.NT, math.SP, nlin.CD]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/harish
 page: n-prime/harish-chandra
 bibkey: sulaiman2026harishzeros
 order: 5
-pdfSha256: 3c3602fb714cfc6e6989ab06063e74d7b3bca40cadd885c462024b03c48969d5
+pdfSha256: 24a71494e46d694b2b0731dc99ff4f8ff7173a68f9f97546318fd50572e87f2c

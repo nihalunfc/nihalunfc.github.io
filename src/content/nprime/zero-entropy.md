@@ -4,15 +4,22 @@ summary: "The zeros of the Riemann zeta function repel each other like the energ
 status: In progress
 order: 6.81
 date: 2026-12-07T16:35:00-05:00
-updated: 2026-12-07T18:15:00-05:00
+updated: 2026-12-07T18:30:00-05:00
 links:
-  - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.2.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.2-source.tar.gz" }
+  - { label: "Paper v1.3 (PDF)", href: "/downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.3.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.3-source.tar.gz" }
   - { label: "Code: nprime rzeros (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ZERO_ENTROPY.md" }
   - { label: "All numbers and histograms (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/Z2_zero_entropy.json" }
   - { label: "Predictions stored before analysis (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/Z2_preregistration.json" }
   - { label: "Companion: the entropy deficit of prime gaps", href: "/n-prime/gap-entropy/" }
 versions:
+  - version: "1.3"
+    time: 2026-12-07T18:30:00-05:00
+    pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.3.pdf
+    changes:
+      - "The integral formula for the constant reads κ = ∫ r₂ log p∞ ds; its value 0.41007 is unchanged and was confirmed with independent code. Part of the verification pass of 7 December 2026 (see /n-prime/verification-b/)."
+      - "PDF SHA-256 3f0a763ee253e50efbb066cb5d4c1e2b4338dea081b1db031adc2a86f398e6e6"
+      - "Source bundle SHA-256 89134966e34c4f3dacf3d31c47c8ded4b511339799aa0bef6b7c7f59a78cbca9"
   - version: "1.2"
     time: 2026-12-07T18:15:00-05:00
     pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.2.pdf
