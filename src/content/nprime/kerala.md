@@ -1,18 +1,25 @@
 ---
 title: "The Kerala school: Madhava's corrections taken to every depth"
-summary: "Phase 7. Madhava, Nilakantha and the Yuktibhasa sped up the series π/4 = 1 − 1/3 + 1/5 − … with a correction after the last term. We take that idea to every depth, find one formula for how fast it converges, show that its best use is exactly Lagrange's 1776 continued fraction, and carry the idea to Euler's product over the primes, tested on every prime below 10¹¹. Nine pre-registered tests, eight pass. Paper draft v1.0 (PDF and LaTeX)."
+summary: "Phase 7. Madhava, Nilakantha and the Yuktibhasa sped up the series π/4 = 1 − 1/3 + 1/5 − … with a correction after the last term. We take that idea to every depth, find one formula for how fast it converges, show that its best use is exactly Lagrange's 1776 continued fraction, and carry the idea to Euler's product over the primes, tested on every prime below 10¹¹. Nine pre-registered tests, eight pass. The link to Lagrange is now proven. Paper draft v1.1 (PDF and LaTeX)."
 status: Live
 order: 7.65
 date: 2026-12-07T16:02:00-05:00
-updated: 2026-12-07T16:02:00-05:00
+updated: 2026-12-07T17:56:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Madhava-Corrections-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Madhava-Corrections-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Madhava-Corrections-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Madhava-Corrections-Paper-v1.1-source.tar.gz" }
   - { label: "Code: nprime kerala (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/KERALA.md" }
   - { label: "Pre-registered tests", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/KERALA_PREREG.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/kerala/kerala.json" }
   - { label: "Ramanujan's open ends", href: "/n-prime/ramanujan/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T17:56:00-05:00
+    pdf: /downloads/science/n-prime/Madhava-Corrections-Paper-v1.1.pdf
+    changes:
+      - "Proof that n terms plus an n-level Madhava correction equal Lagrange's continued fraction (Theorem 1), via a remainder integral at every depth and a shift relation in p. Denominators are Legendre values at i. Paper v1.1, 8 pages."
+      - "PDF SHA-256 db464fee2836ae96ba1b89e110cda9f7b68b688d37eeaccf40d0a02cafacfa29"
+      - "Source bundle SHA-256 6c1a2b21cc72a5f96611823946acc7f8dd5be743af0dddc535eca02504139f35"
   - version: "1.0"
     time: 2026-12-07T16:02:00-05:00
     pdf: /downloads/science/n-prime/Madhava-Corrections-Paper-v1.0.pdf
@@ -25,9 +32,9 @@ parts:
   - { name: "Literature check (Krishnachandran 2024, Pouvreau 2015, Hayashi–Kusuba–Yano 1990, Roy 1990)", done: true }
   - { name: "Correction terms at every depth: series of every order, with proof", done: true }
   - { name: "Rate function and best split (conjecture, tested)", done: true }
-  - { name: "Madhava's best scheme = Lagrange's continued fraction (exact, 240 cases)", done: true }
+  - { name: "Madhava's best scheme = Lagrange's continued fraction: proven (v1.1)", done: true }
   - { name: "Kerala-style correction for Euler's prime product, primes to 10¹¹", done: true }
-  - { name: "Proofs of the conjectures", done: false }
+  - { name: "Proofs of the speed formula and the diagonal constant", done: false }
   - { name: "arXiv submission (math.CA, cross-list math.HO, math.NT)", done: false }
 ---
 **Phase 7.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.
@@ -108,7 +115,13 @@ At five values of λ fixed in advance, the measured speed matches Φ to better t
 
 **Why it matters.** Madhava could have had π to 15 digits from 10 terms. And the balanced scheme sits exactly on Lagrange's continued fraction, one step behind it.
 
-**Madhava's best scheme is Lagrange's continued fraction (Verified).** In exact fractions, *n* terms plus an *n*-level correction equal Lagrange's convergent number 2n − 1, and *n* + 1 terms plus an *n*-level correction equal number 2n. We checked the first 240 convergents. We did not find this in the literature we read; a proof is still to be written.
+**Madhava's best scheme is Lagrange's continued fraction (Proven, v1.1).** In exact fractions, *n* terms plus an *n*-level correction equal Lagrange's convergent number 2n − 1, and *n* + 1 terms plus an *n*-level correction equal number 2n, for every *n*. Version 1.0 had only checked the first 240. The proof has two steps. First, the leftover error at any depth *k* is an explicit integral,
+
+```math
+D_k(p)\,R(p)-N_k(p)=(-1)^k\,k!\int_0^1 x^p\Big(\frac{1-x^2}{1+x^2}\Big)^k\frac{dx}{1+x^2}.
+```
+
+Second, both the correction's denominators and these errors obey one simple rule that links *p* to *p* − 2. Together with the rule that builds the continued fraction, this forces the "staircase" (equal terms and levels) to follow exactly the rule that builds Lagrange's fraction, from the same starting values. A by-product: the denominators are values of Legendre polynomials at the imaginary unit, D_n(2n) = n!·(−1)ⁿ·P₂ₙ(i).
 
 **The constant on the diagonal (Conjecture, tested to n = 5120).** The error of the balanced scheme is π(√2 − 1)^(4n+1) times (1 − 1/(8√2 n)). At n = 5120 the error is about 10^−7839, and the prediction holds to 5 parts in a million.
 
@@ -156,12 +169,12 @@ All 26 computer checks rerun with `nprime kerala --out kerala/` (about 5 minutes
 
 ## 5. Unexpected finds
 
-- **U1.** The Kerala and European speed-ups are the same object: the best Madhava scheme reproduces Lagrange's 1776 fraction exactly.
+- **U1.** The Kerala and European speed-ups are the same object: the best Madhava scheme reproduces Lagrange's 1776 fraction exactly (now proven).
 - **U2.** The speed formula has a one-line derivative, Φ′(λ) = arcsinh(2/λ), which is what makes the best split exactly half and half.
 - **U3.** The failed test shows a second, slowly fading term at small p, which the leading formula misses.
 
 ## 6. What is next
 
-Prove the Lagrange identity and the three conjectures (the likely route is the asymptotics of Meixner–Pollaczek polynomials). Find the second term at small *p*. Work out the exact limiting law of the corrected Euler product, and extend it to other L-functions.
+Prove the speed formula and the two convergence laws (the likely route is the asymptotics of Meixner–Pollaczek polynomials; for the diagonal constant, the Legendre form above reduces it to one integral). Find the second term at small *p*. Work out the exact limiting law of the corrected Euler product, and extend it to other L-functions.
 
 **Credits and prior work.** Rajagopal and Rangachari (1978, 1986), Hayashi, Kusuba and Yano (1990), Roy (1990), Pouvreau (2015), Krishnachandran (2024), Sarma et al. (Ganita-Yukti-Bhasa, 2008), Lagrange (1776), Rubinstein and Sarnak (1994), Lamzouri (2016). Full references are in the paper.
