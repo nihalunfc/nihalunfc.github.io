@@ -6,6 +6,7 @@ order: 6.76
 date: 2026-12-07T17:15:00-05:00
 updated: 2026-12-07T17:15:00-05:00
 links:
+  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/P-vs-NP-Phase-Transitions-Paper-v1.0.pdf" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/SATPHASE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/p-vs-np/results.json" }
   - { label: "The Clay problems, with data (baseline)", href: "/n-prime/clay/" }
