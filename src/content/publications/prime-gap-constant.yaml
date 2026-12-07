@@ -1,17 +1,28 @@
-title: "The prime-gap information constant D: derivation, model and exact gap counts (working title)"
+title: "The entropy deficit of prime gaps in the even-gap normalisation: a limit theorem for the Hardy–Littlewood model, a three-point correction, and exact counts to 10^30"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: In preparation
+status: Draft
 type: Preprint
-date: 2026-12-07T14:00:00-05:00
+version: "1.0"
+date: 2026-12-07T14:10:00-05:00
 abstract: >-
-  Companion paper to J. C. Kerr, "The entropy deficit of prime gaps" (Zenodo, 2026). It derives the limiting information of prime gaps relative to
-  an even-gap geometric law, D = κ − ln 2 with κ as defined by Kerr, by a prime-by-prime factorisation of the singular series, proves that the
-  Hardy–Littlewood model converges to D, gives a conditional result for the actual primes and a parameter-free three-point model of the slow
-  approach, and reports exact gap counts in windows from 10^18 to 10^30. Working title; the text is being written.
-keywords: [prime gaps, Shannon entropy, Hardy–Littlewood conjectures, singular series]
-subjects: [math.NT]
-page: n-prime/time-entropy
-note: "The constant itself was first found by J. C. Kerr (Zenodo, 5 December 2026, doi:10.5281/zenodo.24866487)."
+  Gaps between consecutive primes carry less Shannon entropy than a geometric (maximum-entropy) law with the same mean. Kerr measured this
+  shortfall from 10^6 to 10^16 in a normalisation over all positive integers and conjectured the limit κ = 0.762747 nats. We study it with the
+  reference law restricted to even gaps. (i) The limit is D = κ − ln 2 = Σ_{p≥3} E[f_p ln f_p], a sum of independent local contributions,
+  evaluated to 30 digits: D = 0.100411880584649… bits. (ii) We prove that the deficit of the Gallagher–Hardy–Littlewood model tends to D, and
+  that the deficit of the primes tends to D under an explicit hypothesis on the gap distribution. (iii) The approach is slow, about (ln L)/L; at
+  10^30 the deficit is still 12% below D. (iv) We count every gap in ten windows of 10^9 integers from 10^18 to 10^30 (193 million gaps). A
+  parameter-free three-point model, built from A(g) = g − ln g + O(1), fits all ten (χ² = 17.9 against 2322 for the first-order model), with
+  predictions stored before counting. (v) In Kerr's normalisation the deficit crosses κ between 10^23 and 10^24, so the approach there is not
+  monotone. Code and data are open.
+keywords: [prime gaps, Shannon entropy, Kullback–Leibler divergence, Hardy–Littlewood conjectures, singular series, twin prime constant, computational number theory]
+subjects: [math.NT, cs.IT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/gap-entropy
+page: n-prime/gap-entropy
+note: "Companion to J. C. Kerr, The entropy deficit of prime gaps (Zenodo, 5 December 2026, doi:10.5281/zenodo.24866488), who first published the limit (his κ = D + ln 2)."
 bibkey: sulaiman2026primegaps
 order: 3
+pdfSha256: dec03cdd367db90775f1cef583a8d2df1880e9dfd03c363392175df140e8d3dc

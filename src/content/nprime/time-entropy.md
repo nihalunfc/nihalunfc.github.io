@@ -4,13 +4,14 @@ summary: "Why time has a direction, how entropy measures the order of matter, wh
 status: In progress
 order: 6.8
 date: 2026-12-07T00:05:00-05:00
-updated: 2026-12-07T13:40:00-05:00
+updated: 2026-12-07T14:10:00-05:00
 links:
   - { label: "Code: nprime arrow (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_ENTROPY.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/time-entropy/results.json" }
   - { label: "Where the primes enter physics (K5)", href: "/n-prime/zeta-physics/" }
   - { label: "Constants and primes (phase 6)", href: "/n-prime/constants/" }
   - { label: "Follow-up: emergence of entropy-based time", href: "/n-prime/entropic-time/" }
+  - { label: "Follow-up: the entropy deficit of prime gaps to 10³⁰ (paper)", href: "/n-prime/gap-entropy/" }
 parts:
   - { name: "Time and entropy: reversible gas, recurrence, fluctuation theorems", done: true }
   - { name: "Entropy and structure: ordering magnet, entropy budget, compression", done: true }
@@ -18,7 +19,7 @@ parts:
   - { name: "Emergence: how sharp behaviour grows with the number of parts", done: true }
   - { name: "Primes: primon gas, cat-map recurrence, prime-gap entropy to 10¹⁸", done: true }
   - { name: "Literature check of the prime-gap constant D (found first by Kerr 2026)", done: true }
-  - { name: "Prime-gap entropy past 10¹⁸ and in larger windows", done: false }
+  - { name: "Prime-gap entropy past 10¹⁸: windows to 10³⁰ (study T1c)", done: true }
 ---
 **Study T1 of N Prime.** Nihal Sulaiman, Principal Investigator. Started 7 December 2026. Nihal asked four questions: how is time related to entropy, how is entropy related to the structure of matter, how does structure relate to position, movement, time and observation, and why does observation change the quantum world if observers are a human idea. Nihal also asked to watch for anything new and unexpected, prime-related or not, and to think about the scale at which new behaviour emerges.
 
@@ -27,7 +28,7 @@ parts:
 2. **Entropy and structure.** Entropy counts how many arrangements look the same to you. Order (a crystal, a magnet, a living cell) has fewer arrangements, so less entropy, and is easier to compress. Order can grow in one place only by pushing more entropy into the surroundings. We measured both in a cooling magnet.
 3. **Structure, position, movement and observation.** Entropy counts cells in a space of positions *and* movements (momenta). How big those cells are depends on the observer's resolution, but nature sets a smallest cell, Planck's constant *h*, and with it the entropy of argon gas comes out right to 6 digits.
 4. **Observation in quantum physics.** "Observation" means any physical interaction that leaves a record, by a stray air molecule or a photon as much as by a scientist. It has been going on since the universe began, which is why big things look classical. What is still open is not *whether* interaction changes quantum systems (it does, measurably), but *why* we see one outcome.
-5. **Primes.** Primes enter honestly in three places here: a gas whose particles are the primes (exact maths, a model of physics), the return time of a chaotic map (a proven theorem), and the entropy of the gaps between primes, which we measured from every prime in windows up to 10¹⁸ and which leads to a constant, D = 0.1004119 bits per gap, that we have not found in the literature.
+5. **Primes.** Primes enter honestly in three places here: a gas whose particles are the primes (exact maths, a model of physics), the return time of a chaotic map (a proven theorem), and the entropy of the gaps between primes, which we measured from every prime in windows up to 10¹⁸ and which leads to a limit, D = 0.1004119 bits per gap. The same limit was published two days earlier by J. C. Kerr (his κ − ln 2); our follow-up, [the entropy deficit to 10³⁰](/n-prime/gap-entropy/), proves it for the Hardy–Littlewood model and extends the data.
 
 **Labels.** Every figure and claim carries one: **Proven** (a mathematical theorem, or exact within the model), **Established physics** (accepted theory backed by experiment), **Model** (exactly solvable but not known to describe nature), **Conjecture** (a precise mathematical guess, tested here but not proven), **Speculative** (an idea without decisive evidence).
 
