@@ -4,9 +4,10 @@ summary: "Study T2. Leopard spots, zebrafish stripes and finger bones are though
 status: In progress
 order: 7.56
 date: 2026-12-07T16:14:00-05:00
-updated: 2026-12-07T16:14:00-05:00
+updated: 2026-12-07T16:19:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TURING.md" }
+  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Turing-Onset-Paper-v1.0.pdf" }
   - { label: "All numbers (JSON)", href: "/n-prime/turing/results.json" }
   - { label: "Related: when does a crowd become more than its members?", href: "/n-prime/emergence/" }
 parts:
