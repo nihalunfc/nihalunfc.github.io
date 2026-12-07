@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.2"
-date: 2026-12-07T17:55:00-05:00
+version: "1.3"
+date: 2026-12-07T18:25:00-05:00
 abstract: >-
   We compute exactly the rational Hodge classes of three families on which the Hodge conjecture can be made fully explicit, and record where the
   elementary constructions of algebraic cycles stop. We do not prove or disprove the conjecture. For Fermat varieties we enumerate the Hodge
@@ -17,16 +17,16 @@ abstract: >-
   where the conjecture is still open below 65, a documented negative result. In every computed case all Hodge classes come from linear subspaces
   exactly when d is prime, d = 4, or d has no prime factor ≤ n+1. Reductions modulo primes reproduce the Shioda–Katsura picture of Tate classes;
   we list the Picard numbers of the 14 diagonal K3 surfaces; and among 394 Galois classes of CM types of Q(ζ_m) with φ(m) ≤ 20, exceptional
-  Hodge classes first occur on simple abelian sixfolds (m = 21, 28, 36). We prove that the fourfold law 144(m − 5) is a lower bound, generalise it
-  to (p+1)!(m − p)/p for every prime p ≥ 5, prove equality when m is a prime power, and observe equality for composite m up to 295. We relate the Fermat sextic count to G4 flux in F-theory.
+  Hodge classes first occur on simple abelian sixfolds (m = 21, 28, 36). The fourfold law 144(m − 5) counts Aoki's standard cycles; we give the exact count
+  (p+1)!(m − p)/p for every prime p ≥ 5, prove that these are all such classes when m is a prime power, and observe equality for composite m up to 295. We relate the Fermat sextic count to G4 flux in F-theory.
 keywords: [Hodge conjecture, Fermat varieties, algebraic cycles, Hodge characters, Hilbert basis, Tate conjecture, K3 surfaces, CM abelian varieties, Weil classes, G-flux]
 subjects: [math.AG, math.NT, hep-th]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Hodge-Census-Paper-v1.2.pdf
-source: /downloads/science/n-prime/Hodge-Census-Paper-v1.2-source.tar.gz
+pdf: /downloads/science/n-prime/Hodge-Census-Paper-v1.3.pdf
+source: /downloads/science/n-prime/Hodge-Census-Paper-v1.3-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/hodge
 page: n-prime/hodge
 note: "Preprint draft · DOI pending."
 bibkey: sulaiman2026hodgecensus
 order: 7
-pdfSha256: 50f9639a4c81c095ac966c2ded4137bc5079e5f4edcdf531b4cb226f47c199f1
+pdfSha256: efd63ced46f322c5c2d67bc6a6628f7178d2760c0c7fe0816d8fb9dfe34e699f
