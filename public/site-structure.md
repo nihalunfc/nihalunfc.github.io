@@ -29,6 +29,7 @@ Everything is one site, one repo, one header. Every page is a folder with an `in
 | Learn | `/learn/` | `/learn/<course>/` | `/learn/<course>/days/day-01/`, `/learn/<course>/weeks/week-1/`, `/learn/<course>/pages/setup/` |
 | Blog | `/blog/` | `/blog/<post>/` | `/blog/tags/<tag>/` |
 | About | `/about/` | `/about/cv/`, and the PDF at `/nihal-sulaiman-cv.pdf` | |
+| Publications | `/publications/` | papers live on their own section pages; this lists them all | |
 | Single pages | `/now/`, `/log/`, `/contact/`, `/search/`, `/sitemap/`, `/disclaimer/` | | |
 | Personal apps (unlisted, `noindex`, not in the sitemap or search) | `/todo/` | | |
 
@@ -63,6 +64,7 @@ Each folder in `src/content/` is a collection, with its schema in `src/content.c
 | Tool | `src/content/tools/<id>.md` (+ apps in `public/tools/<id>/<edition>/`) | `/tools/<id>/`, `/tools/`, its field page |
 | Project | `src/content/projects/<id>.md` (+ sub-pages in `public/projects/<id>/<page>/` or `src/pages/projects/<id>/<page>.astro`) | `/projects/<id>/`, `/projects/`, its field page |
 | Course | `src/content/courses/<id>.md`, plus either lessons in `src/content/lessons/<id>/` (built by Astro) or a static course in `public/learn/<id>/` | `/learn/` (one card per course) and the course at `/learn/<id>/` |
+| Publication (paper or preprint) | `src/content/publications/<id>.yaml` (`title`, `authors` with `family`, `given`, `affiliation`, `orcid`; `status` In preparation, Draft, Preprint or Published; `version`, `date`, `published`, `abstract`, `keywords`, `subjects`, `license`, `pdf`, `source`, `code`, `page`, `doi`, `conceptDoi`, `zenodo`, `arxiv`, `note`, `bibkey`, `order`, `pdfSha256`). APA and BibTeX are built from these fields by `src/cite.ts`; the card is `src/components/PubCard.astro`. Workflow: a paper goes up as Draft (exact version, DOI pending), is archived on Zenodo as its own Preprint record, then the entry gets `status: Preprint`, `doi`, `conceptDoi`, `zenodo` and `published`. A new version = new PDF file name and a new Zenodo version (new `doi`, same `conceptDoi`). nihal's ORCID: 0009-0006-6065-5369. | `/publications/` (in the main menu), and a citation card at the top of the paper's own page (`page`, e.g. `n-prime/paper`) |
 | Blog post | `src/content/blog/<slug>.md` (optional `seoTitle` for a shorter search-result title, and `faq` (`q`, `a`) which renders an FAQ at the end and adds FAQPage structured data) | `/blog/<slug>/`, RSS, tag pages |
 | Fields and kinds | `src/data/fields.ts` (each field also has `topics`: what nihal is working on now, with a note and link, and `for`: audiences such as Canadian governments) | `/fields/` (topic chips), `/fields/<field>/` (Topics card), filters |
 

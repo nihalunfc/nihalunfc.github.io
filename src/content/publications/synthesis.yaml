@@ -1,0 +1,35 @@
+title: "Where formulas for the primes fail: a computational fault atlas, two natural mechanisms, and the limits of a useful formula"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.1"
+date: 2026-12-07T13:40:00-05:00
+abstract: >-
+  Many formulas have been proposed that produce prime numbers, count them or locate the n-th one. Each fails somewhere, and the way it fails is
+  informative. We report a reproducible computational study, the N Prime project, that measures every classical formula on a common harness against
+  exact ground truth (a segmented sieve to 10^13, exact prime counts to 10^16, and exact windows up to 10^18), and classifies the failures into four
+  modes: a formula emits composites, misses primes, costs more than a sieve, or is circular because its constant already encodes the primes. Visual
+  patterns (Ulam diagonals, polar spirals) are shown quantitatively to be projections of the residue torus and of the Bateman–Horn density, and the
+  prime-gap sequence shows no low-dimensional manifold. We then test six candidate formulas built to attack these faults (N1–N6) and report them with
+  an explicit status: four of them rediscover known mathematics, and two contain constructions we did not find in the literature (a gap-coded
+  prime-representing constant whose radix is an explicit short-interval theorem, which needs 2.4–2.8 times fewer digits than the 2019 constant of
+  Fridman et al., and a normalised wheel-plus-zeros detector). Faithful models of natural systems said to "know" the primes (periodical cicadas,
+  clocks, wave interference, crystal diffraction, quantum-chaos spectra) all reduce to one of two mechanisms: a periodic filter (a sieve) or a
+  spectral filter built on the zeros of the Riemann zeta function. Each has a measured fault line; spectra with the right statistics but the wrong
+  positions recover nothing. We collect what is proven about why no simple useful formula is known: exact formulas exist but each hides a primality
+  test or the list itself, while polynomials, finite automata, sieves (the parity barrier) and weak circuits each meet a proven wall, and the
+  existence of a fast formula remains open. Shorter sections cover constants and numerology, Ramanujan's open ends, and two side results, one of
+  them an independent rediscovery. Throughout, every statement is labelled as proven, exact computation, empirical, known (a replication) or
+  candidate (unverified). All code is open.
+keywords: [prime numbers, prime-generating formulas, prime-representing constants, sieve methods, Bateman–Horn conjecture, Riemann zeta zeros, parity barrier, computational number theory, Ulam spiral]
+subjects: [math.NT, math.HO]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1.pdf
+source: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/synthesis
+page: n-prime/paper
+note: "The prime-gap information constant D is credited to J. C. Kerr (Zenodo, 2026, doi:10.5281/zenodo.24866487); our computation is an independent rediscovery."
+bibkey: sulaiman2026primefail
+order: 2
+pdfSha256: b0e56ac89b03ea0e20eb4756c4e258a743c93a776b0acf440cc072e1b4cdc86a

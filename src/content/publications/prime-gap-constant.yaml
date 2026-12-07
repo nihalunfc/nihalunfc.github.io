@@ -1,0 +1,17 @@
+title: "The prime-gap information constant D: derivation, model and exact gap counts (working title)"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: In preparation
+type: Preprint
+date: 2026-12-07T14:00:00-05:00
+abstract: >-
+  Companion paper to J. C. Kerr, "The entropy deficit of prime gaps" (Zenodo, 2026). It derives the limiting information of prime gaps relative to
+  an even-gap geometric law, D = κ − ln 2 with κ as defined by Kerr, by a prime-by-prime factorisation of the singular series, proves that the
+  Hardy–Littlewood model converges to D, gives a conditional result for the actual primes and a parameter-free three-point model of the slow
+  approach, and reports exact gap counts in windows from 10^18 to 10^30. Working title; the text is being written.
+keywords: [prime gaps, Shannon entropy, Hardy–Littlewood conjectures, singular series]
+subjects: [math.NT]
+page: n-prime/time-entropy
+note: "The constant itself was first found by J. C. Kerr (Zenodo, 5 December 2026, doi:10.5281/zenodo.24866487)."
+bibkey: sulaiman2026primegaps
+order: 3
