@@ -1,18 +1,27 @@
 ---
 title: "Mersenne and Fermat primes: the heuristics put to the test"
-summary: "Are there infinitely many Mersenne primes 2^p − 1? Is there any Fermat prime after 65537? Nobody can prove either. This study tests the heuristics that everyone relies on against every known exponent and two complete factor censuses, with all tests fixed in advance. The classical laws hold; a sharper per-exponent model adds nothing yet; a reported pattern in p − 1 replicates and turns out to sit in the power of 2. Paper draft v1.0 (PDF and LaTeX)."
+summary: "Are there infinitely many Mersenne primes 2^p − 1? Is there any Fermat prime after 65537? Nobody can prove either. This study tests the heuristics that everyone relies on against every known exponent and two complete factor censuses, with all tests fixed in advance. The classical laws hold; a sharper per-exponent model adds nothing yet; a reported pattern in p − 1 replicates; our follow-up lead on it did not survive a fresh pre-registered test. Paper draft v1.1 (PDF and LaTeX)."
 status: Live
 order: 7.7
 date: 2026-12-07T16:08:00-05:00
-updated: 2026-12-07T16:08:00-05:00
+updated: 2026-12-07T18:06:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.1.pdf" }
+  - { label: "Paper source v1.1 (.tar.gz)", href: "/downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.1-source.tar.gz" }
   - { label: "Code: nprime mersenne (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MERSENNE_FERMAT.md" }
   - { label: "Pre-registered tests", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MERSENNE_FERMAT_PREREG.md" }
+  - { label: "Round 2 pre-registration", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MERSENNE_FERMAT_PREREG2.md" }
+  - { label: "Round 2 numbers (JSON)", href: "/n-prime/mersenne-fermat/round2.json" }
   - { label: "All numbers (JSON)", href: "/n-prime/mersenne-fermat/mersenne_fermat.json" }
   - { label: "Why primes resist a formula", href: "/n-prime/resist/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T18:06:00-05:00
+    pdf: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.1.pdf
+    changes:
+      - "Round 2: the exploratory p ≡ 1 (mod 8) lead re-tested on fresh data under a new pre-registration (29 Wagstaff and 34 repunit-prime exponents). Not replicated. Paper v1.1, new section 4.5, 9 pages."
+      - "PDF SHA-256 f48e1e331797cec0a472676454184dac04c04f7062976650d420392d3032e11f"
+      - "Source bundle SHA-256 8dc5b8f3157114ef1dd4a71f8bf90417f816e7cbcfe46db225b5a3fc4178c510"
   - version: "1.0"
     time: 2026-12-07T16:08:00-05:00
     pdf: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.0.pdf
@@ -28,6 +37,7 @@ parts:
   - { name: "The divisors of p − 1 (M5, M5b)", done: true }
   - { name: "Factor laws on complete censuses (M6, F1)", done: true }
   - { name: "Chance of a sixth Fermat prime (F2)", done: true }
+  - { name: "Round 2: the mod-8 lead re-tested on Wagstaff and repunit primes (not replicated)", done: true }
   - { name: "Re-test with each new Mersenne prime", done: false }
 ---
 **Study U1 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of a push on famous open problems with data. **Nothing here is a proof**, and nothing claims to be one.
@@ -82,7 +92,26 @@ We had predicted in advance that the sharper model *S*_K would explain it. **Tha
 
 ![Exponents by p mod 8, and which part of p − 1 carries the signal](/n-prime/mersenne-fermat/u07_residues.png)
 
-**Exploratory.** Splitting the divisor count into its parts, the signal sits in **how many times 2 divides *p* − 1** (*p* = 0.016), not in the factor 3. In plain terms: **18 of the 40 exponents leave remainder 1 when divided by 8, against 10.3 expected**. No heuristic we know predicts that, and after allowing for the several remainders we looked at it is not significant. It is a lead to re-test with every new Mersenne prime, not a finding.
+**Exploratory.** Splitting the divisor count into its parts, the signal sits in **how many times 2 divides *p* − 1** (*p* = 0.016), not in the factor 3. In plain terms: **18 of the 40 exponents leave remainder 1 when divided by 8, against 10.3 expected**. No heuristic we know predicts that, and after allowing for the several remainders we looked at it is not significant. It was a lead to re-test on fresh data, which round 2 below does.
+
+## 4b. Round 2: the mod-8 lead re-tested on fresh data
+
+A pattern found by looking at the data has to be tested on data that played no part in finding it. So we wrote a [second pre-registration](https://github.com/nihalunfc/nprime/blob/main/docs/research/MERSENNE_FERMAT_PREREG2.md) before generating the fresh data, and tested two families built like Mersenne numbers:
+
+* **Wagstaff primes** (2^*p* + 1)/3: the 29 known exponents from 101 up to 4,031,399 (OEIS A000978, complete below 10 million).
+* **Repunit primes** in other bases, (*b*^*p* − 1)/(*b* − 1) for *b* = 3, 5, 6, 7, 10, 11, 12: our own scan of every prime exponent from 30 up to about 10,000 bits, which finds 34 exponents and matches the published lists (for example 317 and 1031 in base 10).
+
+![Exponents by p mod 8: Mersenne, Wagstaff, repunits](/n-prime/mersenne-fermat/u08_round2.png)
+
+| test | exponents | ≡ 1 (mod 8): observed vs expected | p |
+|---|---|---|---|
+| R1 Wagstaff | 29 | 7 vs 6.2 | 0.43 |
+| R2 repunits | 34 | 6 vs 7.1 | 0.74 |
+| R3 both, power of 2 in p − 1 | 63 | 1.78 vs 1.89 | 0.77 |
+
+**Result: the lead does not replicate.** The excess of Mersenne exponents ≡ 1 (mod 8) is most simply a chance fluctuation in 40 numbers. *(Negative result, reported as pre-registered.)*
+
+**Something to watch (descriptive only, not tested):** 13 of the 29 Wagstaff exponents are ≡ 7 (mod 8) against 7.5 expected, a mirror image of the Mersenne pattern with *p* + 1 in place of *p* − 1. It needs its own pre-registered test on future Wagstaff primes before it means anything.
 
 ## 5. A sixth Fermat prime? (F2)
 
@@ -104,6 +133,7 @@ At 1.78 per doubling, the expected number of Mersenne primes with exponent betwe
 | M4 sharper model *S*_K | gain is Euler's *k* = 1 only; *k* ≥ 2: *p* = 0.54 | not supported beyond Euler |
 | M5 τ(*p* − 1) pattern | replicates, *p* = 0.021; not explained by *S*_K | replicated; our prediction failed |
 | M5b (exploratory) | signal in the power of 2 dividing *p* − 1 | lead only |
+| R1–R3 round 2 (fresh data, pre-registered) | 63 Wagstaff and repunit exponents: *p* = 0.43, 0.74, 0.77 | lead not replicated |
 | M6 Mersenne factors | 6,374 vs 6,281 | confirmed |
 | F1 Fermat factors | 53 vs 53.7 | confirmed |
 | F2 sixth Fermat prime | 2.8 × 10⁻⁸ (Boklan–Conway 8.2 × 10⁻¹⁰) | negligible |
