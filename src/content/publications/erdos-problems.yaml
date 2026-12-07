@@ -1,0 +1,30 @@
+title: "Four Erdős problems by exhaustive computation: Grimm's conjecture past 10^12, prime powers inside prime gaps, and coincidences of block least common multiples"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T16:16:00-05:00
+abstract: >-
+  We report exhaustive computations on four open problems from the Erdős problems database that a finite search can falsify, together with the
+  elementary arguments that make the searches complete. Problem 375 (Grimm's conjecture): every run of consecutive composites has distinct prime
+  divisors for all n < 2.5 × 10^10 (an independent replication of the published bound) and for all n in [10^12, 1.15 × 10^12), a range not previously
+  checked. Problem 458 asks whether lcm(1, …, p_(k+1) − 1) < p_k lcm(1, …, p_k). We show it is equivalent to J_k < p_k, where J_k is the product of the
+  bases of the prime powers inside the gap (p_k, p_(k+1)), prove an exponent-budget lemma (when p_(k+1) − p_k < 2√p_k a failure needs at least three
+  prime powers with pairwise coprime exponents in one gap), and verify the inequality for every p_(k+1) ≤ 4 × 10^18 unconditionally and up to 10^24
+  assuming no prime gap contains two prime squares (a consequence of Legendre's conjecture). No prime gap with 32771 < p_k and p_(k+1) ≤ 4 × 10^18
+  contains more than one prime power. The last gap that holds two, (32749, 32771) with 181² and 2^15, is the largest solution of the Ramanujan–Nagell equation 2^n − 7 = x². Problem 677: we list every coincidence M(n,k) = M(m,l) of least common multiples of disjoint blocks with
+  k, l ≥ 2 and value at most 10^21; besides Erdős's 210 and 420 there are exactly two more, lcm(9, …, 12) = 44 · 45 = 1980 and
+  lcm(154, 155, 156) = 1364 · 1365 = 1861860, and none with k = l. Problem 850 (Erdős–Woods): a complete pair search reproduces exactly the known
+  two-term solutions with y ≤ 10^10 and finds no three-term solution with y ≤ 10^10. No problem is solved; every claim is a proof of a stated
+  lemma or a statement about a finite range.
+keywords: [Erdős problems, Grimm's conjecture, prime gaps, least common multiple, perfect powers, Erdős–Woods, computational number theory]
+subjects: [math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Erdos-Problems-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/erdos
+page: n-prime/erdos
+bibkey: sulaiman2026erdos
+order: 8
+pdfSha256: 99ae3a6ef2cdb00e4f7430b092138851e8c774a0bca4f811f7173c3adcff44fc

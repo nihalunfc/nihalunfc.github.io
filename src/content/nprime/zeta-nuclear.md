@@ -4,8 +4,9 @@ summary: "Study Z1: the zeros of the zeta function are spaced like the energy le
 status: In progress
 order: 6.65
 date: 2026-12-07T15:45:00-05:00
-updated: 2026-12-07T15:45:00-05:00
+updated: 2026-12-07T16:01:00-05:00
 links:
+  - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Zeta-Nuclear-Paper-v1.0.pdf" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ZETA_NUCLEAR.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/zeta-nuclear/results.json" }
   - { label: "Where the primes enter physics", href: "/n-prime/zeta-physics/" }
@@ -16,9 +17,10 @@ parts:
   - { name: "Spacing, gap ratio, number variance, rigidity, calibrated by simulation", done: true }
   - { name: "Second test of time-reversal symmetry: Porter–Thomas widths", done: true }
   - { name: "How imperfect data fakes or hides a symmetry class", done: true }
-  - { name: "Low-lying ENSDF levels of heavy nuclei", done: false }
+  - { name: "Round 2: low-lying ENSDF levels of 98 heavy nuclei, by shape", done: true }
+  - { name: "Paper draft (on Publications as Draft)", done: true }
 ---
-**Study Z1 of N Prime.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version, 7 December 2026.
+**Study Z1 of N Prime.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version 3:45 PM ET, 7 December 2026; round 2 (low-lying levels) and paper draft 4:01 PM ET.
 
 **Why this study.** In 1972 Hugh Montgomery found a formula for how the zeros of the zeta function are spaced. Freeman Dyson saw at once that it was the formula for the energy levels of a large random quantum system, the one physicists had been using to describe heavy nuclei since Wigner. This "Montgomery–Dyson link" is usually cited, not tested. Here it is tested: the zeros and real nuclear measurements go through the same pipeline, and we compare them directly.
 
@@ -28,7 +30,8 @@ parts:
 2. **No nucleus matches the zeros.** All 31 nuclei reject GUE. Most are consistent with GOE, the other random-matrix class.
 3. **The difference is time-reversal symmetry.** A nucleus runs the same forwards and backwards in time (GOE). The zeros behave like a system that does not (GUE). The neutron widths confirm it in a second, independent way.
 4. **So nuclei support the random-matrix picture behind the zeros, but they are not a copy of them.** A physical system whose levels match the zeros would need broken time-reversal symmetry, which no nucleus has.
-5. **Unexpected, not about primes:** an instrument that cannot separate two close levels can make a GOE spectrum look GUE. Missing weak levels push the other way. The two can cancel, so short-range tests on real data cannot settle the class alone.
+5. **Near the ground state, nuclei are almost random (Poisson)**, whatever their shape. Chaos (GOE) only appears high up, where neutrons are captured. GUE appears nowhere.
+6. **Unexpected, not about primes:** an instrument that cannot separate two close levels can make a GOE spectrum look GUE. Missing weak levels push the other way. The two can cancel, so short-range tests on real data cannot settle the class alone.
 
 ## Start here: words used on this page
 
@@ -111,12 +114,26 @@ Why even-even nuclei: their spin is 0, so every s-wave resonance has the same sp
 
 **What to notice.** Pooled, ν = 1.10 (1.00 to 1.15) from 1,793 widths, and ν = 1.00 (0.95 to 1.05) from all 3,301. That is GOE, and ν = 2 is far outside. Some single nuclei are low (osmium-188 0.30, uranium-234 0.55, gadolinium-154 and platinum-196 0.65); a low value for platinum was also reported from direct measurements by Koehler and co-workers in 2010. Hafnium-176 (JEFF file) gives about 4, which no model predicts and most likely comes from how its widths were filled in.
 
+## 8. Round 2: the lowest levels of 98 heavy nuclei
+
+![Three histograms of spacings between low-lying levels with the same spin and parity, for spherical (44 nuclei), transitional (18) and deformed (36) even-even nuclei with at least 50 protons. All three follow the grey Poisson curve, with the most gaps near zero; mean gap ratios 0.437, 0.451 and 0.412 against Poisson 0.386, GOE 0.531 and GUE 0.601](/n-prime/zeta-nuclear/zn08_lowlying.jpg)
+
+**What you see.** Gaps between the lowest energy levels (from the ENSDF database) that share the same spin and parity, in 98 even-even nuclei from tin to curium. Only levels with a firm spin and parity, and only up to where each level scheme is known to be complete. Nuclei are sorted by shape using the energy ratio E(4⁺)/E(2⁺): round (spherical), in between, or rugby-ball shaped (deformed).
+
+**What to notice.** All three groups look close to random (Poisson): ⟨r⟩ = 0.437, 0.451 and 0.412, far below GOE (0.531) and GUE (0.601). Near the ground state a nucleus moves in orderly ways (rotating or vibrating as a whole), and orderly motion gives nearly random-looking spacings. In deformed nuclei each spin splits into separate bands that hardly talk to each other. This matches earlier studies (von Egidy and co-workers 1988; Shriner, Mitchell and von Egidy 1991). Chaos only takes over at higher energy, where the neutron resonances live.
+
+**Why it matters here.** Neither the lowest levels nor the resonances look like the zeros. Nuclei never show GUE.
+
+## The paper
+
+A paper draft with all methods, tables and figures: [Riemann zeros and real nuclear spectra: a calibrated test of the Montgomery–Dyson correspondence (PDF)](/downloads/science/n-prime/Zeta-Nuclear-Paper-v1.0.pdf), [LaTeX source](/downloads/science/n-prime/Zeta-Nuclear-Paper-v1.0-source.tar.gz). It is listed as a Draft on [Publications](/publications/).
+
 ## Where this breaks (honest limits)
 
 - **Evaluated files are not raw measurements.** Evaluators may merge, add or re-assign resonances. The classic 1982 "Nuclear Data Ensemble" hand-picked the most complete lists; this study uses what today's libraries contain, with a stated screen.
 - **Spin assignments.** Some resonances labelled s-wave may be p-wave. Mixing two sequences looks like missing levels: more random.
 - **β is a summary.** Missing levels also lengthen the tail of the gap distribution, which lowers β. All decisions use the calibrated tests, not β alone.
-- **Only neutron resonances.** Low-lying levels from the ENSDF database (where deformed nuclei are known to look more random) are the next step.
+- **Low-lying levels.** Only firm spin assignments are used, which favours well-studied collective states; incomplete schemes also look more random.
 
 ## What this changes for N Prime
 
@@ -124,4 +141,4 @@ The zeros behave like the energy levels of a chaotic quantum system without time
 
 ## Sources
 
-Montgomery 1973; Dyson & Mehta 1963; Porter & Thomas 1956; Haq, Pandey & Bohigas 1982 (Physical Review Letters 48, 1086); Bohigas, Giannoni & Schmit 1984; Berry 1985 (Proc. R. Soc. A 400, 229); Odlyzko 1987 and his zero tables; Berry & Keating 1999; Dumitriu & Edelman 2002; Mehta, Random Matrices (2004); Bogomolny, Bohigas, Leboeuf & Monastra 2006 (J. Phys. A 39, 10743); Oganesyan & Huse 2007; Mitchell, Richter & Weidenmüller 2010 (Rev. Mod. Phys. 82, 2845); Koehler et al. 2010 (Physical Review Letters 105, 072502); Atas, Bogomolny, Giraud & Roux 2013 (Physical Review Letters 110, 084101); ENDF/B-VIII.1, JENDL-5, JEFF-4.0; TALYS (Koning, Hilaire & Goriely 2023).
+Montgomery 1973; Dyson & Mehta 1963; Porter & Thomas 1956; Haq, Pandey & Bohigas 1982 (Physical Review Letters 48, 1086); Bohigas, Giannoni & Schmit 1984; Berry 1985 (Proc. R. Soc. A 400, 229); Odlyzko 1987 and his zero tables; Berry & Keating 1999; Dumitriu & Edelman 2002; Mehta, Random Matrices (2004); Bogomolny, Bohigas, Leboeuf & Monastra 2006 (J. Phys. A 39, 10743); Oganesyan & Huse 2007; von Egidy, Behkami & Schmidt 1988; Shriner, Mitchell & von Egidy 1991; Weidenmüller & Mitchell 2009; Mitchell, Richter & Weidenmüller 2010 (Rev. Mod. Phys. 82, 2845); Koehler et al. 2010 (Physical Review Letters 105, 072502); Atas, Bogomolny, Giraud & Roux 2013 (Physical Review Letters 110, 084101); ENDF/B-VIII.1, JENDL-5, JEFF-4.0; TALYS (Koning, Hilaire & Goriely 2023).

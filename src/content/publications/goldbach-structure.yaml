@@ -1,0 +1,29 @@
+title: "Goldbach partition counts are sub-Poissonian: fluctuations, neighbour correlations and minimal primes for every even number up to 4·10^8 and exact windows at 10^9 and 10^10"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T16:20:00-05:00
+abstract: >-
+  Let G(2n) be the number of ways to write 2n as p + q with primes p ≤ q. We compute G(2n) exactly for every 2n ≤ 4·10^8 by one fast Fourier
+  transform, and in two exact windows of 2^23 consecutive even numbers at 10^9 and 10^10 by a blocked transform, and test five hypotheses
+  registered before the tests were run. (i) The Hardy–Littlewood prediction in integral form is confirmed on average to 1.1·10^-5 at 10^10.
+  (ii) The fluctuations of G(2n) about it are strongly sub-Poissonian: the Fano factor is 0.20 at 10^5 and rises slowly to 0.34 at 10^10, while
+  sieved Cramér-type random models give 0.45–0.89 by the same estimator. (iii) For partial counts in which the smaller prime is at most y, the Fano
+  factor falls linearly in u = ln y / ln 2n, F ≈ 0.855 − 0.569u (rms 0.021), with the same slope at 10^7, 10^8 and 10^9; the random model shows
+  no decline. This is an analogue for Goldbach counts of the Montgomery–Soundararajan variance of primes in short intervals, with a different
+  slope. (iv) The normalised residuals of 2n and 2n + 2h are correlated in proportion to S₂(2h) − 1, the pair singular series of the shift
+  normalised to mean 1 (Pearson r = 0.94–0.97 in all fourteen windows above 3·10^5, zero intercept). (v) Negative results: the minimal prime
+  follows a local independence model, and the entropy of partition positions shows no structure beyond the same sub-Poissonian factor. All 32
+  record values of the minimal prime below 4·10^8 agree with the published list. Nothing here bears on the truth of Goldbach's conjecture.
+keywords: [Goldbach conjecture, Goldbach comet, Hardy–Littlewood conjecture, singular series, sub-Poissonian fluctuations, Montgomery–Soundararajan, minimal Goldbach prime, computational number theory]
+subjects: [math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Goldbach-Structure-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Goldbach-Structure-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/goldbach
+page: n-prime/goldbach
+bibkey: sulaiman2026goldbach
+order: 6
+pdfSha256: 8cc4cf11696555ccb77f1d56d5453b81a9256d9eae75ad54be2eacfb2a3dcdb6

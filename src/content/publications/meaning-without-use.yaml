@@ -1,0 +1,29 @@
+title: "Meaning for mathematics without a known use: emergence onset, spectral gaps and entropy clocks in nine structures"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.1"
+date: 2026-12-07T16:10:00-05:00
+abstract: >-
+  Many celebrated mathematical structures have no known application. We give nine of them one concrete, falsifiable reading in a physical
+  lens (emergence onset, network expansion or entropy production) and test it against a null model, in twelve experiments with exact
+  arithmetic where it matters. The Monster module obeys the Cardy (black-hole) entropy to within 5% from level 18, whereas the oscillator
+  count of 24 free bosons with the same central charge needs level 11,239; the gap is the sub-leading power n^(-3/4) versus n^(-27/4) and is
+  shared by every holomorphic c = 24 theory. The averaging operator of the two Banach–Tarski rotations has every non-trivial eigenvalue on
+  spherical harmonics of degree 1 to 58 inside the Ramanujan bound sqrt(3)/2, while random rotation pairs and the arithmetic Pythagorean pair
+  break it; the pair is two of the ten generators of the norm-3 Hecke operator over Z[sqrt 2], which is Ramanujan as theory predicts. The Legendre linking matrix of primes has a semicircle bulk but a spectral edge about 4% inside that of a random sign matrix, a
+  rigidity shared by the Jacobi matrix of square-free integers. Vladimirov diffusion on the p-adic integers produces entropy at the rate
+  dS/d ln t = 1/alpha for every p, a logarithmic entropy clock. Random Cayley graphs of M11, M12 and A8 are worse expanders than random
+  regular graphs, and the Sato–Tate angles of Ramanujan's tau approach their law with discrepancy decaying as N^(-0.548), faster than
+  independent samples. Octonion bracketing, irregular primes and Goodstein sequences give established or negative results.
+keywords: [Monster module, Cardy formula, Banach–Tarski paradox, Ramanujan bound, spectral gap, Legendre symbol, arithmetic topology, p-adic diffusion, entropy, emergence, Sato–Tate]
+subjects: [math.NT, math-ph, hep-th]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/meaning
+page: n-prime/meaning
+bibkey: sulaiman2026meaning
+order: 7
+pdfSha256: 354358893bfd7d0862228aeeb2808c00f122f7b82804d46519d8ad49ec707055
