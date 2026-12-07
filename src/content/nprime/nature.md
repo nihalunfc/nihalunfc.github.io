@@ -4,7 +4,7 @@ summary: "Phase 7: can nature derive the primes? Cicadas, living clocks, interfe
 status: In progress
 order: 7.5
 date: 2026-12-06T23:59:00-05:00
-updated: 2026-12-07T00:45:00-05:00
+updated: 2026-12-07T14:25:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/NATURE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/nature/results.json" }
@@ -206,7 +206,7 @@ parts:
 
 ## Unexpected findings (not about primes)
 
-1. **Emergence at a predictable size.** In X8 the network switches on in one layer, at a depth equal to the wiring distance, which can be computed before training. A concrete case of "at what scale does a new behaviour appear, and from what initial conditions".
+1. **Emergence at a predictable size.** In X8 the network switches on in one layer, at a depth equal to the wiring distance, which can be computed before training. A concrete case of "at what scale does a new behaviour appear, and from what initial conditions". Follow-up study: [When does a deep sparse network start to learn?](/n-prime/onset/) (onset depth from a formula; the prime graph's extra layer came from input placement).
 2. **A universal error plateau** in drifting clock sieves (12–15%, whatever the jitter). Unexplained.
 3. **Stability is not robustness.** The network best at spreading signals (scale-free) is the most fragile under attack.
 
