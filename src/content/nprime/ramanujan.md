@@ -4,13 +4,21 @@ summary: "Phase 7. Every Ramanujan result we could find that was left unproven, 
 status: Live
 order: 7.6
 date: 2026-12-07T00:10:00-05:00
-updated: 2026-12-07T00:10:00-05:00
+updated: 2026-12-07T15:50:00-05:00
 links:
   - { label: "Code: nprime ramanujan (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/RAMANUJAN.md" }
   - { label: "All entries and check results (JSON)", href: "/n-prime/ramanujan/catalogue.json" }
   - { label: "Where the primes enter physics", href: "/n-prime/zeta-physics/" }
   - { label: "Survey of prime research", href: "/n-prime/survey/" }
+  - { label: "Paper draft: six open problems (PDF)", href: "/downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.0.pdf" }
+  - { label: "Open-problem run results (JSON)", href: "/n-prime/ramanujan/open.json" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T15:50:00-05:00
+    pdf: /downloads/science/n-prime/N-Prime-Ramanujan-v1.1.pdf
+    changes:
+      - "New section 12: the six open problems pushed by computer (exact tau to 8 million, zeros of L(Delta, s), Robin to 10^(7.7 x 10^7), Brocard to 10^9, parity to 2 x 10^7), random-model tests, and a paper draft."
+      - "PDF SHA-256 7799f50bdaa9ea5584d34fec03d0a5f7bdd46ffde2a5e2c7ba93c79938bd3e4f"
   - version: "1.0"
     time: 2026-12-07T00:10:00-05:00
     pdf: /downloads/science/n-prime/N-Prime-Ramanujan-v1.0.pdf
@@ -22,6 +30,7 @@ parts:
   - { name: "Structures with no known use: 14, with physics and prime links", done: true }
   - { name: "56 computer checks (all pass)", done: true }
   - { name: "Unexpected finds, incl. a measured onset of emergence", done: true }
+  - { name: "The six open problems pushed by computer, with a paper draft", done: true }
   - { name: "Page-by-page audit of entries Berndt marks unproven", done: false }
   - { name: "Same emergence-onset test on prime data (gaps, Sato–Tate)", done: false }
 ---
@@ -705,6 +714,69 @@ All 56 of 56 checks pass. Each is a computation on a stated range: it can confir
 | misc | Leech: shell counts are integers | pass |
 | misc | Monster order's primes = the 15 supersingular primes | pass |
 | misc | moonshine: 196884 = 196883 + 1; 21493760 = 21296876 + 196883 + 1 | pass |
+
+## 12. Pushing the six open problems (added 7 December 2026, 3:50 PM ET)
+
+nihal asked us to attack the six items still marked **open**. **None of them is solved, and no published record is beaten.** A single computer cannot reach the records (Lehmer's question is checked to 8.2 × 10²³, Robin's inequality to numbers with 10¹³ digits). What we could do is compute each one exactly to our own limit and test the random models that make experts believe the answers. The full write-up is a paper draft: [Six open problems around Ramanujan's work: exact computations and random-model tests](/downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.0.pdf) (listed on [Publications](/publications/) as a draft, DOI pending).
+
+| Problem | Record (not ours) | Our computation | What we learned |
+|---|---|---|---|
+| R08 Lehmer: is τ(n) ever 0? | none below 8.2 × 10²³ | exact τ(n) for every n up to 8 million | Random model: about 3 × 10⁻¹¹¹ zeros expected beyond the record |
+| R10 primes with p dividing τ(p) | 6 known, none new below 10¹⁰ | found 2, 3, 5, 7, 2411 | τ(p) mod p behaves uniformly (test p = 0.86); the model expects the next one near 10²⁷ |
+| R32 zeros of Ramanujan's L-function | thousands, all on the line | 59 zeros up to height 100 | the zero-counting formula predicts 58.96 |
+| R18 Robin's inequality | holds to 10^(10^13) | holds on colossally abundant numbers with up to 77 million digits | Ramanujan's own RH constant 1.3932 is approached slowly from above, with dips to 1.369 |
+| R21 n! + 1 = m² | none new far beyond 10⁹ | none new up to 10⁹ | one sieve survivor (263,625,955) needed a second prime to rule out |
+| R04 parity of p(n) | studied to 10⁹ | p(n) mod 2 to 20 million | odd 50.013% of the time, coin-flip statistics in every test |
+
+![Left: bars for primes ℓ = 11, 13, 17, 19, 29, 31, grey for the predicted share ℓ/(ℓ²−1) of primes with ℓ dividing τ(p) and blue for the observed share; each pair is the same height. Right: on log axes, the number of primes with |τ(p)| below c·p^4.5 for c from 0.5 to 50, observed (orange) against the random model (grey dashed); they agree from c = 5 upward, and for c up to 2 none are seen where the model expects at most 1.7.](/n-prime/ramanujan/o01_tau.jpg)
+
+**What you see.** Ramanujan's τ at all 539,777 primes below 8 million, computed exactly. Left: how often τ(p) is divisible by a small prime ℓ. Right: how often τ(p) comes unusually close to zero.
+
+**How to read it.** Left: grey is the prediction, blue the count; equal bars mean the theory is right. Right: the dashed line is a "random" model in which τ(p) is a random number of the right size; the orange line is reality.
+
+**What to notice.** The left predictions are proven theorems (from the symmetry group behind τ), and the counts match within about one standard error. On the right, reality follows the random model.
+
+**Why it matters.** The right panel explains a conjecture. Atkin and Serre guessed that |τ(p)| is never much smaller than p^4.5. In the random model, the number of primes with |τ(p)| < c·p^4.5 grows like (2c/π)·log log p, without limit but extremely slowly. So the exponent 4.5 is exactly the borderline, and the conjecture needs its small "ε" safety margin. The data agree with this picture.
+
+**Where it breaks.** A random model is not a proof: Lehmer's question asks whether τ(p) is ever exactly 0, and no model can rule that out.
+
+![Left: Robin's ratio for colossally abundant numbers from 3 to 77 million digits, rising from below toward the red line e^γ and staying below it. Right: the quantity (e^γ log log n − σ(n)/n)·√(log n) rising to about 1.58 near 300 digits, then falling slowly toward an orange dashed line at 1.3932 (Ramanujan's RH bound), hovering around 1.40 at the largest sizes.](/n-prime/ramanujan/o03_robin.jpg)
+
+**What you see.** The "most divisible" numbers (colossally abundant numbers) up to 77 million digits. Left: Robin's ratio, which must stay below the red line if the Riemann hypothesis is true. Right: the next-order term, which Ramanujan worked out in the part of his 1915 paper that was not printed until 1997.
+
+**How to read it.** Left: any point above the red line after 5,040 would disprove the Riemann hypothesis. Right: Ramanujan proved that, if the Riemann hypothesis holds, the green curve must eventually stay above the orange line (1.3932), apart from small corrections.
+
+**What to notice.** No point crosses on the left. On the right, the curve is still drifting down after 77 million digits and briefly dips to 1.369, about 2% below Ramanujan's line.
+
+**Why it matters.** The dip is allowed (his statement is about the very far limit), but it shows how slowly the limit is reached: even 10 to the power 77 million is not "large" here. We flag it for specialists as a numerical observation, not a claim.
+
+**Where it breaks.** These are only the colossally abundant numbers we sampled (200 sizes), and the computation uses ordinary double precision.
+
+![Left: the share of p(1)..p(n) that are odd, wandering above 0.5 for small n and settling onto 0.5 by n = 10,000, ending at 0.50013 for n = 20 million. Right: bars for runs of equal parity of length 1 to 12, blue (observed) and grey (coin flips), matching closely on a log scale.](/n-prime/ramanujan/o04_parity.jpg)
+
+**What you see.** Whether the partition numbers p(n) are odd or even, for every n up to 20 million.
+
+**How to read it.** Left: the running share that are odd. Right: how long the streaks of all-odd or all-even values are, against what a fair coin would give.
+
+**What to notice.** The share settles on one half, and the streaks look exactly like coin flips (χ² = 17.2 on 11 degrees of freedom). In every progression a, a + m, a + 2m, … with m up to 32, the share stays between 49.8% and 50.2%.
+
+**Why it matters.** This is why everyone believes p(n) is odd half the time. Proving it is another matter: the best proof only shows that at least about n^(3/4) of the first n values are odd.
+
+**Where it breaks.** 20 million is far below the 10⁹ already studied (Calkin and co-authors, 2007).
+
+![A wavy blue curve Z(t) for t from 1 to 100 crossing zero 59 times, with each crossing marked by a thin orange vertical line; the first crossing is near t = 9.2.](/n-prime/ramanujan/o02_ldelta.jpg)
+
+**What you see.** Ramanujan's L-function along its critical line, height 1 to 100. Each crossing of zero is a zero of the function on the line.
+
+**How to read it.** The Riemann hypothesis for this function says every zero is a crossing like these, none off the line.
+
+**What to notice.** 59 crossings, and the zero-counting formula predicts 58.96: no zeros are missing up to height 100. The first is at 9.2223794, as in the LMFDB database.
+
+**Why it matters.** It is the same test that is done for Riemann's zeta function, applied to the function built from τ(p).
+
+**Where it breaks.** It is a check, not a proof, and much larger heights have already been checked by others.
+
+**Unexpected finds.** Two things worth an expert's look came out of the run: (1) the slow, dipping approach to Ramanujan's RH constant above; (2) the random model for τ(p) mod p predicts that the next prime dividing its own τ(p) is around 10²⁷, which explains why searches to 10¹⁰ find so few and why the question is beyond direct search.
 
 ## Sources
 
