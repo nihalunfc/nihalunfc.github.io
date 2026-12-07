@@ -4,15 +4,23 @@ summary: "S. N. Bose's counting and Meghnad Saha's ionisation ladder, applied to
 status: In progress
 order: 7.65
 date: 2026-12-07T16:10:00-05:00
-updated: 2026-12-07T16:10:00-05:00
+updated: 2026-12-07T18:16:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.1-source.tar.gz" }
   - { label: "Cite this paper (Publications)", href: "/publications/" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/BOSE_SAHA.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/bose-saha/results.json" }
   - { label: "Ramanujan's open ends", href: "/n-prime/ramanujan/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T18:16:00-05:00
+    pdf: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.1.pdf
+    changes:
+      - "New section 4: the Bose–Einstein law 2/(p−2) proven outright in the canonical ensemble (Karamata Tauberian theorem), and in the microcanonical ensemble given the leading-order count."
+      - "A second route to the log log term (saddle point over the number of odd prime factors) and a direct count of 166 million states: fitted coefficient 1.40 against the predicted 2 log 2 = 1.386."
+      - "PDF SHA-256 127b7210cff3c54aceeccf027dd4cee913aad2c2d92081dc1a2bcbf4396bc0d0"
+      - "Source bundle SHA-256 32f7bf336723cf557e79b2c4657d4a1a44c7ed4fff40ed7410d4d26fdbe811e4"
   - version: "1.0"
     time: 2026-12-07T16:10:00-05:00
     pdf: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.0.pdf
@@ -30,6 +38,8 @@ parts:
   - { name: "NIST ionisation energies: prime tests (null result)", done: true }
   - { name: "Literature check", done: true }
   - { name: "Paper v1.0 (arXiv-ready LaTeX)", done: true }
+  - { name: "Bose–Einstein law proven (canonical ensemble; microcanonical given the leading count)", done: true }
+  - { name: "Second route and direct count for the log log term", done: true }
   - { name: "Full proof of the log log term with error bounds", done: false }
   - { name: "arXiv submission (math.NT)", done: false }
 ---
@@ -78,6 +88,13 @@ So the odd parts are spread evenly over the states of a Bose gas on the odd prim
 ![Mean exponent of 3 against Y = x/2^k on a log axis, for eight values of x from 1.25×10⁸ to 10¹⁰. At small Y the points from all x sit on one curve next to a black theory line rising slowly toward the dotted limit 2; each colour peels away downward at its own largest Y, near its transition](/n-prime/bose-saha/b04_collapse.png)
 
 *(Proven: the bijection and the scaling law. Derived, with a sketch rather than a full proof: the log log term. Numerical: the agreement above.)*
+
+### New in v1.1: proofs, and a second way to the same answer
+
+- **The 2/(*p* − 2) law is now proven.** Weight each state of the cloud by its Boltzmann factor (the *canonical* ensemble). Then, as the size grows, the exponent of every odd prime becomes geometric with ratio 2/*p*, independently of the others. That is exactly an ideal Bose gas with fugacity 2. The proof uses Karamata's Tauberian theorem on the Euler product and needs no unproven input. *(Proven, Theorems 1–2 of the paper.)*
+- **The same law for plain counting** (the *microcanonical* ensemble, which is what the data measure) follows as soon as the count grows like *Y* log *Y*, which is Nicolas's theorem. *(Proven, conditional on that leading term, Theorem 3.)*
+- **A second route to the log log term.** Split the cloud by its number of odd prime factors and add up the Sathe–Selberg formula: the sum peaks at 2 log log *Y* factors and gives the same coefficient 2 log 2 as the first route. *(Heuristic; the two derivations agree.)*
+- **A direct count.** We listed all 166 million odd *m* with *m*/2^Ω(*m*) ≤ 2·10⁷. A two-term fit gives a log log coefficient of 1.06, which looks wrong. Adding the next-order terms that both derivations predict gives **1.40**, against 2 log 2 = 1.386. The term is real but easy to miss. *(Numerical.)*
 
 ## 3. Saha's ladder, in the integers
 
