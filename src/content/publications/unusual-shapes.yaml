@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
+version: "1.1"
 date: 2026-12-07T16:30:00-05:00
 abstract: >-
   Several geometric objects are famous for a mathematical property: the 2023 hat tile covers the plane only aperiodically, E8 and the Leech
@@ -11,8 +11,9 @@ abstract: >-
   and there are 28 smooth structures on the 7-sphere. We ask, object by object, whether the property does measurable physical work, and answer
   with open computations checked against theorems and, where available, measured data. Hat patches of up to 54,289 tiles reproduce the
   hat:anti-hat ratio φ⁴; scatterers at tile centroids give Bragg peaks whose intensity per atom grows linearly with sample size, no 2D lattice
-  indexes more than 25% of the strong peaks, and the number variance grows like the window perimeter (exponent 0.89), so the hat point pattern is
-  hyperuniform within our resolution. The Penrose vertex model has local zero-mode density 0.0980–0.0983 (exact 81−50τ = 0.0983), while a
+  indexes more than 25% of the strong peaks, and on patches of up to 1.09 million points the number variance grows like the window perimeter
+  (exponent 0.985, ±0.08 systematic) with a surface coefficient stable to 4% over a 40-fold size range, so the hat point pattern is
+  hyperuniform of class I. The Penrose vertex model has local zero-mode density 0.0980–0.0983 (exact 81−50τ = 0.0983), while a
   one-orbital-per-tile hat model has no zero modes and GOE-like spacings. Exact diagonalisation of the critical Ising chain in a longitudinal
   field to L = 20 gives m₂/m₁ = 1.600–1.611 (E8: φ), and the terahertz masses of CoNb₂O₆ fit the E8 Perron–Frobenius vector with RMS 0.046
   against ≥ 0.27 for every other Dynkin diagram tested. E8 quantizes with normalised second moment 0.071681 ± 0.000008, and 240 repelling points
@@ -23,10 +24,10 @@ abstract: >-
 keywords: [aperiodic monotile, quasicrystal diffraction, hyperuniformity, E8, Ising chain, lattice quantization, universal optimality, random knots, exotic spheres]
 subjects: [cond-mat.stat-mech, math-ph, math.MG]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Shapes-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Shapes-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Shapes-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Shapes-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/shapes
 page: n-prime/shapes
 bibkey: sulaiman2026shapes
 order: 8
-pdfSha256: 47a32f6f4e669cb001c6c9e0f56c8f808d6a379406833177134348a6526f105d
+pdfSha256: 8618b79c92ed12772275a086019981b9a37c94aff5da67b5bf3fa23998dcb4d2

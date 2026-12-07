@@ -4,14 +4,21 @@ summary: "Phase 7E: one tile that never repeats (the 2023 hat), the Penrose tili
 status: In progress
 order: 7.73
 date: 2026-12-07T16:30:00-05:00
-updated: 2026-12-07T16:30:00-05:00
+updated: 2026-12-07T18:10:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Shapes-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Shapes-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Shapes-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Shapes-Paper-v1.1-source.tar.gz" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/SHAPES.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/shapes/results.json" }
   - { label: "Emergence onset study", href: "/n-prime/emergence/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-07T18:10:00-05:00
+    pdf: /downloads/science/n-prime/Shapes-Paper-v1.1.pdf
+    changes:
+      - "More tests of the hat's hyperuniformity: patches up to 2.55 million tiles (1.09 million in the test disc), 20,000 windows per size, bootstrap error bars, Penrose, lattice and random controls of the same size. Hat exponent 0.985 [0.979, 0.990]; surface coefficient 0.46, stable to 4% over a 40-fold size range. New Table 1 and Section 2 paragraph."
+      - "PDF SHA-256 8618b79c92ed12772275a086019981b9a37c94aff5da67b5bf3fa23998dcb4d2"
+      - "Source bundle SHA-256 b4ef7968147fe5021771ea4e2fde7729ce9164e14f2a1ed82b0182f1720c07e6"
   - version: "1.0"
     time: 2026-12-07T16:30:00-05:00
     pdf: /downloads/science/n-prime/Shapes-Paper-v1.0.pdf
@@ -25,6 +32,7 @@ parts:
   - { name: "600-cell, 24-cell, icosahedral clusters", done: true }
   - { name: "Knots in random loops and DNA", done: true }
   - { name: "Exotic spheres and their primes", done: true }
+  - { name: "Hat hyperuniformity on million-tile patches with error bars", done: true }
   - { name: "Spectre tiling, longer liquid runs, larger magnet chains", done: false }
 ---
 **Phase 7E of N Prime.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version, 7 December 2026.
@@ -58,7 +66,7 @@ parts:
 |---|---|---|---|---|
 | T1 | Hat | our generator | 54,289 tiles, all the same shape, no overlaps; 6.8543 hats per mirror hat (theory φ⁴ = 6.8541) | Proven, checked |
 | T2–T4 | Hat, Penrose | X-ray diffraction | sharp spots growing like a crystal's; hat spots need 4 directions, not 2 | Empirical (theorem 2025) |
-| T5 | Hat, Penrose | hidden order | fluctuations grow with the rim (R^0.89 hat, R^1.00 Penrose; random gas R^2.4) | Empirical, new for the hat |
+| T5 | Hat, Penrose | hidden order | up to 1.09 million tiles: fluctuations grow with the rim (exponent 0.985 ± 0.08 hat, 0.94 Penrose, 1.08 crystal; random gas 1.99) | Empirical, new for the hat |
 | T6 | Penrose | trapped electrons | 9.79–9.83% of states at zero energy; theory 81 − 50τ = 9.83% | Empirical check |
 | T6–T7 | Hat, one molecule per tile | electrons | no zero modes; nearly spread-out states | Empirical, Negative for flat bands |
 | T8 | Hat | entropy | 114 → 2,080 different neighbourhoods at radius 1 → 6: slow growth, zero entropy | Empirical |
@@ -98,6 +106,26 @@ parts:
 ![Left: count variance against window radius on log scales; random gas rises steeply, lattice, hat and Penrose rise slowly and together. Right: variance divided by radius jumps around 0.3 to 0.7 with no trend for the three ordered patterns](/n-prime/shapes/t05_hyperuniformity.jpg)
 
 **Hidden order.** Drop a circle of radius R anywhere and count the atoms inside. For a random gas the count fluctuates with the circle's area. For a crystal only with its rim. The hat and Penrose behave like the crystal: they are *hyperuniform*. For the hat we found no earlier measurement. Hyperuniform materials are studied because they can block light in every direction.
+
+### More tests: a million tiles (added 6:10 PM ET)
+
+![Left: count variance against window radius on log scales for three hat patch sizes, two hat markings, Penrose, a lattice and a random gas; all ordered sets rise with slope about 1, the random gas with slope 2. Right: variance divided by radius, a flat band near 0.46 for hat centroids and 1.6 for hat tips, around 0.5 for Penrose, oscillating for the lattice](/n-prime/shapes/t09_hyperuniformity_large.jpg)
+
+![Fitted exponents with 95 percent error bars: hat level 5, 6 and 7 centroids at 0.97, 1.00 and 0.985, hat tips 0.95, Penrose 0.94, lattice 1.08, random gas 1.99](/n-prime/shapes/t10_beta_errorbars.jpg)
+
+**What we did.** Grew the hat patch to 2.55 million tiles and only used windows that stay well inside it (1.09 million tiles). Dropped 20,000 random circles at each of 18 sizes and refitted the exponent 200 times on resampled circles for the error bars. Penrose (1.05 million corners), a perfect crystal and a random gas of the same size are the controls.
+
+| pattern | points | exponent (95% range) | variance ÷ R |
+|---|---|---|---|
+| hat, 25 thousand | 25,163 | 0.972 (0.956–0.988) | 0.479 |
+| hat, 158 thousand | 158,216 | 1.003 (0.995–1.012) | 0.460 |
+| hat, 1.09 million | 1,090,339 | 0.985 (0.979–0.990) | 0.458 |
+| hat, marked at the tip | 1,090,575 | 0.949 (0.943–0.955) | 1.573 |
+| Penrose | 1,049,500 | 0.941 (0.935–0.946) | 0.520 |
+| perfect crystal | 1,049,551 | 1.078 (1.072–1.084) | 0.444 |
+| random gas | 1,047,803 | 1.992 (1.986–1.998) | 115.7 |
+
+**What to notice.** The hat's exponent stays at 1 as the patch grows 40-fold, and its rim coefficient (about 0.46) hardly moves. The perfect crystal itself comes out at 1.08, because its count wobbles with the circle size; that wobble (about ±0.08) is the honest error bar on every exponent here. So the hat is hyperuniform (class I), about as even as a perfect crystal and more even than Penrose. Marking each tile at its tip instead of its centre changes the coefficient but not the class. The earlier small-patch value (0.89) let some circles touch the patch's ragged edge and is replaced by these numbers. **Not done:** the spectre tile, because we had no generator we could verify in the time; it is proven to be the same kind of quasicrystal, so we expect the same class.
 
 ![Left: Penrose electron energy histogram with a tall spike at zero energy labelled 9.79 percent of states, theory 9.83 percent. Right: hat histogram with one molecule per tile, no spike at zero](/n-prime/shapes/t06_electron_spectra.jpg)
 
