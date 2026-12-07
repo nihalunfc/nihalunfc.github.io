@@ -1,0 +1,27 @@
+title: "Record time: elapsed time as the expected number of records, and what it says about Loschmidt's paradox"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "0.1"
+date: 2026-12-07T15:50:00-05:00
+abstract: >-
+  We propose an operational definition of time for a closed quantum universe: record time T = e^E − 1, where E is the entanglement between a
+  clock and the rest of a Page–Wootters history state, so that e^E counts the distinguishable instants. When each tick leaves a record that
+  differs from a blank state with probability p, and the system carries no other information about time, the number of distinguishable instants
+  obeys a record-probability law, e^E ≈ 1 + Np, exact as N → ∞ by Szegő's theorem and accurate to 1.4% for Np ≥ 10. A collision model of
+  decoherence reproduces the law exactly, records of mixed strengths follow 1 + Σp to within 11%, and in continuous time with dephasing rate Γ
+  record time runs at T ≈ 2Γt. Applied to Loschmidt's paradox, record time is non-decreasing under every operation on the system alone:
+  simulations of a bit-reversible gas and of a quantum cavity show that an exact velocity reversal returns the system and its entropy while the
+  record count keeps growing, the quantum echo fidelity is exactly (1 − p)^n, and records with back-action of 2 × 10^-7 particle diameters destroy
+  the classical return. Reversing record time requires erasing records at a Landauer cost of at least k_B T ln 2 per bit.
+keywords: [record time, arrow of time, Loschmidt paradox, Page–Wootters mechanism, decoherence, records, Toeplitz matrix, Landauer principle]
+subjects: [quant-ph, cond-mat.stat-mech]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Record-Time-Paper-v0.1.pdf
+source: /downloads/science/n-prime/Record-Time-Paper-v0.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/record-time
+page: n-prime/record-time
+bibkey: sulaiman2026recordtime
+order: 5
+pdfSha256: 1ea4455322121b70d7069ef71acce9bf2e81e360a116d927140d486bc6aaf51e

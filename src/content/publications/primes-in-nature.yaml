@@ -1,0 +1,35 @@
+title: "Primes in nature are a sieve or a resonance: fault lines of natural prime detectors, the drifting clock sieve, and where primes do physical work"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T15:44:00-05:00
+abstract: >-
+  Periodical cicadas, biological clocks, interfering waves, crystals and quantum-chaotic spectra are often said to "know" the prime numbers.
+  We build a faithful numerical model of each, read off the arithmetic function it actually computes, and measure the size at which it stops
+  identifying primes. Every model reduces to one of two known mechanisms: a periodic filter (a sieve of Eratosthenes, realised in time, in phase
+  or in Bragg peaks) or a spectral filter (the explicit formula, with the nontrivial zeros of the Riemann zeta function as resonances). Each has a
+  measured fault line: a sieve by periods up to Q first fails at the square of the next prime, and a spectrum cut at height T separates every
+  integer only up to x ≈ T/4.9. Spectra with the statistics of the zeros but not their positions (GUE, Poisson, shuffled) recover nothing; this
+  surrogate test and the ranking form of the bandwidth law were reported first by Ebrahem (2026), and we present them as replications. Three
+  results are, as far as we could find, new. (i) A sieve run by free-running clocks with jitter σ per tick first errs at n* ≈ 2.15 σ^−0.82; past
+  that point its output becomes statistically independent of primality, so its error share is b + ρ − 2bρ to within 0.013 over 10^4 ≤ n ≤ 10^6,
+  which decays like 1.77/ln n and appears as a slow 12–16% plateau. (ii) The bandwidth needed to separate every prime power from its neighbours
+  is T* ≈ 4.9 x. (iii) A normalised detector N6 that multiplies a wheel by the Gaussian-tapered zero sum scores primes near 1 and prime powers
+  p^k near 1/k; with 5,000 zeros it is exact below 3,061, more than twice the range of the zeros alone, and past its range it fails almost only
+  by missing primes. Reversing the question, we measure where engineered systems work better because a size is prime (diffusers, coded
+  apertures, Costas arrays, Zadoff–Chu sequences, Ramanujan graphs and codes on them) and find that in each case the prime enters as a field
+  size or a Gauss sum, never through the positions of primes; we find no role for primes in dark energy or collider physics. Every claim is
+  labelled by status and all code is open.
+keywords: [prime numbers, explicit formula, Riemann zeta zeros, sieve, random sieve, quantum chaos, prime detection, Ramanujan graphs, Zadoff–Chu sequences, Costas arrays]
+subjects: [math.NT, nlin.CD, eess.SP]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Primes-in-Nature-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Primes-in-Nature-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/nature
+page: n-prime/nature
+note: "The surrogate-spectrum test and the ranking bandwidth law were reported first by Ebrahem (Research Square rs-11849960, 25 November 2026); in this paper they are replications."
+bibkey: sulaiman2026primesnature
+order: 4
+pdfSha256: bd7cdefbf358576834b44a6b31b99623f68c8871bc93525e81cd3e914ecd8808

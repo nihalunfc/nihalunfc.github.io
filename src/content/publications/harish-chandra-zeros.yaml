@@ -1,0 +1,29 @@
+title: "Hearing the Riemann zeros in class numbers: an exact test of the Selberg explicit formula for the modular surface to x = 3.6 × 10^9"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T16:00:00-05:00
+abstract: >-
+  The Selberg trace formula for PSL(2,Z) is Harish-Chandra's Plancherel theorem for SL(2,R) transplanted to the modular surface. Its primes are
+  the primitive closed geodesics, whose lengths are 2 arccosh(t/2) for integer traces t ≥ 3 and whose multiplicities are class numbers of
+  indefinite binary quadratic forms. We compute the von Mangoldt-weighted geodesic count ψ_Γ(x) exactly for x ≤ 3.6 × 10^9 (all 1.52 × 10^9
+  reduced forms of discriminant t^2 − 4, t ≤ 60,000, audited against an explicit cycle walk) and test the explicit formula term by term.
+  (i) Fitting the normalised error with the first 50 Maass cusp forms gives coefficients 1.007, 1.006, 1.009, 1.018, 1.031, … against the
+  prediction 1, and a blind Fourier transform recovers r_1, …, r_4 to within 0.013. (ii) After subtracting those 50 waves with coefficient 1
+  (nothing fitted), the residual shows peaks at r = γ_k/2, half the ordinates of the Riemann zeros, where the trace formula places the
+  scattering resonances s = ρ/2. For the first six zeros the measured amplitude is 0.89–1.06 times the prediction and the phase agrees to
+  within 10° (2° for five of them), 12–30 times above the level at control frequencies. (iii) ψ_Γ(x) − x has a persistent mean of B√x with
+  B = −2.003 ± 0.020, stable from 10^3 to 3.6 × 10^9: a Chebyshev-type bias for geodesics. (iv) Negative results: 50 Maass waves explain only
+  12% of the variance, and a free least-squares coefficient on the zeta part is undetermined. Code and data are open.
+keywords: [prime geodesic theorem, Selberg trace formula, Harish-Chandra, Maass forms, Riemann zeta zeros, class numbers, quantum chaos, modular surface]
+subjects: [math.NT, math.SP, nlin.CD]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Harish-Chandra-Zeros-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/harish
+page: n-prime/harish-chandra
+bibkey: sulaiman2026harishzeros
+order: 5
+pdfSha256: 0d92cbc5a5f0f6a5139a81cb982bf41997e25196cc62e4665caf5863c778330f
