@@ -4,6 +4,7 @@ summary: "A fair test for new prime equations, built so that a computer cannot c
 status: In progress
 order: 7.1
 date: 2026-12-06T20:52:00-05:00
+updated: 2026-12-06T23:59:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/BENCH.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/bench/results.json" }
@@ -13,7 +14,7 @@ parts:
   - { name: "Classic, N Prime and machine-learning baselines scored", done: true }
   - { name: "First find: N5", done: true }
   - { name: "Kaggle-ready package", done: true }
-  - { name: "Published on Kaggle", done: false }
+  - { name: "Kaggle publishing dropped (Principal Investigator, 6 Dec 2026)", done: true }
   - { name: "Bigger searches (GPU), more tasks", done: false }
 ---
 **Phase 5 of N Prime.** Nihal Sulaiman, Principal Investigator. Version 1, 6 December 2026.
@@ -87,7 +88,7 @@ N5's numbers start large (over 200 trillion), so at first they are less likely t
 
 **Honest status.** The method is the one Jacobson and Williams (2003) used with discriminants up to 70 digits; this particular 15-digit A did not appear in a web search. Like N1, N5 is composite at n = 0, and like every polynomial it slowly loses primes as n grows (Goldbach, 1752). N5 is a candidate: the Principal Investigator decides whether to adopt it.
 
-## On Kaggle
+## On Kaggle (not pursued)
 
 The counting and n-th prime tasks are packaged in the format Kaggle uses for competitions: training and test files, a hidden answer key split into public and private parts, the scoring function and a starter notebook. The real competition uses a secret test draw. Rule 4 (no exact prime counting) cannot be enforced by Kaggle's software, so winning notebooks will be re-run on fresh test numbers and checked by hand.
 
@@ -100,4 +101,4 @@ C: score = mean |F(x) − π(x)| ln x / √x over x log-uniform in [10⁹, 10¹�
 
 1. Bigger searches: cubics and two-variable forms, and N5-style searches with more primes blocked. This is where rented GPUs would help.
 2. A formula-search track for task C that is allowed to combine zeta zeros: can a learned weighting of the zeros beat N2?
-3. Publishing on Kaggle, once the account is set up.
+3. ~~Publishing on Kaggle~~: dropped on 6 December 2026 by the Principal Investigator, because pure machine learning did not extrapolate. The research moved on to [primes in nature](/n-prime/nature/).
