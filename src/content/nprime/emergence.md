@@ -4,15 +4,19 @@ summary: "A side study on emergence: at what group size does a new collective be
 status: In progress
 order: 7.5
 date: 2026-12-07T00:35:00-05:00
+updated: 2026-12-07T13:55:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/EMERGENCE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/emergence/results.json" }
+  - { label: "Real-data test: write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/EMERGENCE_REAL.md" }
+  - { label: "Real-data numbers (JSON)", href: "/n-prime/emergence/results-real.json" }
   - { label: "Related: one law for 25 real swarms", href: "/swarm/universal-swarm-law/" }
 parts:
   - { name: "Survey of known thresholds (percolation, synchronisation, cascades, Erdős–Kac)", done: true }
   - { name: "Simulations sweeping group size and starting conditions", done: true }
   - { name: "One onset test for every system (the twin test)", done: true }
   - { name: "General rule for the onset size", done: true }
+  - { name: "Test the rule on real data (fireflies, neurons, social tipping, power grids)", done: true }
   - { name: "Test hypothesis H-E1 with more layouts (Halton, Sobol, √n, n√2)", done: false }
   - { name: "Swarms and flocks (Vicsek) on the same test", done: false }
 ---
@@ -114,6 +118,34 @@ parts:
 
 **How far is "big enough"?** The gap is proven to shrink like 1/√(log log x). Fitting that shape to our data, it reaches 5% only near **10^(10^10)**, a number with ten billion digits, and 1% near 10^(10^250). This is an **extrapolation** of a proven rate with a fitted constant. It is the clearest example we know of an emergent law that is guaranteed to appear, at a scale nothing physical could ever count.
 
+## 8. Real data: does the rule hold outside a computer?
+
+Simulations follow their rules exactly. Real fireflies, brains and people don't have to. So we checked the rule against four sets of public data. **Measured** means re-analysed here from the raw recordings. **Published** means taken from the original paper.
+
+![Left: time between group flashes for 1, 5, 10, 15 and 20 fireflies in a tent, each dot one interval, with the middle half marked in orange and a blue "fastest firefly" baseline. Right: the spread of the beat against the number of fireflies on log scales: the orange data line is nearly flat from 5 to 10, then drops steeply to 20, far below the blue baseline and the green dotted crowd-noise line](/n-prime/emergence/r01_fireflies.jpg)
+
+**Fireflies (measured).** Real *Photinus carolinus* fireflies were put in a tent in groups of 1, 5, 10, 15 and 20 (Sarfati, Peleg and co-authors, *eLife* 2023). One firefly flashes at random times. Up to 10 fireflies, the group beat is only as regular as "whoever flashes first", our blue baseline, to within 2%. Then it locks in. From 10 to 20 fireflies the beat becomes **4.8 times** sharper, while the baseline only improves 1.2 times. The beat becomes regular **between 10 and 15 fireflies**. Overall the spread falls like N^−1.15 (95% range −1.55 to −0.85), much faster than the N^−0.5 that crowd noise alone would give. **Why it matters:** in a tent of fixed size, more fireflies also means fireflies closer together, so the group moves further past its tipping point as it grows. In nature, size and distance to the tipping point are tied together, and that makes the switch sharper than either would on its own.
+
+![Left: how in step a sample of neurons is, against sample size, for 14 recordings; sleep lines (orange) stay above wake lines (blue), and both level off instead of falling to zero. Right: sleep-to-wake ratio against sample size; every session levels off below the red 4 times line, and only some cross the green 2 times line](/n-prime/emergence/r02_neurons.jpg)
+
+**Neurons (measured).** Mouse brain cells (retrosplenial cortex, 14 recordings, public on DANDI) were recorded both awake and in deep sleep. In deep sleep they fire much more in step. That gives a natural twin test: the same neurons, an ordered state (asleep) and a disordered state (awake). The result: sleeping neurons are about **3.9 times** more correlated than awake ones, but the **4× twin test is never passed**, however many neurons you sample. A 2× difference shows up in 6 of the 14 recordings, after **37 to 230 neurons**.
+
+**Where the rule breaks.** The simulation assumes that the disordered twin becomes perfectly quiet in a big enough crowd. Awake brains never do: some correlation always stays. With a leftover order ρ_d on the quiet side and ρ_o on the ordered side, the onset size becomes N\* ≈ (f² − 1)/(ρ_o − f²·ρ_d) for a "f times more ordered" test. It is **infinite** when ρ_o < f²·ρ_d. So close to a tipping point, where the ordered side is only a little ordered, no crowd is ever big enough. **Derived here** (simple algebra; what it shows is that whether an onset exists at all depends on the leftover order).
+
+**Crowds of people (published).** In an online experiment, 194 people in groups of 20 to 30 agreed on a name, and a committed minority then pushed a new one (Centola and co-authors, *Science* 2018). The minority **failed at 21% and won at 25%**, and the authors' model gives the same share for any group size from 20 to 100,000. That matches the "push, not crowd" half of the rule. But the number itself is about **10 times** higher than the 0.7% to 3.2% of our network simulations. The rule predicts that the critical share does not depend on group size. It does not predict what the share is.
+
+**Power grids (published).** The frequency of an electricity grid wobbles less in bigger grids, roughly as 1/√(people served), over four orders of magnitude. Then it **stops improving** for the largest grids (Rydin Gorjão and co-authors, *Nature Communications* 2020). That is the crowd-noise part of the rule plus the same kind of floor seen in the brain. (Raw grid files were not re-analysed here.)
+
+| Part of the rule | Fireflies | Neurons | People | Grids |
+|---|---|---|---|---|
+| A clear onset size exists | **yes**, 10–15 | only 2×, at 37–230; 4× never | push type | always in step |
+| Crowd noise shrinks like N^−½ | **no**, faster (N^−1.15) | yes | — | **yes** (published) |
+| N\* ≈ C ε^−(2β+γ) at a fixed ε | cannot separate N and ε | **broken by the floor** | — | — |
+| Critical share does not depend on N | — | — | **yes** (21–25%) | — |
+| H-E1 (layout of differences) | untested | untested | untested | untested |
+
+**In short.** Both halves of the rule survive contact with real data in qualitative form. The exact power ν̄ still needs a real system where size and distance to the tipping point can be set separately. H-E1 still needs an experiment where the layout of differences can be chosen.
+
 ## What is new, and what is not
 
 | Finding | Label |
@@ -124,9 +156,12 @@ parts:
 | A prime-built layout (√p) acts almost like random | **measured, unexpected** |
 | Onset size is set by the unevenness of the layout (H-E1) | **hypothesis** |
 | Erdős–Kac bell curve within 5% only near 10^(10^10) | extrapolation of a proven rate |
+| Firefly beat sharpens as N^−1.15, onset at 10–15 | **measured** on real data |
+| Floor correction: no onset when ρ_o < f²·ρ_d (brain: 4× never reached) | **derived and measured, unexpected** |
+| Critical share 21–25% in people vs 0.7–3.2% in network models | published data; value not universal |
 
 Nothing here is a new law of nature yet. The result worth following up is H-E1, because if it holds, the size a group needs to act together could be read off from one number that describes how its members differ.
 
-**Next.** Test H-E1 with more layouts (Halton, Sobol, frac(n√2), frac(√n), frac(p·φ)); run flocks (the Vicsek model) through the same twin test to connect with the [swarm study](/swarm/universal-swarm-law/); find the size where the firefly exponent crosses from 2 to 5/2.
+**Next.** Find a real system where size and distance to the tipping point vary separately (neuron cultures of set sizes, firefly playback at fixed density) to measure ν̄ itself; re-run the power-grid test on the raw files; test H-E1 with more layouts (Halton, Sobol, frac(n√2), frac(√n), frac(p·φ)); run flocks (the Vicsek model) through the same twin test to connect with the [swarm study](/swarm/universal-swarm-law/); find the size where the firefly exponent crosses from 2 to 5/2.
 
-*Reproduce:* `nprime emergence --out emergence/` in the [nprime repository](https://github.com/nihalunfc/nprime) (about 25 minutes on 4 cores; `--quick` about 10 seconds).
+*Reproduce:* `nprime emergence --out emergence/` in the [nprime repository](https://github.com/nihalunfc/nprime) (about 25 minutes on 4 cores; `--quick` about 10 seconds). Real-data test: `nprime emergence-real --cache data/ --out er/` (downloads about 1.2 GB of public data, about 8 minutes).
