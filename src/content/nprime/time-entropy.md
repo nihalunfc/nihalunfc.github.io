@@ -4,12 +4,13 @@ summary: "Why time has a direction, how entropy measures the order of matter, wh
 status: In progress
 order: 6.8
 date: 2026-12-07T00:05:00-05:00
-updated: 2026-12-07T00:05:00-05:00
+updated: 2026-12-07T00:45:00-05:00
 links:
   - { label: "Code: nprime arrow (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_ENTROPY.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/time-entropy/results.json" }
   - { label: "Where the primes enter physics (K5)", href: "/n-prime/zeta-physics/" }
   - { label: "Constants and primes (phase 6)", href: "/n-prime/constants/" }
+  - { label: "Follow-up: V S. Nihal's entropy-based time, tested", href: "/n-prime/entropic-time/" }
 parts:
   - { name: "Time and entropy: reversible gas, recurrence, fluctuation theorems", done: true }
   - { name: "Entropy and structure: ordering magnet, entropy budget, compression", done: true }
