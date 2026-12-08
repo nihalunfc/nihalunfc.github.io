@@ -8,6 +8,8 @@ updated: 2026-12-08T15:05:00-05:00
 links:
   - { label: "All numbers (JSON)", href: "/n-prime/emergent-gravity/results.json" }
   - { label: "Code (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/emergent_gravity.py" }
+  - { label: "Study G4 numbers (JSON)", href: "/n-prime/emergent-gravity/g4_results.json" }
+  - { label: "Study G4 code (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/gravity_onset.py" }
   - { label: "Paper section (LaTeX, GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/paper/emergence-theory/gravity.tex" }
   - { label: "The general theory of emergence", href: "/n-prime/emergence-theory/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
@@ -18,7 +20,8 @@ parts:
   - { name: "Causal sets: when a spacetime is recognisable", done: true }
   - { name: "Dimensionless constants: output of the renormalisation flow or input?", done: true }
   - { name: "Section 13 of the emergence-theory paper (draft v2.0)", done: true }
-  - { name: "Hyperbolic networks (curved bulk), quenched threshold, two-loop flow", done: false }
+  - { name: "Quenched threshold and hyperbolic (curved) bulk (study G4, section 6)", done: true }
+  - { name: "Two-loop flow of the constants", done: false }
 ---
 **Study G2, companion to the general theory of emergence.** Nihal Vellaramkallingal Sulaiman, 8 December 2026.
 
@@ -50,7 +53,7 @@ parts:
 
 **Why it matters.** Gravity enters this model with no gravity put in. Reading the area law as S = area/4G gives Newton's constant G = a/4τ, which becomes infinite (gravity infinitely weak, no geometry) exactly where the ordered phase ends. The two ends of the network share one nat once the boundary reaches W* ≈ 2/τ sites, so the onset size in tensors scales as ε^−2 with ε = ln(D/D_c): the finite-size exponent of the two-dimensional magnet, as the flagship's onset rule predicts.
 
-**Where it breaks.** The exact results are for the averaged ("annealed") Rényi-2 entropy. Networks sampled directly are more entangled than the average at every size I could reach (1.67 against 1.46 nats at D = 3 on a 4 × 4 grid), so real random networks acquire geometry at a smaller bond dimension, in line with the estimate 1 < D_c < 2 of Vasseur et al. A flat grid also gives flat geometry; curved (hyperbolic) networks are next.
+**Where it breaks.** The exact results are for the averaged ("annealed") Rényi-2 entropy. Networks sampled directly are more entangled than the average at every size I could reach (1.67 against 1.46 nats at D = 3 on a 4 × 4 grid), so real random networks acquire geometry at a smaller bond dimension, in line with the estimate 1 < D_c < 2 of Vasseur et al. A flat grid also gives flat geometry. Section 6 measures the sampled threshold and repeats the test in a curved (hyperbolic) bulk.
 
 ## 2. SYK and Jackiw–Teitelboim gravity
 
@@ -84,15 +87,38 @@ Jacobson (1995) derived Einstein's equation from the first law of thermodynamics
 
 So the fine-structure constant (a mix of hypercharge and SU(2)) is in between, and mass ratios such as proton to electron are magnifiers of whatever happened at the highest energies, not outputs. These readings assume the Standard Model holds up to the Planck scale and depend on the starting range.
 
+## 6. Where geometry really switches on: sampled networks and a curved bulk
+
+*Study G4, 8 December 2026.*
+
+![Three panels. Left: for flat square networks built from actual random tensors, the change of entropy with network size against bond dimension, for three ways of making the bond dimension continuous; it is negative below about 1.8 and positive above, well left of the averaged threshold 1 + √2 marked in red and slightly left of Levy and Clark's band at 2.02. Middle: for a hyperbolic network, the entropy added per layer against bond dimension, computed exactly; it is zero up to about 1.77 and then rises in a straight line. Right: the same quantity for sampled hyperbolic networks, which turns on at a smaller bond dimension still.](/n-prime/emergent-gravity/g4_threshold.jpg)
+
+![Three panels. Left: information between the two ends of flat sampled networks against their size; above the threshold it keeps growing and crosses one nat. Middle: entropy of an interval on the boundary of a large hyperbolic network against the logarithm of its length; the points lie on straight lines, a log law. Right: information shared by two opposite arcs of fixed shape against network size; for each bond dimension it levels off, and it only reaches one nat for bond dimension above about 1.95.](/n-prime/emergent-gravity/g4_grade.jpg)
+
+**The question.** The threshold 1 + √2 of section 1 is for the *averaged* network. A network built from actual random tensors is more entangled than the average, so its geometry should switch on earlier. And holography lives in a curved (hyperbolic) bulk, while section 1 used a flat grid. So: where does geometry really switch on, and do the one-nat onset law and the area grade survive?
+
+**How it works.** Three tools. First, an exact solver for the averaged network on *any* flat-drawable bulk: the hidden magnet of section 1 has no external field, so its partition function is a determinant (Kac and Ward 1952), and the boundary is fixed by a ring of extra "ghost" spins. It agrees with brute-force counting and with section 1's transfer matrix to 10⁻¹³. Second, sampled ("quenched") networks: complex Gaussian tensors on square grids up to 9 × 9, contracted exactly, 200 to 800 samples per point. Integer bond dimensions are made continuous three ways: bonds of 2 or 1 (diluted), bonds of 3 or 2, and every bond 2 with unequal weights (1, t). D̃ = exp⟨ln D⟩ is the effective bond dimension, the convention of Levy and Clark (2021). Third, the hyperbolic plane as the binary tiling: each ring has twice as many sites as the one inside it, every site has one parent and two children. The averaged network is solved exactly on disks with up to 131,072 boundary sites; sampled networks on hyperbolic wedges are contracted outward layer by layer as a matrix product state (checked against direct contraction).
+
+**The results.**
+
+1. **Sampled flat networks switch on near D̃ ≈ 1.8, not 2.414** (**measured**, **model**). At fixed shape, the entropy of one end of the network shrinks with size below the threshold and grows above it. The sign change is at D̃ = 1.84 ± 0.02 for diluted bonds and 1.80 ± 0.02 for weighted bonds: 0.59 to 0.61 nat per bond, against 0.881 for the average. A network of plain qubit bonds (D = 2) is already past the threshold. This fits the expectation 1 < D_c < 2 of Vasseur et al. (2019) and sits about two standard errors below the first direct measurement, D_c = 2.02 ± 0.07 by Levy and Clark (2021), on a different network shape.
+2. **A curved bulk switches geometry on earlier** (**exact**, **model**). On the hyperbolic tiling the averaged threshold is D_c = 1.772 (0.572 nat per bond), against 2.414 on the flat grid. The entropy added per layer rises from zero in a straight line, about 2.5 nats per unit of D. Sampled hyperbolic networks switch on lower still, between D̃ ≈ 1.2 and 1.4 (**measured**): with weighted bonds the entropy added per layer is zero at 1.18 and positive from 1.33, with diluted bonds it becomes positive near 1.41.
+3. **The grade changes from area to logarithm** (**exact**, **model**). In the curved bulk, the entropy of a boundary interval grows by a fixed amount every time the interval doubles: 0.55 nats at D = 2 and 1.98 at D = 3. This is the log law of a critical chain, S = (c/3) ln ℓ, with an effective central charge c ≈ 2.4 at D = 2 and 8.6 at D = 3. In holography c = 3R/2G, so here Newton's constant is again an output, set by c(D), and it diverges at the threshold (**derived**, **model**).
+4. **The one-nat onset law breaks in a curved bulk** (**exact**, **model**). On a flat grid any bond dimension above the threshold reaches one nat if the network is large enough: the onset size grows as ε⁻², as section 1 found. In the curved bulk the information shared by two regions of fixed shape *levels off* as the network grows. For two opposite arcs of 3/8 of the boundary each it reaches one nat only above D₁ = 1.954. Between 1.772 and 1.954 geometry exists but never carries one nat between those regions, at any size. Size no longer rescues weak order: the onset becomes a threshold in the coupling (and the shape), not in the number of parts.
+
+**Why it matters.** The averaged model overstates how much entanglement geometry needs: real random networks get it with about 0.6 nat per bond, and a curved network with less still. For the theory of emergence, the hyperbolic result is a new failure case of the onset rule N* ∝ ε^−x, next to the first-order transitions and frozen disorder found in the [flagship's onset theorem](/n-prime/quantity-of-time/). The rule assumes that order, once present, grows with size. With a scale-free (logarithmic) grade it does not. What replaces it is a threshold on the coupling alone.
+
+**Where it breaks.** The flat grids are small (W ≤ 9), and the threshold comes from a fixed-shape criterion that corner effects at a critical point could shift. A second test, how fast information leaks along a long strip, is flat within its errors over the whole range 1.74 to 2.13 at these sizes, so it neither confirms nor contradicts the value. The honest bracket is 1.8 to 2.0. The threshold depends on how bond dimensions are mixed (Vasseur et al. call it non-universal), so D̃_c is a property of each ensemble, not a constant of nature. The hyperbolic results are for one tiling. The exact hyperbolic numbers are for the averaged Rényi-2 entropy, and the sampled hyperbolic wedges reach 512 boundary sites.
+
 ## How this changes the verdict table
 
 | Candidate | Before (v1.0) | Now |
 |---|---|---|
 | Gravity | Open; plausibly emergent | Emergent in every model with known parts (tensor networks, SYK, Jacobson); open for nature |
-| Spacetime geometry | Emergent in holographic models | An ordered phase with an area grade; threshold D_c = 1 + √2 in the annealed square-lattice model |
+| Spacetime geometry | Emergent in holographic models | An ordered phase of entanglement. Threshold 1 + √2 (averaged) and about 1.8 (sampled) on a flat grid; 1.772 (averaged) and 1.2 to 1.4 (sampled) in a curved bulk. Grade: area when flat, logarithm when curved |
 | Dimensionless constants | Untestable | Mixed: Higgs and top couplings partly outputs of the flow, the strong coupling an amplifier |
 | c, ħ, G | Outside the test | Still outside; G in lattice units is an output of the models |
 
 ## Code and data
 
-`nprime emergent-gravity` (about 5 minutes on four cores) and `nprime emergent-gravity-paper` in the open [nprime repository](https://github.com/nihalunfc/nprime). All numbers: [results.json](/n-prime/emergent-gravity/results.json). Prior work is credited throughout: Hayden et al. (2016) and Vasseur et al. (2019) for the tensor-network mapping and threshold, Onsager (1944) for the tension, Kitaev and Maldacena–Stanford for SYK, Jacobson (1995), Bombelli et al. (1987) and Myrheim–Meyer for causal sets, Pendleton–Ross, Hill and Shaposhnikov–Wetterich for the fixed points.
+`nprime emergent-gravity` (about 5 minutes on four cores) and `nprime emergent-gravity-paper` in the open [nprime repository](https://github.com/nihalunfc/nprime). All numbers: [results.json](/n-prime/emergent-gravity/results.json). Section 6 is `nprime gravity-onset` (about 85 minutes on four cores) and `nprime gravity-onset-figures`, numbers in [g4_results.json](/n-prime/emergent-gravity/g4_results.json). Prior work is credited throughout: Hayden et al. (2016) and Vasseur et al. (2019) for the tensor-network mapping and threshold, Onsager (1944) for the tension, Levy and Clark (2021) for the first direct measurement of the sampled threshold, Lopez-Piqueres, Ware and Vasseur (2020) for tree networks and the log law, Kac and Ward (1952) for the determinant, Kitaev and Maldacena–Stanford for SYK, Jacobson (1995), Bombelli et al. (1987) and Myrheim–Meyer for causal sets, Pendleton–Ross, Hill and Shaposhnikov–Wetterich for the fixed points.
