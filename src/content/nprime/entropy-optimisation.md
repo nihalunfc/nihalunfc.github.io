@@ -117,7 +117,7 @@ Measured in the Fisher–Rao metric, the path from the radiation corner to the �
 ## Result 7. Where the entropy actually comes from (Established inputs, Model history)
 
 - All the matter of the observable universe (4.5 × 10²³ suns) in one black hole would hold 10^124.3 `$k_B$`: Penrose's maximum. The horizon today holds 10^122.3.
-- Before stars, only photons and neutrinos: 4 × 10⁸⁸. Today, 3 × 10¹⁰⁴, almost all in supermassive black holes. The universe went from 10^−35.7 to 10^−19.8 of its maximum.
+- Before stars, only photons and neutrinos: 1.1 × 10⁹⁰. Today, 3 × 10¹⁰⁴, almost all in supermassive black holes. The universe went from 10^−34.3 to 10^−19.8 of its maximum.
 - **Cooling makes no entropy.** As the universe expands, photons and neutrinos keep the same entropy per comoving volume. The growth comes from **gravity**: clumping, stars, black holes, the horizon.
 - **The Weyl curvature hypothesis** (Penrose 1979) in numbers: matter clumping on 8 Mpc/h scales was 0.0012 when the CMB formed and is 0.81 today. The t = 0 state was "maximally structured" in exactly this sense: matter was in thermal equilibrium (maximal for matter) while gravity was as smooth as it could be.
 

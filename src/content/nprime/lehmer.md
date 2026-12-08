@@ -1,13 +1,13 @@
 ---
 title: "Lehmer's totient problem: billions of prime factors, and why Carmichael numbers stop short"
-summary: "Could a composite n have φ(n) dividing n − 1? Lehmer asked in 1932 and nobody knows. New rigorous bounds: if the 'Lehmer index' is 3 or more, n needs at least 5,370 prime factors (was 200); if 3 divides n, at least 4.76 billion (was 40 million). Each bound is checked a second, independent way. All 8,241 Carmichael numbers up to 10¹² checked; the closest miss is 1729. Paper draft v1.0."
+summary: "Could a composite n have φ(n) dividing n − 1? Lehmer asked in 1932 and nobody knows. New rigorous bounds: if the 'Lehmer index' is 3 or more, n needs at least 5,370 prime factors (was 1,991, Hagis 1988); if 3 divides n, at least 4.76 billion (was 40 million). Each bound is checked a second, independent way. All 8,241 Carmichael numbers up to 10¹² checked; the closest miss is 1729. Paper draft v1.0."
 status: In progress
 order: 7.76
 date: 2026-12-07T18:56:00-05:00
 updated: 2026-12-07T18:56:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Lehmer-Totient-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Lehmer-Totient-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/Lehmer-Totient-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Lehmer-Totient-Paper-v1.2-source.tar.gz" }
   - { label: "Code: nprime.lehmer (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/nprime/lehmer" }
   - { label: "All numbers (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/lehmer.json" }
   - { label: "Pre-registered checks", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/LEHMER_PREREG.md" }
@@ -33,7 +33,7 @@ parts:
 
 ## What is new (short version)
 
-1. **Index 3 or more needs at least 5,370 prime factors.** The *Lehmer index* is k = (n − 1)/φ(n), a whole number for a counterexample. If k ≥ 3, then n has at least **5,370** different prime factors and is bigger than 10<sup>22,723</sup>. The previous bound was 200 prime factors (Pinch, 2006). *(Proven; computer-assisted, checked a second way in exact arithmetic.)*
+1. **Index 3 or more needs at least 5,370 prime factors.** The *Lehmer index* is k = (n − 1)/φ(n), a whole number for a counterexample. If k ≥ 3, then n has at least **5,370** different prime factors and is bigger than 10<sup>22,723</sup>. The previous bound for index 3 was 1,991 prime factors (Hagis, 1988); the same code returns exactly that number when the small primes are limited to 5–53. *(Proven; computer-assisted, checked a second way in exact arithmetic.)*
 2. **If 3 divides n, it needs at least 4,763,097,946 prime factors** and is bigger than 10<sup>50,433,243,899</sup>. The previous bound was 40,000,000 (Burcsi, Czirbusz and Farkas, 2011). *(Proven; computer-assisted.)*
 3. **So a "small" counterexample has a rigid shape.** Any counterexample with fewer than 5,370 prime factors must satisfy **n = 2φ(n) + 1** exactly, must not be divisible by 3, and its power of 2 in n − 1 is fixed by its primes. *(Proven.)*
 4. **No Carmichael number up to 10¹² comes close.** An independent sieve finds all 8,241 Carmichael numbers up to 10<sup>12</sup>, the same count as Pinch's published tables. None is a counterexample (as expected: one would have to exceed 10<sup>30</sup>). The closest miss is **1729**, the Hardy–Ramanujan taxicab number. *(Exact computation.)*
@@ -71,8 +71,8 @@ The second ingredient is **cyclicity**. If 5 divides n, then no prime of the for
 | Case | Previous bound | This study |
 |---|---|---|
 | 3 ∤ n, index 2 | 15 (Renze; Pinch) | 11 (this method alone; not new) |
-| 3 ∤ n, index ≥ 3 | 200 (Pinch 2006) | **5,370**, n > 10<sup>22,723</sup> |
-| 3 ∤ n, index ≥ 4 | 1,000 (Pinch 2006) | **951,980**, n > 10<sup>6,378,106</sup> |
+| 3 ∤ n, index ≥ 3 | 1,991 for index 3 (Hagis 1988) | **5,370**, n > 10<sup>22,723</sup> |
+| 3 ∤ n, index ≥ 4 | 1,000 for index 4 (Pinch 2006) | **951,980**, n > 10<sup>6,378,106</sup> |
 | 3 ∣ n | 40,000,000 (Burcsi et al. 2011) | **4,763,097,946**, n > 10<sup>50,433,243,899</sup> |
 
 ## 2. The case 3 | n

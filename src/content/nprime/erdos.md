@@ -37,7 +37,7 @@ versions:
 parts:
   - { name: "Status check of every candidate problem (database, 2026 computations, claimed proofs)", done: true }
   - { name: "#375 Grimm: replicated to 2.5×10¹⁰, new range [10¹², 2.675×10¹²)", done: true }
-  - { name: "#458: reformulation, exponent-budget lemma, verified to 4×10¹⁸, unconditional to 10²⁴ via study L1", done: true }
+  - { name: "#458: reformulation, exponent-budget lemma, verified to 4×10¹⁸, to 10²⁴ without assuming Legendre, via study L1", done: true }
   - { name: "#677: every lcm coincidence up to 10²¹", done: true }
   - { name: "#677 stronger form: same prime factors, complete lists to 10⁸ for k = 3…6", done: true }
   - { name: "#850: pairs to 10¹⁰, triples to 10¹⁰ (replication)", done: true }
@@ -56,7 +56,7 @@ parts:
 | Problem | Question | Before | This study |
 |---|---|---|---|
 | #375 Grimm | Can each number in a run of composites get its own prime divisor? | checked to 1.9×10¹⁰ (2006); 10¹² (2026, unrefereed) | replicated to 2.5×10¹⁰; **new: [10¹², 2.675×10¹²)**, 0 failures |
-| #458 | Does the lcm of 1…n grow less across a prime gap than at the prime before it? | conditional claim to 10²⁰ (2026) | **proof** that a failure needs ≥ 3 prime powers in one gap; **verified to 4×10¹⁸**, and to 10²⁴ unconditionally (the Legendre condition is covered by the published verification to 3.33×10¹³; [study L1](/n-prime/legendre/)) |
+| #458 | Does the lcm of 1…n grow less across a prime gap than at the prime before it? | conditional claim to 10²⁰ (2026) | **proof** that a failure needs ≥ 3 prime powers in one gap; **verified to 4×10¹⁸**, and to 10²⁴ without assuming Legendre (the Legendre condition is covered by the published verification to 7.05×10¹³; BPSW above 2⁶⁴; [study L1](/n-prime/legendre/)) |
 | #677 | Can two separate blocks of consecutive numbers have the same lcm? | Erdős knew 210 and 420 | **all cases up to 10²¹**: two more, 1980 and 1,861,860; none with equal block lengths |
 | #850 Erdős–Woods | Can x, x+1, x+2 have the same prime factors as y, y+1, y+2? | triples to 4.6×10¹¹ (2026) | pairs to 10¹⁰ (only the known ones), triples to 10¹⁰ (replication) |
 
@@ -80,7 +80,7 @@ Let lcm(1…n) be the least common multiple of 1, 2, …, n. Each time n reaches
 
 ![Exponent budgets: which combinations of prime powers could break the inequality](/n-prime/erdos/e2_exponent_budget.png)
 
-**Computation.** Every gap around a prime power up to 10¹², and every gap around a cube or higher prime power up to 10²⁴, was examined exactly. Combined with the known fact that no prime gap below 4×10¹⁸ is longer than 1476, this proves the inequality **for every prime up to 4×10¹⁸**, and up to 10²⁴ if Legendre's conjecture holds for n ≤ 10¹². It does: Sorenson and Webster verified it to 3.33 × 10¹³, so the 10²⁴ range is unconditional ([study L1](/n-prime/legendre/), 7 Dec 2026, 6:40 PM ET).
+**Computation.** Every gap around a prime power up to 10¹², and every gap around a cube or higher prime power up to 10²⁴, was examined exactly. Combined with the known fact that no prime gap below 4×10¹⁸ is longer than 1476, this proves the inequality **for every prime up to 4×10¹⁸**, and up to 10²⁴ if Legendre's conjecture holds for n ≤ 10¹². It does: Sorenson and Webster verified it to 7.05 × 10¹³, so the 10²⁴ range no longer assumes Legendre's conjecture (it still uses the BPSW test above 2⁶⁴) ([study L1](/n-prime/legendre/), 7 Dec 2026, 6:40 PM ET).
 
 **Unexpected finding.** Only five prime gaps up to 4×10¹⁸ contain two prime powers, all tiny: (7, 11) with 8 and 9; (23, 29) with 25 and 27; (113, 127) with 121 and 125; (2179, 2203) with 2187 = 3⁷ and 2197 = 13³; and (32749, 32771) with 32761 = 181² and 32768 = 2¹⁵. After 32,771, **no prime gap holds more than one prime power** in the whole checked range. Each of the five is a famous near-miss between perfect powers: 9 − 8 = 1 (Catalan), 27 − 25 = 2 (Fermat), 125 − 121 = 4, 2197 − 2187 = 10, and **2¹⁵ − 181² = 7, the largest solution of Ramanujan's equation 2ⁿ − 7 = x²** (Ramanujan asked in 1913, Nagell proved the list complete in 1948). So the last prime gap that holds two prime powers is Ramanujan's. So the lcm never grows across a gap by more than the square root of the next prime there, far below the bound Erdős asked for.
 

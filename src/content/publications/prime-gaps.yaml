@@ -3,17 +3,35 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "2.0"
-date: 2026-12-08T02:45:00-05:00
+version: "2.1"
+date: 2026-12-08T05:35:00-05:00
 abstract: >-
-  How well does the Hardy–Littlewood prime k-tuple conjecture describe consecutive primes, from the most common gaps to the record ones? We test it in exact data with two pre-registered studies that share one parameter-free expansion. Typical gaps. All 4,834,016,652 primes in sixteen windows of 10^10 integers between 10^11 and 3·10^18 (eight for discovery, eight held out), 316 registered statistics, Benjamini–Hochberg control at q=0.01. Counts of prime pairs and of six triples and quadruples agree with the k-tuple conjecture in all 56 tests (twin primes at 10^18 to 1.3×10^-4). The first-order consecutive-gap model, in which a gap is empty with probability exp(-A(g)/log x), fails 236 of 260 tests by up to hundreds of standard errors. Writing the probability of an empty gap through the factorial cumulants of the number of interior primes, each a finite sum of singular series, orders two to four bring the gap shape from χ^2/dof=11,to 2.5 at10^18, and the Lemke Oliver–Soundararajan residue transitions and gap pairs to the noise level: none of 196 replicated deviations remains. Extreme gaps. The 85 known maximal gaps to1.014·10^20, each re-verified, and 1,400 exact block maxima in fourteen fresh windows to5·10^18. Cramér's model, Gallagher's model, the first-order law and Granville-type sieved models up toy=23put the records too early (z>7); frozen at2^64, Cramér's model gives probability below10^-6to the largest gap found up to10^20. With the second and (post hoc) third cumulants the same expansion passes all three registered tests (z=1.7; out-of-sample probability 0.35; KSp=0.12), and an extreme-value fit that uses no number theory agrees (Gumbel scale0.88log x). The shorter tail is the second factorial cumulant,-½glog g+O(g), the Montgomery–Soundararajan singular-series variance, and it reproduces the empiricallog^2x-2log xloglog xsize of record gaps. Forecast: the first gap≥1856near4.0·10^20(80% interval1.8–7.4·10^20). Within these families and heights no statistic departs from Hardy–Littlewood once its consequences are computed to sufficient order; the data are consistent with Cramér's conjecture (largest ratio 0.9206) and cannot see Granville's mechanism.
+  How well does the Hardy–Littlewood prime k-tuple conjecture describe consecutive primes, from the most common gaps to the record ones? We
+  test it in exact data with two pre-registered studies that share one parameter-free expansion. Typical gaps. All 4,834,016,652 primes in
+  sixteen windows of 10¹⁰ integers between 10¹¹ and 3 ⋅ 10¹⁸ (eight for discovery, eight held out), 316 registered statistics,
+  Benjamini–Hochberg control at q = 0.01. Counts of prime pairs and of six triples and quadruples agree with the k-tuple conjecture in all 56
+  tests (twin primes at 10¹⁸ to 1.3 × 10⁻⁴). The first-order consecutive-gap model, in which a gap is empty with probability exp (−A(g)/logx),
+  fails 236 of 260 tests by up to hundreds of standard errors. Writing the probability of an empty gap through the factorial cumulants of the
+  number of interior primes, each a finite sum of singular series, orders two to four bring the gap shape from χ²/dof = 11, 247 to 2.5 at
+  10¹⁸, and the Lemke Oliver–Soundararajan residue transitions and gap pairs to the noise level: none of 196 replicated deviations remains,
+  and what is left of the gaps is a uniform offset below 0.13% in small-gap counts. Extreme gaps. The 85 known maximal gaps to 1.014 ⋅ 10²⁰,
+  each re-verified (records 81–85 come from a distributed search that is not peer-reviewed), and 1,400 exact block maxima in fourteen fresh
+  windows to 5 ⋅ 10¹⁸. Cramér’s model, Gallagher’s model, the first-order law and Granville-type sieved models up to y = 23 put the records
+  too early (z > 7); frozen at 2⁶⁴, Cramér’s model gives probability below 10⁻⁶ to the largest gap found up to 10²⁰. With the second and (post
+  hoc) third cumulants the same expansion passes all three registered tests (z = 1.7; out-of-sample probability 0.35; KS p = 0.12), and an
+  extreme-value fit that uses no number theory agrees (Gumbel scale 0.88log x + 1.4). Heuristically, the shorter tail is the second factorial
+  cumulant, −½ g log g + O(g), which matches the Montgomery–Soundararajan singular-series average, and it gives the log²x − 2log xlog log x
+  size of record gaps that Wolf and Kourbatov–Wolf proposed on other heuristic grounds. Forecast (not a result): the first gap  ≥ 1856 near
+  4.0 ⋅ 10²⁰ (80% intervals 1.8–7.2 and 1.8–7.4 ⋅ 10²⁰ under the two passing laws). Within these families and heights no statistic departs
+  from Hardy–Littlewood beyond that offset once its consequences are computed to sufficient order; the data are consistent with Cramér’s
+  conjecture (largest ratio 0.9206) and cannot see Granville’s mechanism.
 keywords: [prime numbers, Hardy–Littlewood conjecture, prime gaps, Lemke Oliver–Soundararajan bias, pre-registration, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Prime-Gaps-Paper-v2.0.pdf
-source: /downloads/science/n-prime/Prime-Gaps-Paper-v2.0-source.tar.gz
+pdf: /downloads/science/n-prime/Prime-Gaps-Paper-v2.1.pdf
+source: /downloads/science/n-prime/Prime-Gaps-Paper-v2.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/prime-gaps
 page: n-prime/anomaly
 bibkey: sulaiman2026primegaps
 order: 9
-pdfSha256: ccea6cb5b588825eb0ed2f9253ebe00973897e8afa4a56da7be8c896129f5863
+pdfSha256: b42510a453411199a116f6f3449c04f52082d54553d44cb69a86655e61a7d413
