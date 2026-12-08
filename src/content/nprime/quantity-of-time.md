@@ -4,7 +4,7 @@ summary: "The capstone of the time, entropy, emergence and primes studies. Entro
 status: Live
 order: 0.6
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-08T01:25:00-05:00
+updated: 2026-12-08T02:20:00-05:00
 links:
   - { label: "Paper v1.4 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.4.pdf" }
   - { label: "Short journal version v1.4 (PDF, 4 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.4.pdf" }
@@ -23,6 +23,8 @@ links:
   - { label: "Optimal-clock numbers (JSON)", href: "/n-prime/quantity-of-time/optimal-clock.json" }
   - { label: "Code: nprime instant-price (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/instant_price.py" }
   - { label: "Price-of-an-instant numbers (JSON)", href: "/n-prime/quantity-of-time/instant-price.json" }
+  - { label: "Code: nprime qsquare (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/qsquare.py" }
+  - { label: "Quantum-square numbers (JSON)", href: "/n-prime/quantity-of-time/quantum-square.json" }
   - { label: "Primes vs maximum entropy (JSON)", href: "/n-prime/quantity-of-time/maxent-primes.json" }
   - { label: "Emergence of entropy-based time", href: "/n-prime/entropic-time/" }
   - { label: "Record time", href: "/n-prime/record-time/" }
@@ -255,9 +257,39 @@ with `$H_d$` the harmonic number. A qubit clock tells `$e^{1-\ln 2}=1.36$` insta
 
 **Motion and records.** The ceiling separates two ingredients of time. Motion (energy coherence) lets a system change, but a closed system that only moves tells at most `$e^{C_r}$` instants and then repeats. Time accumulates only when records are written into something else, and each record costs entropy (law L2). Motion supplies the change; entropy supplies the amount.
 
-**The same constant again.** `$1-\gamma$` sets the prime clock (`$N_T/\pi(N)\to e^{\gamma-1}$`) and the accessible information of a random quantum state (Jozsa–Robb–Wootters), and twice it sets the ideal quantum clock: `$N_T/d \to (e^{\gamma-1})^2$`. I record this without claiming a mechanism.
+**The same constant again.** The prime clock (`$N_T/\pi(N)\to e^{\gamma-1}$`) and the ideal quantum clock (`$N_T/d \to (e^{\gamma-1})^2$`) share one constant. This is not a coincidence: the next section derives it.
 
 ![Quantum clocks: time counts over one period, the coherence ceiling, and the Page–Wootters deficit](/n-prime/quantity-of-time/fig5_quantum.png)
+
+### 6b. Why the quantum clock squares the prime constant (new, 8 December 2026)
+
+Code: `nprime qsquare` (about 2.5 minutes); all numbers in [quantum-square.json](/n-prime/quantity-of-time/quantum-square.json). This section joins the paper in its next combined version.
+
+**One constant, three clocks (proven, exact for every `$d$`).** Let `$Q_d = H_d - 1$`, the subentropy of a maximally mixed `$d$`-level state (Jozsa–Robb–Wootters). Then:
+
+- a classical clock whose `$d$` ticks fall at random, uniformly around a cycle, has `$\mathbb E\ln N_T = Q_d$`;
+- a `$d$`-level quantum clock in a random (Haar) state has `$\mathbb E\ln N_T = \ln d - Q_d \to 1-\gamma$`, so it tells `$e^{1-\gamma}=1.53$` instants whatever its size;
+- the ideal quantum clock has `$\ln N_T = 2Q_d - \ln d$`.
+
+Since `$Q_d - \ln d \to \gamma - 1$`, all three are the same constant with coefficients 1, −1 and 2. The random-tick clock in the limit is the maximum-entropy gap law, which is the limit the primes reach. The ideal quantum clock loses exactly twice what random ticks lose, at every `$d$` and not only in the limit. The factor two comes from the Born rule. The amplitude alone carries one `$Q_d$`, and the probability `$|P|^2 = P\bar P$` has a ket half and a bra half, each of which pays it once. Put another way, a quantum clock reads interference between two copies of its energy ladder.
+
+**Is the phase reading the best possible? (reduced to one inequality)** Every measurement of the ideal clock can be replaced by a time-covariant one. The phase reading is then optimal for a given `$d$` if and only if a log-Sobolev inequality holds:
+
+```math
+D\big(|B|^2 \,\big\|\, F_d\big) \;\le\; \sum_{0\le j<k<d}\frac{|b_k-b_j|^2}{k-j}\qquad\text{for every unit } b,
+```
+
+with `$B(\theta)=\sum_k b_k e^{ik\theta}$` and `$F_d$` the flat clock's reading density. The exact multipliers are `$\lambda_k = H_k + H_{d-1-k} - \ln d$`. The inequality is proven for `$d=2$`. Numerically, for every `$d \le 48$`, the maximiser is the flat state itself, and a free search over covariant measurements (`$d\le8$`) finds nothing better. The general case is a conjecture.
+
+**The quantum price of an instant (leading order).** A ticking clock is a counter. Suppose its accuracy per tick grows at most as `$R \le C(e^{a\sigma}-1)$` with entropy `$\sigma$` per tick. Then making `$N$` instants costs
+
+```math
+\Sigma \;\ge\; \frac1a\,N\ln N\,\big(1+o(1)\big),
+```
+
+and clocks with `$R \ge e^{a\sigma}$` reach this cost. When `$a\to0$` it becomes the classical `$4\pi N^2$`. The quantum ring clocks of Meier et al. (2025) give `$a \ge 0.33$`, so at most about `$3.1\,N\ln N$` nats. Local detailed balance suggests `$a\le1$`, which would make `$N\ln N$` the floor for every clock (conjecture). Classical clocks pay quadratically for instants, coherent clocks pay `$N\ln N$`, and keeping instants costs only `$\ln N$`.
+
+![One constant in three clocks, the optimal-reading margin, and the quantum price of an instant](/n-prime/quantity-of-time/fig_qsquare.png)
 
 ## 7. Measured: how much time real clocks hold (new, 8 December 2026)
 
@@ -333,7 +365,9 @@ For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx
 | D: coarse-graining lowers `$N_T$`; fine-grained conserved, coarse-grained recurs | Proven; cat-map example exact |
 | E: local clocks combine between max and product; synergy possible | Proven |
 | Quantum ceiling `$\ln N_T\le\chi_T\le C_r(\rho)\le S_{\rm th}/k_B$` | Proven |
-| Ideal quantum clock `$\ln N_T = 2(H_d-1)-\ln d$`; optimal over all measurements | Formula proven; optimality conjectured (checked `$d\le4$`) |
+| Ideal quantum clock `$\ln N_T = 2(H_d-1)-\ln d$`; optimal over all measurements | Formula proven; optimality conjectured (equivalent to one log-Sobolev inequality, proven for `$d=2$`, checked to `$d\le48$`) |
+| Prime constant and quantum clock share one constant (subentropy `$H_d-1$`), quantum pays it twice | Proven, exact for every `$d$` |
+| Quantum price `$\Sigma\ge N\ln N/a$` when accuracy grows at most as `$e^{a\sigma}$` | Proven within the counter law; `$a\le1$` conjectured |
 | Best `$d$`-level clock `$\approx0.546\,d$`; Gaussian clocks `$2/e$` of Holevo | Numerical; Fisher bound proven asymptotically |
 | Page–Wootters deficit `$2(1-\gamma)$` | Proven (ideal clock) |
 | Real clocks: caesium `$1.2\times10^{13}$` instants per day, `$\eta = 1.61$` over L1's ceiling; kinesin 7–70× below it | Measured (public data); powers from datasheets, ATP free energy from the literature |
