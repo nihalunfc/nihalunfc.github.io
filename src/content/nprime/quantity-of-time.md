@@ -6,9 +6,9 @@ order: 0.6
 date: 2026-12-07T18:55:00-05:00
 updated: 2026-12-08T01:10:00-05:00
 links:
-  - { label: "Paper v1.4 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.4.pdf" }
+  - { label: "Paper v1.3 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf" }
   - { label: "Short journal version v1.1 (PDF, 3 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.4-source.tar.gz" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3-source.tar.gz" }
   - { label: "Verification of the flagship paper", href: "/n-prime/verification-flagship/" }
   - { label: "Code: nprime quantity (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/quantity.py" }
   - { label: "All numbers (JSON)", href: "/n-prime/quantity-of-time/results.json" }
@@ -25,14 +25,6 @@ links:
   - { label: "Prime-gap entropy limit D", href: "/n-prime/gap-entropy/" }
   - { label: "Companion: does motion make time?", href: "/n-prime/origin-of-time/" }
 versions:
-  - version: "1.4"
-    time: 2026-12-08T01:10:00-05:00
-    pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.4.pdf
-    changes:
-      - "New section: the price of making an instant. A universal function F gives the time count of every steady counter; the least entropy for N_T instants is 2F^-1(N_T)^2, about 4 pi N_T^2 nats (29.1 nats for the second instant, about 8 pi N_T for each further one), reached only by a uniformly, weakly driven walk; relaxing clocks can lower the constant at most to 4 pi/e; resetting a clock costs only ln N_T (Landauer), which quantum records attain exactly. Fig. 11."
-      - "Combined draft: also contains the sections prepared in parallel on 8 December (measurement in real clocks, quantum clocks, optimal clock, uncertainty border, prime-clock rate supplement). 38 pages."
-      - "PDF SHA-256 eb6c175aac44f536c8e0ee7f7c70faff8adddb87fee00f172342b035711e0564"
-      - "Source bundle SHA-256 e51a0c23c958f16503877962312680fd8b841b32e067235dc954c10dec30868e"
   - version: "1.3"
     time: 2026-12-08T01:05:00-05:00
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf
@@ -217,7 +209,7 @@ with `$H_d$` the harmonic number. A qubit clock tells `$e^{1-\ln 2}=1.36$` insta
 
 ![Quantum clocks: time counts over one period, the coherence ceiling, and the Page–Wootters deficit](/n-prime/quantity-of-time/fig5_quantum.png)
 
-## 7. The price of making an instant (new in v1.4)
+## 7. The price of making an instant (new, 8 December 2026; joins the paper in its next combined version)
 
 Section 5 priced the instants a clock *loses*. What does it cost to *make* one? Here a clock is any system with thermal noise (a Markov process with local detailed balance), all of its memory included, and the cost is the entropy it produces. Code: `nprime instant-price` (about 2.5 minutes); numbers in [instant-price.json](/n-prime/quantity-of-time/instant-price.json).
 
@@ -290,4 +282,4 @@ For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx
 
 ## 10. Paper
 
-**How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes.** Nihal Vellaramkallingal Sulaiman, draft v1.4, 38 pages, letter plus supplement (v1.2 added a second law for time; v1.3 the onset theorem beyond the Gaussian case; v1.4 the price of making an instant, combined with the other sections added on 8 December). [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.4.pdf) · [LaTeX source](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.4-source.tar.gz) · v1.3: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf) · v1.2: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf) · reviewed v1.1: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf). A short version for a journal letter (3 pages, two-column) is [here](/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf). Both were checked twice; the record is on the [verification page](/n-prime/verification-flagship/). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT. Reproduce everything with `nprime quantity --out q/` (about 15 minutes on 4 cores) and `nprime quantity-paper`; the second-law checks with `nprime time-second-law` (about 15 seconds); the onset theorem with `nprime onset-theorem` (about 1 minute); the price of an instant with `nprime instant-price` (about 2.5 minutes).
+**How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes.** Nihal Vellaramkallingal Sulaiman, draft v1.3, 19 pages, letter plus supplement (v1.2 added a second law for time; v1.3 adds the onset theorem beyond the Gaussian case). [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf) · [LaTeX source](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3-source.tar.gz) · v1.2: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf) · reviewed v1.1: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf). A short version for a journal letter (3 pages, two-column) is [here](/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf). Both were checked twice; the record is on the [verification page](/n-prime/verification-flagship/). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT. Reproduce everything with `nprime quantity --out q/` (about 15 minutes on 4 cores) and `nprime quantity-paper`; the second-law checks with `nprime time-second-law` (about 15 seconds); the onset theorem with `nprime onset-theorem` (about 1 minute); the price of an instant with `nprime instant-price` (about 2.5 minutes).
