@@ -4,15 +4,17 @@ summary: "The capstone of the time, entropy, emergence and primes studies. Entro
 status: Live
 order: 0.6
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-08T00:35:00-05:00
+updated: 2026-12-08T01:05:00-05:00
 links:
-  - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf" }
+  - { label: "Paper v1.3 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf" }
   - { label: "Short journal version v1.1 (PDF, 3 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2-source.tar.gz" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3-source.tar.gz" }
   - { label: "Verification of the flagship paper", href: "/n-prime/verification-flagship/" }
   - { label: "Code: nprime quantity (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/quantity.py" }
   - { label: "All numbers (JSON)", href: "/n-prime/quantity-of-time/results.json" }
   - { label: "Code: nprime time-second-law (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/second_law.py" }
+  - { label: "Code: nprime onset-theorem (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/onset_theorem.py" }
+  - { label: "Onset-theorem numbers (JSON)", href: "/n-prime/quantity-of-time/onset-theorem.json" }
   - { label: "Second-law numbers (JSON)", href: "/n-prime/quantity-of-time/second-law.json" }
   - { label: "Emergence of entropy-based time", href: "/n-prime/entropic-time/" }
   - { label: "Record time", href: "/n-prime/record-time/" }
@@ -20,6 +22,13 @@ links:
   - { label: "Prime-gap entropy limit D", href: "/n-prime/gap-entropy/" }
   - { label: "Companion: does motion make time?", href: "/n-prime/origin-of-time/" }
 versions:
+  - version: "1.3"
+    time: 2026-12-08T01:05:00-05:00
+    pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf
+    changes:
+      - "The onset rule is now a theorem beyond the Gaussian case (new Supplement section, Fig. 7). An exact identity gives the twin relative entropy at every size (machine-checked in Lean 4 + Mathlib). A Curie–Weiss theorem gives N* ε² → 0.8417 (one nat), 3.585 (twin ratio 4) and 0.7897 (twin ratio 2), with predicted ratio 0.2348 against 0.235 measured. The exponent is the finite-size scaling exponent. Where 2β+γ fails: first-order transitions (three-state Potts, exponent 1), frozen disorder, and non-collective variables. 19 pages."
+      - "PDF SHA-256 65adba38bd8855c3131dafa45b78f9fc8bc02e8d992be326fd3d7fa1bab36730"
+      - "Source bundle SHA-256 51f1386b51fa9a91ed022c8e8e008ecebafcced2947f4bc5120f35e61423ddc9"
   - version: "1.2"
     time: 2026-12-08T00:30:00-05:00
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf
@@ -57,7 +66,7 @@ parts:
   - { name: "A second law for time: accumulation, stretches, entropy price, coarse-graining, composition", done: true }
   - { name: "Quantum clocks: coherence ceiling, ideal clock, Page–Wootters deficit", done: true }
   - { name: "Experiment: count instants in a real clock (qubit or molecular motor)", done: false }
-  - { name: "Prove the onset rule beyond the Gaussian argument", done: false }
+  - { name: "Prove the onset rule beyond the Gaussian argument (theorem for Curie–Weiss; where 2β+γ fails)", done: true }
 ---
 **Flagship paper of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 6:55 PM ET. It brings together [Emergence of entropy-based time](/n-prime/entropic-time/) (my 2021 model, `$S = k_B\, n \ln x$`), [record time](/n-prime/record-time/), the [emergence onset rule](/n-prime/emergence/), the [prime-gap entropy limit D](/n-prime/gap-entropy/) (first found by J. C. Kerr), and the [cosmology study](/n-prime/cosmology/).
 
@@ -106,6 +115,15 @@ Counting moments has a smallest version: when can a system tell *one* alternativ
 **The onset rule.** That gives the onset size I had found with the twin test, `$N^* \propto \varepsilon^{-(2\beta+\gamma)}$`. In the Curie–Weiss magnet, where everything is exact, the twin test and the one-nat test give exponents 1.992 and 1.991 (local slope 1.998; prediction 2), and they agree up to a fixed factor (0.235) over a decade. For percolation a third statistic, signal-to-noise, gives 3.12 (prediction 3). Reading phase transitions through how well neighbouring states can be told apart goes back to the fidelity approach (Zanardi and Paunković 2006) and Fisher information (Prokopenko et al. 2011); what is new here is the onset size at a fixed distance from threshold. Earlier studies found the same rule in synchronisation, Turing patterns and the Yang–Mills deconfinement transition.
 
 ![Emergence onset as one nat](/n-prime/quantity-of-time/fig3_emergence.png)
+
+**From heuristic to theorem (v1.3, 8 December 2026).** The onset rule above was first derived only for Gaussian fluctuations. It now has a proof beyond that case, and a precise list of where its `$2\beta+\gamma$` form breaks.
+
+- **An exact identity for any size.** Whenever the control parameter couples to a quantity `$T$` (a coupling, a temperature), the relative entropy between twins is the parameter gap times the gap in the mean of `$T$`: `$\mathrm{KL}(P_a\Vert P_b)+\mathrm{KL}(P_b\Vert P_a)=(a-b)(\mathbb E_aT-\mathbb E_bT)$`. This is machine-checked in Lean 4 + Mathlib ([proofs page](/n-prime/proofs/)).
+- **A theorem for the Curie–Weiss magnet.** With `$x=\varepsilon\sqrt N$` every twin criterion has an exact limit, so `$N^*\varepsilon^2$` tends to a constant: 0.8417 for one nat, 3.585 for the twin ratio 4, and 0.7897 for the twin ratio 2. The exponent is exactly 2. The ratio of the one-nat and twin sizes is predicted to be 0.2348, and 0.235 was measured. The small shortfall of the fitted exponents (1.991, local slope 1.998) is a correction linear in `$\varepsilon$`, and the theory gives it too.
+- **The general rule.** The onset exponent is the finite-size scaling exponent of the order parameter. It equals `$2\beta+\gamma$` when the order parameter fluctuates thermally. That covers percolation, whose critical window `$N^{-1/3}$` gives 3 (Aldous).
+- **Where the `$2\beta+\gamma$` form fails.** (1) At a first-order transition, computed exactly for the three-state Potts model up to `$N=10{,}000$`: the onset grows as `$\varepsilon^{-1}$` (measured 1.05). Its constant comes from a two-phase limit, predicted 6.785 and measured 6.756, while `$2\beta+\gamma=0$` would predict no onset at all. (2) Where frozen differences between members set the window: in Kuramoto synchronisation the literature exponents are 5/2 and 5/4 depending on the layout, matching the layout dependence found in the [emergence study](/n-prime/emergence/). (3) Microscopic variables can tell the twins apart before anything emerges. In percolation the edge count separates them at `$N\sim\varepsilon^{-2}$`, while the giant cluster needs `$\varepsilon^{-3}$`. The rule is a statement about the collective variable.
+
+![The one-nat onset rule beyond the Gaussian case](/n-prime/quantity-of-time/onset-theorem.png)
 
 **The arrow of time is a 3.3-nat event.** For a walk that steps forward a little more often than back, the optimal test of "is this film running forwards?" reaches 90% when the entropy produced reaches 3.28–3.32 nats, whatever the bias (exact binomial sums for biases from 0.01 to 0.1; Gaussian theory 3.285).
 
@@ -199,7 +217,7 @@ For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx
 | L0: no memory or equilibrium gives `$N_T = O(1)$`; unbiased counter about 1.142 | Proven; constant computed two ways |
 | L1: counters `$N_T \simeq \sqrt{J^2T/4\pi D} \le \sqrt{\Sigma/4\pi k_B}$` | Asymptotic theorem; bounds (growth law) from proven uncertainty relations; exact numerics |
 | L2: ordered records `$1+Np$`, `$(N+1)e^{-h(p)/p}$`; entropic time = `$N_T - 1$` | Proven |
-| Onset rule = one nat of twin relative entropy | Gaussian derivation (heuristic); exact in Curie–Weiss; numerical in 5 systems |
+| Onset rule = one nat of twin relative entropy | Exact identity at every size (machine-checked); theorem for Curie–Weiss with constants; general rule given a finite-size scaling limit; 2β+γ form fails at first-order transitions and under frozen disorder; numerical in 5 systems |
 | Arrow at 3.285 nats; direction before duration (2.1 vs 8.0 nats for half a bit) | Known form (Kawai–Parrondo–Van den Broeck; Roldán et al.); comparison new; exact sums |
 | Primes: exact clock formula; limit `$e^{\gamma-1}$` | Exact identity; limit conditional on Hardy–Littlewood |
 | Residue memory `$\ln\frac{q}{q-1}$` per gap, unbounded sum | Conditional on Hardy–Littlewood; Mertens sum proven; measured to `$10^{18}$` |
@@ -218,4 +236,4 @@ For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx
 
 ## 9. Paper
 
-**How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes.** Nihal Vellaramkallingal Sulaiman, draft v1.2, 15 pages, letter plus supplement (v1.2 adds Section 6, a second law for time, and Supplement S5 with its proofs). [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf) · [LaTeX source](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2-source.tar.gz) · reviewed v1.1: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf). A short version for a journal letter (3 pages, two-column) is [here](/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf). Both were checked twice; the record is on the [verification page](/n-prime/verification-flagship/). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT. Reproduce everything with `nprime quantity --out q/` (about 15 minutes on 4 cores) and `nprime quantity-paper`; the second-law checks with `nprime time-second-law` (about 15 seconds).
+**How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes.** Nihal Vellaramkallingal Sulaiman, draft v1.3, 19 pages, letter plus supplement (v1.2 added a second law for time; v1.3 adds the onset theorem beyond the Gaussian case). [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf) · [LaTeX source](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3-source.tar.gz) · v1.2: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf) · reviewed v1.1: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf). A short version for a journal letter (3 pages, two-column) is [here](/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf). Both were checked twice; the record is on the [verification page](/n-prime/verification-flagship/). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT. Reproduce everything with `nprime quantity --out q/` (about 15 minutes on 4 cores) and `nprime quantity-paper`; the second-law checks with `nprime time-second-law` (about 15 seconds); the onset theorem with `nprime onset-theorem` (about 1 minute).
