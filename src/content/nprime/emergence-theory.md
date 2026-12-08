@@ -6,8 +6,9 @@ order: 0.65
 date: 2026-12-08T01:05:00-05:00
 updated: 2026-12-08T15:20:00-05:00
 links:
-  - { label: "Paper draft v2.0 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.0.pdf" }
-  - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.0-source.tar.gz" }
+  - { label: "Paper v2.1 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.1.pdf" }
+  - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.1-source.tar.gz" }
+  - { label: "Verification of this paper", href: "/n-prime/verification-emergence/" }
   - { label: "All numbers (JSON)", href: "/n-prime/emergence-theory/results.json" }
   - { label: "Hierarchy theorem numbers (JSON)", href: "/n-prime/emergence-theory/results-hierarchy.json" }
   - { label: "Does gravity pass the test?", href: "/n-prime/emergent-gravity/" }
@@ -28,6 +29,13 @@ parts:
   - { name: "Gravity under the test (tensor networks, SYK, causal sets, constants)", done: true }
   - { name: "Frozen disorder; cells → tissues data", done: false }
 versions:
+  - version: "2.1"
+    time: 2026-12-08T15:05:00-05:00
+    pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.1.pdf
+    changes:
+      - "After an independent two-pass verification (every headline number recomputed, including a fresh reanalysis of the mouse-brain sessions): the extensive-grade theorem covers symmetric ordered phases; the shuffle onset below the tipping point is given for each distance; 16 distinct brain areas (17 area recordings); ordered nodes stay within 0.003 nats of the cap; the 2D causal-set onset is about 35 elements; the SYK and Planck-patch nats are an analogue of the test; the constants' prior dependence is stated; the generalised Curie–Weiss phase diagram is credited to Ellis and Newman; a Verification paragraph. 23 pages."
+      - "PDF SHA-256 1ec61e88e06c9f3c7a0697419768d218a63af472c19ce7d789ff76d6684037f9"
+      - "Source bundle SHA-256 843f7959b1becbe3830fc9a439c964be8befc12148d497198544829956ebca94"
   - version: "2.0"
     time: 2026-12-08T02:49:00-05:00
     pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.0.pdf
@@ -54,7 +62,7 @@ versions:
 3. **Emergence comes in grades.** The extra information stays bounded (structure without a new phase), grows like √N (at the tipping point), or grows in proportion to N (a new phase). The last grade has a general proof.
 4. **A second level emerges when the groups themselves become the parts.** Its coupling is the coupling between groups times how strongly each group's total fluctuates, which for an ordered group is n times its squared order. So the first emergence makes the second one easier: ordered blocks of n members need a coupling about n times weaker to line up with each other. This is now a **theorem** for groups with *any* inside (section 5), exact whenever the group's total is "strictly sub-Gaussian", which every ferromagnetic group is; groups whose total has heavy tails line up earlier and with a jump. Each level needs its own nat, and all levels together cannot spend more than the total correlation of the parts (the **nat ledger**, proven).
 5. **Loose clusters of oscillators synchronise early, and now we know exactly when** (section 6): the threshold has a second channel (the global pull also pumps each cluster's own order), and simulations match it to five decimal places in the growth rate.
-6. **How many levels can N parts hold?** (section 7) A hierarchy in which every level is emergent needs each node to have at least 1 + 1/τ children, where τ is the total correlation per part, so its depth is at most ln N / ln(1 + 1/τ). Two perfectly ordered on/off units never make an emergent pair; three do.
+6. **How many levels can N parts hold?** (section 7) A hierarchy in which every level is emergent needs some node with at least 1 + (N − 1)/TC ≈ 1 + 1/τ children, where τ is the total correlation per part, so its depth is at most ln N / ln(1 + 1/τ). Two perfectly ordered on/off units never make an emergent pair; three do.
 7. **In the mouse brain** (section 8), the theorem predicts from the neuron-level couplings alone which brain areas move together (correlation of the pattern 0.84 to 1.00, about half the size) and that the whole-brain level is far from emergent in quiet waking, as measured.
 8. **Applied to fundamental physics:** the arrow of time and hadron masses pass; temperature of an ideal gas is an *aggregate*, not emergent; c, ħ and G are outside the test; gravity passes the test in every model where its parts are known (geometry is an ordered phase of entanglement; see [Does gravity pass the test?](/n-prime/emergent-gravity/)), and our own gravity stays open; consciousness cannot be decided by this test.
 
@@ -86,7 +94,7 @@ Anderson's *More is different* (1972) made the point. Landau theory says when a 
 
 **What you see.** The simplest magnet (Curie–Weiss), exact up to a million members. Left: the collective information of the magnetisation below, at and above the tipping point. Right: the group size where one nat is reached, for the shuffle test and for the twin test.
 
-**What to notice.** Below the tipping point the information stops growing at 1.195 nats, exactly the predicted ½(χ − 1 − ln χ). At the tipping point it grows like 0.585 √N. Above it, it grows in proportion to N at 0.2361 nats per member, exactly the large-deviation rate of the shuffled copy. On the right: the shuffle test is passed at 10 to 15 members near the tipping point, on both sides; the twin test needs 0.8417 / ε² members. **Collective structure comes long before a new phase.** Critical opalescence in fluids is the familiar example.
+**What to notice.** Below the tipping point the information stops growing at 1.195 nats, exactly the predicted ½(χ − 1 − ln χ). At the tipping point it grows like 0.585 √N. Above it, it grows in proportion to N at 0.2361 nats per member, exactly the large-deviation rate of the shuffled copy. On the right: the shuffle test is passed at 10 to 13 members just above the tipping point, and at 14 to 15 just below it (within 2%; further below, the bounded value only just exceeds one nat, so more members are needed); the twin test needs 0.8417 / ε² members. **Collective structure comes long before a new phase.** Critical opalescence in fluids is the familiar example.
 
 ## 4. A second level: the groups become the parts
 
@@ -133,7 +141,7 @@ Clusters of oscillators are not in equilibrium, so the theorem does not apply di
 The nat ledger is a budget, and it answers the question in three steps.
 
 1. **Each node has its own budget**: the correlation between its children's parts. The budgets add up exactly to the total correlation, and no node can carry more than its own.
-2. **A full hierarchy needs wide branching.** If every node is emergent, nodes need at least 1 + 1/τ children, where τ is the total correlation per part. With even branching the depth is at most **ln N / ln(1 + 1/τ)**.
+2. **A full hierarchy needs wide branching.** If every node is emergent, some node needs at least 1 + 1/τ children, where τ is the total correlation per part. With even branching the depth is at most **ln N / ln(1 + 1/τ)**.
 3. **Two ordered on/off units never make an emergent pair**: a node can carry at most (k − 1) ln 2 nats from k ordered on/off children, less than one nat for k = 2. Ternary trees of ordered units work, with the budget spent to the last nat.
 
 **Checked exactly** on 228 nested hierarchical magnets (up to 4,096 parts, branching 2, 3, 4 and 8): every bound holds. Three regimes appear: ordered (every level emergent when k ≥ 3, none when k = 2), disordered (only the lowest levels), and in between, where **emergence can start in the middle**: upper levels are emergent while the lowest is not (0.68, 1.26, 1.84, 2.08 nats from level 1 up).
@@ -142,7 +150,7 @@ The nat ledger is a budget, and it answers the question in three steps.
 
 ![Left: predicted against measured correlation between brain areas for three mice, points along a line of slope about one half. Right: brain-level information for three sessions and three time bins, all below 0.07 nats](/n-prime/emergence-theory/g3_brain.jpg)
 
-**The data.** 1,346 neurons in 17 brain areas of three mice (Steinmetz et al. 2019, open data on DANDI), recorded with Neuropixels probes during quiet waking. A neuron's part is whether it fired in a 50 ms window, an area's total is how many of its neurons fired, the brain's total is the sum.
+**The data.** 1,346 neurons in 16 brain areas of three mice (17 area recordings: one thalamic nucleus, VPM, appears in two sessions) (Steinmetz et al. 2019, open data on DANDI), recorded with Neuropixels probes during quiet waking. A neuron's part is whether it fired in a 50 ms window, an area's total is how many of its neurons fired, the brain's total is the sum.
 
 **The test.** Fit the couplings between all neurons, then let the theorem predict how areas move together using only each area's internal fluctuation and the couplings projected onto area totals, with nothing fitted at the area level.
 
