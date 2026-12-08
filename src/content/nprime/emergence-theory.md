@@ -4,10 +4,10 @@ summary: "One rule for three questions: when something counts as emergent (one n
 status: In progress
 order: 0.65
 date: 2026-12-08T01:05:00-05:00
-updated: 2026-12-08T15:20:00-05:00
+updated: 2026-12-08T15:37:00-05:00
 links:
-  - { label: "Paper v2.1 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.1.pdf" }
-  - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.1-source.tar.gz" }
+  - { label: "Paper v2.2 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.2.pdf" }
+  - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.2-source.tar.gz" }
   - { label: "Verification of this paper", href: "/n-prime/verification-emergence/" }
   - { label: "All numbers (JSON)", href: "/n-prime/emergence-theory/results.json" }
   - { label: "Hierarchy theorem numbers (JSON)", href: "/n-prime/emergence-theory/results-hierarchy.json" }
@@ -29,6 +29,13 @@ parts:
   - { name: "Gravity under the test (tensor networks, SYK, causal sets, constants)", done: true }
   - { name: "Frozen disorder; cells → tissues data", done: false }
 versions:
+  - version: "2.2"
+    time: 2026-12-08T15:37:00-05:00
+    pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.2.pdf
+    changes:
+      - "Adds the pre-registered test of the brain prediction under anaesthesia (study G4, 17 mice, DANDI:000458; see /n-prime/brain-onset/): partly supported. Order rises in all 17 and jumps below the linear threshold where it can be timed, but reaches one nat in only 3, is not synchronous across areas and is not two-state. Revised conjecture item (v); abstract updated. Independent recomputation in the repository. 25 pages."
+      - "PDF SHA-256 5d87fe05d77c9f54bfc6a0eaad8d8cb36b247a641190dcdf1855131e5ef48fe9"
+      - "Source bundle SHA-256 35227d9da29baf0fb4cb017e57b52f2d5441c56ab71ae0f30fd3f51229e6f101"
   - version: "2.1"
     time: 2026-12-08T15:05:00-05:00
     pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.1.pdf
