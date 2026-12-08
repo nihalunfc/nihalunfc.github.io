@@ -4,12 +4,13 @@ summary: "The capstone of the time, entropy, emergence and primes studies. Entro
 status: Live
 order: 0.6
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-08T01:10:00-05:00
+updated: 2026-12-08T01:20:00-05:00
 links:
   - { label: "Paper v1.3 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf" }
   - { label: "Short journal version v1.1 (PDF, 3 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3-source.tar.gz" }
   - { label: "Verification of the flagship paper", href: "/n-prime/verification-flagship/" }
+  - { label: "Machine-checked proofs (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/TimeCount.lean" }
   - { label: "Code: nprime quantity (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/quantity.py" }
   - { label: "All numbers (JSON)", href: "/n-prime/quantity-of-time/results.json" }
   - { label: "Real-clock measurement (JSON)", href: "/n-prime/quantity-of-time/real-clocks.json" }
@@ -78,6 +79,8 @@ parts:
   - { name: "The price of making an instant: frontier, optimal clock, Landauer reset", done: true }
 ---
 **Flagship paper of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 6:55 PM ET. It brings together [Emergence of entropy-based time](/n-prime/entropic-time/) (my 2021 model, `$S = k_B\, n \ln x$`), [record time](/n-prime/record-time/), the [emergence onset rule](/n-prime/emergence/), the [prime-gap entropy limit D](/n-prime/gap-entropy/) (first found by J. C. Kerr), and the [cosmology study](/n-prime/cosmology/).
+
+**✓ Machine-checked (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the core laws are checked by computer: the definition of `$N_T$`, the memory bound of L0, the entropic-time law `$N_T - 1 = S/(k_B \ln x)$`, the classical record law `$N_T/(N+1) \to e^{-h(p)/p}$` (as a limit, for every `$0 < p < 1$`), and the exact prime-clock identity with every cell a prime gap. The quantum law `$1 + Np$`, Holevo's bound, the counter law L1 and the conditional prime limit `$e^{\gamma-1}$` are not machine-checked.
 
 **The question in one line.** Entropy has a count behind it: the number of states a system can tell apart. Can time have one too, and how much of it is there?
 
