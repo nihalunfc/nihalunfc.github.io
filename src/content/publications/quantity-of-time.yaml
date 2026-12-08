@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
+version: "1.2"
 date: 2026-12-08T00:15:00-05:00
 abstract: >-
   Entropy counts distinguishable states. I propose that the quantity of time be counted the same way, as the number of instants a
@@ -17,15 +17,17 @@ abstract: >-
   twin test and the one-nat test equal up to a constant; percolation 3.12), shows that the arrow of time is a 3.29-nat event at every
   bias, and that a counting clock gains half a bit about its direction about four times sooner, in entropy, than half a bit about the time, and shows that the arithmetic of the primes becomes visible
   within about two gaps (single gaps need about 64) through residue memory worth ln(q/(q−1)) nats per gap for each small prime q, against the single-gap entropy
-  deficit D = 0.0696 nats found by Kerr.
-keywords: [quantity of time, entropy, distinguishable instants, entropic time, records, thermodynamic uncertainty relation, arrow of time, emergence, onset, prime numbers, Hardy–Littlewood, Page–Wootters]
+  deficit D = 0.0696 nats found by Kerr. Version 1.2 adds a second law for time: the accumulated time information never decreases,
+  a stretch of fixed length loses distinguishable instants under autonomous Markov dynamics, each lost instant is paid for in entropy
+  production, and local clocks combine sub-multiplicatively (n identical counters give sqrt(n) times the instants of one).
+keywords: [quantity of time, entropy, distinguishable instants, entropic time, records, thermodynamic uncertainty relation, arrow of time, emergence, onset, prime numbers, Hardy–Littlewood, Page–Wootters, second law, entropy production, coarse-graining]
 subjects: [cond-mat.stat-mech, quant-ph, math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/quantity-of-time
 page: n-prime/quantity-of-time
 note: "Flagship paper of N Prime: the synthesis of the time, entropy, emergence and primes studies."
 bibkey: sulaiman2026quantitytime
 order: 0
-pdfSha256: 1fa7d844021466df5f7cabb8815225d5a633f0f733e943c3cb27e6c0193ecd1e
+pdfSha256: 58c9ae83d4cadb654dec1bf9798b9d032c53228e48393836bd57a6e4a54a42ae

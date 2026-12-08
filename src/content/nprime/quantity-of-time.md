@@ -4,20 +4,29 @@ summary: "The capstone of the time, entropy, emergence and primes studies. Entro
 status: Live
 order: 0.6
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-08T00:15:00-05:00
+updated: 2026-12-08T00:30:00-05:00
 links:
-  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf" }
+  - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf" }
   - { label: "Short journal version v1.1 (PDF, 3 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2-source.tar.gz" }
   - { label: "Verification of the flagship paper", href: "/n-prime/verification-flagship/" }
   - { label: "Code: nprime quantity (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/quantity.py" }
   - { label: "All numbers (JSON)", href: "/n-prime/quantity-of-time/results.json" }
+  - { label: "Code: nprime time-second-law (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/second_law.py" }
+  - { label: "Second-law numbers (JSON)", href: "/n-prime/quantity-of-time/second-law.json" }
   - { label: "Emergence of entropy-based time", href: "/n-prime/entropic-time/" }
   - { label: "Record time", href: "/n-prime/record-time/" }
   - { label: "Emergence onset", href: "/n-prime/emergence/" }
   - { label: "Prime-gap entropy limit D", href: "/n-prime/gap-entropy/" }
   - { label: "Companion: does motion make time?", href: "/n-prime/origin-of-time/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-08T00:30:00-05:00
+    pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf
+    changes:
+      - "New section: a second law for time. Accumulated time information never decreases; a stretch of fixed length loses instants under autonomous Markov dynamics; each lost instant is paid for in entropy production; coarse-graining; local and global clocks. Proofs in Supplement S5. 15 pages."
+      - "PDF SHA-256 58c9ae83d4cadb654dec1bf9798b9d032c53228e48393836bd57a6e4a54a42ae"
+      - "Source bundle SHA-256 22e6af9398db4d7b7f3a1a60bf1e501cab4a23ce67a309c4f3a7916b800969dd"
   - version: "1.1"
     time: 2026-12-08T00:15:00-05:00
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf
@@ -45,6 +54,7 @@ parts:
   - { name: "Two independent checks for every number", done: true }
   - { name: "Two-pass verification and v1.1", done: true }
   - { name: "Short journal version (3 pages)", done: true }
+  - { name: "A second law for time: accumulation, stretches, entropy price, coarse-graining, composition", done: true }
   - { name: "Experiment: count instants in a real clock (qubit or molecular motor)", done: false }
   - { name: "Prove the onset rule beyond the Gaussian argument", done: false }
 ---
@@ -116,11 +126,39 @@ and, if the Hardy–Littlewood conjecture holds, `$N_T \to e^{\gamma - 1}\,\pi(N
 
 ![The primes as a clock](/n-prime/quantity-of-time/fig4_primes.png)
 
-## 5. A cosmological remark (speculative)
+## 5. A second law for time (new in v1.2)
+
+Entropy matters partly because it obeys a law of change. Does the quantity of time? The short answer: the count itself can rise or fall, but two quantities built from it obey exact laws, and one of them is tied directly to entropy production.
+
+Write `$\ln N_T$` as the average *novelty* of an instant: how far each moment's state is from the history averaged over all moments, `$\ln N_T = \frac{1}{N+1}\sum_t D(p_t\,\Vert\,\bar p)$`.
+
+**Theorem A, accumulation (proven).** The accumulated time information `$K_N = (N+1)\ln N_T$` never decreases as the history grows. Each new moment adds exactly `$(N+1)\,I(\mathbb 1[t=N];X_t)$`, the information that tells the present from the whole past. So `$N_T$` grows only when the newest moment is more novel than the average one. A system that forgets has a finite stock of time information, `$K_\infty=\sum_t D(p_t\Vert\pi)$`, spread ever more thinly: `$\ln N_T \approx K_\infty/N$` (my cavity: `$K_\infty = 3.3336$` nats exactly).
+
+**Where it fails.** `$N_T$` itself is not monotone. The primes show it best: read as a clock, `$N_T$` jumps at every prime and sags inside long gaps (it falls in 23.7% of all steps up to 200,000), while `$K_N$` rises at every step.
+
+**Theorem B, the second law for a stretch of time (proven).** For any process whose law of motion does not change with time (time-homogeneous Markov), a stretch of fixed length holds fewer and fewer distinguishable instants as it moves later. The loss per step is exactly `$I(\tau;X\,|\,X')$`, the information a step destroys about when it started; equivalently, the uncertainty about *when* never decreases. A counter fits both pictures: its whole history gains instants like `$\sqrt T$`, but a stretch of length 50 holds 1.891 instants at the start and only 1.004 after 6,400 time units. Counters make time only by making history longer. It fails for driven systems whose rules change in time (a drive switched on raises a stretch from 1 to 9 instants).
+
+**Theorem C, the entropy price of forgetting (proven).** For a system obeying a master equation with local detailed balance,
+
+```math
+-\frac{d}{ds}\ln N_T \;=\; \langle\sigma\rangle - \sigma(\bar p)\;\in\;[0,\langle\sigma\rangle],
+```
+
+where `$\sigma$` is the entropy production rate. Instants are lost only through dissipation, and never faster than entropy is produced. (The gap `$\langle\sigma\rangle-\sigma(\bar p)$` is the "mismatch cost" of Kolchinsky and Wolpert, here applied to the moments of a history.) For a deterministic step, Landauer's bound gives at least `$k_BT$` of heat per nat of `$\ln N_T$` lost. Checked in 400 random systems to finite-difference accuracy; typically only 0.3% of dissipation goes into forgetting time, at most 83%.
+
+**Theorem D, coarse-graining (proven).** A coarser view of the state, or of the clock, can only lower `$N_T$`. Invertible dynamics keeps the fine-grained count exactly; the coarse-grained one decays and can come back. In Arnold's cat map on a 101×101 grid, the fine-grained count of every stretch stays at 5.390, while a 16-cell observer sees it fall from 1.720 to 1.011 and return at the map's period, 25 steps. This is Loschmidt and Zermelo, for time.
+
+**Proposition E, local and global clocks (proven).** If local clocks are independent apart from their shared time, the whole has at least the best part's instants and at most the product. Agreeing clocks sharpen, they do not multiply: 64 counters together give 64.2 instants (the law predicts 63.8), not the `$10^{59}$` a product would give. Entropy adds over parts; time does not. And time can live only in correlations: two random bits whose parity is the parity of `$t$` each carry no time, yet together tell two moments apart. A whole can have a clock that none of its parts has.
+
+![A second law for time](/n-prime/quantity-of-time/fig5_second_law.png)
+
+![The entropy price of lost instants, and local clocks](/n-prime/quantity-of-time/fig6_price.png)
+
+## 6. A cosmological remark (speculative)
 
 For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx 10^{122.5}$` (with `$\Lambda$` from my [cosmology fits](/n-prime/cosmology/)). The number of Planck times in one de Sitter Hubble time is exactly `$\sqrt{S/\pi} \approx 10^{61}$`: the square-root form of law L1. The horizon could hold about `$4.6\times10^{122}$` one-bit records: the linear form of L2. This is the usual holographic scaling and not evidence for either law; I note it only as a pointer.
 
-## 6. What is proven, what is not
+## 7. What is proven, what is not
 
 | Result | Status |
 |---|---|
@@ -132,10 +170,15 @@ For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx
 | Arrow at 3.285 nats; direction before duration (2.1 vs 8.0 nats for half a bit) | Known form (Kawai–Parrondo–Van den Broeck; Roldán et al.); comparison new; exact sums |
 | Primes: exact clock formula; limit `$e^{\gamma-1}$` | Exact identity; limit conditional on Hardy–Littlewood |
 | Residue memory `$\ln\frac{q}{q-1}$` per gap, unbounded sum | Conditional on Hardy–Littlewood; Mertens sum proven; measured to `$10^{18}$` |
+| A: accumulated time information `$(N+1)\ln N_T$` never decreases | Proven (chain rule); checked in 2,000 random chains |
+| B: a fixed stretch loses instants under time-homogeneous Markov dynamics | Proven (data processing); fails for driven or coarse-grained dynamics |
+| C: instants lost = `$\langle\sigma\rangle-\sigma(\bar p)$`, at most the entropy produced | Proven (master equation, local detailed balance); checked in 400 systems |
+| D: coarse-graining lowers `$N_T$`; fine-grained conserved, coarse-grained recurs | Proven; cat-map example exact |
+| E: local clocks combine between max and product; synergy possible | Proven |
 | Cosmological remark | Speculative |
 
 **Credits.** The limit D is J. C. Kerr's (Zenodo, 5 December 2026). The uncertainty relations (Barato–Seifert, Gingrich et al., Di Terlizzi–Baiesi), the arrow-of-time entropy (Kawai–Parrondo–Van den Broeck) and work on the precision of clocks (Erker et al., Pearson et al., Meier et al., Prech et al.) are the known ingredients; the paper lists them in full.
 
-## 7. Paper
+## 8. Paper
 
-**How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes.** Nihal Vellaramkallingal Sulaiman, draft v1.1, 12 pages, letter plus supplement. [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf) · [LaTeX source](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1-source.tar.gz). A short version for a journal letter (3 pages, two-column) is [here](/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf). Both were checked twice; the record is on the [verification page](/n-prime/verification-flagship/). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT. Reproduce everything with `nprime quantity --out q/` (about 15 minutes on 4 cores) and `nprime quantity-paper`.
+**How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes.** Nihal Vellaramkallingal Sulaiman, draft v1.2, 15 pages, letter plus supplement (v1.2 adds Section 6, a second law for time, and Supplement S5 with its proofs). [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf) · [LaTeX source](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2-source.tar.gz) · reviewed v1.1: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf). A short version for a journal letter (3 pages, two-column) is [here](/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf). Both were checked twice; the record is on the [verification page](/n-prime/verification-flagship/). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT. Reproduce everything with `nprime quantity --out q/` (about 15 minutes on 4 cores) and `nprime quantity-paper`; the second-law checks with `nprime time-second-law` (about 15 seconds).
