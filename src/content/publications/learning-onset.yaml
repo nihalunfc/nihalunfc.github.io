@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
-date: 2026-12-07T16:00:00-05:00
+version: "1.1"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   A deep network whose every layer is wired by one fixed sparse graph learns nothing until its depth reaches the graph distance from the input
   neurons to the read-out neurons, and then reaches near-final accuracy in a single layer. The lower bound is the elementary light-cone
@@ -23,10 +23,10 @@ abstract: >-
 keywords: [sparse neural networks, expander graphs, Ramanujan graphs, under-reaching, over-squashing, signal propagation, trainability, depth]
 subjects: [cs.LG, cs.NE, stat.ML]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Learning-Onset-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Learning-Onset-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Learning-Onset-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Learning-Onset-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/onset
 page: n-prime/onset
 bibkey: sulaiman2026learningonset
 order: 4
-pdfSha256: a6888d8e7cc2c509ae8fdecd36783dd0471ff10ea0aee39114fdb2fc31a19a3b
+pdfSha256: 071c3da1c1c2f82d436085c7315672bfe30b58b0b440a02fdf9c7c505d15ae68

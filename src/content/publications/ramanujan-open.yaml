@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T15:50:00-05:00
+version: "1.2"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   Almost every result Ramanujan stated without proof has since been proved or corrected. Of 33 results and the questions they raised, six remain
   open: Lehmer's question whether τ(n) ever vanishes, the infinitude of primes p with p | τ(p), the Riemann hypothesis for L(Δ,s), Robin's
@@ -20,11 +20,11 @@ abstract: >-
 keywords: [Ramanujan tau function, Lehmer conjecture, non-ordinary primes, Atkin–Serre conjecture, Sato–Tate, Robin inequality, colossally abundant numbers, Brocard problem, partition function parity]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/ramanujan-open
 page: n-prime/ramanujan
 note: "Preprint draft · DOI pending."
 bibkey: sulaiman2026ramanujanopen
 order: 5
-pdfSha256: 6277492f8e2c62bb2f5430056b5b08402a535860977f8641dec2bc6c2075ac11
+pdfSha256: 4f3583483cca3e40bc802fa40c858775ce6ec74f47515ec6bd4825bbd0cc629e

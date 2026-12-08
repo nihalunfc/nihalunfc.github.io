@@ -1,0 +1,19 @@
+title: "The Birch and Swinnerton-Dyer conjecture in data: Goldfeld's √2, the rank read from primes, and the onset of murmurations on 1.28 million elliptic curves"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "2.0"
+date: 2026-12-08T02:45:00-05:00
+abstract: >-
+  Nothing in this paper is a step towards a proof of the Birch and Swinnerton-Dyer conjecture. We give open, from-scratch numerical probes of its main statements on all 1 282 361 elliptic curves over ℚ with conductor N<2×10^5 (Cremona's tables), each checked against the literature. From our own point counts (2.7 million, all within Hasse's bound) we recompute L(E,1) and L'(E,1) for 600 curves (agreement 4.7×10^-15) and confirm that the analytic order of Sha is an integer square on every curve. Goldfeld proved that if partial Euler products at the centre behave like C(log x)^r then C=√2 e^rγr!/L^(r)(E,1); on 1 200 curves of ranks 0–3 the median log-ratios lie in [-0.08,0.12], whereas omitting the √2 shifts them to [0.27,0.47]: the data select the full constant at the 10% level. The rank read from the slope of log∏_p≤ xN_p/p plateaus at 63% accuracy by x≈3×10^3, consistent with an error term controlled by low-lying zeros. Murmurations of a_p (20 728 isogeny classes, 5 000≤ N<10 000) reach 3σ at about 400 curves. Two negative results: Delaunay's Sha heuristic cannot yet be tested at these conductors, and extrapolating Goldfeld's constant in 1/log x is unstable.
+keywords: [elliptic curves, Birch–Swinnerton-Dyer conjecture, Goldfeld constant, murmurations, partial Euler products, computational number theory]
+subjects: [math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/BSD-Data-Paper-v2.0.pdf
+source: /downloads/science/n-prime/BSD-Data-Paper-v2.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/bsd
+page: n-prime/clay
+bibkey: sulaiman2026bsddata
+order: 9
+pdfSha256: ed08eb93d03fc1f22ee0fb7164db86e34025e291421dc6fcae9e23e41a10c513

@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.2"
-date: 2026-12-07T17:47:00-05:00
+version: "1.3"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   We report exhaustive computations on four open problems from the Erdős problems database that a finite search can falsify, together with the
   elementary arguments that make the searches complete. Problem 375 (Grimm's conjecture): every run of consecutive composites has distinct prime
@@ -21,11 +21,11 @@ abstract: >-
 keywords: [Erdős problems, Grimm's conjecture, prime gaps, least common multiple, perfect powers, Erdős–Woods, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.2.pdf
-source: /downloads/science/n-prime/Erdos-Problems-Paper-v1.2-source.tar.gz
+pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.3.pdf
+source: /downloads/science/n-prime/Erdos-Problems-Paper-v1.3-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/erdos
 page: n-prime/erdos
 note: "#458 exponent-budget lemma machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026erdos
 order: 8
-pdfSha256: b31a599c071791e10b00844f7fb4ecb81949c144a9198977e8b9fec80c1c76e1
+pdfSha256: f63e4c3a3ffd468b8e48de1274e79476f4071915a38611e6ef33b9cd340908b7

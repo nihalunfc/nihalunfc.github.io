@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T15:44:00-05:00
+version: "1.2"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   Periodical cicadas, biological clocks, interfering waves, crystals and quantum-chaotic spectra are often said to "know" the prime numbers.
   We build a faithful numerical model of each, read off the arithmetic function it actually computes, and measure the size at which it stops
@@ -25,11 +25,11 @@ abstract: >-
 keywords: [prime numbers, explicit formula, Riemann zeta zeros, sieve, random sieve, quantum chaos, prime detection, Ramanujan graphs, Zadoff–Chu sequences, Costas arrays]
 subjects: [math.NT, nlin.CD, eess.SP]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Primes-in-Nature-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Primes-in-Nature-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Primes-in-Nature-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Primes-in-Nature-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/nature
 page: n-prime/nature
 note: "The surrogate-spectrum test and the ranking bandwidth law were reported first by Ebrahem (Research Square rs-11849960, 25 November 2026); in this paper they are replications."
 bibkey: sulaiman2026primesnature
 order: 4
-pdfSha256: 5740842587018a3118d7347c08c50f5772afc3ac301f138da49130e4e6b4b993
+pdfSha256: 2552babc510fdf076c36fc96878c348f59d610c857604908ec92d6dbebd8bfcf

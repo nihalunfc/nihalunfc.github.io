@@ -25,5 +25,6 @@ code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/relativity-of-ent
 page: n-prime/relativity-of-entropy
 note: "Companion to the flagship paper: is entropy relative like time?"
 bibkey: sulaiman2026relativityentropy
-order: 0.11
+order: 99
 pdfSha256: 23c75250393605ba1ae36ed3dc09b726941d410ce27c0b417037d4df5e467d02
+supersededBy: quantity-of-time

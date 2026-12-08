@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.3"
-date: 2026-12-07T18:25:00-05:00
+version: "1.4"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   We compute exactly the rational Hodge classes of three families on which the Hodge conjecture can be made fully explicit, and record where the
   elementary constructions of algebraic cycles stop. We do not prove or disprove the conjecture. For Fermat varieties we enumerate the Hodge
@@ -22,11 +22,11 @@ abstract: >-
 keywords: [Hodge conjecture, Fermat varieties, algebraic cycles, Hodge characters, Hilbert basis, Tate conjecture, K3 surfaces, CM abelian varieties, Weil classes, G-flux]
 subjects: [math.AG, math.NT, hep-th]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Hodge-Census-Paper-v1.3.pdf
-source: /downloads/science/n-prime/Hodge-Census-Paper-v1.3-source.tar.gz
+pdf: /downloads/science/n-prime/Hodge-Census-Paper-v1.4.pdf
+source: /downloads/science/n-prime/Hodge-Census-Paper-v1.4-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/hodge
 page: n-prime/hodge
 note: "Preprint draft · DOI pending · Coset lower bound machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026hodgecensus
 order: 7
-pdfSha256: efd63ced46f322c5c2d67bc6a6628f7178d2760c0c7fe0816d8fb9dfe34e699f
+pdfSha256: fbeb54f0b6c8f508e4fbe8c74a74263dd44874ee4765beda53588371641520f6

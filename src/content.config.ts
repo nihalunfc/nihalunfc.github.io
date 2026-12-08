@@ -243,6 +243,7 @@ const publications = defineCollection({
     bibkey: z.string(),
     order: z.number().default(50),
     pdfSha256: z.string().optional(),
+    supersededBy: z.string().optional(), // id of the publication that now carries this draft's content (merged or absorbed)
   }),
 });
 

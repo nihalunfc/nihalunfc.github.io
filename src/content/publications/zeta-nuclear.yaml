@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T16:01:00-05:00
+version: "1.2"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   The pair correlation of the nontrivial zeros of the Riemann zeta function coincides with that of the Gaussian Unitary Ensemble (GUE), the
   random-matrix class of chaotic quantum systems without time-reversal symmetry, while compound-nucleus resonances are usually described by the
@@ -21,10 +21,10 @@ abstract: >-
 keywords: [Riemann zeta zeros, random matrix theory, GUE, GOE, neutron resonances, nuclear data, time-reversal symmetry, Porter–Thomas, spectral statistics]
 subjects: [nucl-th, math.NT, math-ph]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Zeta-Nuclear-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Zeta-Nuclear-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Zeta-Nuclear-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Zeta-Nuclear-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/zeta-nuclear
 page: n-prime/zeta-nuclear
 bibkey: sulaiman2026zetanuclear
 order: 6
-pdfSha256: 061454a2e6db3105f7a5f4ba1973444d0111c83f54c1d806ad1e32491e7ec224
+pdfSha256: e8669f6c436d72076dc0a38e4cec8e71f2f57cfb68b2d7638c363c37f5a15883

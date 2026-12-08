@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "0.2"
-date: 2026-12-07T16:29:00-05:00
+version: "0.3"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   We do not decide whether an odd perfect number exists; we measure how close odd numbers come, with tests written down before they were run.
   A two-adic argument shows that a Descartes-type spoof σ(m)(x + 1) = 2mx with odd x needs m to be a perfect square, 2m − σ(m) to divide m,
@@ -18,11 +18,11 @@ abstract: >-
 keywords: [odd perfect numbers, spoof perfect numbers, Descartes number, abundancy index, sum of divisors, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf
-source: /downloads/science/n-prime/Odd-Perfect-Paper-v0.2-source.tar.gz
+pdf: /downloads/science/n-prime/Odd-Perfect-Paper-v0.3.pdf
+source: /downloads/science/n-prime/Odd-Perfect-Paper-v0.3-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/odd-perfect
 page: n-prime/odd-perfect
 note: "Parity lemma machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026oddperfect
 order: 7
-pdfSha256: 58a77a04ed6d6e6e0d561d0228676ae2f0f180589ca9f9fc45ff1d0bd5fabcf8
+pdfSha256: 7dbd663c0afe721234f4d27dc495fbc650e7650cc5508b240ae0e8992e8f56cb

@@ -3,12 +3,15 @@
 // Used on /publications/ and at the top of the paper's own page (the entry's `page`).
 import type { CollectionEntry } from 'astro:content';
 import { apa, bibtex, doiUrl } from '../cite';
-interface Props { pub: CollectionEntry<'publications'>; full?: boolean; heading?: string }
-const { pub, full = false, heading } = Astro.props;
+interface Props { pub: CollectionEntry<'publications'>; full?: boolean; heading?: string; supTitle?: string }
+const { pub, full = false, heading, supTitle } = Astro.props;
 const d = pub.data;
 const fmt = (t: Date) => t.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Toronto' });
-const label = { 'In preparation': 'In preparation', Draft: 'Preprint draft · DOI pending', Preprint: 'Published preprint', Published: 'Peer-reviewed' }[d.status];
-const cls = { 'In preparation': 'prep', Draft: 'draft', Preprint: 'pre', Published: 'pub' }[d.status];
+const sup_by = d.supersededBy;
+const label0 = { 'In preparation': 'In preparation', Draft: 'Preprint draft · DOI pending', Preprint: 'Published preprint', Published: 'Peer-reviewed' }[d.status];
+const label = sup_by ? 'Superseded draft' : label0;
+const cls0 = { 'In preparation': 'prep', Draft: 'draft', Preprint: 'pre', Published: 'pub' }[d.status];
+const cls = sup_by ? 'sup' : cls0;
 const hasFiles = d.status !== 'In preparation';
 const id = `pub-${pub.id}`;
 // Display only: 10^30 → 10<sup>30</sup> (citations keep the plain form; BibTeX gets \textsuperscript).
@@ -34,7 +37,8 @@ const sup = (t: string) => esc(t).replace(/\^\(([^)]*)\)|\^([\w.−-]+)/g, (_m, 
     {hasFiles && <div><dt>Licence</dt><dd>{d.license}</dd></div>}
     {d.conceptDoi && <div><dt>All versions</dt><dd><a href={doiUrl(d.conceptDoi)}>{d.conceptDoi}</a></dd></div>}
   </dl>
-  {d.status === 'Draft' && <p class="pc-note">Draft: this is the exact version posted for reading. It is archived on Zenodo with a DOI only after the author approves it; the DOI and citation details then appear here.</p>}
+  {sup_by && <p class="pc-note"><b>Superseded.</b> This draft is no longer published separately: its content is now part of <a href={`/publications/#pub-${sup_by}`}>{supTitle ?? sup_by}</a>. It is kept here, with its files, for the record. Please cite the newer paper.</p>}
+  {!sup_by && d.status === 'Draft' && <p class="pc-note">Draft: this is the exact version posted for reading. It is archived on Zenodo with a DOI only after the author approves it; the DOI and citation details then appear here.</p>}
   {d.status === 'In preparation' && <p class="pc-note">Being written. The paper will appear here as a draft first, then with its DOI.</p>}
   {d.note && <p class="pc-note">{d.note}</p>}
   {hasFiles && (
@@ -53,7 +57,7 @@ const sup = (t: string) => esc(t).replace(/\^\(([^)]*)\)|\^([\w.−-]+)/g, (_m, 
       {d.keywords.length > 0 && <p class="muted"><b>Keywords:</b> {d.keywords.join('; ')}</p>}
     </details>
   )}
-  {hasFiles && (
+  {hasFiles && !sup_by && (
     <details class="pc-cite" open={!!heading}>
       <summary>Cite as</summary>
       <p class="pc-lbl">APA <button type="button" class="pc-copy" data-copy={`${id}-apa`}>Copy</button></p>
@@ -77,6 +81,7 @@ const sup = (t: string) => esc(t).replace(/\^\(([^)]*)\)|\^([\w.−-]+)/g, (_m, 
 <style>
   .pubcard { border: 1px solid var(--line); border-radius: var(--radius, 12px); background: var(--surface); padding: 18px 20px; margin: 0 0 18px; }
   .pubcard.draft { border-style: dashed; }
+  .pubcard.sup { border-style: dotted; opacity: .8; }
   .pc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .pc-status { font-size: 12px; font-weight: 600; border-radius: 99px; padding: 2px 10px; white-space: nowrap; }
   .pc-status.draft { background: var(--warn-soft); color: var(--warn); }

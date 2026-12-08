@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
-date: 2026-12-07T18:56:00-05:00
+version: "1.1"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   Lehmer asked in 1932 whether a composite n can satisfy φ(n) | n − 1. We do not decide the question; we prove sharper lower bounds for the
   number of prime factors ω(n) outside the main case and reach each conclusion by two independent routes. A Lehmer number is cyclic (no prime
@@ -19,10 +19,10 @@ abstract: >-
 keywords: [Lehmer's totient problem, Euler's totient function, Carmichael numbers, cyclic numbers, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/lehmer
 page: n-prime/lehmer
 bibkey: sulaiman2026lehmer
 order: 8
-pdfSha256: 606420c356b3bcbc82656b42e22ba401744672109bf7c36241046d502aa82dc4
+pdfSha256: cb14487ed89a83b47207fa853b787a61e5bb35e45d7c5d82eed1bf657e09d3c7

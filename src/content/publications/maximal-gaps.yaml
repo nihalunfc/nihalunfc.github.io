@@ -23,5 +23,6 @@ source: /downloads/science/n-prime/Maximal-Prime-Gaps-Paper-v1.0-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/maxgaps
 page: n-prime/maxgaps
 bibkey: sulaiman2026maxgaps
-order: 10
+order: 99
 pdfSha256: aa99caa32bf84f1c8fa9dc15ab3c5cf9ecc323f4634d6c3a989c3281eac9c06c
+supersededBy: prime-gaps
