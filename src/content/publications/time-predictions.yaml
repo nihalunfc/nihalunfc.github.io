@@ -1,0 +1,25 @@
+title: "Ten ways to break the quantity of time: falsifiable predictions of N_T = e^{I(t;X_t)}, with checks against published numbers and machine-checked core laws"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-08T00:55:00-05:00
+abstract: >-
+  Ten numerical predictions of the quantity of time N_T = exp I(t; X_t), each with a value, an uncertainty, the measurement that would
+  refute it, published numbers that bear on it, and a label (proven, inherited, new, speculative). A thermally limited resonator clock
+  beats the classical counter ceiling sqrt(Σ/4πk_B) by exactly 2Q (Langevin check: 99.3 for 2Q = 100). A circadian clock read from its
+  phase alone forgets which day it is: about 7 distinguishable instants over ten days, against 72 with a cycle counter. A kinesin run
+  tells about 7.5 instants apart, against a ceiling of 14. A forecast of the prime clock N_T/π(N), registered before computing beyond
+  4e9, was checked at 10^10 (0.71941 vs 0.7191 ± 0.0004) and 10^11 (0.71442 vs 0.7140 ± 0.0006). The core laws are machine-checked in Lean 4.
+keywords: [quantity of time, falsifiable predictions, thermodynamic uncertainty relation, molecular motors, circadian clocks, resonator clocks, quality factor, Page–Wootters, emergence, prime numbers, Lean]
+subjects: [cond-mat.stat-mech, physics.bio-ph, math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Time-Predictions-Note-v1.0.pdf
+source: /downloads/science/n-prime/Time-Predictions-Note-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/quantity-predictions
+page: n-prime/time-predictions
+note: "Companion to the flagship paper: predictions that could break it."
+bibkey: sulaiman2026timepredictions
+order: 0.12
+pdfSha256: 65b7638632c66290c3d6824811a26c621bd84f72082607407903ade42f3c6a08
