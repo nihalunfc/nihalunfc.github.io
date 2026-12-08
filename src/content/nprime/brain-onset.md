@@ -4,19 +4,20 @@ summary: "A pre-registered test of the hierarchy theorem's prediction that brain
 status: In progress
 order: 0.655
 date: 2026-12-08T15:20:00-05:00
-updated: 2026-12-08T15:20:00-05:00
+updated: 2026-12-08T16:50:00-05:00
 links:
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/BRAIN_ONSET_PREREG.md" }
   - { label: "Code and write-up: nprime brain-onset", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/BRAIN_ONSET.md" }
   - { label: "Every number (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/G4_brain_onset.json" }
   - { label: "Summary per mouse (JSON)", href: "/n-prime/brain-onset/summary.json" }
   - { label: "The theory being tested: When is something emergent?", href: "/n-prime/emergence-theory/" }
+  - { label: "Next: the same test in natural sleep, and the brain's time count", href: "/n-prime/sleep-time/" }
 parts:
   - { name: "Pre-registration committed before any data were analysed", done: true }
   - { name: "17 mice, awake → isoflurane induction → isoflurane (DANDI:000458)", done: true }
   - { name: "Six pre-registered predictions: 3 pass, 3 fail", done: true }
   - { name: "Controls: firing rate, unit count, running, window length, bin size", done: true }
-  - { name: "Same test in natural sleep (wake → deep sleep) with several areas", done: false }
+  - { name: "Same test in natural sleep (wake → deep sleep): not supported, see /n-prime/sleep-time/", done: true }
   - { name: "Pre-registered test of the surprise: areas order after the whole brain", done: false }
 ---
 **Study G4.** Nihal Vellaramkallingal Sulaiman, 8 December 2026.
