@@ -1,0 +1,27 @@
+title: "Density is not order: the entropy ladder from water to black holes, tested on neutron stars, gravitational waves and black-hole shadows, and what still works at a singularity"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "0.1"
+date: 2026-12-08T00:44:00-05:00
+abstract: >-
+  The order deficit ΔS = S_max(M,R) − S, with S_max the larger of black-body radiation and a black hole of the same mass, separates order
+  from density (compactness C = GM/Rc²). On a ladder of eleven objects, squeezing matter orders it (entropy per baryon from 17 in the Sun to
+  6×10⁻⁶ in a cold neutron star, order depth 25), and a horizon sets the order depth to zero; black holes keep order only in spin. The
+  boundary is the horizon. Six neutron-star measurements give C = 0.12–0.25, inside every bound. The early universe was 32.5 decades below
+  its horizon bound (Penrose's 10¹²³), set by a measured smoothness ζ ≈ 4.6×10⁻⁵. All 167 GWTC-4 binary black holes increase horizon area
+  (median ratio 1.51). Integrating Bianchi IX toward the singularity, the Kasner parameter follows the BKL continued-fraction map to
+  1.1×10⁻⁹ over 137 bounces, with Gauss–Kuzmin era statistics and Lyapunov exponent π²/(6 ln 2). What survives at a singularity: mass, spin
+  and charge, the area law, the holographic bound, and a continued-fraction arithmetic.
+keywords: [singularity, entropy, black holes, neutron stars, Bekenstein bound, Hawking area theorem, GWTC-4, NICER, Event Horizon Telescope, BKL, Mixmaster, continued fractions, Weyl curvature hypothesis]
+subjects: [gr-qc, astro-ph.HE]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Density-Is-Not-Order-Paper-v0.1.pdf
+source: /downloads/science/n-prime/Density-Is-Not-Order-Paper-v0.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/singularity
+page: n-prime/singularity
+note: "Is the densest structure the most ordered?"
+bibkey: sulaiman2026densityorder
+order: 5
+pdfSha256: 14866ce08ef67b8f4cdb227f32e505ae62b9ee586ea05fb3f7e95cd387e1eb7b
