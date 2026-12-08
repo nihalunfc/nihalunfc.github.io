@@ -8,8 +8,8 @@ updated: 2026-12-08T15:05:00-05:00
 links:
   - { label: "All numbers (JSON)", href: "/n-prime/emergent-gravity/results.json" }
   - { label: "Code (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/emergent_gravity.py" }
-  - { label: "Study G4 numbers (JSON)", href: "/n-prime/emergent-gravity/g4_results.json" }
-  - { label: "Study G4 code (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/gravity_onset.py" }
+  - { label: "Study G2b numbers (JSON)", href: "/n-prime/emergent-gravity/g2b_results.json" }
+  - { label: "Study G2b code (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/gravity_onset.py" }
   - { label: "Paper section (LaTeX, GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/paper/emergence-theory/gravity.tex" }
   - { label: "The general theory of emergence", href: "/n-prime/emergence-theory/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
@@ -20,7 +20,7 @@ parts:
   - { name: "Causal sets: when a spacetime is recognisable", done: true }
   - { name: "Dimensionless constants: output of the renormalisation flow or input?", done: true }
   - { name: "Section 13 of the emergence-theory paper (draft v2.0)", done: true }
-  - { name: "Quenched threshold and hyperbolic (curved) bulk (study G4, section 6)", done: true }
+  - { name: "Quenched threshold and hyperbolic (curved) bulk (study G2b, section 6)", done: true }
   - { name: "Two-loop flow of the constants", done: false }
 ---
 **Study G2, companion to the general theory of emergence.** Nihal Vellaramkallingal Sulaiman, 8 December 2026.
@@ -89,11 +89,11 @@ So the fine-structure constant (a mix of hypercharge and SU(2)) is in between, a
 
 ## 6. Where geometry really switches on: sampled networks and a curved bulk
 
-*Study G4, 8 December 2026.*
+*Study G2b, 8 December 2026.*
 
-![Three panels. Left: for flat square networks built from actual random tensors, the change of entropy with network size against bond dimension, for three ways of making the bond dimension continuous; it is negative below about 1.8 and positive above, well left of the averaged threshold 1 + √2 marked in red and slightly left of Levy and Clark's band at 2.02. Middle: for a hyperbolic network, the entropy added per layer against bond dimension, computed exactly; it is zero up to about 1.77 and then rises in a straight line. Right: the same quantity for sampled hyperbolic networks, which turns on at a smaller bond dimension still.](/n-prime/emergent-gravity/g4_threshold.jpg)
+![Three panels. Left: for flat square networks built from actual random tensors, the change of entropy with network size against bond dimension, for three ways of making the bond dimension continuous; it is negative below about 1.8 and positive above, well left of the averaged threshold 1 + √2 marked in red and slightly left of Levy and Clark's band at 2.02. Middle: for a hyperbolic network, the entropy added per layer against bond dimension, computed exactly; it is zero up to about 1.77 and then rises in a straight line. Right: the same quantity for sampled hyperbolic networks, which turns on at a smaller bond dimension still.](/n-prime/emergent-gravity/g2b_threshold.jpg)
 
-![Three panels. Left: information between the two ends of flat sampled networks against their size; above the threshold it keeps growing and crosses one nat. Middle: entropy of an interval on the boundary of a large hyperbolic network against the logarithm of its length; the points lie on straight lines, a log law. Right: information shared by two opposite arcs of fixed shape against network size; for each bond dimension it levels off, and it only reaches one nat for bond dimension above about 1.95.](/n-prime/emergent-gravity/g4_grade.jpg)
+![Three panels. Left: information between the two ends of flat sampled networks against their size; above the threshold it keeps growing and crosses one nat. Middle: entropy of an interval on the boundary of a large hyperbolic network against the logarithm of its length; the points lie on straight lines, a log law. Right: information shared by two opposite arcs of fixed shape against network size; for each bond dimension it levels off, and it only reaches one nat for bond dimension above about 1.95.](/n-prime/emergent-gravity/g2b_grade.jpg)
 
 **The question.** The threshold 1 + √2 of section 1 is for the *averaged* network. A network built from actual random tensors is more entangled than the average, so its geometry should switch on earlier. And holography lives in a curved (hyperbolic) bulk, while section 1 used a flat grid. So: where does geometry really switch on, and do the one-nat onset law and the area grade survive?
 
@@ -121,4 +121,4 @@ So the fine-structure constant (a mix of hypercharge and SU(2)) is in between, a
 
 ## Code and data
 
-`nprime emergent-gravity` (about 5 minutes on four cores) and `nprime emergent-gravity-paper` in the open [nprime repository](https://github.com/nihalunfc/nprime). All numbers: [results.json](/n-prime/emergent-gravity/results.json). Section 6 is `nprime gravity-onset` (about 85 minutes on four cores) and `nprime gravity-onset-figures`, numbers in [g4_results.json](/n-prime/emergent-gravity/g4_results.json). Prior work is credited throughout: Hayden et al. (2016) and Vasseur et al. (2019) for the tensor-network mapping and threshold, Onsager (1944) for the tension, Levy and Clark (2021) for the first direct measurement of the sampled threshold, Lopez-Piqueres, Ware and Vasseur (2020) for tree networks and the log law, Kac and Ward (1952) for the determinant, Kitaev and Maldacena–Stanford for SYK, Jacobson (1995), Bombelli et al. (1987) and Myrheim–Meyer for causal sets, Pendleton–Ross, Hill and Shaposhnikov–Wetterich for the fixed points.
+`nprime emergent-gravity` (about 5 minutes on four cores) and `nprime emergent-gravity-paper` in the open [nprime repository](https://github.com/nihalunfc/nprime). All numbers: [results.json](/n-prime/emergent-gravity/results.json). Section 6 is `nprime gravity-onset` (about 85 minutes on four cores) and `nprime gravity-onset-figures`, numbers in [g2b_results.json](/n-prime/emergent-gravity/g2b_results.json). Prior work is credited throughout: Hayden et al. (2016) and Vasseur et al. (2019) for the tensor-network mapping and threshold, Onsager (1944) for the tension, Levy and Clark (2021) for the first direct measurement of the sampled threshold, Lopez-Piqueres, Ware and Vasseur (2020) for tree networks and the log law, Kac and Ward (1952) for the determinant, Kitaev and Maldacena–Stanford for SYK, Jacobson (1995), Bombelli et al. (1987) and Myrheim–Meyer for causal sets, Pendleton–Ross, Hill and Shaposhnikov–Wetterich for the fixed points.
