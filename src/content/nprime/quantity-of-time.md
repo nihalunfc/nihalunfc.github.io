@@ -4,7 +4,7 @@ summary: "The capstone of the time, entropy, emergence and primes studies. Entro
 status: Live
 order: 0.6
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-08T00:35:00-05:00
+updated: 2026-12-08T00:40:00-05:00
 links:
   - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf" }
   - { label: "Short journal version v1.1 (PDF, 3 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf" }
@@ -12,6 +12,8 @@ links:
   - { label: "Verification of the flagship paper", href: "/n-prime/verification-flagship/" }
   - { label: "Code: nprime quantity (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/quantity.py" }
   - { label: "All numbers (JSON)", href: "/n-prime/quantity-of-time/results.json" }
+  - { label: "Real-clock measurement (JSON)", href: "/n-prime/quantity-of-time/real-clocks.json" }
+  - { label: "Code: nprime clocks (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/clockdata.py" }
   - { label: "Code: nprime time-second-law (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/second_law.py" }
   - { label: "Second-law numbers (JSON)", href: "/n-prime/quantity-of-time/second-law.json" }
   - { label: "Emergence of entropy-based time", href: "/n-prime/entropic-time/" }
@@ -56,7 +58,7 @@ parts:
   - { name: "Short journal version (3 pages)", done: true }
   - { name: "A second law for time: accumulation, stretches, entropy price, coarse-graining, composition", done: true }
   - { name: "Quantum clocks: coherence ceiling, ideal clock, Page–Wootters deficit", done: true }
-  - { name: "Experiment: count instants in a real clock (qubit or molecular motor)", done: false }
+  - { name: "Experiment: count instants in real clocks (caesium, quartz, GPS, kinesin-1)", done: true }
   - { name: "Prove the onset rule beyond the Gaussian argument", done: false }
 ---
 **Flagship paper of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 6:55 PM ET. It brings together [Emergence of entropy-based time](/n-prime/entropic-time/) (my 2021 model, `$S = k_B\, n \ln x$`), [record time](/n-prime/record-time/), the [emergence onset rule](/n-prime/emergence/), the [prime-gap entropy limit D](/n-prime/gap-entropy/) (first found by J. C. Kerr), and the [cosmology study](/n-prime/cosmology/).
@@ -187,11 +189,27 @@ with `$H_d$` the harmonic number. A qubit clock tells `$e^{1-\ln 2}=1.36$` insta
 
 ![Quantum clocks: time counts over one period, the coherence ceiling, and the Page–Wootters deficit](/n-prime/quantity-of-time/fig5_quantum.png)
 
-## 7. A cosmological remark (speculative)
+## 7. Measured: how much time real clocks hold (new, 8 December 2026)
+
+Everything above is theory and simulation, so I measured `$N_T$` in public data from four real clocks: a commercial caesium beam clock (HP 5071A), a GPS receiver and a quartz oscillator, each read against a hydrogen maser (data published with the AllanTools library), and the molecular motor kinesin-1, tracked step by step with MINFLUX (Wolff et al., *Science* 2023, data on Zenodo, CC BY 4.0).
+
+![Quantity of time in real clocks](/n-prime/quantity-of-time/fig7_real_clocks.png)
+
+**How.** A clock read at true time `$t$` shows `$t$` plus an error. From the record I measure how the spread of that error grows with elapsed time, and that fixes `$N_T$` (for a plain counter this is law L1). For the ceiling I need the entropy the clock produces: every watt it draws ends as heat in the room, so `$\Sigma = PT/T_{\rm room}$`. The ratio `$\eta = 4\pi k_B N_T^2/\Sigma$` is at most 1 if L1's ceiling holds. For kinesin the counter is the motor's position, and each 8 nm step costs one ATP.
+
+**Atomic and quartz clocks.** The caesium clock holds **`$1.7\times10^{12}$` instants after one hour and `$1.2\times10^{13}$` after one day**. The quartz oscillator holds `$4.6\times10^{10}$` after a minute and only `$8.3\times10^{10}$` after an hour, because slow frequency wander stops its count from growing. Quartz stays below the ceiling (`$\eta = 0.89$` at one minute for a typical 2 W, 0.05 at one hour). **The caesium clock does not: it reaches the ceiling after one to two hours and passes it after a day, `$\eta = 1.61$`** (1.44 to 1.79 across its power options), rising to 2.0 at 1.6 days. This is conservative: the measured count includes the noise of the counter and the maser, and the clock is charged for every watt it draws.
+
+**What that means.** The ceiling in law L1 is the thermodynamic uncertainty relation, a theorem for random-jump and overdamped processes. A caesium clock is neither: a quartz flywheel with inertia, steered by a quantum transition. Such clocks were known in theory to escape the relation (Pietzonka 2022, pendulum clocks); the data show it for a standard laboratory instrument. So L1 holds as written for stochastic counters, but **its ceiling is not a universal limit on the quantity of time**: a clock that keeps phase coherently counts more instants per unit of entropy than any classical counter. This is an honest negative for the ceiling as a universal bound.
+
+**A molecular motor.** 1,904 kinesin runs with 17,966 timed steps in 13 conditions (four labelling sites, ATP from 10 µM to 1 mM, and the slow analogue ATPγS). The randomness of the walk is 0.73 to 5.2, so the uncertainty relation needs at most 2.7 `$k_BT$` per ATP; ATP supplies about 20 to 25. **Kinesin stays 7 to 70 times below the ceiling**, as L1 says it must. As a clock it is poor: a typical observed run (0.2 to 0.5 s) tells 1.3 to 2.2 instants apart, and the motor burns 11 to 76 ATP (roughly 200 to 1,900 `$k_BT$`) before it can tell two instants apart, against the 29 nats that L1 allows.
+
+**In one line.** A biochemical counter pays ten to seventy times the minimum entropy for its time; an atomic clock beats the classical minimum after about an hour. This section goes into the next combined version of the paper. Reproduce with `nprime clocks` (downloads about 40 MB of public data, which the repository does not store). All numbers: [real-clocks.json](/n-prime/quantity-of-time/real-clocks.json).
+
+## 8. A cosmological remark (speculative)
 
 For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx 10^{122.5}$` (with `$\Lambda$` from my [cosmology fits](/n-prime/cosmology/)). The number of Planck times in one de Sitter Hubble time is exactly `$\sqrt{S/\pi} \approx 10^{61}$`: the square-root form of law L1. The horizon could hold about `$4.6\times10^{122}$` one-bit records: the linear form of L2. This is the usual holographic scaling and not evidence for either law; I note it only as a pointer.
 
-## 8. What is proven, what is not
+## 9. What is proven, what is not
 
 | Result | Status |
 |---|---|
@@ -212,10 +230,11 @@ For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx
 | Ideal quantum clock `$\ln N_T = 2(H_d-1)-\ln d$`; optimal over all measurements | Formula proven; optimality conjectured (checked `$d\le4$`) |
 | Best `$d$`-level clock `$\approx0.546\,d$`; Gaussian clocks `$2/e$` of Holevo | Numerical; Fisher bound proven asymptotically |
 | Page–Wootters deficit `$2(1-\gamma)$` | Proven (ideal clock) |
+| Real clocks: caesium `$1.2\times10^{13}$` instants per day, `$\eta = 1.61$` over L1's ceiling; kinesin 7–70× below it | Measured (public data); powers from datasheets, ATP free energy from the literature |
 | Cosmological remark | Speculative |
 
-**Credits.** The limit D is J. C. Kerr's (Zenodo, 5 December 2026). The uncertainty relations (Barato–Seifert, Gingrich et al., Di Terlizzi–Baiesi), the arrow-of-time entropy (Kawai–Parrondo–Van den Broeck) and work on the precision of clocks (Erker et al., Pearson et al., Meier et al., Prech et al.) are the known ingredients; the paper lists them in full.
+**Credits.** The limit D is J. C. Kerr's (Zenodo, 5 December 2026). The uncertainty relations (Barato–Seifert, Gingrich et al., Di Terlizzi–Baiesi), the arrow-of-time entropy (Kawai–Parrondo–Van den Broeck) and work on the precision of clocks (Erker et al., Pearson et al., Meier et al., Prech et al.) are the known ingredients; the paper lists them in full. The clock records are published by A. Wallin and colleagues with AllanTools; the kinesin data are by J. O. Wolff, L. Scheiderer, T. Engelhardt, J. Engelhardt, J. Matthias and S. W. Hell (Zenodo 10.5281/zenodo.7565676); earlier estimates of motor precision against the uncertainty relation are by Hwang and Hyeon (2018).
 
-## 9. Paper
+## 10. Paper
 
 **How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes.** Nihal Vellaramkallingal Sulaiman, draft v1.2, 15 pages, letter plus supplement (v1.2 adds Section 6, a second law for time, and Supplement S5 with its proofs). [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf) · [LaTeX source](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2-source.tar.gz) · reviewed v1.1: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf). A short version for a journal letter (3 pages, two-column) is [here](/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf). Both were checked twice; the record is on the [verification page](/n-prime/verification-flagship/). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT. Reproduce everything with `nprime quantity --out q/` (about 15 minutes on 4 cores) and `nprime quantity-paper`; the second-law checks with `nprime time-second-law` (about 15 seconds).
