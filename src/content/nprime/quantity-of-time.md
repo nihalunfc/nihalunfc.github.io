@@ -40,9 +40,9 @@ versions:
       - "Final combined draft, 46 pages, one narrative. New abstract that leads with the price of an instant and Loschmidt's paradox. New sections: quantum records, decoherence and Loschmidt's paradox (absorbs record time v0.2); why the quantum clock squares e^(γ−1) (subentropy H_d − 1; the factor two traced to the Born rule; quantum price possibly of order N_T ln N_T); is entropy relative, like time? (counts invariant, rates relative; free-energy price of an instant; Tolman ledger; Unruh horizon 116 Planck areas per two instants; absorbs relativity of entropy v1.0); ten falsifiable predictions (absorbs the predictions note). Discussion rewritten, Zenodo DOIs of the companion papers cited."
       - "Checked twice: key numbers recomputed with independent code, then a referee read; record in docs/reviews/2026-12-08-quantity-of-time-v15.md."
       - "Short version v1.5 (4 pages) finalised."
-      - "PDF SHA-256 11ccc58961fec09bb328c925860dfcf5a457baed92250a5f1a1ec69e4e51abe6"
+      - "PDF SHA-256 7f1438a35fb0800b0449c72b5334cd1d59ad0ccc6a693b0379302d7c15dce65a"
       - "Short version PDF SHA-256 6916a155e0374e6709ec8591f8745ba0eba1ef3d13dc4e07a48b5e3f792c5c76"
-      - "Source bundle SHA-256 a94bd26c5b2e7fa462cdae2ac7dae87a3696160976a7820a9e5b4add4aee61ca"
+      - "Source bundle SHA-256 1a586ed4fdc708ae5714117d529da65d577f00060fbaecb89b1a4af6a790a6d9"
   - version: "1.4"
     time: 2026-12-08T01:25:00-05:00
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.4.pdf
