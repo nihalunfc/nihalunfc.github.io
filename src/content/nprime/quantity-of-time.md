@@ -14,6 +14,7 @@ links:
   - { label: "Record time", href: "/n-prime/record-time/" }
   - { label: "Emergence onset", href: "/n-prime/emergence/" }
   - { label: "Prime-gap entropy limit D", href: "/n-prime/gap-entropy/" }
+  - { label: "Companion: does motion make time?", href: "/n-prime/origin-of-time/" }
 versions:
   - version: "1.0"
     time: 2026-12-07T18:55:00-05:00
