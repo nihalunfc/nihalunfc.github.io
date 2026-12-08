@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.3"
+version: "1.4"
 date: 2026-12-08T00:15:00-05:00
 abstract: >-
   Entropy counts distinguishable states. I propose that the quantity of time be counted the same way, as the number of instants a
@@ -22,14 +22,17 @@ abstract: >-
   production, and local clocks combine sub-multiplicatively (n identical counters give sqrt(n) times the instants of one). Version 1.3 proves the onset rule beyond the Gaussian case: an exact
   twin identity (machine-checked in Lean), a Curie–Weiss theorem N* ε² → x_c² with computed constants whose ratio 0.2348 is the measured
   one, and the conditions where the 2β+γ form fails (first-order transitions, exponent 1; frozen disorder).
-keywords: [quantity of time, entropy, distinguishable instants, entropic time, records, thermodynamic uncertainty relation, arrow of time, emergence, onset, prime numbers, Hardy–Littlewood, Page–Wootters, second law, entropy production, coarse-graining]
+  Version 1.4 prices the making of instants: for steady clocks the least entropy for N_T instants is 2F^-1(N_T)^2 ≈ 4πN_T² nats
+  (29.1 nats for the second instant), reached only by a weakly driven walk; relaxing clocks can lower the constant at most to 4π/e;
+  resetting a clock costs only ln N_T (Landauer). Time is paid for in ticking, not in remembering.
+keywords: [price of time, Landauer principle, thermodynamic-kinetic uncertainty relation, quantity of time, entropy, distinguishable instants, entropic time, records, thermodynamic uncertainty relation, arrow of time, emergence, onset, prime numbers, Hardy–Littlewood, Page–Wootters, second law, entropy production, coarse-graining]
 subjects: [cond-mat.stat-mech, quant-ph, math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf
-source: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.3-source.tar.gz
+pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.4.pdf
+source: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.4-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/quantity-of-time
 page: n-prime/quantity-of-time
 note: "Flagship paper of N Prime: the synthesis of the time, entropy, emergence and primes studies."
 bibkey: sulaiman2026quantitytime
 order: 0
-pdfSha256: 65adba38bd8855c3131dafa45b78f9fc8bc02e8d992be326fd3d7fa1bab36730
+pdfSha256: 8edd69fc80fa2c8663ebcae7a38202727f12fb59a0b5f3515f0382d741479b95
