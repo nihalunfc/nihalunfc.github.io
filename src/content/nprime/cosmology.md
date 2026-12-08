@@ -6,8 +6,8 @@ order: 6.83
 date: 2026-12-07T16:20:00-05:00
 updated: 2026-12-07T18:34:00-05:00
 links:
-  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper v2.1 (PDF, draft)", href: "/downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v2.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v2.1-source.tar.gz" }
   - { label: "Cite this paper (Publications)", href: "/publications/" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COSMOLOGY.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/cosmology/results.json" }

@@ -1,13 +1,13 @@
 ---
 title: "Does motion make time, or does time make motion?"
-summary: "A companion to the flagship paper. It splits time into the three things a clock gives (order, duration, direction) and tests which come from motion and which from entropy, with no background clock anywhere. Motion gives order and duration, entropy gives direction and the count of instants, and entropic time always has a finite past that starts at the entropy minimum. It also covers how local and global time fit together, in what sense entropy is relative, and what this means for the Big Bang: the direct form of 'entropy caused the Big Bang' fails, and a refined form, the Big Bang as the place where the arrow of time starts, survives."
+summary: "A companion to the flagship paper. It splits time into the three things a clock gives (order, duration, direction) and tests which come from motion and which from entropy, with no background clock anywhere. Motion gives order and duration, entropy gives direction and the count of instants, and entropic time always has a finite past that starts at the entropy minimum. It also covers how local and global time fit together, in what sense entropy is relative, and what this means for the Big Bang: the direct form of 'entropy caused the Big Bang' only moves the beginning earlier, and a refined form, the Big Bang as the place where the arrow of time starts, is consistent with the data but untestable for now."
 status: Live
 order: 0.61
 date: 2026-12-08T00:25:00-05:00
 updated: 2026-12-08T00:25:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Origin-of-Time-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Origin-of-Time-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v2.1 (PDF, draft)", href: "/downloads/science/n-prime/Origin-of-Time-Paper-v2.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Origin-of-Time-Paper-v2.1-source.tar.gz" }
   - { label: "Code: nprime origin (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/origin.py" }
   - { label: "All numbers (JSON)", href: "/n-prime/origin-of-time/results.json" }
   - { label: "Flagship: how much time is there?", href: "/n-prime/quantity-of-time/" }
@@ -105,8 +105,8 @@ Yes, in three precise ways:
 
 ![Three readings](/n-prime/origin-of-time/o4_readings.png)
 
-- **H1: a one-way entropy increase ran *into* the Big Bang and produced it. Fails in this form.** It would make the state before the Big Bang even lower in entropy than the Big Bang, which is already the lowest-entropy state known. The beginning just moves earlier, and by the theorem the regress still ends at a finite beginning. It survives only if entropy can be *reset* between cycles, which is Penrose's conformal cyclic cosmology. Its predicted "Hawking points" in the microwave sky are claimed but not confirmed.
-- **H2: the Big Bang is the entropy minimum, and motion may continue on the other side with its own arrow pointing away. Consistent with all data.** It matches the Janus-point and Carroll–Chen models. It is not testable at present.
+- **H1: a one-way entropy increase ran *into* the Big Bang and produced it. Does not remove a beginning.** None of the three can be tested with current observations. H1 would make the state before the Big Bang even lower in entropy than the Big Bang, which is already the lowest-entropy state known. The beginning just moves earlier, and by the theorem the regress still ends at a finite beginning. It survives only if entropy can be *reset* between cycles, which is Penrose's conformal cyclic cosmology. Its predicted "Hawking points" in the microwave sky are claimed but not confirmed.
+- **H2: the Big Bang is the entropy minimum, and motion may continue on the other side with its own arrow pointing away. Consistent with the data; an interpretation, not a result.** It matches the Janus-point and Carroll–Chen models. It is not testable at present.
 - **H3: there is no fundamental time.** The universe's state is timeless (Wheeler–DeWitt), and time is a correlation between a clock and the rest (Page–Wootters, shown in the lab). This is compatible with H2.
 
 | Proposal | What is "before" | Status |

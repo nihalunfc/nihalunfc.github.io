@@ -3,26 +3,32 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-08T02:45:00-05:00
+version: "1.2"
+date: 2026-12-08T05:35:00-05:00
 abstract: >-
-  Lehmer asked in 1932 whether a composite n can satisfy φ(n) | n − 1. We do not decide the question; we prove sharper lower bounds for the
-  number of prime factors ω(n) outside the main case and reach each conclusion by two independent routes. A Lehmer number is cyclic (no prime
-  factor is 1 modulo another); optimising ∏ p/(p − 1) over every cyclic choice of small prime factors gives a rigorous bound, evaluated with
-  directed rounding and independently in exact integer arithmetic. Index k ≥ 3 forces ω(n) ≥ 5,370 and n > 10^22,723 (previously 200 prime
-  factors); 3 ∤ n with k ≥ 4 forces ω(n) ≥ 951,980 (previously 1000); 3 | n forces ω(n) ≥ 4,763,097,946 and n > 10^50,433,243,899 (previously
-  4 × 10^7). Stopped at the 2011 range the same code returns the 2011 value, and it reproduces Pinch's 153,903-term greedy sequence exactly.
-  Hence a Lehmer number with fewer than 5,370 prime factors satisfies n = 2φ(n) + 1 and 3 ∤ n. An independent Korselt sieve lists all 8,241
-  Carmichael numbers up to 10^12, matching Pinch's counts; none is a Lehmer number, the smallest Lehmer defect is 3 (at 1729) and n/φ(n) never
-  reaches 2. A divisibility-only heuristic predicts 2.46 Lehmer numbers below 10^12 and fails; adding the size constraint n/φ(n) > k restores
-  agreement with all thirteen pre-registered calibration events.
+  Lehmer asked in 1932 whether a composite n can satisfy φ(n) ∣ n − 1. Such an n (a Lehmer number) is odd, squarefree and a Carmichael number,
+  and its Lehmer index k = (n−1)/φ(n) is an integer with n/φ(n) = k + 1/φ(n). We do not decide the question. We prove sharper lower bounds for
+  the number of prime factors ω(n) outside the main case, and we reach each conclusion by two independent routes. (i) A Lehmer number is
+  cyclic: no prime factor is  ≡ 1 modulo another. Optimising ∏p/(p−1) over every cyclic choice of small prime factors, with the remaining
+  factors replaced by the smallest admissible primes, gives a rigorous bound that we evaluate in floating point with every term biased upward
+  and the target lowered and, independently, in exact integer arithmetic. It shows that index k ≥ 3 forces ω(n) ≥ 5, 370 and n > 10^(22, 723)
+  (previously 1991 for k = 3, Hagis 1988, which is also what our code returns when the small primes are restricted to 5, …, 53), that 3 ∤ n
+  with k ≥ 4 forces ω(n) ≥ 951, 980 (previously 1000 for k = 4, Pinch 2006), and that 3 ∣ n forces ω(n) ≥ 4, 763, 097, 946 and
+  n > 10^(50, 433, 243, 899) (previously 4 × 10⁷ and 10^(3.6 × 10⁸), Burcsi, Czirbusz and Farkas 2011). The 3 ∣ n bound is limited only by how
+  far primes are scanned (it passes the 2011 value at y ≈ 2.8 × 10⁹), and our greedy-sequence code reproduces Pinch’s 153, 903-term sequence
+  exactly. Hence every Lehmer number with fewer than 5, 370 prime factors satisfies n = 2φ(n) + 1 and 3 ∤ n. (ii) An independent Korselt sieve
+  lists all 8, 241 Carmichael numbers up to 10¹², matching Pinch’s counts at every power of ten. None is a Lehmer number. The Lehmer defect
+  D(n) = φ(n)/gcd (φ(n),n−1) is never below 3 (attained only by 1729), and n/φ(n) never reaches 2 (largest 1.9375; among n prime to 3, where
+  the target is 2 rather than 4, the largest is 1.7907). (iii) A divisibility-only heuristic predicts 2.46 Lehmer numbers below 10¹² and
+  fails, while adding the size constraint n/φ(n) > k restores agreement with all thirteen calibration events. The obstruction in every range
+  we can see is size, not divisibility. Code and data are open.
 keywords: [Lehmer's totient problem, Euler's totient function, Carmichael numbers, cyclic numbers, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/lehmer
 page: n-prime/lehmer
 bibkey: sulaiman2026lehmer
 order: 8
-pdfSha256: cb14487ed89a83b47207fa853b787a61e5bb35e45d7c5d82eed1bf657e09d3c7
+pdfSha256: a6294dcfde5d282f5ea47225746b849edf4c3926721b8cfe42737442047469a0

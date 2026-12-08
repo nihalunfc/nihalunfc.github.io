@@ -3,18 +3,45 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "2.0"
-date: 2026-12-08T02:45:00-05:00
+version: "2.1"
+date: 2026-12-08T05:35:00-05:00
 abstract: >-
-  It is often said that time began with the Big Bang. But for the Big Bang to happen, conditions had to be met, and meeting conditions seems to need change, and change seems to need time. I try to answer this question precisely, without assuming a background clock. I split “time” into three things a clock provides: an order of states, a duration between them, and a direction. I then ask which of the three motion supplies and which entropy supplies. Motion alone supplies order and duration but not direction. Shuffled snapshots of a moving system can be put back in order from the snapshots alone (Kendall |τ|=1.000 for a relaxing gas; a closed loop for periodic motion). Newtonian duration can be rebuilt from the change of configuration alone (Jacobi's ephemeris time, error 3.2×10^-5in a zero-energy 8-body system). Entropy, through records, supplies the direction and the count of distinguishable instants. Entropy alone cannot order a system in equilibrium (τ=-0.027). In the entropic-time measure the past is always finite: it starts at the entropy minimum, however long the motion has run . A zero-energy gravitating system has exactly one such minimum, the Janus point (Lagrange–Jacobi, proven), and structure grows away from it in both directions (23of24runs). Local time counts are subadditive. Many local clocks agree because they record the same instants, a single global time can exist with no local time at all, and entropy is relative to the observer's resolution and horizon in the same way that time is relative to a worldline. The hypothesis that a one-way entropy increase produced the Big Bang fails in its direct form, because the Big Bang is the lowest-entropy state we know of. A refined form survives and matches the Janus-point and Carroll–Chen class of models: motion is prior, and the Big Bang is where the arrow of time, and with it the counted quantity of time, begins. Density is not order either. Defining the order depth𝒟=log_10(S_max/S)against the most entropy a mass can hold inside its radius, a ladder of eleven objects shows that squeezing orders matter down to a cold neutron star (∼10^-5 k_Bper baryon, order depth 25), but a black hole holds the maximum: the boundary between dense and ordered is the horizon. The lowest-entropy state is the smooth early universe, 32.5 decades below its horizon bound. On 167 GWTC-4 mergers the remnant horizon area exceeds the initial total in every case, and toward a Bianchi IX singularity the Kasner exponents follow the continued-fraction (Gauss) map to1.1×10^-9over 137 bounces. What survives at a singularity is a short list: the conserved charges, the area law, the holographic bound, and a continued-fraction arithmetic. I label every statement as proven, established, model or speculative, and I list what can be tested.
+  It is often said that time began with the Big Bang. But for the Big Bang to happen, conditions had to be met, and meeting conditions seems
+  to need change, and change seems to need time. I try to answer this question precisely, without assuming a background clock. I split “time”
+  into three things a clock provides: an order of states, a duration between them, and a direction. I then ask which of the three motion
+  supplies and which entropy supplies. Motion alone supplies order and duration but not direction. Shuffled snapshots of a moving system can
+  be put back in order from the snapshots alone (Kendall |τ| = 1.000 for a relaxing gas in the run shown, and in 17 of 20 independent runs; a
+  closed loop for periodic motion). Newtonian duration can be rebuilt from the change of configuration alone (Jacobi’s ephemeris time, error
+  3.2 × 10⁻⁵ in a zero-energy 8-body system). Entropy, through records, supplies the direction and the count of distinguishable instants.
+  Entropy alone cannot order a system in equilibrium (τ =  − 0.027). In the entropic-time measure the past is always finite: it starts at the
+  entropy minimum, however long the motion has run (Theorem [thm:finite], a direct consequence of the definition). A gravitating system with
+  zero energy has exactly one minimum of its size, the Janus point of Barbour, Koslowski and Mercati (Lagrange–Jacobi, proven), and I
+  reproduce their finding that structure grows away from it in both directions (23 of 24 runs). Local time counts are submultiplicative for
+  parts that are independent given the time. Many local clocks agree because they record the same instants, a single global time can exist
+  with no local time at all, and entropy is relative to the observer’s resolution and horizon in the same way that time is relative to a
+  worldline. I then compare three hypotheses about the Big Bang, none of which current observations can test. The hypothesis that a one-way
+  entropy increase produced the Big Bang does not remove a beginning: it only moves the entropy minimum, and with it the start of entropic
+  time, to an earlier state of even lower entropy, for which there is no evidence. A refined form is consistent with the data and coincides
+  with the Janus-point and Carroll–Chen class of models: motion is prior, and the Big Bang is where the arrow of time, and with it the counted
+  quantity of time, begins. This is an interpretation, not a result. Density is not order either. Defining the order depth 𝒟 = log₁₀(S_max/S)
+  against a reference maximum entropy for a mass inside its radius (black-body radiation or a black hole of the same mass, whichever is
+  larger), a ladder of eleven objects shows that squeezing orders matter down to a cold neutron star ( ∼ 10⁻⁵ k_B per baryon, order depth 25),
+  but a black hole holds the maximum: the boundary between dense and ordered is the horizon. The lowest-entropy state is the smooth early
+  universe, 32.5 decades below its horizon bound. For the 167 binary black holes of the cumulative GWTC catalogue (GWTC-1 to GWTC-4.0) the
+  remnant horizon area computed from the catalogue medians exceeds the initial total in every case; this is a consistency check of catalogue
+  values that are themselves derived with general relativity, not a test of the area theorem. Toward a Bianchi IX singularity the Kasner
+  exponents follow the continued-fraction (Gauss) map to 1.1 × 10⁻⁹ over 137 bounces. Within classical general relativity, what still holds
+  near a singularity is a short list: the conserved charges, the area law, the covariant entropy bound (a conjecture), and, if the BKL picture
+  is right, a continued-fraction arithmetic. I label every statement as proven, established, model or speculative, and I list what can be
+  tested.
 keywords: [time, entropy, arrow of time, Big Bang, Janus point, Jacobi principle, records, Page–Wootters, relativity of entropy, entropic time]
 subjects: [gr-qc, cond-mat.stat-mech, physics.hist-ph]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Origin-of-Time-Paper-v2.0.pdf
-source: /downloads/science/n-prime/Origin-of-Time-Paper-v2.0-source.tar.gz
+pdf: /downloads/science/n-prime/Origin-of-Time-Paper-v2.1.pdf
+source: /downloads/science/n-prime/Origin-of-Time-Paper-v2.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/origin-of-time
 page: n-prime/origin-of-time
 note: "Companion to the flagship paper: does motion make time?"
 bibkey: sulaiman2026originoftime
 order: 0.1
-pdfSha256: 6c98d1b81a6c47963a1bb02b9628c289895cacd4b49389b9dec1a0651d1a895e
+pdfSha256: e9594bb2db8339e814e40c5429aa045d4d28c8dc06d6c83d468e19ca6ce8a771

@@ -1,13 +1,13 @@
 ---
 title: "How far is Legendre's conjecture from failing? Three independent routes"
-summary: "Legendre's conjecture says there is always a prime between n² and (n+1)². It is unproved, even if the Riemann hypothesis is true. We measured how close it comes to failing in three ways that share no input: exact data (every n up to 10⁸, blocks up to 10¹⁶), a square-aware sieve model, and what proven theorems guarantee. All three agree: the worst case grows like log² n, while the conjecture allows 2n + 1. Several small exact facts are proved along the way, and Erdős problem #458 becomes unconditional to 10²⁴. Paper v1.0 (draft)."
+summary: "Legendre's conjecture says there is always a prime between n² and (n+1)². It is unproved, even if the Riemann hypothesis is true. We measured how close it comes to failing in three ways that share no input: exact data (every n up to 10⁸, blocks up to 10¹⁶), a square-aware sieve model, and what proven theorems guarantee. All three agree: the worst case grows like log² n, while the conjecture allows 2n + 1. Several small exact facts are proved along the way, and the Erdős problem #458 range to 10²⁴ no longer assumes Legendre's conjecture. Paper v1.2 (draft, independently verified)."
 status: In progress
 order: 7.74
 date: 2026-12-07T18:40:00-05:00
 updated: 2026-12-07T18:40:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Legendre-Margin-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Legendre-Margin-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/Legendre-Margin-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Legendre-Margin-Paper-v1.2-source.tar.gz" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/LEGENDRE_PREREG.md" }
   - { label: "Code and write-up: nprime legendre", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/LEGENDRE.md" }
   - { label: "All results (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/L1_legendre.json" }
@@ -57,7 +57,7 @@ The tests and their pass marks were [published before any data was computed](htt
 | Route | What it says about the worst case | What it says about failures |
 |---|---|---|
 | Data | at most 0.58 × log²(n²) up to 10⁸ and in every block to 10¹⁶ | none up to 10⁸ here, none up to 7 × 10¹³ in the literature |
-| Model | same order; its 95% band holds 11 of 14 observed maxima | chance of any failure beyond 7 × 10¹³ below 10^(−10¹²) |
+| Model | same order; its 95% band holds 12 of 14 observed maxima | chance of any failure beyond 7 × 10¹³ below 10^(−10¹²) |
 | Theorems | the Riemann hypothesis guarantees only about (44/25) n log n, short by a factor (22/25) log n | failures up to M are at most about √M (Bazzanella 2000) |
 
 ## Result 2: the first prime after a square is not a random gap
@@ -84,11 +84,11 @@ Below 10¹⁰ the largest Andrica difference ever is still √11 − √7 = 0.67
 
 ![Observed worst normalised offset against the model band](/n-prime/legendre/l1_worst.png)
 
-The square-aware model slightly overestimates the largest offsets: 3 of 14 observed maxima fall just below its 95% band. That error is on the safe side for Legendre's conjecture, and it is the same direction we found for ordinary prime gaps in the [anomaly search](/n-prime/anomaly/).
+With each n's own logarithm, the square-aware model's 95% band holds 12 of the 14 observed block maxima: the block [10², 10³) sits below its band and [10⁶, 10⁷) just above it (0.580 against 0.573). Over all n ≤ 10⁸ the single pre-registered band, [0.48, 0.69], holds the observed worst case 0.580 (chance of a larger one 0.21).
 
-## Erdős problem #458 is now unconditional to 10²⁴
+## Erdős problem #458 to 10²⁴ no longer assumes Legendre
 
-Our [Erdős study](/n-prime/erdos/) proved a statement about least common multiples across prime gaps up to 4 × 10¹⁸, and up to 10²⁴ *if* no prime gap contains two squares of primes. That condition follows from Legendre's conjecture for n up to 10¹². Since Legendre's conjecture is already verified to 3.33 × 10¹³, the condition is a fact, and the #458 result holds without assumptions up to 10²⁴.
+Our [Erdős study](/n-prime/erdos/) proved a statement about least common multiples across prime gaps up to 4 × 10¹⁸, and up to 10²⁴ *if* no prime gap contains two squares of primes. That condition follows from Legendre's conjecture for n up to 10¹². Since Legendre's conjecture is already verified to 7.05 × 10¹³ (Sorenson and Webster), the condition is met, and the #458 result up to 10²⁴ no longer assumes Legendre's conjecture. Like the rest of that range, it still relies on the BPSW test above 2⁶⁴ to locate the gaps.
 
 ## What this is not
 

@@ -6,8 +6,8 @@ order: 7.66
 date: 2026-12-07T18:12:00-05:00
 updated: 2026-12-07T18:42:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF, draft)", href: "/downloads/science/n-prime/ABC-Three-Routes-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/ABC-Three-Routes-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/ABC-Three-Routes-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/ABC-Three-Routes-Paper-v1.2-source.tar.gz" }
   - { label: "Code: nprime abc (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ABC.md" }
   - { label: "Pre-registration, with dated amendments", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ABC_PREREG.md" }
   - { label: "All numbers (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/ABC1_abc.json" }
@@ -49,7 +49,7 @@ Every test below was committed to GitHub *before* its computation. When a model 
 
 ## Route 1: every abc hit up to a billion
 
-A sieve gives the radical of every number up to 10⁹. For each c the search then checks only the partners with a small enough radical, which takes 3 minutes on four cores. It finds **22,316 hits**, and the count below every power of ten matches the published count from the distributed projects ABC@Home and Reken mee met ABC (OEIS A216370) **exactly**, from 10¹ to 10⁹. The best triples are the famous ones: Reyssat's 2 + 3¹⁰·109 = 23⁵ (quality 1.6299, the best known anywhere) and de Weger's 11² + 3²·5⁶·7³ = 2²¹·23 (1.6260).
+A sieve gives the radical of every number up to 10⁹. For each c the search then checks only the partners with a small enough radical, which takes 3 minutes on four cores. It finds **22,316 hits** with c < 10⁹, and the count below every power of ten matches the published count from the distributed projects ABC@Home and Reken mee met ABC (OEIS A216370) **exactly**, from 10¹ to 10⁹. The best triples are the famous ones: Reyssat's 2 + 3¹⁰·109 = 23⁵ (quality 1.6299, the best known anywhere) and de Weger's 11² + 3²·5⁶·7³ = 2²¹·23 (1.6260).
 
 ![Left: the number of abc hits below each quality. Most hits have quality just above 1, and only 34 of the 22,316 hits up to a billion have quality above 1.4. Right: how many triples pass each quality threshold, exact against two models.](/n-prime/abc/a04_quality.png)
 
@@ -71,13 +71,13 @@ The three models disagree on the level, but they agree on the **shape**. In ever
 
 ![The growth exponent of the number of abc hits for each power of ten. Black: real counts. Dotted blue: model 3. Green: the law exp(κ√(ln X / ln ln X)), fitted only on the white part. Red: the best power law, which is flat and misses.](/n-prime/abc/a03_growth.png)
 
-A hold-out test was fixed in advance: fit on 10⁴ to 10¹² and predict 10¹³ to 10¹⁸ without looking. The law
+A hold-out test was fixed in advance: fit on 10⁴ to 10¹² and compare with the counts for 10¹³ to 10¹⁸. Those counts were published years ago, so this is a retrodiction on known data, not a forecast. The law
 
 ```math
 N(X)\approx e^{-13.49}\,\exp\!\Big(8.99\sqrt{\ln X/\ln\ln X}\Big)
 ```
 
-predicts all six hidden counts within **0.5%**, while the best power law is off by a factor of 6.6. **Pass.** The same shape appears in the refined abc conjecture of Robert, Stewart and Tenenbaum. **Prediction, open to check:** about 26.5 million hits with c below 10¹⁹ and 47.5 million below 10²⁰.
+reproduces all six hold-out counts within **0.5%**, while the best power law is off by a factor of 6.6. **Pass.** The same shape appears in the refined abc conjecture of Robert, Stewart and Tenenbaum. **Prediction, open to check:** about 26.5 million hits with c below 10¹⁹ and 47.5 million below 10²⁰. ABC@Home has found at least 23.8 million below 2⁶³, where the law gives 26.0 million: either that search is incomplete (it does not claim completeness) or the law runs about 9% high there.
 
 ## Route 3: cubes and squares
 

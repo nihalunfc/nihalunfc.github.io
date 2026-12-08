@@ -6,8 +6,8 @@ order: 6.83
 date: 2026-12-07T16:35:00-05:00
 updated: 2026-12-07T18:30:00-05:00
 links:
-  - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.2.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.2-source.tar.gz" }
+  - { label: "Paper v2.1 (PDF, draft)", href: "/downloads/science/n-prime/Prime-Gaps-Paper-v2.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Gaps-Paper-v2.1-source.tar.gz" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ANOMALY_PREREG.md" }
   - { label: "Code and write-up: nprime anomaly", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ANOMALY.md" }
   - { label: "Every test and residual (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/A1_anomaly_search.json" }
