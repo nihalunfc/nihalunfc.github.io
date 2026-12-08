@@ -1,0 +1,26 @@
+title: "Altermagnets as emergent clocks: the one-nat test for d-wave spin order, split bands as a lossless readout, and chiral magnons as a vernier"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "0.1"
+date: 2026-12-08T16:25:00-05:00
+abstract: >-
+  In a minimal square-lattice d-wave altermagnet (classical Heisenberg spins, easy axis, Monte Carlo to 16×16, linear spin waves checked
+  against a real-space linearisation to 1e-13), the Néel order passes the one-nat emergence test exactly as the parent antiferromagnet
+  does (ratio 0.91–1.18, no trend). The spin-split bands, measured by the q = 0 d-wave spin order of an itinerant Fermi sea, carry the
+  order's nats one to one (0.88–1.03 for N ≥ 64) and form no second emergent level, but give a uniform readout of the Néel sign (0.97–1.03
+  of the twin information, zero in the antiferromagnet). Two chiral magnon modes make a snapshot clock with a second, slow hand: an
+  antiferromagnetic snapshot tells at most √(2Q) instants, the altermagnetic vernier ∝ Q^(2/3) (2.8× at Q = 3000). For MnTe's measured
+  ratio Δ/ω ≈ 2/33 the gain is 2.25× at Q = 3000 and the heuristic optimum is Q ≈ 6×10³.
+keywords: [altermagnetism, chiral magnons, MnTe, emergence, collective information, quantity of time, vernier, spin splitting, Monte Carlo, linear spin waves]
+subjects: [cond-mat.str-el, cond-mat.mtrl-sci, cond-mat.stat-mech]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Altermagnet-Clocks-Paper-v0.1.pdf
+source: /downloads/science/n-prime/Altermagnet-Clocks-Paper-v0.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/altermagnet-clocks
+page: n-prime/altermagnet-clocks
+note: "Do altermagnets make better clocks?"
+bibkey: sulaiman2026altermagnet
+order: 99
+pdfSha256: c2eee24e184d61c643ce78a3298032fcff14211b6422541b685a9ccd785cbd1e
