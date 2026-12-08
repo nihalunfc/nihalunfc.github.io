@@ -1,10 +1,10 @@
 ---
 title: "Machine-checked proofs"
-summary: "The proofs in the N Prime studies, checked by a computer proof assistant. 73 theorems from eight studies are written in Lean 4 and verified against Mathlib, with no unproved steps and only Lean's three standard axioms. One gap was found, in an earlier version of the chakravala paper. Results that cannot be checked yet are listed with the reason."
+summary: "The proofs in the N Prime studies, checked by a computer proof assistant. 78 theorems from eight studies are written in Lean 4 and verified against Mathlib, with no unproved steps and only Lean's three standard axioms. One gap was found, in an earlier version of the chakravala paper. Results that cannot be checked yet are listed with the reason."
 status: Live
 order: 1.65
 date: 2026-12-07T18:43:00-05:00
-updated: 2026-12-08T00:59:00-05:00
+updated: 2026-12-08T02:00:00-05:00
 links:
   - { label: "Lean source (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/lean" }
   - { label: "What is and is not verified (PROOFS.md)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PROOFS.md" }
@@ -29,7 +29,7 @@ parts:
 
 **Why this page exists.** A proof written in a paper can hide a slip that a reader does not notice. A proof checked by a *proof assistant* cannot. Every step is reduced to a few logical rules and checked by a small, independent program, the kernel. We use [Lean 4](https://lean-lang.org) with [Mathlib](https://leanprover-community.github.io/mathlib4_docs/), the largest library of checked mathematics, which many mathematicians use for exactly this purpose.
 
-**The rules we hold the code to.** The check runs on every change in GitHub Actions. It fails if any file has an unproved step (`sorry`), adds an axiom, or uses `native_decide`, which would trust compiled code instead of the kernel. It also prints the axioms behind each of the 73 headline theorems and fails if anything beyond Lean's standard three appears (`propext`, `Classical.choice`, `Quot.sound`). Anyone can rerun it with `lake build` in the [lean folder](https://github.com/nihalunfc/nprime/tree/main/lean).
+**The rules we hold the code to.** The check runs on every change in GitHub Actions. It fails if any file has an unproved step (`sorry`), adds an axiom, or uses `native_decide`, which would trust compiled code instead of the kernel. It also prints the axioms behind each of the 78 headline theorems and fails if anything beyond Lean's standard three appears (`propext`, `Classical.choice`, `Quot.sound`). Anyone can rerun it with `lake build` in the [lean folder](https://github.com/nihalunfc/nprime/tree/main/lean).
 
 ## What is checked
 
