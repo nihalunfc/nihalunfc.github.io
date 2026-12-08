@@ -1,32 +1,19 @@
-title: "Einstein's constant, Boltzmann's entropy and the cosmic horizon: six dark-energy models against DESI DR2, Pantheon+ and Planck"
+title: "Einstein's constant, Boltzmann's entropy and the cosmic horizon: six dark-energy models against DESI DR2, Pantheon+ and Planck, and the expansion as a Fisher–Rao entropy ascent"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T16:20:00-05:00
+version: "2.0"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
-  We fit six flat dark-energy models to the Pantheon+SH0ES supernova compilation with its full covariance, the DESI DR2 baryon acoustic
-  oscillation measurements and the Planck 2018 distance priors, in seven data combinations, and follow each fitted history into the future to
-  ask what it implies for the entropy of the cosmic horizon. The models are ΛCDM, constant-w, the CPL form w0wa, holographic dark energy (HDE)
-  with the future event horizon, a Tsallis/Barrow horizon-entropy model with the Hubble cutoff (THDE), and a sign-switching cosmological
-  constant. (i) Evolving dark energy is preferred at about 2.2σ (Δχ² = −7.3 for BAO+CMB+SN, w0 = −0.85 ± 0.06, wa = −0.56 ± 0.21), only when
-  BAO enter. (ii) HDE is excluded (Δχ² = +47); its best fit is phantom, so the apparent-horizon entropy decreases in its future and it ends in a
-  Big Rip 47 (+8/−6) Gyr from now. (iii) THDE returns δ = 1.99 ± 0.05, the value at which it reduces to Λ; Barrow's range δ ≤ 1.5 lies
-  more than 10σ away for this cutoff (Gaussian extrapolation). (iv) The Hubble tension between SH0ES and BAO+CMB+SN stays at 4.7–5.1σ in all six models. (v) In every fit
-  the generalised second law holds in the past, including the w0wa fit whose dark energy is phantom above z ≈ 0.4. (vi) Inside ΛCDM the horizon
-  has already reached a fraction S_H/S_dS = Ω_Λ = 0.697 of its maximum entropy 10^122.50 k_B. (vii) Whether the universe approaches a
-  finite-entropy de Sitter state, the setting of the Boltzmann-brain problem, differs between the fits: ΛCDM and THDE do, the DESI-preferred
-  w0wa fits do not (99.7% of posterior samples under two extrapolations), and HDE rips; the answer rests on extrapolating w(a) beyond the data.
-  (viii) With the measured Λ L_P² = (2.981 ± 0.044) × 10^−122, Padmanabhan's CosMIn relation with μ = 1 requires an inflation scale of
-  1.12 × 10^15 GeV, i.e. a tensor-to-scalar ratio r ≈ 1.5 × 10^−6; a detection of r ≳ 10^−3 would rule it out. Code and numbers are open.
+  We fit six flat dark-energy models to the Pantheon+SH0ES supernova compilation with its full covariance, the DESI DR2 baryon acoustic oscillation (BAO) measurements and the Planck 2018 distance priors, in seven data combinations, and follow each fitted history into the future to ask what it implies for the entropy of the cosmic horizon. The models are ΛCDM, constant-w, the CPL form w_0w_a, holographic dark energy (HDE) with the future event horizon, a Tsallis/Barrow horizon-entropy model with the Hubble cutoff (THDE), and a sign-switching cosmological constant. (i) Evolving dark energy is preferred at about 2.2σ (Δχ^2=-7.3 for BAO+CMB+SN, w_0=-0.85±0.06, w_a=-0.56±0.21), only when BAO enter. (ii) HDE is excluded (Δχ^2=+47) and its best fit is phantom, so the apparent-horizon area decreases in its future and it ends in a Big Rip 47^+8_-6 Gyr from now. (iii) THDE returns δ=1.99±0.05, the value at which it reduces to Λ; Barrow's range δ≤1.5 lies more than 10σ away in a Gaussian approximation, for this cutoff. (iv) The Hubble tension between SH0ES and BAO+CMB+SN stays at 4.7–5.1σ in all six models. (v) In every fit the generalised second law holds in the past, including the w_0w_a fit whose dark energy is phantom above z≈0.4. (vi) Inside ΛCDM the horizon has already reached a fraction S_H/S_dS=Ω_Λ=0.697 of its maximum entropy 10^122.50k_B. (vii) Whether the universe approaches a finite-entropy de Sitter state, the setting of the Boltzmann-brain problem, differs between the fits: ΛCDM and THDE do, the DESI-preferred w_0w_a fits do not (99.7% of posterior samples under two extrapolations), and HDE rips. The answer rests on extrapolating w(a) beyond the data. (viii) With the measured Λ L_P^2=(2.981±0.044)×10^-122, Padmanabhan's CosMIn relation with μ=1 requires an inflation scale V^1/4=1.12×10^15 GeV, i.e. a tensor-to-scalar ratio r≈1.5×10^-6; a detection of r≳10^-3 would rule it out. We also record approaches that cannot be tested with distance data. Code and numbers are open. (vi) Read as an optimisation, the composition of a flat universe obeys the replicator equation Ω_i'=Ω_i(f_i-f̅) with fitness f_i=-3w_i: with constant w_i the expansion is the natural-gradient (Fisher–Rao) ascent of 1-2q, Fisher's fundamental theorem gives dq/dln a=-92Var_Ω(w)≤0, and the Lyapunov function is exactly the horizon-entropy deficit ln(S_dS/S_H)=KL(δ_de‖Ω). A Price-equation split of dq/dln a on the posterior samples finds the measured history consistent with gradient ascent once supernovae are included (probability of a rising q today 0.35 for w_0w_a with BAO+CMB+SN), while DESI BAO without supernovae prefers a drift that stops the acceleration (0.97). In ΛCDM the horizon entropy turns from convex to concave exactly when Ω_Λ=1/3, the onset of acceleration, and an entropy-weighted prior places the observed Λ at the 29th–38th percentile.
 keywords: [dark energy, cosmological constant, DESI, Pantheon+, Hubble tension, holographic dark energy, Tsallis entropy, Barrow entropy, horizon entropy, generalised second law, Boltzmann brains]
 subjects: [astro-ph.CO, gr-qc]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v2.0.pdf
+source: /downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v2.0-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/cosmology
 page: n-prime/cosmology
 bibkey: sulaiman2026einsteinboltzmann
 order: 8
-pdfSha256: 4aa511f3aeaa3442a275b23ca0ce0543dd26e5ad21eb34ab5e2f82c718e053d6
+pdfSha256: 98ed2597079dcfd6a50d25faf4feca72f296b8f30b628d17869e4551f592cbd3

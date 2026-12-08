@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.2"
-date: 2026-12-07T17:05:00-05:00
+version: "1.3"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   Most candidate singularities of incompressible flow are found for the inviscid (Euler) equations, and the question for the Navier–Stokes
   Millennium problem is whether viscosity stops them. A standard scaling argument compares the viscous and stretching terms near the singular
@@ -21,11 +21,11 @@ abstract: >-
 keywords: [Navier–Stokes, Euler equations, finite-time blow-up, Constantin–Lax–Majda model, De Gregorio model, Hou–Luo scenario, viscosity, self-similarity, Taylor–Green vortex, spectral entropy]
 subjects: [physics.flu-dyn, math.AP, nlin.CD]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.2.pdf
-source: /downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.2-source.tar.gz
+pdf: /downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.3.pdf
+source: /downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.3-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/navier-stokes
 page: n-prime/navier-stokes
 note: "Numerical study of model problems; makes no claim about the Navier–Stokes Millennium problem. The viscous blow-up of the CLM equation (a = 0) is classical (Schochet 1986, Sakajo 2003)."
 bibkey: sulaiman2026navierviscosity
 order: 10
-pdfSha256: 49ca99a2fa5a4c007c2abf9180e93908f2851d5c7e66b1fb7b8850c7801e85bd
+pdfSha256: 93eebca97bd84d77b74bf4ddaa21185e202db08268b30d84bb2d2cef380b7dd7

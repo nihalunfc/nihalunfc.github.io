@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T16:19:00-05:00
+version: "1.2"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   The robustness problem of Turing patterns asks why reaction-diffusion patterning is reliable in biology although linear theory confines it
   to a thin region of parameter space. We study the sharpness of the onset rather than the size of the Turing space. With a twin test (the
@@ -22,11 +22,10 @@ abstract: >-
 keywords: [Turing patterns, reaction-diffusion, robustness, intrinsic noise, Brazovskii fluctuations, finite-size scaling, heterogeneity, network Turing patterns, emergence]
 subjects: [nlin.PS, q-bio.TO, cond-mat.stat-mech]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Turing-Onset-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Turing-Onset-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Turing-Onset-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Turing-Onset-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/turing
 page: n-prime/turing
-note: "Reading copy typeset from the LaTeX source with pandoc and Chromium; the source compiles with pdflatex."
 bibkey: sulaiman2026turingonset
 order: 7
-pdfSha256: 08cad0f85d0b08aa62d96ef11a8d8530de62f13042dbcbf024dd00865ecf47d7
+pdfSha256: 6ed3fa17c835ff19b47b760f65750dbaba2b0b49ae572d999a196429acf45059

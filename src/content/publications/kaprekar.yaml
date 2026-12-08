@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T18:07:00-05:00
+version: "1.2"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   D. R. Kaprekar's digit routine (sort the digits down, sort them up, subtract) and his self numbers are classical recreations whose structure in
   general bases is only partly understood. We study both by exhaustive computation on a reduced state space, with every test fixed before its
@@ -24,11 +24,11 @@ abstract: >-
 keywords: [Kaprekar routine, Kaprekar constant, "6174", self numbers, Colombian numbers, Artin's primitive root conjecture, digit dynamics, computational number theory]
 subjects: [math.NT, math.DS]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Kaprekar-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Kaprekar-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Kaprekar-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Kaprekar-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/kaprekar
 page: n-prime/kaprekar
 note: "Primitive-root criterion machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026kaprekar
 order: 5
-pdfSha256: ab0a5e8ba8fd1c3e2350cb94ccd4861ec039171f8c27fd998b03cb9bf59b3c51
+pdfSha256: 5851682ce52b4d6ace8429c58d5fe47aa86ff1f7a5d5748a642064ad75f485da

@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
-date: 2026-12-07T18:40:00-05:00
+version: "1.1"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   Legendre's conjecture asserts a prime between n^2 and (n+1)^2 for every n; Oppermann's and Andrica's conjectures are stronger. None is
   proved, even under the Riemann hypothesis, and none is proved here. We measure the margin by three routes that share no input: exact data
@@ -19,10 +19,10 @@ abstract: >-
 keywords: [prime numbers, Legendre's conjecture, Andrica's conjecture, Oppermann's conjecture, prime gaps, Bateman–Horn conjecture, pre-registration]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Legendre-Margin-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Legendre-Margin-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Legendre-Margin-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Legendre-Margin-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/legendre
 page: n-prime/legendre
 bibkey: sulaiman2026legendre
 order: 9
-pdfSha256: 8f403fbcbb4705c4dc91d22c72e7888744ff69d775063c684edc65643bd9b664
+pdfSha256: f64a300ad760eef1130e7cc5f6befacb5820aad04031421ccb5cbf4667a8d095

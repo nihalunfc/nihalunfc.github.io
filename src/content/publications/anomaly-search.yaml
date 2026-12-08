@@ -23,5 +23,6 @@ source: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/anomaly
 page: n-prime/anomaly
 bibkey: sulaiman2026anomaly
-order: 9
+order: 99
 pdfSha256: 161f1b2b6693c0cb19758c3060e51ba261919990be34e20d4df5c958c6f600c4
+supersededBy: prime-gaps

@@ -23,5 +23,6 @@ source: /downloads/science/n-prime/Record-Time-Paper-v0.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/record-time
 page: n-prime/record-time
 bibkey: sulaiman2026recordtime
-order: 5
+order: 99
 pdfSha256: 15039caa3dbc6c68ed83b7ea2e390d21655303ac5b80cbead63abb27ad714a9c
+supersededBy: quantity-of-time

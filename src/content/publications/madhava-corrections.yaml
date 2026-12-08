@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T17:56:00-05:00
+version: "1.2"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   Mādhava of Saṅgamagrāma (c. 1340–1425) accelerated the series π/4 = 1 − 1/3 + 1/5 − ⋯ by adding a correction f(p) after the last term, and
   three such corrections are recorded in the Kerala texts. They are the first three convergents of a continued fraction for the remainder. We study
@@ -21,11 +21,11 @@ abstract: >-
 keywords: [Madhava, Kerala school, Madhava–Leibniz series, correction terms, continued fractions, Padé approximation, Lagrange continued fraction, Euler product, Chebyshev's bias]
 subjects: [math.CA, math.HO, math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Madhava-Corrections-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Madhava-Corrections-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Madhava-Corrections-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Madhava-Corrections-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/kerala
 page: n-prime/kerala
 note: "Builds on Krishnachandran (arXiv:2405.11134, 2024), who gave the fourth and fifth corrections and observed the constant numerators."
 bibkey: sulaiman2026madhava
 order: 6
-pdfSha256: db464fee2836ae96ba1b89e110cda9f7b68b688d37eeaccf40d0a02cafacfa29
+pdfSha256: 6ccf9caefe4183302aab8b69162a4dda34d5dfbddefa6fb16a1f70faa1e5ebbc

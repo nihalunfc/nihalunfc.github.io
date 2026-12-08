@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T17:06:00-05:00
+version: "1.2"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   The Clay Millennium problem on Yang–Mills theory asks for a mathematical construction of four-dimensional quantum Yang–Mills theory with a
   positive mass gap. This paper does not address the construction. It reports an open, self-contained numerical study of the two physical facts
@@ -19,11 +19,11 @@ abstract: >-
 keywords: [Yang–Mills theory, mass gap, lattice gauge theory, SU(2), glueballs, confinement, deconfinement, finite-size scaling, Millennium Prize Problems]
 subjects: [hep-lat, math-ph]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/yang-mills
 page: n-prime/yang-mills
 note: "Numerical study only; it does not address the Clay existence proof. Reference values from Teper (1998) and Lucini, Teper and Wenger (2004)."
 bibkey: sulaiman2026yangmills
 order: 7
-pdfSha256: dff0dda6daab8d26837f042e32bf08ffc43ff71cc8e601f8c88dc1cba5266872
+pdfSha256: 149f65d8d3fec8f1074594063c9fc692a2a8ab6a9984bff9f6b13a6aafe29cf6

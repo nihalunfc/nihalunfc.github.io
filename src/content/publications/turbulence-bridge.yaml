@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T16:42:00-05:00
+version: "1.2"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   The anomalous scaling exponents ζ_p of velocity structure functions in turbulence are reproduced by several cascade models that cannot be told
   apart by fits at moderate order. We measure ζ_p (p ≤ 8, extended self-similarity) in a public direct numerical simulation of forced isotropic
@@ -19,10 +19,10 @@ abstract: >-
 keywords: [turbulence, intermittency, anomalous scaling, multifractal, shell model, direct numerical simulation, relative entropy, visibility graph]
 subjects: [physics.flu-dyn, nlin.CD]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Turbulence-Bridge-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Turbulence-Bridge-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Turbulence-Bridge-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Turbulence-Bridge-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/turbulence
 page: n-prime/turbulence
 bibkey: sulaiman2026turbulencebridge
 order: 10
-pdfSha256: 7bb62cb8fd7e2e9da8703efa0a58c081bca765ffc0538b9dbf97252db23263b5
+pdfSha256: d999f57bcf0e02ca492a5ad3325931536366af12e4dcbef601c440f93b861e5f

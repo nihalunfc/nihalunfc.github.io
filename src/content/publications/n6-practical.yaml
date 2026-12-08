@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T15:50:00-05:00
+version: "1.2"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   Many deployed systems need a length that is prime: the Zadoff–Chu sequences of LTE and 5G NR (random-access lengths 139, 571, 839 and 1151,
   and reference-signal lengths chosen as the largest prime below the allocation), Schroeder quadratic-residue diffusers, MURA masks for
@@ -27,10 +27,10 @@ abstract: >-
 keywords: [Zadoff–Chu sequences, LTE, 5G NR, primality testing, Riemann zeta zeros, explicit formula, coded aperture, Costas arrays, robust Chinese remainder theorem, hyperbolic FM]
 subjects: [eess.SP, cs.IT, math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/N6-Practical-Paper-v1.1.pdf
-source: /downloads/science/n-prime/N6-Practical-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/N6-Practical-Paper-v1.2.pdf
+source: /downloads/science/n-prime/N6-Practical-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/practical
 page: n-prime/practical
 bibkey: sulaiman2026n6practical
 order: 4
-pdfSha256: fcc7cbc45d3e56c6a683337f83adac3032281a88890d90efc3c7d0f510434d2c
+pdfSha256: 05dc2f2d006be39c5df3a4e3331d03e07d16d650352d51223be09e18f44b7ca4

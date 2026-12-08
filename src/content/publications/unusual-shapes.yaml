@@ -29,5 +29,6 @@ source: /downloads/science/n-prime/Shapes-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/shapes
 page: n-prime/shapes
 bibkey: sulaiman2026shapes
-order: 8
+order: 99
 pdfSha256: 795cbad91a97a7a3358d42c1ff04f5ea6c5603d018a3f72b7258225634bbf128
+supersededBy: meaning-without-use

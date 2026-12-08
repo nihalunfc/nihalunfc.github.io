@@ -1,29 +1,19 @@
-title: "Meaning for mathematics without a known use: emergence onset, spectral gaps and entropy clocks in nine structures"
+title: "Mathematics without a known use, put to physical tests: the hat monotile, E_8, the Monster, the Banach–Tarski rotations and thirteen other structures against random nulls"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.2"
-date: 2026-12-07T16:10:00-05:00
+version: "2.0"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
-  Many celebrated mathematical structures have no known application. We give nine of them one concrete, falsifiable reading in a physical
-  lens (emergence onset, network expansion or entropy production) and test it against a null model, in twelve experiments with exact
-  arithmetic where it matters. The Monster module obeys the Cardy (black-hole) entropy to within 5% from level 18, whereas the oscillator
-  count of 24 free bosons with the same central charge needs level 11,239; the gap is the sub-leading power n^(-3/4) versus n^(-27/4) and is
-  shared by every holomorphic c = 24 theory. The averaging operator of the two Banach–Tarski rotations has every non-trivial eigenvalue on
-  spherical harmonics of degree 1 to 58 inside the Ramanujan bound sqrt(3)/2, while random rotation pairs and the arithmetic Pythagorean pair
-  break it; the pair is two of the ten generators of the norm-3 Hecke operator over Z[sqrt 2], which is Ramanujan as theory predicts. The Legendre linking matrix of primes has a semicircle bulk but a spectral edge about 4% inside that of a random sign matrix, a
-  rigidity shared by the Jacobi matrix of square-free integers. Vladimirov diffusion on the p-adic integers produces entropy at the rate
-  dS/d ln t = 1/alpha for every p, a logarithmic entropy clock. Random Cayley graphs of M11, M12 and A8 are worse expanders than random
-  regular graphs, and the Sato–Tate angles of Ramanujan's tau approach their law with discrepancy decaying as N^(-0.548), faster than
-  independent samples. Octonion bracketing, irregular primes and Goodstein sequences give established or negative results.
+  Many celebrated mathematical objects have no known application, or are famous for a property whose physical meaning is asserted rather than tested. We take seventeen of them and give each one concrete, falsifiable physical reading, tested by open computation against a theorem (to check the code), a random null model of the same size, and, where it exists, measured data. Shapes and lattices. (i) Hat-monotile patches of up to 54,289 tiles reproduce the hat:anti-hat ratio φ^4 to 3×10^-5, diffract into Bragg peaks that no two-dimensional lattice indexes, and are hyperuniform of class I (number-variance exponent β=0.985, surface coefficient 0.46 stable to 4% over a factor 40 in size), which we did not find measured before; a one-orbital-per-tile model of the hat has no flat band, unlike the Penrose vertex model (81-50τ zero modes, reproduced). (ii) The masses of CoNb_2O_6 fit the E_8 Perron–Frobenius vector with RMS 0.046 against ≥0.27 for every other Dynkin diagram; 240 repelling points on S^7 assemble into the E_8 roots from 38 of 40 starts. (iii) We reproduce the non-universal optimality of the 24-cell, the 600-cell as an attractor, Frank's icosahedron and the knotting length N_0=246; we found no physical role for exotic spheres. Algebraic and arithmetic structures. (iv) The Monster module V^♮ obeys the Cardy (black-hole) entropy to 5% from level n^∗=18, against n^∗=11,239 for 24 free bosons of the same central charge, the difference being the sub-leading power n^-3/4 versus n^-27/4. (v) The two Banach–Tarski rotations have every non-trivial eigenvalue for 1≤ℓ≤58 inside the Ramanujan bound √(3)/2, while random pairs and the Pythagorean pair break it. (vi) The Legendre “linking” matrix of primes ≡14 has its spectral edge 4% inside the random edge, a property of quadratic symbols rather than of primes. (vii) Vladimirov diffusion on ℤ_p is a logarithmic entropy clock, dS/dln t=1/α; sporadic-group Cayley graphs are worse expanders than random ones; Sato–Tate angles of τ converge faster than independent samples. The pattern: objects of arithmetic origin tend to sit on the ordered (“super-random”) side of their null model, generic choices on the disordered side, and a celebrated property does measurable physical work in about half the cases. Every claim is labelled Proven, Established, Empirical, Negative or Speculative.
 keywords: [Monster module, Cardy formula, Banach–Tarski paradox, Ramanujan bound, spectral gap, Legendre symbol, arithmetic topology, p-adic diffusion, entropy, emergence, Sato–Tate]
 subjects: [math.NT, math-ph, hep-th]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.2.pdf
-source: /downloads/science/n-prime/Meaning-Without-Use-Paper-v1.2-source.tar.gz
+pdf: /downloads/science/n-prime/Meaning-Without-Use-Paper-v2.0.pdf
+source: /downloads/science/n-prime/Meaning-Without-Use-Paper-v2.0-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/meaning
 page: n-prime/meaning
 bibkey: sulaiman2026meaning
 order: 7
-pdfSha256: 55887757a7b51be8bc9267dbfee22c1fc644403e3557edaa29c0119be9de700e
+pdfSha256: 4539d052c457a89ca64ae949f4a5b0305c8c498f8024928063b2d7162f12cf12

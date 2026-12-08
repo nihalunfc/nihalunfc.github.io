@@ -20,7 +20,10 @@ const { Content } = await render(p);
 const all = (await getCollection('nprime')).sort((a, b) => a.data.order - b.data.order);
 const isLog = p.id === 'research-log';
 // Papers that belong to this page (src/content/publications/*.yaml with `page: n-prime/<id>`) show a citation card first.
-const pubs = (await getCollection('publications')).filter((x) => x.data.page === `n-prime/${p.id}`).sort((a, b) => a.data.order - b.data.order);
+const allPubs = await getCollection('publications');
+const here = allPubs.filter((x) => x.data.page === `n-prime/${p.id}`);
+// A superseded draft is replaced on its page by the paper that absorbed it (shown once).
+const pubs = [...new Map([...here.filter((x) => !x.data.supersededBy), ...here.filter((x) => x.data.supersededBy).map((x) => allPubs.find((y) => y.id === x.data.supersededBy)).filter((y) => !!y)].map((x) => [x!.id, x!])).values()].sort((a, b) => a.data.order - b.data.order);
 // Pages with a full-width interactive (the constants map) put the side links below the article.
 const wide = ['constants-map'].includes(p.id);
 // Pages that write LaTeX (`$...$` code spans or ```math blocks, see src/plugins/rehype-math-code.mjs) load KaTeX's stylesheet.

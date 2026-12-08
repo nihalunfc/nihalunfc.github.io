@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T16:10:00-05:00
+version: "1.2"
+date: 2026-12-08T02:45:00-05:00
 abstract: >-
   Euler's product makes the Riemann zeta function the partition function of an ideal Bose gas whose levels are the primes (the primon gas).
   We test this reading on exact factorisations of every integer up to 10^10. The mean exponent of p is the Bose–Einstein occupation 1/(p−1)
@@ -19,10 +19,10 @@ abstract: >-
 keywords: [primon gas, Bose–Einstein condensation, number of prime factors, Selberg–Delange method, Saha equation, ionisation energies, computational number theory]
 subjects: [math.NT, math-ph, cond-mat.stat-mech]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/bose-saha
 page: n-prime/bose-saha
 bibkey: sulaiman2026bosesaha
 order: 5
-pdfSha256: f60a321bd5a92118a67c321db8850245a8b55d96ef016aeddad33877293a10f6
+pdfSha256: 745b4c081ca69550897c663203b397b9f89e71234178bab08f03678976fff336

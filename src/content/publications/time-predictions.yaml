@@ -21,5 +21,6 @@ code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/quantity-predicti
 page: n-prime/time-predictions
 note: "Companion to the flagship paper: predictions that could break it."
 bibkey: sulaiman2026timepredictions
-order: 0.12
+order: 99
 pdfSha256: 65b7638632c66290c3d6824811a26c621bd84f72082607407903ade42f3c6a08
+supersededBy: quantity-of-time

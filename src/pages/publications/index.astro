@@ -6,14 +6,17 @@ import PageHero from '../../components/PageHero.astro';
 import PubCard from '../../components/PubCard.astro';
 import { doiUrl } from '../../cite';
 const pubs = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+const live = pubs.filter((p) => !p.data.supersededBy);
+const retired = pubs.filter((p) => p.data.supersededBy);
+const titleOf = (id?: string) => pubs.find((p) => p.id === id)?.data.title;
 const groups = [
   { t: 'Published preprints', s: ['Published', 'Preprint'] },
   { t: 'Drafts (DOI pending)', s: ['Draft'] },
   { t: 'In preparation', s: ['In preparation'] },
-].map((g) => ({ ...g, items: pubs.filter((p) => g.s.includes(p.data.status)) })).filter((g) => g.items.length);
+].map((g) => ({ ...g, items: live.filter((p) => g.s.includes(p.data.status)) })).filter((g) => g.items.length);
 const ld = {
   '@context': 'https://schema.org',
-  '@graph': pubs.filter((p) => p.data.status !== 'In preparation').map((p) => ({
+  '@graph': live.filter((p) => p.data.status !== 'In preparation').map((p) => ({
     '@type': 'ScholarlyArticle',
     headline: p.data.title,
     name: p.data.title,
@@ -39,6 +42,13 @@ const ld = {
             {g.items.map((p) => <PubCard pub={p} full />)}
           </>
         ))}
+        {retired.length > 0 && (
+          <>
+            <h2>Superseded drafts</h2>
+            <p class="muted">Each idea is published once. These earlier drafts were merged into, or absorbed by, the papers above; they stay here with their files so that nothing is lost.</p>
+            {retired.map((p) => <PubCard pub={p} supTitle={titleOf(p.data.supersededBy)} />)}
+          </>
+        )}
         <h2>How papers are published</h2>
         <p>Each paper is posted here first as a draft, then archived as a preprint on <a href="https://zenodo.org/">Zenodo</a>, which gives it a permanent DOI. Every version keeps its own DOI, and a separate DOI always points to the newest version. Papers are released under CC BY 4.0, and the code behind every number is open in the <a href="https://github.com/nihalunfc/nprime">N Prime repository</a>. arXiv submissions follow once endorsed.</p>
       </article>
