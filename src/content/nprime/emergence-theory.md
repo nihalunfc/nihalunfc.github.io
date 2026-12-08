@@ -4,7 +4,7 @@ summary: "One rule for three questions: when something counts as emergent (one n
 status: In progress
 order: 0.65
 date: 2026-12-08T01:05:00-05:00
-updated: 2026-12-08T02:49:00-05:00
+updated: 2026-12-08T15:20:00-05:00
 links:
   - { label: "Paper draft v2.0 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.0.pdf" }
   - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.0-source.tar.gz" }
@@ -146,7 +146,7 @@ The nat ledger is a budget, and it answers the question in three steps.
 
 **The test.** Fit the couplings between all neurons, then let the theorem predict how areas move together using only each area's internal fluctuation and the couplings projected onto area totals, with nothing fitted at the area level.
 
-**What to notice.** The prediction gets the *pattern* of which areas move together right (correlation 0.84 to 1.00 across sessions) and about **half the size**: areas share activity partly through their totals and partly through other patterns. The whole-brain level sits at a renormalised coupling of 0.24 to 0.40, far below the threshold of 1, and indeed carries only 0.03 to 0.04 nats beyond shuffled areas: in quiet waking the brain level is collective but not emergent. One area (orbital cortex, 153 neurons) passes one nat on its own. **Prediction (conjecture):** the area totals have heavy, skewed tails, so if areas were coupled more strongly (deep sleep, anaesthesia), brain-wide order should switch on abruptly rather than gradually.
+**What to notice.** The prediction gets the *pattern* of which areas move together right (correlation 0.84 to 1.00 across sessions) and about **half the size**: areas share activity partly through their totals and partly through other patterns. The whole-brain level sits at a renormalised coupling of 0.24 to 0.40, far below the threshold of 1, and indeed carries only 0.03 to 0.04 nats beyond shuffled areas: in quiet waking the brain level is collective but not emergent. One area (orbital cortex, 153 neurons) passes one nat on its own. **Prediction (conjecture):** the area totals have heavy, skewed tails, so if areas were coupled more strongly (deep sleep, anaesthesia), brain-wide order should switch on abruptly rather than gradually. **Tested** on 17 mice under isoflurane (pre-registered): the jump is there and comes below the threshold, but the brain level reaches one nat in only 3 mice and the areas do not switch together; see [Does the brain switch on as a whole?](/n-prime/brain-onset/).
 
 ## 9. Is time emergent? Gravity? The constants?
 
