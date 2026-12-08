@@ -18,6 +18,9 @@ links:
   - { label: "Code: nprime onset-theorem (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/onset_theorem.py" }
   - { label: "Onset-theorem numbers (JSON)", href: "/n-prime/quantity-of-time/onset-theorem.json" }
   - { label: "Second-law numbers (JSON)", href: "/n-prime/quantity-of-time/second-law.json" }
+  - { label: "Code: nprime instant-price (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/instant_price.py" }
+  - { label: "Price-of-an-instant numbers (JSON)", href: "/n-prime/quantity-of-time/instant-price.json" }
+  - { label: "Primes vs maximum entropy (JSON)", href: "/n-prime/quantity-of-time/maxent-primes.json" }
   - { label: "Emergence of entropy-based time", href: "/n-prime/entropic-time/" }
   - { label: "Record time", href: "/n-prime/record-time/" }
   - { label: "Emergence onset", href: "/n-prime/emergence/" }
@@ -69,6 +72,7 @@ parts:
   - { name: "Quantum clocks: coherence ceiling, ideal clock, Page–Wootters deficit", done: true }
   - { name: "Experiment: count instants in real clocks (caesium, quartz, GPS, kinesin-1)", done: true }
   - { name: "Prove the onset rule beyond the Gaussian argument (theorem for Curie–Weiss; where 2β+γ fails)", done: true }
+  - { name: "The price of making an instant: frontier, optimal clock, Landauer reset", done: true }
 ---
 **Flagship paper of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 6:55 PM ET. It brings together [Emergence of entropy-based time](/n-prime/entropic-time/) (my 2021 model, `$S = k_B\, n \ln x$`), [record time](/n-prime/record-time/), the [emergence onset rule](/n-prime/emergence/), the [prime-gap entropy limit D](/n-prime/gap-entropy/) (first found by J. C. Kerr), and the [cosmology study](/n-prime/cosmology/).
 
@@ -223,11 +227,47 @@ Everything above is theory and simulation, so I measured `$N_T$` in public data 
 
 **In one line.** A biochemical counter pays ten to seventy times the minimum entropy for its time; an atomic clock beats the classical minimum after about an hour. This section goes into the next combined version of the paper. Reproduce with `nprime clocks` (downloads about 40 MB of public data, which the repository does not store). All numbers: [real-clocks.json](/n-prime/quantity-of-time/real-clocks.json).
 
-## 8. A cosmological remark (speculative)
+## 8. The price of making an instant (new, 8 December 2026; joins the paper in its next combined version)
+
+Section 5 priced the instants a clock *loses*. What does it cost to *make* one? Here a clock is any system with thermal noise (a Markov process with local detailed balance), all of its memory included, and the cost is the entropy it produces. Code: `nprime instant-price` (about 2.5 minutes); numbers in [instant-price.json](/n-prime/quantity-of-time/instant-price.json).
+
+**One function for every counter (exact reduction).** A counter whose reading drifts at rate `$J$` with spread `$2D$` per unit time tells apart exactly `$F(\lambda)$` instants, with `$\lambda^2 = J^2T/2D$` and
+
+```math
+F(\lambda) = \exp I(s;Y),\qquad s\sim U[0,1],\quad Y\mid s\sim\mathcal N(\lambda s,\,s).
+```
+
+`$F(0)=1.14218$` is the unbiased-counter constant of law L0, and `$F(\lambda)\approx\lambda/\sqrt{2\pi}+0.36$` for large `$\lambda$` is law L1 with its first correction. Exact lattice walks agree with `$F$` to 0.7%.
+
+**The price frontier (theorem).** Combining `$F$` with the unified thermodynamic–kinetic uncertainty relation of Vo, Van Vu and Hasegawa (2022), a steady clock with `$A$` jumps must produce
+
+```math
+\Sigma \;\ge\; 2A\,u\,\operatorname{artanh}u,\quad u=\frac{F^{-1}(N_T)}{\sqrt A},\qquad\text{so}\qquad \Sigma\;\ge\;2F^{-1}(N_T)^2\;\approx\;4\pi N_T^2 .
+```
+
+The second distinguishable instant costs **29.1 nats**, the third 83.4, the tenth 1,164, and each further instant about `$8\pi N_T$` nats: every new instant costs more than the last. The only clock that reaches the frontier is a uniformly, weakly driven walk (a ring clock with equal rates, run slowly). 42 ring clocks with random rates, computed exactly, all sit 0.5% to 106% above it.
+
+**Relaxing clocks (bound).** An hourglass spends its entropy early. The finite-time uncertainty relation of Liu, Gong and Ueda then allows at most a factor `$e$` of savings: `$\Sigma \ge (4\pi/e)N_T^2$` for many instants. Real hourglasses do not get there (their constant is 13.3, above `$4\pi$`), but for the first few instants they are up to 7% cheaper than any steady clock: 40 particles reach two instants for 26.7 nats.
+
+**Remembering is cheap (Landauer).** Resetting a clock read at a random moment costs at least
+
+```math
+\Sigma_{\rm reset}\;\ge\; H(\bar X)=\ln N_T+\mathbb E_t H(X_t)\;\ge\;\ln N_T .
+```
+
+Complete records sit exactly on this floor, and so do quantum [record-time](/n-prime/record-time/) records: their minimum erasure heat is `$k_BT\,E$` with `$E=\ln N_T$`. The entropic-time cavity pays `$n\ln x$` because each tick also records which place the particle went to.
+
+**Reading.** Making `$N_T$` instants costs about `$N_T^2$`; keeping them costs about `$\ln N_T$`. Time is paid for in ticking, not in remembering. The record law (time proportional to entropy) does not avoid this, because it assumes ticks that are already exact, and exact ticks are what a thermal clock pays for. Coherent quantum clocks escape the uncertainty relations (Section 6; Meier et al. 2025), so for them the price could fall towards `$N_T\ln N_T$` (speculative).
+
+![The price of making an instant: entropy against distinguishable instants, exact clocks against the frontier, and the marginal price of one more instant](/n-prime/quantity-of-time/fig7_making.png)
+
+**A side question: are the primes the most ordered structure?** No. In exact windows from `$10^7$` to `$10^{12}$` the primes have the same gap entropy, gap-to-gap memory and residue memory as the *most random* sequence that obeys the same divisibility rules, to within 0.0003 nats per gap. All of their order is divisibility (it takes 0.77 nats per gap off a purely random sequence); nothing beyond it shows. A deterministic sequence with the same rules has 1.4 nats per gap less entropy, and the primes' gap entropy grows with height (3.01 nats at `$10^7$`, 3.53 at `$10^{12}$`). The patterns in prime plots are those divisibility rules. Code `nprime maxent-primes`; numbers in [maxent-primes.json](/n-prime/quantity-of-time/maxent-primes.json).
+
+## 9. A cosmological remark (speculative)
 
 For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx 10^{122.5}$` (with `$\Lambda$` from my [cosmology fits](/n-prime/cosmology/)). The number of Planck times in one de Sitter Hubble time is exactly `$\sqrt{S/\pi} \approx 10^{61}$`: the square-root form of law L1. The horizon could hold about `$4.6\times10^{122}$` one-bit records: the linear form of L2. This is the usual holographic scaling and not evidence for either law; I note it only as a pointer.
 
-## 9. What is proven, what is not
+## 10. What is proven, what is not
 
 | Result | Status |
 |---|---|
@@ -249,10 +289,16 @@ For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx
 | Best `$d$`-level clock `$\approx0.546\,d$`; Gaussian clocks `$2/e$` of Holevo | Numerical; Fisher bound proven asymptotically |
 | Page–Wootters deficit `$2(1-\gamma)$` | Proven (ideal clock) |
 | Real clocks: caesium `$1.2\times10^{13}$` instants per day, `$\eta = 1.61$` over L1's ceiling; kinesin 7–70× below it | Measured (public data); powers from datasheets, ATP free energy from the literature |
+| Universal counter function `$F$`; exact lattice walks within 0.7% | Exact reduction (Gaussian regime); `$F$` numerical |
+| Price frontier `$\Sigma\ge 2F^{-1}(N_T)^2\approx4\pi N_T^2$`; biased walk optimal | Theorem in the Gaussian regime, from the proven TUR–KUR; exact checks in 42 ring clocks |
+| Relaxing clocks `$\Sigma\ge(4\pi/e)N_T^2$` | Asymptotic bound (Gaussian fluctuations); exact hourglasses |
+| Reset `$\ge\ln N_T$`; quantum records on the floor | Proven (Landauer, Holevo) |
+| Primes = maximum-entropy sequence under divisibility | Numerical, exact windows `$10^7$`–`$10^{12}$` |
+| Quantum price `$\sim N_T\ln N_T$` | Speculative |
 | Cosmological remark | Speculative |
 
 **Credits.** The limit D is J. C. Kerr's (Zenodo, 5 December 2026). The uncertainty relations (Barato–Seifert, Gingrich et al., Di Terlizzi–Baiesi), the arrow-of-time entropy (Kawai–Parrondo–Van den Broeck) and work on the precision of clocks (Erker et al., Pearson et al., Meier et al., Prech et al.) are the known ingredients; the paper lists them in full. The clock records are published by A. Wallin and colleagues with AllanTools; the kinesin data are by J. O. Wolff, L. Scheiderer, T. Engelhardt, J. Engelhardt, J. Matthias and S. W. Hell (Zenodo 10.5281/zenodo.7565676); earlier estimates of motor precision against the uncertainty relation are by Hwang and Hyeon (2018).
 
-## 10. Paper
+## 11. Paper
 
-**How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes.** Nihal Vellaramkallingal Sulaiman, draft v1.3, 19 pages, letter plus supplement (v1.2 added a second law for time; v1.3 adds the onset theorem beyond the Gaussian case). [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf) · [LaTeX source](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3-source.tar.gz) · v1.2: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf) · reviewed v1.1: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf). A short version for a journal letter (3 pages, two-column) is [here](/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf). Both were checked twice; the record is on the [verification page](/n-prime/verification-flagship/). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT. Reproduce everything with `nprime quantity --out q/` (about 15 minutes on 4 cores) and `nprime quantity-paper`; the second-law checks with `nprime time-second-law` (about 15 seconds); the onset theorem with `nprime onset-theorem` (about 1 minute).
+**How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes.** Nihal Vellaramkallingal Sulaiman, draft v1.3, 19 pages, letter plus supplement (v1.2 added a second law for time; v1.3 adds the onset theorem beyond the Gaussian case). [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf) · [LaTeX source](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3-source.tar.gz) · v1.2: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf) · reviewed v1.1: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf). A short version for a journal letter (3 pages, two-column) is [here](/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf). Both were checked twice; the record is on the [verification page](/n-prime/verification-flagship/). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT. Reproduce everything with `nprime quantity --out q/` (about 15 minutes on 4 cores) and `nprime quantity-paper`; the second-law checks with `nprime time-second-law` (about 15 seconds); the onset theorem with `nprime onset-theorem` (about 1 minute); the price of an instant with `nprime instant-price` (about 2.5 minutes).
