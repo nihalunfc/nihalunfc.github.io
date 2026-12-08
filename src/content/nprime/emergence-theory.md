@@ -4,10 +4,10 @@ summary: "One rule for three questions: when something counts as emergent (one n
 status: In progress
 order: 0.65
 date: 2026-12-08T01:05:00-05:00
-updated: 2026-12-08T15:37:00-05:00
+updated: 2026-12-08T16:55:00-05:00
 links:
-  - { label: "Paper v2.2 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.2.pdf" }
-  - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.2-source.tar.gz" }
+  - { label: "Paper v2.3 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.3.pdf" }
+  - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.3-source.tar.gz" }
   - { label: "Verification of this paper", href: "/n-prime/verification-emergence/" }
   - { label: "All numbers (JSON)", href: "/n-prime/emergence-theory/results.json" }
   - { label: "Hierarchy theorem numbers (JSON)", href: "/n-prime/emergence-theory/results-hierarchy.json" }
@@ -29,6 +29,13 @@ parts:
   - { name: "Gravity under the test (tensor networks, SYK, causal sets, constants)", done: true }
   - { name: "Frozen disorder; cells → tissues data", done: false }
 versions:
+  - version: "2.3"
+    time: 2026-12-08T16:55:00-05:00
+    pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.3.pdf
+    changes:
+      - "Adds the pre-registered natural-sleep test and the brain's time count (study G5, 57 recordings; see /n-prime/sleep-time/): sleep shows neither the jump nor emergence, and more brain-level order goes with fewer distinguishable instants (42 of 46 state pairs). Fig. 9; abstract and conjecture item (v) updated. 25 pages."
+      - "PDF SHA-256 6607967cb2e7a626602ec59e27c7d9324490654c97a659ee6f79ddb131ff4fba"
+      - "Source bundle SHA-256 682dd22415921ba0cde3e116ddb802a2d099a11d78bdedf1559a729b464be3ad"
   - version: "2.2"
     time: 2026-12-08T15:37:00-05:00
     pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.2.pdf
@@ -161,7 +168,7 @@ The nat ledger is a budget, and it answers the question in three steps.
 
 **The test.** Fit the couplings between all neurons, then let the theorem predict how areas move together using only each area's internal fluctuation and the couplings projected onto area totals, with nothing fitted at the area level.
 
-**What to notice.** The prediction gets the *pattern* of which areas move together right (correlation 0.84 to 1.00 across sessions) and about **half the size**: areas share activity partly through their totals and partly through other patterns. The whole-brain level sits at a renormalised coupling of 0.24 to 0.40, far below the threshold of 1, and indeed carries only 0.03 to 0.04 nats beyond shuffled areas: in quiet waking the brain level is collective but not emergent. One area (orbital cortex, 153 neurons) passes one nat on its own. **Prediction (conjecture):** the area totals have heavy, skewed tails, so if areas were coupled more strongly (deep sleep, anaesthesia), brain-wide order should switch on abruptly rather than gradually. **Tested** on 17 mice under isoflurane (pre-registered): the jump is there and comes below the threshold, but the brain level reaches one nat in only 3 mice and the areas do not switch together; see [Does the brain switch on as a whole?](/n-prime/brain-onset/).
+**What to notice.** The prediction gets the *pattern* of which areas move together right (correlation 0.84 to 1.00 across sessions) and about **half the size**: areas share activity partly through their totals and partly through other patterns. The whole-brain level sits at a renormalised coupling of 0.24 to 0.40, far below the threshold of 1, and indeed carries only 0.03 to 0.04 nats beyond shuffled areas: in quiet waking the brain level is collective but not emergent. One area (orbital cortex, 153 neurons) passes one nat on its own. **Prediction (conjecture):** the area totals have heavy, skewed tails, so if areas were coupled more strongly (deep sleep, anaesthesia), brain-wide order should switch on abruptly rather than gradually. **Tested** on 17 mice under isoflurane (pre-registered): the jump is there and comes below the threshold, but the brain level reaches one nat in only 3 mice and the areas do not switch together; see [Does the brain switch on as a whole?](/n-prime/brain-onset/). Natural sleep shows neither the jump nor emergence: [How much time does a sleeping brain keep?](/n-prime/sleep-time/).
 
 ## 9. Is time emergent? Gravity? The constants?
 
