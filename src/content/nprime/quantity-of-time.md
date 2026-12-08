@@ -4,7 +4,7 @@ summary: "The capstone of the time, entropy, emergence and primes studies. Entro
 status: Live
 order: 0.6
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-08T01:10:00-05:00
+updated: 2026-12-08T01:05:00-05:00
 links:
   - { label: "Paper v1.3 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf" }
   - { label: "Short journal version v1.1 (PDF, 3 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf" }
