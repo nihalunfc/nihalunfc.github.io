@@ -1,0 +1,30 @@
+title: "Four Millennium Prize problems with data: reproducible numerical probes of Birch–Swinnerton-Dyer, P versus NP, the Yang–Mills mass gap and the Hodge conjecture"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.1"
+date: 2026-12-07T16:56:00-05:00
+abstract: >-
+  None of the problems studied here is solved, and nothing in this paper claims progress towards a proof. We give open, from-scratch numerical
+  probes of four Clay Millennium problems, each checked against the literature. Birch and Swinnerton-Dyer: on all 1,282,361 elliptic curves over Q
+  with conductor below 200,000 we recompute L(E,1) and L'(E,1) from our own point counts for 600 curves (agreement 4.7 × 10^-15), confirm that the
+  analytic order of Sha is an integer square on every curve, and test Goldfeld's conditional constant √2 e^(rγ) r!/L^(r)(E,1) for partial Euler
+  products at the centre on 1,200 curves of ranks 0–3: median log-ratios lie in [−0.08, 0.12], whereas omitting the √2 shifts them to [0.27, 0.47].
+  The rank read from the slope of the partial products plateaus at 63% accuracy, and murmurations of a_p reach 3σ at about 400 curves. P vs NP:
+  random 3-SAT reproduces the threshold and the effective window exponent ν ≈ 1.5; exact solution counts show the typical entropy below the
+  annealed bound; factoring encoded as SAT needs work doubling every 2.0 bits to certify a prime. Yang–Mills: SU(2) lattice gauge theory in 2+1
+  dimensions gives m/√σ = 4.64(18), 4.82(12), 4.80(9) (Teper: 4.718(43)); compact U(1) in 4D shows a massless photon in the Coulomb phase and a gap
+  in the confined phase. Hodge: exact character counts on Fermat varieties reproduce known Picard numbers and Shioda's prime-degree theorem; for
+  all m ≤ 199 coprime to 6 the number of Hodge characters on the Fermat fourfold not reached by one-step reductions is 144(m−5) when 5 divides m
+  and 0 otherwise (exact count; these are Aoki's standard characters, the lower bound has since been proved in the companion Hodge study, and the conjecture itself is known for these fourfolds).
+keywords: [Birch and Swinnerton-Dyer conjecture, elliptic curves, murmurations, random 3-SAT, lattice gauge theory, mass gap, Hodge conjecture, Fermat varieties]
+subjects: [math.NT, cs.CC, hep-lat, math.AG]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Clay-Data-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Clay-Data-Paper-v1.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/clay
+page: n-prime/clay
+bibkey: sulaiman2026claydata
+order: 9
+pdfSha256: e01c1b2101909fcabdd253e2b0310bea60663eb8955035d99ccaec6903269be5

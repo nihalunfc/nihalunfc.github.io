@@ -1,0 +1,50 @@
+---
+// /publications/: every paper in src/content/publications/*.yaml, newest work first by `order`.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PubCard from '../../components/PubCard.astro';
+import { doiUrl } from '../../cite';
+const pubs = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { t: 'Published preprints', s: ['Published', 'Preprint'] },
+  { t: 'Drafts (DOI pending)', s: ['Draft'] },
+  { t: 'In preparation', s: ['In preparation'] },
+].map((g) => ({ ...g, items: pubs.filter((p) => g.s.includes(p.data.status)) })).filter((g) => g.items.length);
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': pubs.filter((p) => p.data.status !== 'In preparation').map((p) => ({
+    '@type': 'ScholarlyArticle',
+    headline: p.data.title,
+    name: p.data.title,
+    author: p.data.authors.map((a) => ({ '@type': 'Person', name: a.name, ...(a.affiliation ? { affiliation: { '@type': 'Organization', name: a.affiliation } } : {}), ...(a.orcid ? { sameAs: `https://orcid.org/${a.orcid}` } : {}) })),
+    datePublished: (p.data.published ?? p.data.date).toISOString().slice(0, 10),
+    version: p.data.version,
+    abstract: p.data.abstract,
+    keywords: p.data.keywords.join(', '),
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    ...(p.data.doi ? { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.data.doi }, sameAs: doiUrl(p.data.doi) } : {}),
+    ...(p.data.pdf ? { url: new URL(p.data.pdf, 'https://nihalsulaiman.com').href } : {}),
+  })),
+};
+---
+<Base title="Publications" description="Papers and preprints by Nihal Vellaramkallingal Sulaiman, with DOIs, PDFs and citations." jsonld={ld}>
+  <PageHero title="Publications" crumbs={[{ label: 'Publications' }]} lead="My papers and preprints, newest status first. Each one lists its version, DOI, files and a ready-to-copy citation. Drafts are the exact versions being archived; they gain a DOI when the archive record goes live." />
+  <main>
+    <div class="detail">
+      <article class="prose">
+        {groups.map((g) => (
+          <>
+            <h2>{g.t}</h2>
+            {g.items.map((p) => <PubCard pub={p} full />)}
+          </>
+        ))}
+        <h2>How papers are published</h2>
+        <p>Each paper is posted here first as a draft, then archived as a preprint on <a href="https://zenodo.org/">Zenodo</a>, which gives it a permanent DOI. Every version keeps its own DOI, and a separate DOI always points to the newest version. Papers are released under CC BY 4.0, and the code behind every number is open in the <a href="https://github.com/nihalunfc/nprime">N Prime repository</a>. arXiv submissions follow once endorsed.</p>
+      </article>
+      <aside>
+        <div class="card lk"><h2>Author</h2><span style="display:block;padding:4px 0"><b>Nihal Vellaramkallingal Sulaiman</b><br/><span class="muted">Independent Researcher</span></span><a href="/about/">About me →</a><a href="/n-prime/">N Prime research →</a><a href="/contact/">Contact →</a></div>
+      </aside>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,27 @@
+title: "Maximal prime gaps to 10^20: Cramér's model, the Hardy–Littlewood corrections and extreme values"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T18:35:00-05:00
+abstract: >-
+  Cramér's conjecture states that prime gaps satisfy g_n = O(log² p_n); Granville's refinement predicts a limsup of g_n/log² p_n of at least
+  2e^−γ ≈ 1.12. No finite computation can decide either. We ask which probabilistic description of large gaps is correct where gaps can be seen,
+  using the 85 known maximal gaps up to 1.014·10^20 (each re-verified), 1,400 exact block maxima in fourteen new windows of 10^10 between 2·10^12
+  and 5·10^18 (3.99 billion primes), and parameter-free models: Cramér, Gallagher, the Hardy–Littlewood gap law at orders 1–3, and a Granville-type
+  sieved model computed exactly over full periods. In pre-registered tests Cramér's model, Gallagher's model, first-order Hardy–Littlewood and all
+  sieved models fail; second order passes only the out-of-sample test above 2^64. The third-order law and an independent Gumbel fit to the block
+  maxima (shape ξ = −0.05 ± 0.08, scale ≈ 0.88 log x) pass all tests. The scale deficit is the singular-series variance k₂(g) = −½ g log g + O(g),
+  which yields the empirical form L² − 2L log L for record sizes. Both routes forecast the first gap ≥ 1856 near 4.0·10^20 (80% range
+  1.8–7.4·10^20). The data are consistent with Cramér's conjecture (largest ratio 0.9206); no proof is claimed.
+keywords: [prime gaps, maximal gaps, Cramér's conjecture, Hardy–Littlewood conjecture, extreme value theory, singular series, pre-registration]
+subjects: [math.NT, math.PR]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Maximal-Prime-Gaps-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Maximal-Prime-Gaps-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/maxgaps
+page: n-prime/maxgaps
+bibkey: sulaiman2026maxgaps
+order: 10
+pdfSha256: aa99caa32bf84f1c8fa9dc15ab3c5cf9ecc323f4634d6c3a989c3281eac9c06c

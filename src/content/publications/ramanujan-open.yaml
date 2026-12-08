@@ -1,0 +1,30 @@
+title: "Six open problems around Ramanujan's work: exact computations and random-model tests"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.1"
+date: 2026-12-07T15:50:00-05:00
+abstract: >-
+  Almost every result Ramanujan stated without proof has since been proved or corrected. Of 33 results and the questions they raised, six remain
+  open: Lehmer's question whether τ(n) ever vanishes, the infinitude of primes p with p | τ(p), the Riemann hypothesis for L(Δ,s), Robin's
+  inequality (from the unpublished part of Ramanujan's 1915 memoir), the Brocard–Ramanujan equation n!+1=m², and the parity of p(n). We solve none
+  of them. We report independent computations for each and test the random models behind the expected answers. Exact τ(n) for n ≤ 8,000,000 by a
+  five-prime number-theoretic transform recovers the non-ordinary primes 2, 3, 5, 7, 2411; with τ(p) mod p uniform (tested), the model expects
+  2.44 non-ordinary primes in (7, 10^10] against 2 known and the next near 10^27. Densities of ℓ | τ(p) match the Chebotarev values ℓ/(ℓ²−1).
+  The Atkin–Serre exponent 9/2 is exactly the Borel–Cantelli boundary of the Sato–Tate random model, which predicts (2c/π)Σ1/p primes with
+  |τ(p)| < c p^(9/2); the counts agree for c from 0.5 to 50. L(Δ,s) has 59 zeros on the critical line up to height 100, against 58.96 from the
+  smooth zero count. Robin's inequality holds on colossally abundant numbers with up to 7.7×10^7 digits, and the quantity for which Ramanujan's
+  suppressed manuscript gives the RH-conditional bound 1.3932 approaches it slowly from above, with excursions to 1.369. n!+1=m² has no
+  solution with 7 < n ≤ 10^9, and p(n) is odd for a fraction 0.500131 of n ≤ 2×10^7 with coin-flip statistics. No published record is beaten.
+keywords: [Ramanujan tau function, Lehmer conjecture, non-ordinary primes, Atkin–Serre conjecture, Sato–Tate, Robin inequality, colossally abundant numbers, Brocard problem, partition function parity]
+subjects: [math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Ramanujan-Open-Problems-Paper-v1.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/ramanujan-open
+page: n-prime/ramanujan
+note: "Preprint draft · DOI pending."
+bibkey: sulaiman2026ramanujanopen
+order: 5
+pdfSha256: 6277492f8e2c62bb2f5430056b5b08402a535860977f8641dec2bc6c2075ac11

@@ -171,6 +171,30 @@ const nprime = defineCollection({
   }),
 });
 
+// N Prime applications catalogue: real-world uses of prime numbers, one YAML file per sector in
+// src/content/primeapps/, shown on /n-prime/applications/ by src/components/PrimeApps.astro.
+// Checked by scripts/check-prime-apps.py (schema, primality of every listed prime) and
+// scripts/check-prime-app-links.py (sources resolve); both run in CI on pull requests.
+const primeapps = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/primeapps' }),
+  schema: z.object({
+    sector: z.string(),
+    order: z.number(),
+    blurb: z.string(),
+    items: z.array(z.object({
+      name: z.string(),
+      sub: z.string(),
+      major: z.boolean().default(false),
+      status: z.enum(['In use', 'Emerging', 'Legacy', 'Historical', 'Research']).default('In use'),
+      what: z.string(),
+      why: z.string(),
+      primes: z.array(z.coerce.string()).default([]),
+      src: z.array(z.object({ t: z.string(), u: z.string().url() })).min(1),
+      tags: z.array(z.coerce.string()).default([]),
+    })),
+  }),
+});
+
 // Activity log, written by the #UpdateLog skill: one file per activity,
 // src/content/log/YYYY-MM-DD-HHMM-slug.md, committed with its real time as the commit date.
 const log = defineCollection({
@@ -188,4 +212,38 @@ const log = defineCollection({
   }),
 });
 
-export const collections = { blog, projects, tools, courses, lessons, swarm, nprime, log };
+// Publications: nihal's papers, one YAML file each in src/content/publications/<id>.yaml, listed on
+// /publications/ and shown as a citation card on the paper's own page (`page`, e.g. n-prime/paper).
+// status: Draft = on this site only, DOI pending; Preprint = archived with a DOI (Zenodo) or on arXiv;
+// Published = peer-reviewed journal version. In preparation = still being written (no files yet).
+const publications = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/publications' }),
+  schema: z.object({
+    title: z.string(),
+    authors: z.array(z.object({ name: z.string(), family: z.string(), given: z.string(), affiliation: z.string().optional(), orcid: z.string().optional() })).min(1),
+    status: z.enum(['In preparation', 'Draft', 'Preprint', 'Published']),
+    type: z.string().default('Preprint'),
+    version: z.string().optional(),
+    date: z.coerce.date(),               // when this version was issued
+    published: z.coerce.date().optional(), // when the DOI record went live
+    abstract: z.string(),
+    keywords: z.array(z.string()).default([]),
+    subjects: z.array(z.string()).default([]), // e.g. arXiv categories
+    license: z.string().default('CC BY 4.0'),
+    pdf: z.string().optional(),
+    source: z.string().optional(),
+    code: z.string().optional(),
+    page: z.string().optional(),         // site page the paper belongs to, e.g. n-prime/paper
+    doi: z.string().optional(),          // this version's DOI
+    conceptDoi: z.string().optional(),   // the DOI for all versions
+    zenodo: z.string().optional(),       // record URL
+    arxiv: z.string().optional(),
+    journal: z.string().optional(),
+    note: z.string().optional(),
+    bibkey: z.string(),
+    order: z.number().default(50),
+    pdfSha256: z.string().optional(),
+  }),
+});
+
+export const collections = { blog, projects, tools, courses, lessons, swarm, nprime, primeapps, publications, log };

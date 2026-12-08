@@ -1,0 +1,28 @@
+title: "Lehmer's totient problem: index three needs thousands of prime factors, the case 3 | n needs billions, and why the Carmichael numbers stop short"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T18:56:00-05:00
+abstract: >-
+  Lehmer asked in 1932 whether a composite n can satisfy φ(n) | n − 1. We do not decide the question; we prove sharper lower bounds for the
+  number of prime factors ω(n) outside the main case and reach each conclusion by two independent routes. A Lehmer number is cyclic (no prime
+  factor is 1 modulo another); optimising ∏ p/(p − 1) over every cyclic choice of small prime factors gives a rigorous bound, evaluated with
+  directed rounding and independently in exact integer arithmetic. Index k ≥ 3 forces ω(n) ≥ 5,370 and n > 10^22,723 (previously 200 prime
+  factors); 3 ∤ n with k ≥ 4 forces ω(n) ≥ 951,980 (previously 1000); 3 | n forces ω(n) ≥ 4,763,097,946 and n > 10^50,433,243,899 (previously
+  4 × 10^7). Stopped at the 2011 range the same code returns the 2011 value, and it reproduces Pinch's 153,903-term greedy sequence exactly.
+  Hence a Lehmer number with fewer than 5,370 prime factors satisfies n = 2φ(n) + 1 and 3 ∤ n. An independent Korselt sieve lists all 8,241
+  Carmichael numbers up to 10^12, matching Pinch's counts; none is a Lehmer number, the smallest Lehmer defect is 3 (at 1729) and n/φ(n) never
+  reaches 2. A divisibility-only heuristic predicts 2.46 Lehmer numbers below 10^12 and fails; adding the size constraint n/φ(n) > k restores
+  agreement with all thirteen pre-registered calibration events.
+keywords: [Lehmer's totient problem, Euler's totient function, Carmichael numbers, cyclic numbers, computational number theory]
+subjects: [math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/lehmer
+page: n-prime/lehmer
+bibkey: sulaiman2026lehmer
+order: 8
+pdfSha256: 606420c356b3bcbc82656b42e22ba401744672109bf7c36241046d502aa82dc4

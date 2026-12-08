@@ -1,0 +1,32 @@
+title: "When does a deep sparse network start to learn? Light cones, a closed-form onset depth, coverage-predicted accuracy and the placement of inputs"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-07T16:00:00-05:00
+abstract: >-
+  A deep network whose every layer is wired by one fixed sparse graph learns nothing until its depth reaches the graph distance from the input
+  neurons to the read-out neurons, and then reaches near-final accuracy in a single layer. The lower bound is the elementary light-cone
+  ("under-reaching") argument known from graph neural networks; we study what it leaves open. (i) On 2,184-neuron networks the onset is exactly
+  at the distance for every wiring and seed tested, and for scattered inputs on random k-regular graphs the distance has a parameter-free closed
+  form in n, k and the numbers of input and read-out neurons, which matches 16 of 16 graphs with 512 ≤ n ≤ 12,180 and 4 ≤ k ≤ 16, including four
+  Lubotzky–Phillips–Sarnak Ramanujan graphs. (ii) The height of the jump is set by the share of input features inside the read-out light cones: a
+  linear model trained only on those features predicts the accuracy curve before the deep network is trained, to within three points on
+  expanders, while on lattices and small-world graphs the network falls up to 24 points short, a direct measurement of over-squashing.
+  (iii) Input placement is a variable as strong as the wiring: an apparent one-layer disadvantage of a Ramanujan graph disappears when its inputs
+  are scattered, and packing the inputs of a random graph halves the accuracy at onset without moving it. (iv) Without biases a tanh network
+  cannot learn XOR at any depth (at most 75% accuracy, by odd symmetry); with biases XOR switches on one layer after the first read-out neuron sees
+  both inputs, and we trace this delay to the initial sensitivity of the meeting neurons. (v) Above the onset, the trainable depth is closed by the
+  order–chaos transition of mean-field signal propagation, giving a trainable window [L*, L_max] fixed by the wiring and by the initialisation.
+  All code and numbers are open.
+keywords: [sparse neural networks, expander graphs, Ramanujan graphs, under-reaching, over-squashing, signal propagation, trainability, depth]
+subjects: [cs.LG, cs.NE, stat.ML]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Learning-Onset-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Learning-Onset-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/onset
+page: n-prime/onset
+bibkey: sulaiman2026learningonset
+order: 4
+pdfSha256: a6888d8e7cc2c509ae8fdecd36783dd0471ff10ea0aee39114fdb2fc31a19a3b

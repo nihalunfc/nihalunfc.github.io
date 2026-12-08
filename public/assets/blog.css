@@ -76,6 +76,8 @@ a.tag:hover { text-decoration: none; border-color: var(--brand-2); color: var(--
 .detail aside .stat-row { flex-direction: column; gap: 12px; }
 .detail aside .lk a { display: block; font-weight: 600; padding: 4px 0; }
 @media (max-width: 900px) { .detail { grid-template-columns: minmax(0, 1fr); } .detail aside { position: static; } }
+.detail.wide { grid-template-columns: minmax(0, 1fr); }
+.detail.wide aside { position: static; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
 
 /* now page */
 .now-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }

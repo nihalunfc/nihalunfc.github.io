@@ -1,0 +1,34 @@
+title: "Phase transitions in random constraint satisfaction: solution-space geometry, solver cost, and factoring as SAT"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.1"
+date: 2026-12-07T18:40:00-05:00
+abstract: >-
+  Random constraint satisfaction problems pass sharply from almost-surely satisfiable to almost-surely unsatisfiable
+  at a critical clause density. We study this transition computationally across four families chosen to span
+  complexity classes — 2-SAT and 3-XORSAT (both in P), 3-SAT (NP-complete), and integer factoring encoded as SAT
+  (in NP ∩ coNP) — with every decision procedure validated against exhaustive enumeration. Three results stand out.
+  (i) Finite-size scaling of the 2-SAT transition up to N = 4×10^5 variables gives a window exponent 1/ν = 0.306
+  (ν ≈ 3.3), reproducing the rigorously known value 1/3 of Bollobás et al. (2001) from first principles.
+  (ii) Exact enumeration of the full solution set (to N = 18) shows the backbone freezing, the solution set
+  shattering into clusters, and the solution entropy draining to zero below the satisfiability threshold.
+  (iii) Integer factoring written as a ripple-carry multiplier in CNF and solved by CDCL requires a conflict count
+  growing as N^0.46 (r² = 0.99, 16–40 bits), indistinguishable in both exponent and absolute count from the √N work
+  of trial division; a general-purpose solver obtains no asymptotic speedup. We also document two informative
+  negatives: the sharpness of the transition is independent of complexity class, and a problem in P (3-XORSAT)
+  defeats its natural local-search heuristic above the clustering threshold on instances Gaussian elimination
+  solves in milliseconds. All measurements are average-case and, by the relativization, natural-proofs and
+  algebrization barriers, bear on neither direction of the worst-case P versus NP question; we are explicit about
+  this throughout.
+keywords: [random k-SAT, satisfiability threshold, finite-size scaling, XORSAT, backbone, integer factorization, P vs NP, phase transitions]
+subjects: [cs.CC, cond-mat.dis-nn, math.CO]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/P-vs-NP-Phase-Transitions-Paper-v1.1.pdf
+source: /downloads/science/n-prime/P-vs-NP-Phase-Transitions-Paper-v1.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/p-vs-np
+page: n-prime/p-vs-np
+bibkey: sulaiman2026satphase
+order: 10
+pdfSha256: 64e47638c110eda7597e3d7403bc907a9c0464117176967c45488d71063e4fa4

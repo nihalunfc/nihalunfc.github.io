@@ -1,0 +1,32 @@
+[
+ {
+  "base": 8,
+  "lower": "0.120535722056437733554168970701",
+  "upper": "0.120535723427955869056483807342",
+  "formula": "0.120535714285714285714285714286",
+  "excess_lower": 7.770723447839883e-09,
+  "two_digit_terms_match": true,
+  "continued_series_minus_formula": 3.431352650333735e-95,
+  "formula_refuted": true
+ },
+ {
+  "base": 10,
+  "lower": "0.0977777777880577777794915557780",
+  "upper": "0.0977777777896397777796735557780",
+  "formula": "0.0977777777777777777777777777778",
+  "excess_lower": 1.0280000001713778e-11,
+  "two_digit_terms_match": true,
+  "continued_series_minus_formula": 1.1795022222222223e-117,
+  "formula_refuted": true
+ },
+ {
+  "base": 12,
+  "lower": "0.0820707070707166009938062021954",
+  "upper": "0.0820707070707178891871220703489",
+  "formula": "0.0820707070707070707070707070707",
+  "excess_lower": 9.530286735495125e-15,
+  "two_digit_terms_match": true,
+  "continued_series_minus_formula": 4.244826973788749e-140,
+  "formula_refuted": true
+ }
+]

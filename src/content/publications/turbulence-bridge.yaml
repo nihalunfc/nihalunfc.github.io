@@ -1,0 +1,28 @@
+title: "Ranking intermittency models with a dissipation-range bridge test: public and independent DNS, the Sabra shell model to Re = 10^9, and an entropy–flatness relation"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.1"
+date: 2026-12-07T16:42:00-05:00
+abstract: >-
+  The anomalous scaling exponents ζ_p of velocity structure functions in turbulence are reproduced by several cascade models that cannot be told
+  apart by fits at moderate order. We measure ζ_p (p ≤ 8, extended self-similarity) in a public direct numerical simulation of forced isotropic
+  turbulence (NREL OEDI "Multiple Scalar Mixing", 256³, Re_λ ≈ 91) and in an independent pseudo-spectral DNS (128³, Re_λ ≈ 83). The two agree on
+  every longitudinal exponent to within 0.003. Among six models only the two-parameter log-Poisson family fits longitudinal and transverse
+  exponents of both data sets and of the Sabra shell model; fits with p ≤ 8 cannot determine its codimension. Using the multifractal bridge between
+  inertial exponents and the Reynolds-number growth of gradient moments as a discriminator, the Sabra gradient flatness grows as Re^(0.230 ± 0.011)
+  over 10³ ≤ Re ≤ 10⁹; log-Poisson predicts 0.233, the p-model 0.221, K62 0.207 and She–Lévêque 0.181. In DNS the derivative flatness crosses its
+  Gaussian value at Re_λ ≈ 6.6. The Kullback–Leibler divergence of increment distributions from a Gaussian scales linearly with the excess
+  flatness in DNS and Sabra, not quadratically as Castaing's log-normal mixture gives. Horizontal visibility graphs barely distinguish the flow
+  from phase-randomised surrogates, a negative result. Code and the data-access pipeline are open.
+keywords: [turbulence, intermittency, anomalous scaling, multifractal, shell model, direct numerical simulation, relative entropy, visibility graph]
+subjects: [physics.flu-dyn, nlin.CD]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Turbulence-Bridge-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Turbulence-Bridge-Paper-v1.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/turbulence
+page: n-prime/turbulence
+bibkey: sulaiman2026turbulencebridge
+order: 10
+pdfSha256: 7bb62cb8fd7e2e9da8703efa0a58c081bca765ffc0538b9dbf97252db23263b5

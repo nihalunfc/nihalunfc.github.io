@@ -1,0 +1,25 @@
+# Checks the N Prime applications catalogue (src/content/primeapps/) on pull requests that change it:
+# schema, primality of every listed prime, and that every source link resolves. About 1 minute; free (public repo).
+name: Check prime applications
+
+on:
+  pull_request:
+    paths:
+      - 'src/content/primeapps/**'
+      - 'scripts/check-prime-app*.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml gmpy2
+      - name: Schema and primality
+        run: python3 scripts/check-prime-apps.py
+      - name: Source links
+        run: python3 scripts/check-prime-app-links.py

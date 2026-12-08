@@ -1,0 +1,34 @@
+title: "Testing the Mersenne and Fermat prime heuristics: a sharper per-exponent model, two factor laws, and the divisor structure of p − 1"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.2"
+date: 2026-12-07T16:08:00-05:00
+abstract: >-
+  Two classical open problems, whether there are infinitely many Mersenne primes 2^p − 1 and whether any Fermat number 2^(2^m) + 1 beyond
+  F_4 = 65537 is prime, are governed in practice by probabilistic heuristics. We test these heuristics against all current data in a study whose
+  tests and decision rules were fixed and published before any computation. (i) The Lenstra–Pomerance–Wagstaff law, under which log_2 p over
+  Mersenne prime exponents is a Poisson process of rate e^γ ≈ 1.78, fits: the 39 exponents in the completely verified range [500, 84,267,107)
+  give a rate of 2.25 (95% interval 1.60–3.07), the spacings are consistent with exponential (p = 0.45), and the same law fits Wagstaff primes
+  (2^p + 1)/3 from our own scan. (ii) We confirm the two 1/k factor laws on complete censuses: 6,374 prime divisors q = 2kp + 1 < 2^32 of M_p for
+  9,424 exponents against 6,281 predicted (ratio 1.015), and 53 Fermat divisors k·2^n + 1 (k < 8192, n ≤ 600) against 53.7 predicted, with n − m − 2
+  geometric of ratio 1/2 as predicted. (iii) We write down the exact per-exponent form of the sieve argument behind Wagstaff's mod-4 rule,
+  conditioning on which numbers 2kp + 1, k ≤ 1000, are prime. On today's 40 large exponents it carries no information beyond Euler's k = 1 theorem,
+  and we show the data cannot yet distinguish it. (iv) We replicate the recently reported excess of divisors of p − 1 among Mersenne exponents
+  (mean percentile 0.604 against 0.513, p = 0.021), show that the sieve does not explain it, and find in exploratory analysis that it is carried by
+  the power of 2 dividing p − 1, an excess of exponents p ≡ 1 (mod 8). A second pre-registered round re-tested that lead
+  on fresh data, 29 Wagstaff-prime exponents and 34 repunit-prime exponents in seven bases from our own scan: it does not replicate
+  (p = 0.43, 0.74 and 0.77), so we regard it as a fluctuation. (v) For Fermat primes, the sieve heuristic conditioned on known factor searches gives an expected 2.8 × 10^−8 new
+  Fermat primes, 34 times the Boklan–Conway bound; both are negligible. Code and data are open.
+keywords: [Mersenne primes, Fermat primes, Wagstaff conjecture, prime heuristics, factor distribution, pre-registration, computational number theory]
+subjects: [math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.2-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/mersenne-fermat
+page: n-prime/mersenne-fermat
+note: "No proof is claimed. Tests pre-registered before any computation; exploratory analyses labelled."
+bibkey: sulaiman2026mersennefermat
+order: 7
+pdfSha256: fd2276b8c83a5ea5b14e037238d010609347ca4e926b9bfc95bd835de7bc7a04

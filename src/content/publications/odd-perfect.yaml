@@ -1,0 +1,28 @@
+title: "Odd perfect numbers through their near misses: Descartes-type spoofs up to 2.25 × 10^18, the abundancy index near 2, and a heuristic put to the test"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "0.2"
+date: 2026-12-07T16:29:00-05:00
+abstract: >-
+  We do not decide whether an odd perfect number exists; we measure how close odd numbers come, with tests written down before they were run.
+  A two-adic argument shows that a Descartes-type spoof σ(m)(x + 1) = 2mx with odd x needs m to be a perfect square, 2m − σ(m) to divide m,
+  and x ≡ 1 (mod 4). Sieving all 7.5 × 10^8 odd squares up to 2.25 × 10^18 finds only Descartes' spoof (m = 3003², x = 22021) and Voight's
+  (m = 13167², x = −127), raising Tóth's bound for a second Descartes-type spoof from 10^12 to 2.25 × 10^18. Sieving every odd number up to
+  10^11: Tóth's set S has 459 elements and grows like a small power of X rather than logarithmically; allowing the pseudo-prime to appear up to
+  8 times gives 19 solutions, all with even x, including Euclid's 28, 496 and 8128; 0.4099% of odd numbers are abundant. The local density of
+  σ(n)/n at 2 is about three times lower at scales below 10^-5 than at 10^-2, and a smooth-density heuristic fits per-decade near-miss counts
+  only with the fine-scale value. Every odd near miss n = mp obeys σ(n) − 2n = σ(m) − p(2m − σ(m)): near misses are Descartes spoofs with a
+  nearby real prime; the closest odd square to perfection below 2.25 × 10^18 is (3003 · 22027)².
+keywords: [odd perfect numbers, spoof perfect numbers, Descartes number, abundancy index, sum of divisors, computational number theory]
+subjects: [math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf
+source: /downloads/science/n-prime/Odd-Perfect-Paper-v0.2-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/odd-perfect
+page: n-prime/odd-perfect
+note: "Parity lemma machine-checked in Lean 4 (see /n-prime/proofs/)."
+bibkey: sulaiman2026oddperfect
+order: 7
+pdfSha256: 58a77a04ed6d6e6e0d561d0228676ae2f0f180589ca9f9fc45ff1d0bd5fabcf8

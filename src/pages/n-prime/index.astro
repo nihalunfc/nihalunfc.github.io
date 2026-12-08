@@ -23,7 +23,7 @@ const updated = new Date(Math.max(...times.map((t) => t.valueOf())));
 <Base title="N Prime: a visual fault analysis of prime formulas" description="N Prime, research by Nihal Sulaiman: mapping billions of primes and showing, formula by formula, where and why every prime formula fails, using mathematics, physics, data analysis, machine learning and AI. Proposal, research log, gallery and open tools.">
   <PageHero title="N Prime" crumbs={[{ label: 'N Prime' }]} eyebrow="Research · started 6 December 2026" lead="A visual and quantitative fault analysis of prime-number formulas. I map billions of primes, draw every known prime formula against the true primes in one visual language, and measure where and why each one fails. The last phase: new equations of my own, released on GitHub.">
     <NpDates created={created} updated={updated} />
-    <div class="btns"><a class="btn primary" href="/n-prime/report/">Latest progress report</a><a class="btn ghost" href="/n-prime/proposal/">Read the proposal</a><a class="btn ghost" href={PDF}>Proposal (PDF)</a><a class="btn ghost" href="/n-prime/research-log/">Research log</a></div>
+    <div class="btns"><a class="btn primary" href="/n-prime/explained/">Start here: the findings in plain words</a><a class="btn ghost" href="/n-prime/report/">Latest progress report</a><a class="btn ghost" href="/n-prime/proposal/">Read the proposal</a><a class="btn ghost" href={PDF}>Proposal (PDF)</a><a class="btn ghost" href="/n-prime/research-log/">Research log</a></div>
   </PageHero>
   <main>
     <section>
@@ -59,6 +59,8 @@ const updated = new Date(Math.max(...times.map((t) => t.valueOf())));
           <li>Open tools: images, GIFs, videos and wallpapers</li>
           <li>Paper, here first, then as a preprint</li>
           <li>New equations of my own, released on GitHub</li>
+          <li><a href="/n-prime/nature/">Primes in nature</a>: natural systems reverse-engineered, and where primes do real physical work (started 6 December 2026)</li>
+          <li><a href="/n-prime/practical/">N6 at work</a>: the adopted detector benchmarked in 4G/5G, radar, sonar, codes and diffusers (7 December 2026)</li>
         </ol>
         <h2>Updates</h2>
         {updates.length ? <LogList entries={updates} compact /> : <p class="muted">New work will appear here and in the <a href="/n-prime/research-log/">research log</a>.</p>}

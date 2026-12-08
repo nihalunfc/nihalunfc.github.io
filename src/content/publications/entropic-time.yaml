@@ -1,0 +1,33 @@
+title: "Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.2"
+date: 2026-12-07T13:15:00-05:00
+abstract: >-
+  We study a minimal universe in which time is not assumed but defined: a single particle in a closed, static cavity with x+1 allowed places,
+  which, once it can move, jumps to one of the other x places at random. After n jumps the universe has W = x^n equally likely histories, so the
+  Boltzmann entropy of its history is S = k_B n ln x: elapsed time is proportional to accumulated history entropy. We develop this observation into
+  a set of quantitative results. (i) Entropic time, τ = −ln P(history)/h with h the entropy rate, can be read from a single history with no
+  background clock; we give the closed-form asymptotic variance of τ and show that it vanishes identically when every place has the same number of
+  moves, and that in a cubic lattice cavity it tracks the number of elapsed events to a relative precision of 0.255/√n; this is a statement about
+  events, and it does not remove the Poisson scatter of events in physical time. (ii) The amount of time and its direction are distinct: a weak
+  drive leaves h almost unchanged while the entropy production σ fixes the arrow, and the log-ratio of forward to reversed histories obeys the
+  detailed fluctuation theorem. (iii) For deterministic dynamics the rate k_B ln x becomes the Kolmogorov–Sinai entropy; we measure it from the
+  full Lyapunov spectrum of an interacting, time-reversible gas of soft disks. (iv) Recording the history costs at least h per event in memory and
+  k_B T h in erasure heat. (v) In a quantum Page–Wootters version, perfect records make every tick distinguishable (clock–universe entanglement
+  ln(N+1) for any cavity) and the entropy of the records reproduces S = k_B n ln x; without records the entanglement is capped by the dimension and
+  the period of the dynamics. For partial records of strength ε the overlap between ticks Δ apart is bounded by (1−ε)^(MΔ/2) for M recorded
+  particles, and many-body numerics show time becoming fine-grained as records sharpen. All results are reproducible with open code.
+keywords: [entropic time, arrow of time, entropy rate, history entropy, fluctuation theorem, Kolmogorov–Sinai entropy, Landauer principle, Page–Wootters mechanism, thermodynamics of clocks]
+subjects: [cond-mat.stat-mech, quant-ph, physics.class-ph]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Entropy-Based-Time-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Entropy-Based-Time-Paper-v1.2-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/entropic-time
+page: n-prime/entropic-time
+note: "S = k n ln x machine-checked in Lean 4 (see /n-prime/proofs/)."
+bibkey: sulaiman2026entropictime
+order: 1
+pdfSha256: 93ada77340151fa7ef680d21014ef2fc0a29a4e11432d8c84e3aa52463d27f65

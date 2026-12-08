@@ -1,0 +1,771 @@
+# Applications of prime numbers: cryptography and security.
+# One entry per real, verifiable use. Fields: name, sub (sub-sector), major (highlight), status
+# (In use, Emerging, Legacy, Historical, Research), what, why (why primes specifically), primes (exact
+# values, checked for primality by scripts/check-prime-apps.py; write powers as 2^255 − 19), src (sources), tags.
+sector: "Cryptography and security"
+order: 1
+blurb: "The largest single use of primes today. Almost every secure connection, signature and wallet relies on arithmetic modulo a prime, or on the difficulty of factoring a product of two primes."
+items:
+  # ---------- Public-key encryption ----------
+  - name: "RSA encryption"
+    sub: "Public-key encryption"
+    major: true
+    what: "The public key is n = p·q, a product of two large random primes (each about 1,024 bits for RSA-2048). Used in TLS certificates, code signing, email, smart cards and key wrapping."
+    why: "Anyone can multiply p and q, but nobody can efficiently recover them from n. Decryption needs φ(n) = (p − 1)(q − 1), which is only computable if you know the two primes. If p or q were not prime, n would have more, smaller factors and would be far easier to break."
+    src:
+      - { t: "Wikipedia: RSA cryptosystem", u: "https://en.wikipedia.org/wiki/RSA_cryptosystem" }
+      - { t: "RFC 8017: PKCS #1 v2.2", u: "https://www.rfc-editor.org/rfc/rfc8017" }
+    tags: [factoring, TLS, PKI]
+  - name: "Rabin cryptosystem"
+    sub: "Public-key encryption"
+    what: "Encryption by squaring modulo n = p·q, where both primes are ≡ 3 (mod 4)."
+    why: "Breaking it is provably as hard as factoring n. Choosing p ≡ q ≡ 3 (mod 4) (Blum primes) makes square roots modulo each prime a single exponentiation, so decryption is fast for the key holder."
+    src:
+      - { t: "Wikipedia: Rabin cryptosystem", u: "https://en.wikipedia.org/wiki/Rabin_cryptosystem" }
+    tags: [factoring]
+  - name: "Paillier cryptosystem"
+    sub: "Public-key encryption"
+    what: "Additively homomorphic encryption modulo n² with n = p·q. Used in electronic voting, threshold signatures (e.g. threshold ECDSA wallets) and privacy-preserving statistics."
+    why: "Its security rests on the composite residuosity problem, which is only hard when the factorisation of n into two large primes is secret; the key holder uses p and q to compute λ = lcm(p − 1, q − 1) for decryption."
+    src:
+      - { t: "Wikipedia: Paillier cryptosystem", u: "https://en.wikipedia.org/wiki/Paillier_cryptosystem" }
+    tags: [homomorphic, voting, factoring]
+  - name: "Damgård–Jurik cryptosystem"
+    sub: "Public-key encryption"
+    status: "Research"
+    what: "Generalisation of Paillier to modulus n^(s+1), allowing larger messages; used in academic e-voting and mix-net designs."
+    why: "Same two-prime modulus as Paillier: decryption needs the secret primes behind n."
+    src:
+      - { t: "Wikipedia: Damgård–Jurik cryptosystem", u: "https://en.wikipedia.org/wiki/Damg%C3%A5rd%E2%80%93Jurik_cryptosystem" }
+    tags: [homomorphic, voting]
+  - name: "ElGamal encryption"
+    sub: "Public-key encryption"
+    what: "Encryption in a cyclic group, classically the subgroup of prime order q inside the integers modulo a large prime p. Used in OpenPGP/GnuPG and many e-voting systems."
+    why: "The group modulo a prime p is cyclic, and the discrete logarithm in a large prime-order subgroup is hard. A prime group order means every non-identity element is a generator and there are no small subgroups to leak information."
+    src:
+      - { t: "Wikipedia: ElGamal encryption", u: "https://en.wikipedia.org/wiki/ElGamal_encryption" }
+    tags: [discrete log, OpenPGP, voting]
+  - name: "Goldwasser–Micali cryptosystem"
+    sub: "Public-key encryption"
+    status: "Research"
+    what: "The first provably secure probabilistic encryption scheme, encrypting single bits as quadratic residues or non-residues modulo n = p·q."
+    why: "Deciding whether a number is a square modulo n is easy with p and q (via the Legendre symbol modulo each prime) and believed hard without them."
+    src:
+      - { t: "Wikipedia: Goldwasser–Micali cryptosystem", u: "https://en.wikipedia.org/wiki/Goldwasser%E2%80%93Micali_cryptosystem" }
+    tags: [factoring, quadratic residues]
+  - name: "Okamoto–Uchiyama cryptosystem"
+    sub: "Public-key encryption"
+    status: "Research"
+    what: "Homomorphic encryption with modulus n = p²·q."
+    why: "It works in the group modulo p², where a special logarithm is easy only for someone who knows the prime p."
+    src:
+      - { t: "Wikipedia: Okamoto–Uchiyama cryptosystem", u: "https://en.wikipedia.org/wiki/Okamoto%E2%80%93Uchiyama_cryptosystem" }
+    tags: [homomorphic, factoring]
+  - name: "Cramer–Shoup cryptosystem"
+    sub: "Public-key encryption"
+    status: "Research"
+    what: "ElGamal extension that is provably secure against chosen-ciphertext attacks without random oracles."
+    why: "Defined over a group of large prime order q, where the decisional Diffie–Hellman problem is hard."
+    src:
+      - { t: "Wikipedia: Cramer–Shoup cryptosystem", u: "https://en.wikipedia.org/wiki/Cramer%E2%80%93Shoup_cryptosystem" }
+    tags: [discrete log]
+
+  # ---------- Key exchange ----------
+  - name: "Diffie–Hellman key exchange"
+    sub: "Key exchange"
+    major: true
+    what: "Two parties agree on a shared secret over a public channel by exchanging g^a mod p and g^b mod p, with p a large prime. Still used in TLS, SSH, IPsec and VPNs."
+    why: "Working modulo a prime gives a cyclic multiplicative group where exponentiation is easy and the inverse (the discrete logarithm) is hard. Safe primes p = 2q + 1 with q prime are preferred so the group has no small subgroups an attacker could exploit."
+    src:
+      - { t: "Wikipedia: Diffie–Hellman key exchange", u: "https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange" }
+    tags: [discrete log, TLS, SSH, IPsec]
+  - name: "RFC 3526 MODP groups (IKE, SSH)"
+    sub: "Key exchange"
+    what: "Fixed 1536- to 8192-bit Diffie–Hellman primes used by IPsec IKE and SSH (e.g. SSH's diffie-hellman-group14 uses the 2048-bit group)."
+    why: "Each modulus is a safe prime built from the binary digits of π, a 'nothing up my sleeve' choice that shows the prime was not picked to hide a weakness, with the top and bottom 64 bits set to 1 for fast reduction."
+    src:
+      - { t: "RFC 3526: More MODP Diffie-Hellman groups for IKE", u: "https://www.rfc-editor.org/rfc/rfc3526" }
+      - { t: "RFC 8268: More MODP groups for SSH", u: "https://www.rfc-editor.org/rfc/rfc8268" }
+    tags: [safe primes, IPsec, SSH]
+  - name: "RFC 7919 FFDHE groups (TLS)"
+    sub: "Key exchange"
+    what: "Named finite-field Diffie–Hellman groups ffdhe2048 to ffdhe8192 for TLS 1.2 and 1.3."
+    why: "Each is a safe prime derived from the digits of e, so clients can verify the group instead of trusting a server-chosen prime that might be weak or backdoored (the problem shown by the Logjam attack)."
+    src:
+      - { t: "RFC 7919: Negotiated FFDHE parameters for TLS", u: "https://www.rfc-editor.org/rfc/rfc7919" }
+    tags: [safe primes, TLS]
+  - name: "X25519 (Curve25519 key exchange)"
+    sub: "Key exchange"
+    major: true
+    primes: ["2^255 − 19"]
+    what: "Elliptic-curve Diffie–Hellman on Curve25519. The default key exchange in TLS 1.3 implementations, SSH, WireGuard, Signal, WhatsApp and Tor."
+    why: "The curve is defined over the field of integers modulo the prime 2^255 − 19. The field must have prime order so every nonzero element has an inverse; this prime was chosen because it sits just below a power of two, so reduction modulo p is a few shifts and adds and constant-time code is easy."
+    src:
+      - { t: "RFC 7748: Elliptic curves for security", u: "https://www.rfc-editor.org/rfc/rfc7748" }
+      - { t: "Bernstein: Curve25519 (2006)", u: "https://cr.yp.to/ecdh.html" }
+    tags: [ECC, TLS, WireGuard, Signal]
+  - name: "X448 (Curve448 'Goldilocks')"
+    sub: "Key exchange"
+    primes: ["2^448 − 2^224 − 1"]
+    what: "Higher-security elliptic-curve key exchange standardised next to X25519."
+    why: "Uses the 'Goldilocks' prime 2^448 − 2^224 − 1, whose special golden-ratio shape allows Karatsuba-style fast multiplication modulo p."
+    src:
+      - { t: "RFC 7748: Elliptic curves for security", u: "https://www.rfc-editor.org/rfc/rfc7748" }
+    tags: [ECC]
+  - name: "Secure Remote Password (SRP-6a)"
+    sub: "Key exchange"
+    what: "Password-authenticated key exchange used by password managers and services (for example Proton and 1Password) so the server never sees the password."
+    why: "Runs in the group modulo a large safe prime N (RFC 5054 lists fixed 1024- to 8192-bit groups). Safe primes keep the group free of small subgroups that would leak password information."
+    src:
+      - { t: "RFC 5054: Using SRP for TLS authentication", u: "https://www.rfc-editor.org/rfc/rfc5054" }
+      - { t: "Wikipedia: Secure Remote Password protocol", u: "https://en.wikipedia.org/wiki/Secure_Remote_Password_protocol" }
+    tags: [PAKE, safe primes, passwords]
+  - name: "SPAKE2 and CPace (password-authenticated key exchange)"
+    sub: "Key exchange"
+    what: "Balanced PAKEs used for device pairing and passwords; SPAKE2 underlies Matter smart-home commissioning (as SPAKE2+)."
+    why: "They run in a group of large prime order (typically NIST P-256 or ristretto255) so that every exchanged element is a generator and no small-subgroup leakage is possible."
+    src:
+      - { t: "RFC 9382: SPAKE2", u: "https://www.rfc-editor.org/rfc/rfc9382" }
+    tags: [PAKE, ECC, IoT]
+  - name: "SIDH / SIKE (isogeny key exchange)"
+    sub: "Key exchange"
+    status: "Historical"
+    primes: ["2^216 · 3^137 − 1"]
+    what: "Post-quantum candidate based on isogenies between supersingular curves over F_p², with p = 2^a·3^b − 1 (SIKEp434 shown). Broken in 2022 by Castryck and Decru."
+    why: "The prime was chosen of the form 2^a·3^b − 1 so the curves have large smooth subgroups of order 2^a and 3^b, needed to walk the isogeny graph. The attack exploited extra structure, not the prime itself."
+    src:
+      - { t: "Wikipedia: Supersingular isogeny key exchange", u: "https://en.wikipedia.org/wiki/Supersingular_isogeny_key_exchange" }
+      - { t: "Castryck & Decru (2022), ePrint 2022/975", u: "https://eprint.iacr.org/2022/975" }
+    tags: [post-quantum, isogenies]
+  - name: "CSIDH (commutative isogeny key exchange)"
+    sub: "Key exchange"
+    status: "Research"
+    what: "Non-interactive post-quantum key exchange from isogenies of supersingular curves over F_p."
+    why: "CSIDH-512 uses p = 4·ℓ₁·ℓ₂·…·ℓ₇₄ − 1, where ℓ₁…ℓ₇₃ are the first 73 odd primes and ℓ₇₄ = 587; the small primes ℓᵢ are exactly the isogeny degrees used to compute the group action."
+    src:
+      - { t: "Castryck et al., CSIDH (2018), ePrint 2018/383", u: "https://eprint.iacr.org/2018/383" }
+    tags: [post-quantum, isogenies]
+
+  # ---------- Digital signatures ----------
+  - name: "RSA signatures (PKCS #1, PSS)"
+    sub: "Digital signatures"
+    major: true
+    what: "Signing by exponentiation modulo n = p·q. Used for most web certificates, software updates, Secure Boot, DNSSEC and JSON Web Tokens (RS256)."
+    why: "Only the holder of the primes p and q can compute the private exponent d = e⁻¹ mod lcm(p − 1, q − 1)."
+    src:
+      - { t: "RFC 8017: PKCS #1 v2.2", u: "https://www.rfc-editor.org/rfc/rfc8017" }
+      - { t: "NIST FIPS 186-5: Digital Signature Standard", u: "https://csrc.nist.gov/pubs/fips/186-5/final" }
+    tags: [factoring, PKI]
+  - name: "DSA (Digital Signature Algorithm)"
+    sub: "Digital signatures"
+    status: "Legacy"
+    what: "US federal signature standard from 1991 to 2023, using primes p (2048–3072 bits) and q (224–256 bits) with q dividing p − 1. FIPS 186-5 now allows DSA only for verifying old signatures."
+    why: "Signatures live in the subgroup of prime order q modulo the prime p: q must be prime so the signing equation can be solved by inverting modulo q."
+    src:
+      - { t: "Wikipedia: Digital Signature Algorithm", u: "https://en.wikipedia.org/wiki/Digital_Signature_Algorithm" }
+      - { t: "NIST FIPS 186-5", u: "https://csrc.nist.gov/pubs/fips/186-5/final" }
+    tags: [discrete log]
+  - name: "ECDSA"
+    sub: "Digital signatures"
+    major: true
+    what: "Elliptic-curve signatures, used by Bitcoin and Ethereum, TLS certificates, passkeys (WebAuthn ES256), Apple and Android platform security and e-passports."
+    why: "Curves are defined over a prime field F_p, and the signature arithmetic happens modulo the prime order n of the base point. A prime group order is essential: the nonce must be invertible modulo n, and no small subgroups exist."
+    src:
+      - { t: "Wikipedia: Elliptic Curve Digital Signature Algorithm", u: "https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm" }
+      - { t: "NIST FIPS 186-5", u: "https://csrc.nist.gov/pubs/fips/186-5/final" }
+    tags: [ECC, PKI, blockchain]
+  - name: "Ed25519 (EdDSA)"
+    sub: "Digital signatures"
+    major: true
+    primes: ["2^255 − 19", "2^252 + 27742317777372353535851937790883648493"]
+    what: "Fast deterministic signatures used for SSH keys, Signal, Tor, Solana, Monero, Cardano, Git and package signing (e.g. OpenBSD signify)."
+    why: "Works on an Edwards curve over the prime field modulo 2^255 − 19, and signatures are computed modulo the prime subgroup order ℓ = 2^252 + 27742317777372353535851937790883648493."
+    src:
+      - { t: "RFC 8032: EdDSA", u: "https://www.rfc-editor.org/rfc/rfc8032" }
+      - { t: "Bernstein et al., Ed25519", u: "https://ed25519.cr.yp.to/" }
+    tags: [ECC, SSH, blockchain]
+  - name: "Ed448"
+    sub: "Digital signatures"
+    primes: ["2^448 − 2^224 − 1"]
+    what: "EdDSA at a higher security level (about 224 bits), on the Goldilocks curve."
+    why: "Same Goldilocks prime field as X448, chosen for fast reduction."
+    src:
+      - { t: "RFC 8032: EdDSA", u: "https://www.rfc-editor.org/rfc/rfc8032" }
+    tags: [ECC]
+  - name: "Schnorr signatures (incl. Bitcoin BIP-340)"
+    sub: "Digital signatures"
+    what: "Simple, provably secure signatures, deployed in Bitcoin since the 2021 Taproot upgrade and as the basis of EdDSA and FROST threshold signatures."
+    why: "Defined in any group of prime order q: the response s = k + e·x mod q needs arithmetic in the field of integers modulo a prime so that linear combinations of signatures (multi-signatures) work."
+    src:
+      - { t: "BIP-340: Schnorr signatures for secp256k1", u: "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki" }
+      - { t: "Wikipedia: Schnorr signature", u: "https://en.wikipedia.org/wiki/Schnorr_signature" }
+    tags: [discrete log, blockchain]
+  - name: "BLS signatures"
+    sub: "Digital signatures"
+    what: "Short signatures that can be aggregated: thousands of validator signatures compress to one. Used by Ethereum proof-of-stake, Chia, Filecoin, Dfinity and drand."
+    why: "Built on a bilinear pairing between groups of the same large prime order r on a pairing-friendly curve (usually BLS12-381, over a 381-bit prime field). Prime order is needed for the pairing to be non-degenerate and for aggregation to be sound."
+    src:
+      - { t: "Wikipedia: BLS digital signature", u: "https://en.wikipedia.org/wiki/BLS_digital_signature" }
+      - { t: "IETF draft: BLS signatures", u: "https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/" }
+    tags: [pairings, blockchain]
+  - name: "FROST threshold Schnorr signatures"
+    sub: "Digital signatures"
+    what: "t-of-n threshold signing used by wallets and custody systems so no single device holds the whole key."
+    why: "Key shares are points of a polynomial over the integers modulo the prime group order (Shamir sharing), combined with Schnorr signing in a prime-order group."
+    src:
+      - { t: "RFC 9591: FROST", u: "https://www.rfc-editor.org/rfc/rfc9591" }
+    tags: [threshold, MPC]
+  - name: "GOST R 34.10-2012 (Russian signature standard)"
+    sub: "Digital signatures"
+    what: "National elliptic-curve signature standard of Russia and several CIS states."
+    why: "Elliptic curves over prime fields with a prime-order subgroup, as in ECDSA."
+    src:
+      - { t: "RFC 7091: GOST R 34.10-2012", u: "https://www.rfc-editor.org/rfc/rfc7091" }
+    tags: [ECC, national standard]
+  - name: "SM2 (Chinese national standard)"
+    sub: "Digital signatures"
+    what: "China's elliptic-curve signature, key exchange and encryption standard, mandatory in many Chinese systems and supported in TLS 1.3."
+    why: "Uses a recommended curve over a 256-bit prime field with prime group order."
+    src:
+      - { t: "RFC 8998: ShangMi cipher suites for TLS 1.3", u: "https://www.rfc-editor.org/rfc/rfc8998" }
+    tags: [ECC, national standard]
+
+  # ---------- Named curves and fields ----------
+  - name: "NIST P-256, P-384 (Solinas primes)"
+    sub: "Elliptic-curve fields"
+    major: true
+    primes: ["2^256 − 2^224 + 2^192 + 2^96 − 1", "2^384 − 2^128 − 2^96 + 2^32 − 1"]
+    what: "The most widely deployed standard curves: TLS, passkeys, smart cards, e-passports, Bluetooth LE pairing, Wi-Fi WPA3 and the US CNSA suite (P-384)."
+    why: "Each curve's field is a 'generalised Mersenne' (Solinas) prime: a sum of a few powers of two, written in 32-bit words, so reduction modulo p needs only additions and subtractions, no division."
+    src:
+      - { t: "NIST SP 800-186: Elliptic curves for government use", u: "https://csrc.nist.gov/pubs/sp/800/186/final" }
+      - { t: "Wikipedia: Solinas prime", u: "https://en.wikipedia.org/wiki/Solinas_prime" }
+    tags: [ECC, Solinas]
+  - name: "NIST P-521 (Mersenne prime field)"
+    sub: "Elliptic-curve fields"
+    primes: ["2^521 − 1"]
+    what: "The highest-security NIST curve."
+    why: "Its field is the Mersenne prime 2^521 − 1, where reducing modulo p is just adding the high bits to the low bits."
+    src:
+      - { t: "NIST SP 800-186", u: "https://csrc.nist.gov/pubs/sp/800/186/final" }
+      - { t: "Wikipedia: Mersenne prime", u: "https://en.wikipedia.org/wiki/Mersenne_prime" }
+    tags: [ECC, Mersenne]
+  - name: "secp256k1 (Bitcoin and Ethereum curve)"
+    sub: "Elliptic-curve fields"
+    major: true
+    primes: ["2^256 − 2^32 − 977"]
+    what: "The Koblitz curve that secures Bitcoin, Ethereum accounts and most cryptocurrencies."
+    why: "Defined over the prime 2^256 − 2^32 − 977, just under a power of two for fast reduction; its group order is also prime, so every point except infinity generates the whole group."
+    src:
+      - { t: "SEC 2: Recommended elliptic curve domain parameters", u: "https://www.secg.org/sec2-v2.pdf" }
+      - { t: "Bitcoin Wiki: secp256k1", u: "https://en.bitcoin.it/wiki/Secp256k1" }
+    tags: [ECC, blockchain]
+  - name: "Brainpool curves"
+    sub: "Elliptic-curve fields"
+    what: "European standard curves (used in German e-ID cards, e-passports and some smart-meter gateways)."
+    why: "Their primes were generated verifiably pseudo-randomly from the digits of π and e, deliberately avoiding special forms, so no one could have chosen a weak prime."
+    src:
+      - { t: "RFC 5639: Brainpool standard curves", u: "https://www.rfc-editor.org/rfc/rfc5639" }
+    tags: [ECC, e-ID]
+  - name: "FourQ"
+    sub: "Elliptic-curve fields"
+    status: "Research"
+    primes: ["2^127 − 1"]
+    what: "Microsoft Research's fast curve over F_p² with p the Mersenne prime 2^127 − 1."
+    why: "A 127-bit Mersenne prime fits in two 64-bit words and reduces almost for free, which made FourQ one of the fastest 128-bit-secure curves."
+    src:
+      - { t: "Costello & Longa, FourQ (2015), ePrint 2015/565", u: "https://eprint.iacr.org/2015/565" }
+    tags: [ECC, Mersenne]
+  - name: "ristretto255 prime-order group"
+    sub: "Elliptic-curve fields"
+    what: "A prime-order group built on Curve25519, used by OPAQUE, Signal's private groups, Zcash-style protocols and Bulletproofs implementations."
+    why: "Curve25519 itself has 8·ℓ points; ristretto255 removes the cofactor so protocols get a clean group of prime order ℓ, which many proofs of security require."
+    src:
+      - { t: "RFC 9496: ristretto255 and decaf448", u: "https://www.rfc-editor.org/rfc/rfc9496" }
+    tags: [ECC]
+  - name: "BN254 (alt_bn128) pairing curve"
+    sub: "Elliptic-curve fields"
+    what: "Barreto–Naehrig curve used by Ethereum's pairing precompiles to verify zk-SNARKs on-chain (EIP-196/197)."
+    why: "BN curves are generated from a parameter x so that p = 36x⁴ + 36x³ + 24x² + 6x + 1 and the group order are both prime, which makes the pairing efficient with a prime-order group."
+    src:
+      - { t: "EIP-197: Pairing precompile for alt_bn128", u: "https://eips.ethereum.org/EIPS/eip-197" }
+    tags: [pairings, blockchain, ZK]
+  - name: "BLS12-381 pairing curve"
+    sub: "Elliptic-curve fields"
+    major: true
+    what: "The standard pairing curve of Zcash, Ethereum 2 consensus, Filecoin, Chia and many zk-proof systems."
+    why: "A 381-bit prime field and a 255-bit prime-order subgroup r, both produced from one parameter so that r − 1 is divisible by a large power of two (2^32), which makes FFTs over the scalar field fast for proof systems."
+    src:
+      - { t: "IETF draft: Pairing-friendly curves", u: "https://datatracker.ietf.org/doc/draft-irtf-cfrg-pairing-friendly-curves/" }
+      - { t: "Electric Coin Co.: BLS12-381 for the rest of us", u: "https://electriccoin.co/blog/new-snark-curve/" }
+    tags: [pairings, blockchain, ZK]
+  - name: "Pasta curves (Pallas and Vesta)"
+    sub: "Elliptic-curve fields"
+    what: "A cycle of two curves used by Zcash's Halo 2 and the Mina blockchain for recursive proofs."
+    why: "The base field prime of each curve is the prime group order of the other, so a proof on one curve can be verified cheaply inside a proof on the other. Both primes are ≡ 1 mod 2^32 for fast FFTs."
+    src:
+      - { t: "Electric Coin Co.: The Pasta curves", u: "https://electriccoin.co/blog/the-pasta-curves-for-halo-2-and-beyond/" }
+    tags: [ZK, blockchain]
+  - name: "Jubjub and Baby Jubjub (in-circuit curves)"
+    sub: "Elliptic-curve fields"
+    what: "Twisted Edwards curves defined over the scalar field of BLS12-381 (Jubjub, Zcash Sapling) or BN254 (Baby Jubjub, Ethereum ZK apps)."
+    why: "The curve's base field is chosen to equal the prime scalar field of the outer SNARK curve, so curve operations become cheap arithmetic inside zero-knowledge circuits."
+    src:
+      - { t: "Zcash protocol specification", u: "https://zips.z.cash/protocol/protocol.pdf" }
+      - { t: "EIP-2494: Baby Jubjub", u: "https://eips.ethereum.org/EIPS/eip-2494" }
+    tags: [ZK, blockchain]
+
+  # ---------- Post-quantum ----------
+  - name: "ML-KEM (Kyber), FIPS 203"
+    sub: "Post-quantum cryptography"
+    major: true
+    primes: ["3329"]
+    what: "NIST's main post-quantum key-encapsulation standard (2024), now deployed in Chrome, Firefox, Cloudflare, Apple iMessage PQ3, Signal and OpenSSH."
+    why: "All polynomial coefficients live modulo the small prime q = 3329. It is prime with 256 dividing q − 1 (3329 = 13·256 + 1), so the ring has the roots of unity needed for the Number Theoretic Transform, which makes multiplication fast."
+    src:
+      - { t: "NIST FIPS 203: ML-KEM", u: "https://csrc.nist.gov/pubs/fips/203/final" }
+    tags: [post-quantum, lattices, NTT]
+  - name: "ML-DSA (Dilithium), FIPS 204"
+    sub: "Post-quantum cryptography"
+    major: true
+    primes: ["8380417"]
+    what: "NIST's main post-quantum signature standard (2024)."
+    why: "Works modulo q = 8380417 = 2^23 − 2^13 + 1, a prime with 512 | q − 1 so the NTT applies, and a sparse binary form that speeds up reduction."
+    src:
+      - { t: "NIST FIPS 204: ML-DSA", u: "https://csrc.nist.gov/pubs/fips/204/final" }
+    tags: [post-quantum, lattices, NTT]
+  - name: "Falcon (FN-DSA)"
+    sub: "Post-quantum cryptography"
+    primes: ["12289"]
+    what: "Compact lattice signatures selected by NIST (draft FIPS 206); used by Algorand for state proofs."
+    why: "Arithmetic modulo the prime q = 12289 = 12·1024 + 1, chosen so 2n = 2048 divides q − 1 and the NTT works for n = 1024."
+    src:
+      - { t: "Falcon specification", u: "https://falcon-sign.info/" }
+    tags: [post-quantum, lattices, NTT]
+  - name: "NTRU (NTRU-HPS)"
+    sub: "Post-quantum cryptography"
+    primes: ["509", "677", "821"]
+    what: "The oldest lattice cryptosystem (1996), a NIST finalist; NTRU-HPS uses ring degree N = 509, 677 or 821."
+    why: "The degree N is chosen prime so that x^N − 1 factors as (x − 1) times a polynomial with few, large factors, which rules out attacks through small subrings."
+    src:
+      - { t: "NTRU project", u: "https://ntru.org/" }
+      - { t: "Wikipedia: NTRU", u: "https://en.wikipedia.org/wiki/NTRU" }
+    tags: [post-quantum, lattices]
+  - name: "Streamlined NTRU Prime (sntrup761) in OpenSSH"
+    sub: "Post-quantum cryptography"
+    primes: ["761", "4591"]
+    what: "The default SSH key exchange from OpenSSH 9.0 (2022), as the hybrid sntrup761x25519-sha512."
+    why: "It uses the ring Z_q[x]/(x^p − x − 1) with prime p = 761 and prime q = 4591. With both prime and this polynomial irreducible, the ring is a field: there are no subrings or homomorphisms for an attacker to exploit, which was the design goal of 'NTRU Prime'."
+    src:
+      - { t: "NTRU Prime", u: "https://ntruprime.cr.yp.to/" }
+      - { t: "OpenSSH release notes", u: "https://www.openssh.com/releasenotes.html" }
+    tags: [post-quantum, SSH]
+  - name: "BIKE (code-based KEM)"
+    sub: "Post-quantum cryptography"
+    primes: ["12323"]
+    what: "Quasi-cyclic moderate-density parity-check code KEM, a NIST round-4 candidate."
+    why: "The block length r is a prime (12323 at level 1) for which 2 is a primitive root, so x^r − 1 = (x − 1)·(an irreducible polynomial) and inverses in the ring needed for key generation are guaranteed."
+    src:
+      - { t: "Wikipedia: NIST Post-Quantum Cryptography Standardization (BIKE)", u: "https://en.wikipedia.org/wiki/NIST_Post-Quantum_Cryptography_Standardization" }
+    tags: [post-quantum, codes]
+  - name: "HQC (code-based KEM)"
+    sub: "Post-quantum cryptography"
+    status: "Emerging"
+    what: "Hamming Quasi-Cyclic, selected by NIST in March 2025 as a backup KEM to ML-KEM."
+    why: "Its length n is a 'primitive prime' (2 generates the units modulo n), so x^n − 1 has only two irreducible factors, which avoids structural attacks on the quasi-cyclic codes."
+    src:
+      - { t: "HQC specification", u: "https://pqc-hqc.org/" }
+      - { t: "NIST: HQC selected (2025)", u: "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" }
+    tags: [post-quantum, codes]
+  - name: "SQIsign (isogeny signatures)"
+    sub: "Post-quantum cryptography"
+    status: "Research"
+    what: "Very compact post-quantum signatures from isogenies, in NIST's additional-signatures round."
+    why: "Uses a prime p ≡ 3 (mod 4) such that p + 1 has a large power-of-two factor (e.g. p = 5·2^248 − 1), so long chains of 2-isogenies can be computed over F_p²."
+    primes: ["5 · 2^248 − 1"]
+    src:
+      - { t: "SQIsign", u: "https://sqisign.org/" }
+    tags: [post-quantum, isogenies]
+  - name: "Hybrid post-quantum TLS (X25519MLKEM768)"
+    sub: "Post-quantum cryptography"
+    major: true
+    what: "Combines X25519 with ML-KEM-768 in one TLS key exchange; on by default in Chrome, Edge, Firefox and Cloudflare since 2024."
+    why: "Two prime-based schemes in one: the elliptic-curve half over 2^255 − 19 and the lattice half modulo 3329. The connection stays safe if either survives."
+    src:
+      - { t: "IETF draft: ECDHE-MLKEM hybrid for TLS 1.3", u: "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/" }
+    tags: [post-quantum, TLS]
+
+  # ---------- Hashing, MACs and constants ----------
+  - name: "Poly1305 authenticator"
+    sub: "Hashing, MACs and constants"
+    major: true
+    primes: ["2^130 − 5"]
+    what: "The MAC half of ChaCha20-Poly1305, used in TLS 1.3, SSH, WireGuard, QUIC and Android HTTPS."
+    why: "The message is evaluated as a polynomial modulo the prime 2^130 − 5. A prime modulus makes the polynomial evaluation a universal hash with provable forgery bounds, and this prime's shape makes reduction a multiply-by-5."
+    src:
+      - { t: "RFC 8439: ChaCha20 and Poly1305", u: "https://www.rfc-editor.org/rfc/rfc8439" }
+      - { t: "Bernstein: Poly1305-AES", u: "https://cr.yp.to/mac.html" }
+    tags: [MAC, TLS, WireGuard]
+  - name: "UMAC"
+    sub: "Hashing, MACs and constants"
+    primes: ["2^36 − 5", "2^64 − 59", "2^128 − 159"]
+    what: "Very fast message authentication code (used in OpenSSH as umac-64 and umac-128)."
+    why: "Its universal-hash layers reduce modulo the primes 2^36 − 5, 2^64 − 59 and 2^128 − 159, the largest primes below those powers of two, so arithmetic stays within machine words with provable collision bounds."
+    src:
+      - { t: "RFC 4418: UMAC", u: "https://www.rfc-editor.org/rfc/rfc4418" }
+    tags: [MAC, SSH]
+  - name: "SHA-2 round constants"
+    sub: "Hashing, MACs and constants"
+    major: true
+    what: "SHA-256 and SHA-512, the hashes behind certificates, Bitcoin mining, Git and password storage, start from constants derived from primes."
+    why: "SHA-256's initial values are the fractional parts of the square roots of the first 8 primes, and its 64 round constants are the fractional parts of the cube roots of the first 64 primes (SHA-512 uses the first 80). Roots of primes are irrational and unrelated, a 'nothing up my sleeve' choice that shows no backdoor was hidden in the constants."
+    src:
+      - { t: "NIST FIPS 180-4: Secure Hash Standard", u: "https://csrc.nist.gov/pubs/fips/180-4/upd1/final" }
+      - { t: "Wikipedia: SHA-2", u: "https://en.wikipedia.org/wiki/SHA-2" }
+    tags: [hash, nothing-up-my-sleeve]
+  - name: "Poseidon hash"
+    sub: "Hashing, MACs and constants"
+    what: "Hash function designed for zero-knowledge proofs, used by Zcash, Filecoin, Polygon, Starknet and many zk-rollups."
+    why: "It operates directly on elements of a large prime field (the scalar field of the proof system) and uses the power map x → x^α, which is a permutation only when gcd(α, p − 1) = 1."
+    src:
+      - { t: "Grassi et al., Poseidon (2019), ePrint 2019/458", u: "https://eprint.iacr.org/2019/458" }
+    tags: [hash, ZK]
+
+  # ---------- Zero-knowledge ----------
+  - name: "zk-SNARKs (Groth16, PLONK)"
+    sub: "Zero-knowledge proofs"
+    major: true
+    what: "Succinct proofs that a computation was done correctly without revealing inputs. Used by Zcash, zk-rollups (zkSync, Scroll, Linea), Tornado-style mixers and identity systems such as World ID."
+    why: "The computation is turned into polynomial equations over a prime field. A prime modulus is required so that every nonzero value has an inverse and the Schwartz–Zippel lemma (a random point catches a false polynomial identity) holds."
+    src:
+      - { t: "Groth (2016), ePrint 2016/260", u: "https://eprint.iacr.org/2016/260" }
+      - { t: "PLONK (2019), ePrint 2019/953", u: "https://eprint.iacr.org/2019/953" }
+    tags: [ZK, blockchain]
+  - name: "STARKs and the Starknet prime"
+    sub: "Zero-knowledge proofs"
+    primes: ["2^251 + 17 · 2^192 + 1"]
+    what: "Transparent (no trusted setup) proofs used by Starknet and StarkEx (dYdX v3, Immutable X)."
+    why: "Cairo programs run over the prime field p = 2^251 + 17·2^192 + 1. Since p − 1 is divisible by 2^192, the field has huge power-of-two roots of unity for the FFTs at the heart of STARK proving."
+    src:
+      - { t: "Cairo whitepaper, ePrint 2021/1063", u: "https://eprint.iacr.org/2021/1063" }
+    tags: [ZK, blockchain]
+  - name: "Goldilocks prime (Plonky2, Polygon zkEVM)"
+    sub: "Zero-knowledge proofs"
+    primes: ["2^64 − 2^32 + 1"]
+    what: "64-bit prime field used by Plonky2, Polygon zkEVM and other fast provers."
+    why: "p = 2^64 − 2^32 + 1 fits in one machine word, reduces with shifts and adds, and p − 1 is divisible by 2^32, giving large NTT domains."
+    src:
+      - { t: "Plonky2 (Polygon Zero)", u: "https://github.com/0xPolygonZero/plonky2" }
+    tags: [ZK, NTT]
+  - name: "BabyBear and Mersenne-31 fields (RISC Zero, SP1, Circle STARKs)"
+    sub: "Zero-knowledge proofs"
+    status: "Emerging"
+    primes: ["15 · 2^27 + 1", "2^31 − 1"]
+    what: "31-bit prime fields used by zkVMs such as RISC Zero and Succinct SP1 (BabyBear) and StarkWare's Stwo (Mersenne-31)."
+    why: "31-bit primes fit SIMD lanes on CPUs and GPUs. BabyBear = 15·2^27 + 1 has 2^27 roots of unity for NTTs; the Mersenne prime 2^31 − 1 has the fastest possible reduction, and Circle STARKs work around its lack of large power-of-two subgroups."
+    src:
+      - { t: "Plonky3", u: "https://github.com/Plonky3/Plonky3" }
+      - { t: "Haböck et al., Circle STARKs, ePrint 2024/278", u: "https://eprint.iacr.org/2024/278" }
+    tags: [ZK, Mersenne]
+  - name: "Bulletproofs (range proofs)"
+    sub: "Zero-knowledge proofs"
+    what: "Short proofs that a hidden value lies in a range; used by Monero to hide transaction amounts."
+    why: "Built from Pedersen commitments in a group of prime order (Curve25519's prime subgroup in Monero), where vectors of scalars modulo the prime are committed and folded."
+    src:
+      - { t: "Bünz et al., Bulletproofs, ePrint 2017/1066", u: "https://eprint.iacr.org/2017/1066" }
+    tags: [ZK, blockchain]
+  - name: "Pedersen commitments"
+    sub: "Zero-knowledge proofs"
+    what: "Commit to a value now and reveal it later; used in confidential transactions, voting and many ZK protocols."
+    why: "C = g^m·h^r in a group of prime order q: the commitment is perfectly hiding and binding unless discrete logs can be computed, and messages and randomness are elements of the field modulo q."
+    src:
+      - { t: "Wikipedia: Commitment scheme", u: "https://en.wikipedia.org/wiki/Commitment_scheme" }
+    tags: [ZK, discrete log]
+
+  # ---------- Secret sharing, MPC, voting ----------
+  - name: "Shamir's secret sharing"
+    sub: "Secret sharing, MPC and voting"
+    major: true
+    what: "Splits a secret into n shares so any t of them recover it. Used for key backup, HSM quorums, DNSSEC root key recovery shares and threshold wallets."
+    why: "The secret is the constant term of a random polynomial over a finite field; the original scheme works modulo a prime p. A field is required so that Lagrange interpolation (dividing by differences of share indices) always works. Many implementations use GF(256) instead, which is a prime-power field."
+    src:
+      - { t: "Shamir, How to share a secret (1979)", u: "https://dl.acm.org/doi/10.1145/359168.359176" }
+      - { t: "Wikipedia: Shamir's secret sharing", u: "https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing" }
+    tags: [threshold, MPC]
+  - name: "Verifiable secret sharing (Feldman, Pedersen)"
+    sub: "Secret sharing, MPC and voting"
+    what: "Secret sharing where each holder can check that their share is valid; the basis of distributed key generation for threshold signatures."
+    why: "The dealer publishes g^(coefficient) in a prime-order group; shares are checked by exponentiating, which only works because shares are integers modulo the prime group order."
+    src:
+      - { t: "Wikipedia: Verifiable secret sharing", u: "https://en.wikipedia.org/wiki/Verifiable_secret_sharing" }
+    tags: [threshold, MPC]
+  - name: "Secure multi-party computation (SPDZ, MP-SPDZ)"
+    sub: "Secret sharing, MPC and voting"
+    what: "Several parties compute a function of private inputs without revealing them; used in private auctions (the Danish sugar-beet auction), key management and privacy-preserving analytics."
+    why: "Values are additively secret-shared modulo a large prime p, so additions are free and multiplications use precomputed triples; the prime field gives information-theoretic MACs that detect cheating."
+    src:
+      - { t: "Wikipedia: Secure multi-party computation", u: "https://en.wikipedia.org/wiki/Secure_multi-party_computation" }
+      - { t: "MP-SPDZ", u: "https://github.com/data61/MP-SPDZ" }
+    tags: [MPC]
+  - name: "Helios and homomorphic e-voting"
+    sub: "Secret sharing, MPC and voting"
+    what: "End-to-end verifiable online voting (used by the IACR, universities and associations)."
+    why: "Votes are encrypted with exponential ElGamal in a prime-order subgroup modulo a large prime; multiplying ciphertexts adds the votes, so the tally is decrypted without opening any ballot."
+    src:
+      - { t: "Helios voting", u: "https://heliosvoting.org/" }
+      - { t: "Wikipedia: Helios Voting", u: "https://en.wikipedia.org/wiki/Helios_Voting" }
+    tags: [voting, homomorphic]
+
+  # ---------- Homomorphic encryption ----------
+  - name: "Lattice FHE with RNS primes (BFV, BGV, CKKS)"
+    sub: "Homomorphic encryption"
+    major: true
+    status: "Emerging"
+    what: "Fully homomorphic encryption (Microsoft SEAL, OpenFHE, HElib, Lattigo) for computing on encrypted data in finance, health and private machine learning."
+    why: "The huge ciphertext modulus is a product of many 30–60-bit primes, each ≡ 1 (mod 2N). The Chinese Remainder Theorem splits arithmetic across the primes (the residue number system), and the congruence gives each prime the 2N-th roots of unity needed for NTT multiplication."
+    src:
+      - { t: "Microsoft SEAL", u: "https://github.com/microsoft/SEAL" }
+      - { t: "OpenFHE", u: "https://github.com/openfheorg/openfhe-development" }
+    tags: [homomorphic, NTT, RNS]
+
+  # ---------- Randomness and key generation ----------
+  - name: "Probable-prime generation for keys (Miller–Rabin)"
+    sub: "Randomness and key generation"
+    major: true
+    what: "Every RSA, DSA and Diffie–Hellman key generation in OpenSSL, BoringSSL, Java, .NET and hardware tokens searches for random primes."
+    why: "Keys are only secure if the numbers really are prime, so random candidates are tested with Miller–Rabin (and often Lucas) rounds until the chance of a composite is below 2^−100 or less, as FIPS 186-5 specifies."
+    src:
+      - { t: "NIST FIPS 186-5, Appendix A–B", u: "https://csrc.nist.gov/pubs/fips/186-5/final" }
+      - { t: "Wikipedia: Miller–Rabin primality test", u: "https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test" }
+    tags: [primality, keygen]
+  - name: "Batch-GCD audits of RSA keys"
+    sub: "Randomness and key generation"
+    what: "Security researchers collect millions of public RSA moduli and compute pairwise GCDs to find keys that share a prime (factorable.net found tens of thousands in 2012)."
+    why: "If two moduli share a prime factor because of bad randomness, gcd(n₁, n₂) reveals it instantly and both keys fall. Auditing depends entirely on the prime structure of n."
+    src:
+      - { t: "Heninger et al., Mining your Ps and Qs (2012)", u: "https://factorable.net/" }
+    tags: [audit, factoring]
+  - name: "ROCA vulnerability and prime-generation testing"
+    sub: "Randomness and key generation"
+    status: "Historical"
+    what: "In 2017 a flaw in an Infineon library that generated primes with a special structure made millions of RSA keys in smart cards, TPMs and Estonian ID cards factorable; fingerprint tests now check keys."
+    why: "The library built primes as k·M + (65537^a mod M), saving time but leaving a detectable, exploitable pattern. It is a case study in why primes must be uniformly random."
+    src:
+      - { t: "Nemec et al., The Return of Coppersmith's Attack (CCS 2017)", u: "https://crocs.fi.muni.cz/public/papers/rsa_ccs17" }
+      - { t: "Wikipedia: ROCA vulnerability", u: "https://en.wikipedia.org/wiki/ROCA_vulnerability" }
+    tags: [audit, keygen]
+  - name: "Blum Blum Shub generator"
+    sub: "Randomness and key generation"
+    what: "Cryptographically secure pseudo-random generator x → x² mod n."
+    why: "n = p·q with p ≡ q ≡ 3 (mod 4); predicting the output is as hard as factoring n."
+    src:
+      - { t: "Wikipedia: Blum Blum Shub", u: "https://en.wikipedia.org/wiki/Blum_Blum_Shub" }
+    tags: [PRNG, factoring]
+  - name: "Dual_EC_DRBG"
+    sub: "Randomness and key generation"
+    status: "Historical"
+    what: "NIST random-number generator on curve P-256, withdrawn in 2014 after evidence of a backdoor."
+    why: "Its output came from point multiplication over the P-256 prime field; the unexplained choice of two points (not of the prime) allowed a trapdoor. It is why later standards insist on 'nothing up my sleeve' constants."
+    src:
+      - { t: "Wikipedia: Dual_EC_DRBG", u: "https://en.wikipedia.org/wiki/Dual_EC_DRBG" }
+    tags: [PRNG, ECC]
+
+  # ---------- Advanced primitives ----------
+  - name: "Time-lock puzzles (LCS35)"
+    sub: "Advanced primitives"
+    what: "Encrypt something that can only be opened after a set amount of sequential computation; Rivest's 1999 LCS35 puzzle was solved in 2019."
+    why: "The puzzle is 2^(2^t) mod n with n = p·q. The creator, knowing the primes, shortcuts the exponent modulo φ(n); everyone else must square t times in a row."
+    src:
+      - { t: "Rivest: LCS35 time capsule puzzle (1999)", u: "https://people.csail.mit.edu/rivest/pubs/Riv99b.lcs35-puzzle-description.txt" }
+      - { t: "Wikipedia: LCS35", u: "https://en.wikipedia.org/wiki/LCS35" }
+      - { t: "Wikipedia: Time-lock puzzle", u: "https://en.wikipedia.org/wiki/Time-lock_puzzle" }
+    tags: [factoring, VDF]
+  - name: "Verifiable delay functions (Chia)"
+    sub: "Advanced primitives"
+    what: "Functions that take a fixed time to compute but are quick to verify; Chia's proof of space-and-time uses them."
+    why: "Chia computes repeated squaring in the class group of an imaginary quadratic field whose discriminant is a large negative prime, so the group order is unknown to everyone and no trusted setup is needed."
+    src:
+      - { t: "Chia VDF implementation", u: "https://github.com/Chia-Network/chiavdf" }
+      - { t: "Wesolowski, Efficient VDFs, ePrint 2018/623", u: "https://eprint.iacr.org/2018/623" }
+    tags: [VDF, blockchain]
+  - name: "RSA accumulators (hash-to-prime)"
+    sub: "Advanced primitives"
+    status: "Research"
+    what: "A constant-size commitment to a whole set with short membership proofs; proposed for stateless blockchains and certificate revocation."
+    why: "Each element is first mapped to a prime, then the accumulator is g^(product of the primes) mod n. Primality is essential: it prevents an attacker from forging membership with divisors of other elements."
+    src:
+      - { t: "Wikipedia: Accumulator (cryptography)", u: "https://en.wikipedia.org/wiki/Accumulator_(cryptography)" }
+      - { t: "Boneh, Bünz, Fisch, Batching techniques for accumulators, ePrint 2018/1188", u: "https://eprint.iacr.org/2018/1188" }
+    tags: [factoring, blockchain]
+  - name: "Identity-based encryption (Boneh–Franklin)"
+    sub: "Advanced primitives"
+    what: "An e-mail address or identity is the public key; deployed in some secure e-mail products."
+    why: "Uses a bilinear pairing on groups of prime order over a prime field."
+    src:
+      - { t: "Wikipedia: Boneh–Franklin scheme", u: "https://en.wikipedia.org/wiki/Boneh%E2%80%93Franklin_scheme" }
+      - { t: "RFC 5091: IBE (BF and BB1)", u: "https://www.rfc-editor.org/rfc/rfc5091" }
+    tags: [pairings]
+
+  # ---------- Protocols and products ----------
+  - name: "TLS 1.3 (HTTPS)"
+    sub: "Protocols and products"
+    major: true
+    what: "Secures nearly all web traffic."
+    why: "Every handshake uses prime-based cryptography: key exchange over x25519, P-256 or FFDHE safe primes (now with ML-KEM modulo 3329), and certificates signed with RSA or ECDSA."
+    src:
+      - { t: "RFC 8446: TLS 1.3", u: "https://www.rfc-editor.org/rfc/rfc8446" }
+    tags: [TLS, web]
+  - name: "SSH"
+    sub: "Protocols and products"
+    what: "Remote login and file transfer for servers and Git."
+    why: "Key exchange uses Curve25519 (RFC 8731), MODP safe primes, sntrup761 (prime p = 761, q = 4591) or ML-KEM; host and user keys are RSA, ECDSA or Ed25519."
+    src:
+      - { t: "RFC 8731: Curve25519 key exchange for SSH", u: "https://www.rfc-editor.org/rfc/rfc8731" }
+      - { t: "OpenSSH release notes", u: "https://www.openssh.com/releasenotes.html" }
+    tags: [SSH]
+  - name: "IPsec / IKEv2 VPNs"
+    sub: "Protocols and products"
+    what: "Site-to-site and remote-access VPNs."
+    why: "IKE negotiates Diffie–Hellman groups that are MODP safe primes or elliptic curves over prime fields."
+    src:
+      - { t: "RFC 7296: IKEv2", u: "https://www.rfc-editor.org/rfc/rfc7296" }
+    tags: [IPsec, VPN]
+  - name: "WireGuard"
+    sub: "Protocols and products"
+    what: "Modern VPN in the Linux kernel, used by many commercial VPNs."
+    why: "Handshake on Curve25519 (prime 2^255 − 19) and packet authentication with Poly1305 (prime 2^130 − 5)."
+    src:
+      - { t: "WireGuard protocol", u: "https://www.wireguard.com/protocol/" }
+    tags: [VPN]
+  - name: "Signal protocol (Signal, WhatsApp, Messenger)"
+    sub: "Protocols and products"
+    major: true
+    what: "End-to-end encryption for billions of messaging users."
+    why: "X3DH and the Double Ratchet use X25519; PQXDH (2023) adds ML-KEM, whose arithmetic is modulo the prime 3329."
+    src:
+      - { t: "Signal: PQXDH specification", u: "https://signal.org/docs/specifications/pqxdh/" }
+    tags: [messaging, ECC, post-quantum]
+  - name: "Apple iMessage PQ3"
+    sub: "Protocols and products"
+    what: "iMessage's post-quantum protocol (2024)."
+    why: "Combines ECDH on P-256 with ML-KEM (Kyber), both prime-modulus schemes."
+    src:
+      - { t: "Apple Security: iMessage with PQ3", u: "https://security.apple.com/blog/imessage-pq3/" }
+    tags: [messaging, post-quantum]
+  - name: "OpenPGP / GnuPG"
+    sub: "Protocols and products"
+    what: "E-mail and file encryption, and signing of Linux packages and software releases."
+    why: "Keys are RSA, DSA, ElGamal or ECC (Curve25519, NIST and Brainpool curves), all over primes."
+    src:
+      - { t: "RFC 9580: OpenPGP", u: "https://www.rfc-editor.org/rfc/rfc9580" }
+    tags: [e-mail, signing]
+  - name: "DNSSEC"
+    sub: "Protocols and products"
+    what: "Signed DNS records that protect against spoofing; the root zone is signed."
+    why: "The recommended algorithms are RSA/SHA-256, ECDSA P-256 and Ed25519."
+    src:
+      - { t: "RFC 8624: DNSSEC algorithm requirements", u: "https://www.rfc-editor.org/rfc/rfc8624" }
+    tags: [DNS, signing]
+  - name: "Web PKI certificates (Let's Encrypt and other CAs)"
+    sub: "Protocols and products"
+    what: "Several hundred million website certificates."
+    why: "Certificates carry RSA or ECDSA (P-256/P-384) public keys and are signed with them."
+    src:
+      - { t: "Let's Encrypt: Chains of trust", u: "https://letsencrypt.org/certificates/" }
+    tags: [PKI, web]
+  - name: "Passkeys (WebAuthn / FIDO2)"
+    sub: "Protocols and products"
+    what: "Passwordless sign-in on Apple, Google, Microsoft and websites."
+    why: "Authenticators sign challenges mostly with ES256 (ECDSA on P-256), or RS256 and EdDSA."
+    src:
+      - { t: "W3C Web Authentication Level 2", u: "https://www.w3.org/TR/webauthn-2/" }
+    tags: [authentication, ECC]
+  - name: "JSON Web Tokens and COSE (OAuth, OpenID Connect)"
+    sub: "Protocols and products"
+    what: "Signed login and API tokens used by almost every web identity provider."
+    why: "Common algorithms are RS256 (RSA), ES256 (ECDSA P-256) and EdDSA."
+    src:
+      - { t: "RFC 7518: JSON Web Algorithms", u: "https://www.rfc-editor.org/rfc/rfc7518" }
+    tags: [authentication, web]
+  - name: "HPKE and MLS (Messaging Layer Security)"
+    sub: "Protocols and products"
+    what: "Hybrid public-key encryption, used by TLS Encrypted Client Hello and the MLS group-messaging standard."
+    why: "Its KEMs are DHKEM over X25519, X448 or the P-curves, all prime fields."
+    src:
+      - { t: "RFC 9180: HPKE", u: "https://www.rfc-editor.org/rfc/rfc9180" }
+      - { t: "RFC 9420: MLS", u: "https://www.rfc-editor.org/rfc/rfc9420" }
+    tags: [messaging, ECC]
+  - name: "Tor onion routing"
+    sub: "Protocols and products"
+    what: "Anonymity network."
+    why: "Circuits use the ntor handshake on Curve25519; relay and onion-service identities are Ed25519."
+    src:
+      - { t: "Tor specifications", u: "https://spec.torproject.org/" }
+    tags: [anonymity, ECC]
+  - name: "Wi-Fi WPA3 (SAE / Dragonfly)"
+    sub: "Protocols and products"
+    what: "Password-based Wi-Fi authentication that resists offline dictionary attacks."
+    why: "Simultaneous Authentication of Equals runs in an elliptic-curve group over a prime field (group 19 = P-256) or a finite-field group modulo a prime."
+    src:
+      - { t: "Wikipedia: Simultaneous Authentication of Equals", u: "https://en.wikipedia.org/wiki/Simultaneous_Authentication_of_Equals" }
+    tags: [Wi-Fi, PAKE]
+  - name: "Bluetooth LE Secure Connections"
+    sub: "Protocols and products"
+    what: "Pairing for Bluetooth Low Energy devices (since Bluetooth 4.2)."
+    why: "Uses ECDH on P-256 to agree on keys during pairing."
+    src:
+      - { t: "Wikipedia: Bluetooth (security)", u: "https://en.wikipedia.org/wiki/Bluetooth#Security" }
+    tags: [Bluetooth, IoT]
+  - name: "UEFI Secure Boot"
+    sub: "Protocols and products"
+    what: "Only signed bootloaders and kernels run on PCs and servers."
+    why: "Firmware verifies RSA-2048 signatures against keys in its databases."
+    src:
+      - { t: "Wikipedia: UEFI Secure Boot", u: "https://en.wikipedia.org/wiki/UEFI#Secure_Boot" }
+    tags: [signing, firmware]
+  - name: "Trusted Platform Module (TPM 2.0)"
+    sub: "Protocols and products"
+    what: "Security chip in most PCs, used for BitLocker, measured boot and attestation."
+    why: "Generates and stores RSA-2048 keys (doing its own prime search) and ECC keys on P-256 or BN-256."
+    src:
+      - { t: "Wikipedia: Trusted Platform Module", u: "https://en.wikipedia.org/wiki/Trusted_Platform_Module" }
+    tags: [hardware, keygen]
+  - name: "EMV chip payment cards"
+    sub: "Protocols and products"
+    major: true
+    what: "Billions of chip bank cards authenticate themselves to terminals."
+    why: "Offline data authentication (SDA, DDA, CDA) uses RSA certificates issued by the card schemes and banks: an RSA key pair, i.e. two secret primes, inside each DDA/CDA card."
+    src:
+      - { t: "Wikipedia: EMV", u: "https://en.wikipedia.org/wiki/EMV" }
+    tags: [payments, finance, RSA]
+  - name: "Electronic passports and ID cards"
+    sub: "Protocols and products"
+    what: "Over 150 countries issue chip passports; e-ID cards in the EU and elsewhere."
+    why: "Passive authentication checks RSA or ECDSA signatures from the issuing state; chip authentication and PACE use Diffie–Hellman over prime fields or curves such as Brainpool."
+    src:
+      - { t: "Wikipedia: Biometric passport", u: "https://en.wikipedia.org/wiki/Biometric_passport" }
+    tags: [e-ID, government]
+  - name: "5G subscriber identity concealment (SUCI)"
+    sub: "Protocols and products"
+    what: "5G phones encrypt their permanent subscriber identity before sending it over the air."
+    why: "The SIM uses ECIES on Curve25519 (Profile A) or P-256 (Profile B), both over prime fields."
+    src:
+      - { t: "3GPP TS 33.501 (5G security architecture)", u: "https://www.etsi.org/deliver/etsi_ts/133500_133599/133501/" }
+    tags: [telecom, ECC]
+
+  # ---------- Cryptanalysis and policy ----------
+  - name: "Key-size policy from factoring records"
+    sub: "Cryptanalysis and policy"
+    what: "Governments and standards bodies set minimum RSA and DH sizes (e.g. 2048 bits) from the state of the art in factoring and discrete logs."
+    why: "Records such as RSA-250 (829 bits, factored 2020) with the General Number Field Sieve show how big the primes must be. NIST SP 800-57 maps each RSA size to a security strength."
+    src:
+      - { t: "NIST SP 800-57 Part 1 Rev. 5", u: "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final" }
+      - { t: "Wikipedia: RSA Factoring Challenge", u: "https://en.wikipedia.org/wiki/RSA_Factoring_Challenge" }
+    tags: [factoring, policy]
+  - name: "Post-quantum migration deadlines"
+    sub: "Cryptanalysis and policy"
+    what: "NIST plans to deprecate RSA and elliptic-curve cryptography by 2030 and disallow them by 2035; the NSA's CNSA 2.0 sets similar dates."
+    why: "Shor's algorithm would factor n = p·q and solve discrete logs modulo primes in polynomial time on a large quantum computer, so prime-based public-key schemes are being replaced by lattice schemes, which still use small prime moduli."
+    src:
+      - { t: "NIST IR 8547: Transition to post-quantum cryptography", u: "https://csrc.nist.gov/pubs/ir/8547/ipd" }
+    tags: [post-quantum, policy]

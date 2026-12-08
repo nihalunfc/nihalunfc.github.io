@@ -7,6 +7,8 @@ import PageHero from '../../components/PageHero.astro';
 import Progress from '../../components/Progress.astro';
 import LogList from '../../components/LogList.astro';
 import NpDates from '../../components/NpDates.astro';
+import PrimeApps from '../../components/PrimeApps.astro';
+import PubCard from '../../components/PubCard.astro';
 import { getLog } from '../../lib';
 export async function getStaticPaths() {
   const pages = await getCollection('nprime');
@@ -17,6 +19,12 @@ const d = p.data;
 const { Content } = await render(p);
 const all = (await getCollection('nprime')).sort((a, b) => a.data.order - b.data.order);
 const isLog = p.id === 'research-log';
+// Papers that belong to this page (src/content/publications/*.yaml with `page: n-prime/<id>`) show a citation card first.
+const pubs = (await getCollection('publications')).filter((x) => x.data.page === `n-prime/${p.id}`).sort((a, b) => a.data.order - b.data.order);
+// Pages with a full-width interactive (the constants map) put the side links below the article.
+const wide = ['constants-map'].includes(p.id);
+// Pages that write LaTeX (`$...$` code spans or ```math blocks, see src/plugins/rehype-math-code.mjs) load KaTeX's stylesheet.
+const hasMath = /`\$|```math/.test(p.body ?? '');
 const entries = (await getLog()).filter((e) => e.data.project === 'N Prime' && (isLog || e.data.ref === `n-prime/${p.id}`));
 // Last updated: the latest of the page's own `updated`, its newest version and its newest log entry.
 const versions = [...d.versions].sort((a, b) => b.time.valueOf() - a.time.valueOf());
@@ -31,9 +39,13 @@ const fmtV = (t: Date) => t.toLocaleString('en-CA', { year: 'numeric', month: 's
     {d.parts.length > 0 && <Progress parts={d.parts} />}
     {latest && (latest.pdf || latest.html) && <div class="btns">{latest.pdf && <a class="btn primary" href={latest.pdf}>Download v{latest.version} (PDF)</a>}{latest.html && <a class="btn ghost" href={latest.html}>Read v{latest.version} in the browser</a>}</div>}
   </PageHero>
+  {hasMath && <link rel="stylesheet" href="/assets/katex/katex.min.css" />}
   <main>
-    <div class="detail">
-      <article class="prose"><Content />
+    <div class={`detail${wide ? ' wide' : ''}`}>
+      <article class="prose">
+        {pubs.map((x) => <PubCard pub={x} heading={x.data.status === 'In preparation' ? 'Paper in preparation' : 'Publication'} />)}
+        <Content />
+        {p.id === 'applications' && <PrimeApps />}
         {versions.length > 0 && (
           <>
             <h2 id="versions">Versions</h2>
