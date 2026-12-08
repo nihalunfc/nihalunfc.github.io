@@ -1,0 +1,29 @@
+title: "Is there a relativity of entropy? How the count of distinguishable instants transforms between moving, accelerated and gravitating observers"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-08T02:15:00-05:00
+abstract: >-
+  The quantity of time N_T, the number of instants a system can tell apart, is a difference of two entropies, so it inherits every relativity
+  of entropy. Counts of record events are invariant under any change of observer; counts read at a random coordinate time change only within a
+  sandwich set by the time-dilation ratio, and the best achievable count is invariant. Every instant has a free-energy price,
+  ln N_T <= beta <F - F_eq>, so equilibrium and stationary states have no time, and the count is bounded by the entropy not yet produced. In
+  Tolman equilibrium the entropy made by a given energy at infinity is the same at every depth, so the entropy ceiling on the count runs on
+  Killing time. The Unruh bath has entropy but no time; counting instants there costs free energy and, by Jacobson's horizon Clausius
+  relation, horizon area (at least 116 Planck areas for a counter clock's second instant). A lattice check matches the Bisognano-Wichmann
+  profile to 2e-5; an accelerated quantum memory loses instants that are restored behind its horizon; and a covariant entropy current gives
+  one arrow in every foliation while the total "now" depends on the observer. Entropy is relative as time is, and more so at horizons;
+  entropy being produced, not entropy itself, makes time.
+keywords: [relativity of entropy, time, Unruh effect, Tolman-Ehrenfest, Bisognano-Wichmann, thermal time, quantity of time, free energy, horizon entropy, covariant second law]
+subjects: [gr-qc, cond-mat.stat-mech, quant-ph]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Relativity-of-Entropy-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Relativity-of-Entropy-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/relativity-of-entropy
+page: n-prime/relativity-of-entropy
+note: "Companion to the flagship paper: is entropy relative like time?"
+bibkey: sulaiman2026relativityentropy
+order: 0.11
+pdfSha256: 23c75250393605ba1ae36ed3dc09b726941d410ce27c0b417037d4df5e467d02
