@@ -1,10 +1,11 @@
 title: "The entropy of Riemann zero spacings at finite height: a deficit of κ/N_eff² and a larger-than-predicted N_eff⁻³ term"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.4"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   At large height the normalised spacings between consecutive zeros of the Riemann zeta function follow the Gaudin (GUE) distribution, whose
   differential entropy is H_GUE = 0.53303100 nats. Bogomolny, Bohigas, Leboeuf and Monastra showed that at height T the spacing law agrees to order
@@ -27,3 +28,6 @@ note: "Builds on Bogomolny, Bohigas, Leboeuf and Monastra (2006) for the effecti
 bibkey: sulaiman2026zeroentropy
 order: 6
 pdfSha256: 1abc56025aef9970813b7d562c0a2f2ca3749b1157ff28e033c73dccc8a94867
+doi: "10.5281/zenodo.24982436"
+conceptDoi: "10.5281/zenodo.24982435"
+zenodo: https://zenodo.org/records/24982436

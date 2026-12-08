@@ -1,10 +1,11 @@
 title: "When is something emergent? One nat beyond the parts: a definition, onset laws, a ledger and a theorem for hierarchies, and a test of fundamental candidates"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "2.0"
 date: 2026-12-08T02:49:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   A macroscopic variable of a system of parts is emergent when it carries at least one nat of information beyond what the same parts would give
   with their correlations destroyed, C_N = KL(P^phi || P_perp^phi) >= 1; a new phase emerges when the macro variable also tells the system from
@@ -33,3 +34,6 @@ bibkey: sulaiman2026emergencetheory
 order: 0.5
 note: "Companion to the flagship paper"
 pdfSha256: b9177e6ad8f10162c4c2fdd5b9a4f4cc7ae976853f246f2ca8a3f4387faf65e0
+doi: "10.5281/zenodo.24982327"
+conceptDoi: "10.5281/zenodo.24982326"
+zenodo: https://zenodo.org/records/24982327

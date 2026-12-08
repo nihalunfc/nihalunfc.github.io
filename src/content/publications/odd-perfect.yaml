@@ -1,10 +1,11 @@
 title: "Odd perfect numbers through their near misses: Descartes-type spoofs up to 2.25 × 10^18, the abundancy index near 2, and a heuristic put to the test"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "0.3"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   We do not decide whether an odd perfect number exists; we measure how close odd numbers come, with tests written down before they were run.
   A two-adic argument shows that a Descartes-type spoof σ(m)(x + 1) = 2mx with odd x needs m to be a perfect square, 2m − σ(m) to divide m,
@@ -26,3 +27,6 @@ note: "Parity lemma machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026oddperfect
 order: 7
 pdfSha256: 7dbd663c0afe721234f4d27dc495fbc650e7650cc5508b240ae0e8992e8f56cb
+doi: "10.5281/zenodo.24982398"
+conceptDoi: "10.5281/zenodo.24982397"
+zenodo: https://zenodo.org/records/24982398

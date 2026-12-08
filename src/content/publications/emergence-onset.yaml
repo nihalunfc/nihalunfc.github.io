@@ -1,10 +1,11 @@
 title: "How large must a crowd be? A twin test for the onset of emergence, a floor correction, and the role of how differences are laid out"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   Collective behaviour appears only in large enough groups, but there is no common operational answer to how large. We define the onset size
   N*_f(ε) by a twin test: the smallest group size at which a system a distance ε above its threshold is f times more ordered than an identical
@@ -32,3 +33,6 @@ page: n-prime/emergence
 bibkey: sulaiman2026emergenceonset
 order: 4
 pdfSha256: 6d0fb207a5da19f625e4a44babc31b2f418cf34851e12e653266bc8d300ce32f
+doi: "10.5281/zenodo.24982325"
+conceptDoi: "10.5281/zenodo.24982324"
+zenodo: https://zenodo.org/records/24982325

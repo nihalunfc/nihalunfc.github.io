@@ -1,10 +1,11 @@
 title: "Ranking intermittency models with a dissipation-range bridge test: public and independent DNS, the Sabra shell model to Re = 10^9, and an entropy–flatness relation"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   The anomalous scaling exponents ζ_p of velocity structure functions in turbulence are reproduced by several cascade models that cannot be told
   apart by fits at moderate order. We measure ζ_p (p ≤ 8, extended self-similarity) in a public direct numerical simulation of forced isotropic
@@ -26,3 +27,6 @@ page: n-prime/turbulence
 bibkey: sulaiman2026turbulencebridge
 order: 10
 pdfSha256: d999f57bcf0e02ca492a5ad3325931536366af12e4dcbef601c440f93b861e5f
+doi: "10.5281/zenodo.24982426"
+conceptDoi: "10.5281/zenodo.24982425"
+zenodo: https://zenodo.org/records/24982426

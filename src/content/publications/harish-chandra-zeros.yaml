@@ -1,10 +1,11 @@
 title: "Hearing the Riemann zeros in class numbers: an exact test of the Selberg explicit formula for the modular surface to x = 3.6 × 10^9"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.3"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   The Selberg trace formula for PSL(2,Z) is Harish-Chandra's Plancherel theorem for SL(2,R) transplanted to the modular surface. Its primes are
   the primitive closed geodesics, whose lengths are 2 arccosh(t/2) for integer traces t ≥ 3 and whose multiplicities are class numbers of
@@ -27,3 +28,6 @@ page: n-prime/harish-chandra
 bibkey: sulaiman2026harishzeros
 order: 5
 pdfSha256: bf7f890779522353e34e9c833e2f33ad1b0755d62af23a584f239369398a2d2e
+doi: "10.5281/zenodo.24982343"
+conceptDoi: "10.5281/zenodo.24982342"
+zenodo: https://zenodo.org/records/24982343

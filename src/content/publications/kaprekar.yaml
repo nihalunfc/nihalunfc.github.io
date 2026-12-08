@@ -1,10 +1,11 @@
 title: "Kaprekar's routine and self numbers in every base: where the primes enter, an even-base decomposition, new unique-cycle families, and the self-number density as a carry series"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   D. R. Kaprekar's digit routine (sort the digits down, sort them up, subtract) and his self numbers are classical recreations whose structure in
   general bases is only partly understood. We study both by exhaustive computation on a reduced state space, with every test fixed before its
@@ -32,3 +33,6 @@ note: "Primitive-root criterion machine-checked in Lean 4 (see /n-prime/proofs/)
 bibkey: sulaiman2026kaprekar
 order: 5
 pdfSha256: 5851682ce52b4d6ace8429c58d5fe47aa86ff1f7a5d5748a642064ad75f485da
+doi: "10.5281/zenodo.24982356"
+conceptDoi: "10.5281/zenodo.24982355"
+zenodo: https://zenodo.org/records/24982356
