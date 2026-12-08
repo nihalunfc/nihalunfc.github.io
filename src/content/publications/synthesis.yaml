@@ -1,10 +1,11 @@
 title: "Where formulas for the primes fail: a computational fault atlas, two natural mechanisms, and the limits of a useful formula"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-07T13:40:00-05:00
+published: 2026-12-08T02:28:00-05:00
 abstract: >-
   Many formulas have been proposed that produce prime numbers, count them or locate the n-th one. Each fails somewhere, and the way it fails is
   informative. We report a reproducible computational study, the N Prime project, that measures every classical formula on a common harness against
@@ -33,3 +34,6 @@ note: "The prime-gap information constant D is credited to J. C. Kerr (Zenodo, 2
 bibkey: sulaiman2026primefail
 order: 2
 pdfSha256: b3ee415ccb8d174ac4b02ab89a866e881e735f4f3fc6c18caf49e047b8e1dac7
+doi: "10.5281/zenodo.24951174"
+conceptDoi: "10.5281/zenodo.24951173"
+zenodo: https://zenodo.org/records/24951174
