@@ -31,7 +31,7 @@ versions:
     changes:
       - "New section: the price of making an instant. A universal function F gives the time count of every steady counter; the least entropy for N_T instants is 2F^-1(N_T)^2, about 4 pi N_T^2 nats (29.1 nats for the second instant, about 8 pi N_T for each further one), reached only by a uniformly, weakly driven walk; relaxing clocks can lower the constant at most to 4 pi/e; resetting a clock costs only ln N_T (Landauer), which quantum records attain exactly. Fig. 11."
       - "Combined draft: also contains the sections prepared in parallel on 8 December (measurement in real clocks, quantum clocks, optimal clock, uncertainty border, prime-clock rate supplement). 38 pages."
-      - "PDF SHA-256 8edd69fc80fa2c8663ebcae7a38202727f12fb59a0b5f3515f0382d741479b95"
+      - "PDF SHA-256 eb6c175aac44f536c8e0ee7f7c70faff8adddb87fee00f172342b035711e0564"
       - "Source bundle SHA-256 e51a0c23c958f16503877962312680fd8b841b32e067235dc954c10dec30868e"
   - version: "1.3"
     time: 2026-12-08T01:05:00-05:00
