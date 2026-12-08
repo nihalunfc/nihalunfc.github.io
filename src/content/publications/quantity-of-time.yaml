@@ -3,29 +3,29 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
-date: 2026-12-07T18:55:00-05:00
+version: "1.1"
+date: 2026-12-08T00:15:00-05:00
 abstract: >-
   Entropy counts distinguishable states. I propose that the quantity of time be counted the same way, as the number of instants a
   system can tell apart, N_T = exp I(t; X_t). Four laws follow. A system with no memory, or in equilibrium, has N_T = O(1) for ever;
-  an unbiased counter tells exactly 1.142 instants apart however long it runs. A clock that only counts a fluctuating current has
+  an unbiased counter tells about 1.142 instants apart however long it runs. A clock that only counts a fluctuating current has
   N_T ≈ sqrt(J²T/4πD) ≤ sqrt(Σ/4πk_B), where Σ is the entropy produced: time grows as the square root of entropy. A clock that keeps
   records has N_T = 1 + Np (quantum) or (N+1)e^(−h(p)/p) (classical): time grows linearly with entropy, and the entropic-time law
   S = k_B n ln x is exactly N_T − 1 = S/k_B ln x. The primes are a deterministic record clock with N_T/π(N) → e^(γ−1) under
   Hardy–Littlewood, measured to 10^30. Emergence is the same count at its first step: a phenomenon appears when one alternative becomes
   distinguishable, about one nat of relative entropy. This gives the onset rule N* ∝ ε^−(2β+γ) (Curie–Weiss exactly: 1.991, with the
   twin test and the one-nat test equal up to a constant; percolation 3.12), shows that the arrow of time is a 3.29-nat event at every
-  bias while a counting clock needs about 29 nats to tell two instants apart, and shows that the arithmetic of the primes becomes visible
-  within about two gaps through residue memory worth ln(q/(q−1)) nats per gap for each small prime q, against the single-gap entropy
+  bias, and that a counting clock gains half a bit about its direction about four times sooner, in entropy, than half a bit about the time, and shows that the arithmetic of the primes becomes visible
+  within about two gaps (single gaps need about 64) through residue memory worth ln(q/(q−1)) nats per gap for each small prime q, against the single-gap entropy
   deficit D = 0.0696 nats found by Kerr.
 keywords: [quantity of time, entropy, distinguishable instants, entropic time, records, thermodynamic uncertainty relation, arrow of time, emergence, onset, prime numbers, Hardy–Littlewood, Page–Wootters]
 subjects: [cond-mat.stat-mech, quant-ph, math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/quantity-of-time
 page: n-prime/quantity-of-time
 note: "Flagship paper of N Prime: the synthesis of the time, entropy, emergence and primes studies."
 bibkey: sulaiman2026quantitytime
 order: 0
-pdfSha256: b54fa4d22f6eb19331421e0bcfb8c2934dbacc2b719850990dacdc491c090a5c
+pdfSha256: 1fa7d844021466df5f7cabb8815225d5a633f0f733e943c3cb27e6c0193ecd1e
