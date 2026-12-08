@@ -11,6 +11,7 @@ links:
   - { label: "Cite this paper (Publications)", href: "/publications/" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COSMOLOGY.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/cosmology/results.json" }
+  - { label: "Study C2: the universe as an entropy optimisation", href: "/n-prime/entropy-optimisation/" }
   - { label: "Entropy-based time (study T1b)", href: "/n-prime/entropic-time/" }
   - { label: "Time, entropy and observation (study T1)", href: "/n-prime/time-entropy/" }
 parts:

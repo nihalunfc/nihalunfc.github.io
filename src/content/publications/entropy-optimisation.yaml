@@ -1,0 +1,29 @@
+title: "The universe as an entropy optimisation: Friedmann flow as Fisher–Rao gradient ascent, tested on DESI DR2, Pantheon+ and Planck"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "0.1"
+date: 2026-12-08T00:35:00-05:00
+abstract: >-
+  For a flat universe of non-interacting fluids the density fractions obey the replicator equation with fitness −3w, so with constant w the
+  expansion is the Fisher–Rao natural-gradient ascent of 1 − 2q. Fisher's fundamental theorem gives dq/dln a = −(9/2)Var(w) ≤ 0, and the
+  Lyapunov function KL(δ_de‖Ω) equals the horizon-entropy deficit ln(S_dS/S_H) exactly. A Price-equation split of dq/dln a, applied to
+  posterior samples of six dark-energy models in seven combinations of DESI DR2 BAO, Pantheon+ and Planck data, finds the measured history
+  consistent with gradient ascent once supernovae are included (probability of rising q today 0.35 for w0wa), while BAO without supernovae
+  prefers a drift that stops the acceleration (0.97). In ΛCDM the horizon entropy turns from convex to concave exactly at Ω_Λ = 1/3, the onset
+  of acceleration. A greedy entropy maximiser would have no dark energy; only w → −1 gives a finite maximum. The Fisher–Rao path is 1.95π
+  against a geodesic of π. Functional PCA and diffusion maps of 900 fitted histories find one dominant axis, the drift. Weighting Λ by the
+  entropy produced in the causal diamond puts the observed value at the 29th–38th percentile. Homogeneous expansion is adiabatic; the entropy
+  is made by gravity, black holes and the horizon.
+keywords: [entropy, cosmology, replicator equation, Fisher information, information geometry, Weyl curvature hypothesis, dark energy, DESI, horizon entropy, causal entropic principle]
+subjects: [astro-ph.CO, gr-qc]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Entropy-Optimisation-Paper-v0.1.pdf
+source: /downloads/science/n-prime/Entropy-Optimisation-Paper-v0.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/entropy-optimisation
+page: n-prime/entropy-optimisation
+note: "Is cosmic history an optimisation?"
+bibkey: sulaiman2026entropyoptimisation
+order: 0.15
+pdfSha256: 73ea59666eb151af2d73cfc1a532d584fb7bbc698da5bef7a7ffb8711f509dc0
