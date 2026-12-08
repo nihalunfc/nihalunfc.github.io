@@ -1,10 +1,11 @@
 title: "Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-07T13:15:00-05:00
+published: 2026-12-08T02:28:00-05:00
 abstract: >-
   We study a minimal universe in which time is not assumed but defined: a single particle in a closed, static cavity with x+1 allowed places,
   which, once it can move, jumps to one of the other x places at random. After n jumps the universe has W = x^n equally likely histories, so the
@@ -31,3 +32,6 @@ note: "S = k n ln x machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026entropictime
 order: 1
 pdfSha256: 93ada77340151fa7ef680d21014ef2fc0a29a4e11432d8c84e3aa52463d27f65
+doi: "10.5281/zenodo.24951172"
+conceptDoi: "10.5281/zenodo.24951171"
+zenodo: https://zenodo.org/records/24951172
