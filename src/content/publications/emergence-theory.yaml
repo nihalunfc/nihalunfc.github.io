@@ -1,31 +1,35 @@
-title: "When is something emergent? One nat beyond the parts: a definition, onset laws, a ledger for hierarchies, and a test of fundamental candidates"
+title: "When is something emergent? One nat beyond the parts: a definition, onset laws, a ledger and a theorem for hierarchies, and a test of fundamental candidates"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
-date: 2026-12-08T01:05:00-05:00
+version: "2.0"
+date: 2026-12-08T02:49:00-05:00
 abstract: >-
   A macroscopic variable of a system of parts is emergent when it carries at least one nat of information beyond what the same parts would give
   with their correlations destroyed, C_N = KL(P^phi || P_perp^phi) >= 1; a new phase emerges when the macro variable also tells the system from
-  its twin across the threshold by one nat. Proven: C_N is at most the total correlation, so independent parts never produce emergence, and every
-  hierarchy obeys a nat ledger (the collective information of all its nodes sums to at most the total correlation); an ordered phase has
-  collective information proportional to N, bounded below by the large-deviation rate of the shuffled system. Exact: grades in Curie-Weiss
-  (bounded 1.195 nats, critical 0.585 sqrt N, extensive 0.2361 per member), the ledger on a 4x4 Ising lattice at every temperature, and collective
-  structure at N of about 10-15 long before the new-phase onset 0.8417 eps^-2. Second levels follow a renormalised-coupling rule: the next level's
-  coupling is the bare coupling between groups times the squared order inside them. In a two-level Curie-Weiss model the level-2 threshold is
-  n/<M_b^2>, falling as 1/(n m^2), and the level-2 onset counted in blocks is K* eps^2 -> 0.8417 lambda/2 (within 0.4%); block percolation and
-  modular Kuramoto oscillators follow the same rule. Applied to fundamental candidates, the arrow of time, relational time and hadron masses are
-  emergent, ideal-gas temperature and pressure are aggregates, dimensionful constants are outside the test, and gravity, spacetime and
-  consciousness are open.
-keywords: [emergence, total correlation, hierarchy, finite-size scaling, Curie-Weiss, Kuramoto, percolation, arrow of time, emergent gravity]
-subjects: [cond-mat.stat-mech, nlin.AO, cs.IT]
+  its twin across the threshold by one nat. Proven: C_N is at most the total correlation, so independent parts never produce emergence, and the
+  nodes of any hierarchy together spend at most the total correlation (a nat ledger); an ordered phase has C_N proportional to N. Exact: three
+  grades (bounded, sqrt N, extensive), and collective structure near a threshold long before a new phase at N* = 0.8417 eps^-2. Proven, the
+  hierarchy theorem: groups with any internal law that interact through their summed macro variables form exactly a Curie-Weiss model of soft
+  spins, and the next level orders at G Var(M_b)/n = 1 if and only if the group macro is strictly sub-Gaussian; every ferromagnetic Ising group
+  qualifies, short-range lattices included, while leptokurtic groups order earlier and abruptly. Derived: for oscillator clusters the exact
+  Ott-Antonsen threshold 1 = (K2/4)[(1+r^2)/D2 + (1-r^2)/(K1 r^2 + D2)] explains why loosely locked clusters synchronise early (simulated growth
+  rates match to 1e-5). Proven: a hierarchy in which every node is emergent needs nodes with at least 1 + 1/tau children (tau = total
+  correlation per part), so with even branching its depth is at most ln N / ln(1 + 1/tau). Measured: in 1,346 mouse neurons in 17 brain areas,
+  the theorem predicts the pattern of inter-area correlations from bare couplings alone (r = 0.84-1.00, about half their size) and places the
+  brain level far below emergence. Applied to fundamental candidates, the arrow of time, hadron masses and running couplings are emergent,
+  ideal-gas temperature is an aggregate, dimensionful constants are outside the test, and gravity passes the test in every model where its
+  parts are known (geometry as an ordered phase of entanglement with an Onsager area coefficient; an extensive Schwarzian sector in SYK), while
+  our own gravity stays open.
+keywords: [emergence, total correlation, hierarchy, hierarchy theorem, sub-Gaussian, finite-size scaling, Curie-Weiss, Kuramoto, Ott-Antonsen, neural populations, arrow of time, emergent gravity, tensor networks]
+subjects: [cond-mat.stat-mech, nlin.AO, cs.IT, q-bio.NC, gr-qc]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Emergence-Theory-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.0.pdf
+source: /downloads/science/n-prime/Emergence-Theory-Paper-v2.0-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/emergence-theory
 page: n-prime/emergence-theory
 bibkey: sulaiman2026emergencetheory
 order: 0.5
 note: "Companion to the flagship paper"
-pdfSha256: d16700ecbd393c66782383d6cd777a2399c5926bb872e907dd63abae8f914170
+pdfSha256: b9177e6ad8f10162c4c2fdd5b9a4f4cc7ae976853f246f2ca8a3f4387faf65e0

@@ -17,7 +17,7 @@ parts:
   - { name: "Jacobson's equation of state: the one-nat patch", done: true }
   - { name: "Causal sets: when a spacetime is recognisable", done: true }
   - { name: "Dimensionless constants: output of the renormalisation flow or input?", done: true }
-  - { name: "Section in the emergence-theory paper (draft v1.2)", done: true }
+  - { name: "Section 13 of the emergence-theory paper (draft v2.0)", done: true }
   - { name: "Hyperbolic networks (curved bulk), quenched threshold, two-loop flow", done: false }
 ---
 **Study G2, companion to the general theory of emergence.** Nihal Vellaramkallingal Sulaiman, 8 December 2026.

@@ -1,14 +1,16 @@
 ---
 title: "When is something emergent? A general theory of emergence"
-summary: "One rule for three questions: when something counts as emergent (one nat of information beyond its parts), when it can emerge (onset sizes and three grades), and when a second level emerges on top of the first (a nat ledger and a renormalised-coupling rule). Then the rule is applied to time, gravity, physical constants, temperature, life and consciousness."
+summary: "One rule for three questions: when something counts as emergent (one nat of information beyond its parts), when it can emerge (onset sizes and three grades), and when a second level emerges on top of the first (a nat ledger and a proven hierarchy theorem). It explains why loose oscillator clusters synchronise early, bounds how many levels N parts can support, is tested on neurons, brain areas and the mouse brain, and is applied to time, gravity, constants, temperature, life and consciousness."
 status: In progress
 order: 0.65
 date: 2026-12-08T01:05:00-05:00
-updated: 2026-12-08T01:05:00-05:00
+updated: 2026-12-08T02:49:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v1.0.pdf" }
-  - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper draft v2.0 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.0.pdf" }
+  - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.0-source.tar.gz" }
   - { label: "All numbers (JSON)", href: "/n-prime/emergence-theory/results.json" }
+  - { label: "Hierarchy theorem numbers (JSON)", href: "/n-prime/emergence-theory/results-hierarchy.json" }
+  - { label: "Does gravity pass the test?", href: "/n-prime/emergent-gravity/" }
   - { label: "Code and write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/EMERGENCE_THEORY.md" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
   - { label: "Earlier: how large must a crowd be?", href: "/n-prime/emergence/" }
@@ -19,9 +21,20 @@ parts:
   - { name: "Second levels: renormalised-coupling rule, exact level-2 onset constant", done: true }
   - { name: "Tests: exact Ising and Curie–Weiss, Kuramoto modules, block percolation", done: true }
   - { name: "Time, gravity, constants, life, consciousness: verdict table", done: true }
-  - { name: "Short-range lattices and frozen disorder on the hierarchy rule", done: false }
-  - { name: "Real multi-level data (neurons → areas, cells → tissues)", done: false }
+  - { name: "Hierarchy theorem: any group interior, exact iff the group macro is strictly sub-Gaussian (short-range lattices included)", done: true }
+  - { name: "Why loose oscillator clusters synchronise early: exact threshold", done: true }
+  - { name: "How many levels N parts can support: budget bounds, exact nested magnets", done: true }
+  - { name: "Real multi-level data: neurons → brain areas → mouse brain", done: true }
+  - { name: "Gravity under the test (tensor networks, SYK, causal sets, constants)", done: true }
+  - { name: "Frozen disorder; cells → tissues data", done: false }
 versions:
+  - version: "2.0"
+    time: 2026-12-08T02:49:00-05:00
+    pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.0.pdf
+    changes:
+      - "Final draft (23 pages): adds the hierarchy theorem (Sec. 7), the exact inter-cluster locking threshold (Sec. 8), the level budget (Sec. 9), the mouse-brain test (Sec. 10), a revised hierarchy conjecture (Sec. 11) and the gravity section (Sec. 13, from the study on the emergent-gravity page). Checked twice: rerun and re-derived, then a hostile-referee read."
+      - "PDF SHA-256 b9177e6ad8f10162c4c2fdd5b9a4f4cc7ae976853f246f2ca8a3f4387faf65e0"
+      - "Source bundle SHA-256 48527c00c4d45111939b31130437293017a4e81eb74ada157b1896db33bf5ef8"
   - version: "1.0"
     time: 2026-12-08T01:05:00-05:00
     pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v1.0.pdf
@@ -39,8 +52,11 @@ versions:
 1. **Something is emergent when the whole tells you at least one nat more than its parts would if they were shuffled.** Keep every part as it is, destroy only the connections between parts, and compare. If one look at the big-picture quantity tells the real system from the shuffled one by a factor of about e (2.7) in likelihood, the quantity is emergent. Independent parts can never pass this test (**proven**).
 2. **A new phase emerges when the whole also tells itself apart from its twin across the tipping point by one nat.** That is the rule of the flagship paper. It gives the onset size N\* ≈ 0.8417 ε^−2 in the simplest magnet (**proven**). Collective structure shows up much earlier, at about 10 to 15 members near any tipping point, even below it.
 3. **Emergence comes in grades.** The extra information stays bounded (structure without a new phase), grows like √N (at the tipping point), or grows in proportion to N (a new phase). The last grade has a general proof.
-4. **A second level emerges when the groups themselves become the parts.** Its coupling is the coupling between groups times the squared order inside them. So the first emergence makes the second one easier: ordered blocks of n members need a coupling about n times weaker to line up with each other. Each level needs its own nat, and all levels together cannot spend more than the total correlation of the parts (the **nat ledger**, proven).
-5. **Applied to fundamental physics:** the arrow of time and hadron masses pass; temperature of an ideal gas is an *aggregate*, not emergent; c, ħ and G are outside the test; gravity and spacetime are open (emergent in holographic models); consciousness cannot be decided by this test.
+4. **A second level emerges when the groups themselves become the parts.** Its coupling is the coupling between groups times how strongly each group's total fluctuates, which for an ordered group is n times its squared order. So the first emergence makes the second one easier: ordered blocks of n members need a coupling about n times weaker to line up with each other. This is now a **theorem** for groups with *any* inside (section 5), exact whenever the group's total is "strictly sub-Gaussian", which every ferromagnetic group is; groups whose total has heavy tails line up earlier and with a jump. Each level needs its own nat, and all levels together cannot spend more than the total correlation of the parts (the **nat ledger**, proven).
+5. **Loose clusters of oscillators synchronise early, and now we know exactly when** (section 6): the threshold has a second channel (the global pull also pumps each cluster's own order), and simulations match it to five decimal places in the growth rate.
+6. **How many levels can N parts hold?** (section 7) A hierarchy in which every level is emergent needs each node to have at least 1 + 1/τ children, where τ is the total correlation per part, so its depth is at most ln N / ln(1 + 1/τ). Two perfectly ordered on/off units never make an emergent pair; three do.
+7. **In the mouse brain** (section 8), the theorem predicts from the neuron-level couplings alone which brain areas move together (correlation of the pattern 0.84 to 1.00, about half the size) and that the whole-brain level is far from emergent in quiet waking, as measured.
+8. **Applied to fundamental physics:** the arrow of time and hadron masses pass; temperature of an ideal gas is an *aggregate*, not emergent; c, ħ and G are outside the test; gravity passes the test in every model where its parts are known (geometry is an ordered phase of entanglement; see [Does gravity pass the test?](/n-prime/emergent-gravity/)), and our own gravity stays open; consciousness cannot be decided by this test.
 
 ## Start here: words used on this page
 
@@ -54,7 +70,7 @@ versions:
 
 ## 1. What was already known
 
-Anderson's *More is different* (1972) made the point. Landau theory says when a new phase exists for an infinite system. The renormalisation group explains why big systems forget their small details. Information-based theories made it computable: Hoel's causal emergence (2013, and version 2.0 in 2025) compares cause and effect at small and large scales; Rosas, Mediano and colleagues (2020) gave the test Ψ > 0 for a macro variable that predicts its own future better than the parts, and in 2024 a hierarchy of "closed" levels; Crutchfield's computational mechanics measures the structure a process needs. What none of them gives is a single threshold that answers *is it emergent*, *at what size* and *when does the next level appear* in the same units. That is what this study adds. The pieces of the proofs (total correlation, data processing) are textbook; the rule for cluster-to-cluster synchronisation was known for oscillators. The unified rule, the grades, the ledger and the constants are new as far as I could find.
+Anderson's *More is different* (1972) made the point. Landau theory says when a new phase exists for an infinite system. The renormalisation group explains why big systems forget their small details. Information-based theories made it computable: Hoel's causal emergence (2013, and version 2.0 in 2025) compares cause and effect at small and large scales; Rosas, Mediano and colleagues (2020) gave the test Ψ > 0 for a macro variable that predicts its own future better than the parts, and in 2024 a hierarchy of "closed" levels; Crutchfield's computational mechanics measures the structure a process needs. What none of them gives is a single threshold that answers *is it emergent*, *at what size* and *when does the next level appear* in the same units. That is what this study adds. The pieces of the proofs (total correlation, data processing) are textbook. For hierarchies, the mathematics of magnets made of soft "spins" (Ellis and Newman 1978), the GHS inequality (1970) and two-group "block spin" magnets (Löwe, Schubert and others) are known, as is Dyson's exactly solvable hierarchical magnet (1969); Rosas (2025) traced hierarchical emergence to symmetries. For oscillators, Skardal and Restrepo (2012) found how a partly locked cluster turns in a global field, and its phase-only threshold. The unified rule, the grades, the ledger and the constants are new as far as I could find.
 
 ## 2. The ledger: every level pays from one budget
 
@@ -82,11 +98,57 @@ Anderson's *More is different* (1972) made the point. Landau theory says when a 
 
 ![Left: oscillator clusters synchronising, plotted against the renormalised coupling. Right: share of local giant clusters merged into one, against the renormalised coupling, three curves on one dashed curve](/n-prime/emergence-theory/g1_cascades.jpg)
 
-**The same rule in two more systems (measured).** Right: 400 blocks of 1,000 nodes. Each block has its own giant cluster; the giants join into one when n S² c_out passes 1, and the measured share follows the Erdős–Rényi curve within 0.01 for three different inner densities. Left: 200 clusters of 100 oscillators. Rigid clusters line up close to the predicted K₂ r² = 2Δ₂. Soft clusters line up earlier than predicted, because the global pull also tightens each cluster: the upper level feeds back on the lower one.
+**The same rule in two more systems (measured).** Right: 400 blocks of 1,000 nodes. Each block has its own giant cluster; the giants join into one when n S² c_out passes 1, and the measured share follows the Erdős–Rényi curve within 0.01 for three different inner densities. Left: 200 clusters of 100 oscillators. Rigid clusters line up close to the predicted K₂ r² = 2Δ₂. Soft clusters line up earlier than this simple rule predicts; section 6 derives the exact threshold and shows why.
 
 **The hierarchy rule (conjecture).** A level emerges from the level below when (i) its parts have emerged, (ii) the coupling between them, times their squared order, passes the level's threshold, and (iii) there are enough of them, K\* ≈ c ε^−ν̄. The micro parts needed for L levels is the product of the level onsets, and all levels share one budget of total correlation.
 
-## 5. Is time emergent? Gravity? The constants?
+## 5. The hierarchy theorem (proven)
+
+![Left: ratio of the true second-level threshold to the rule, equal to 1 for all ferromagnetic groups and falling below 1 when the group kurtosis is negative. Right: second-level order against coupling, smooth onset at 1 for lattice groups, a sudden jump at 0.88 for antiferromagnetic groups](/n-prime/emergence-theory/g3_theorem.jpg)
+
+**The statement.** Take many groups. Inside each group anything can happen: a lattice magnet, a random network, a cluster of cells, a population of neurons. The only assumption is that groups talk to each other through their totals (for example the summed magnetisation of each group), in the least structured way that is consistent with that. Then, exactly, the groups behave like the parts of a simple magnet whose "spins" are the group totals, and nothing else about the inside of a group matters. The next level switches on when
+
+**bare coupling between groups × (fluctuation of a group's total) / (group size) = 1**,
+
+and this is exact **if and only if** the group total is *strictly sub-Gaussian* (its tails are no heavier than those of a bell curve with the same spread). For an ordered group the middle factor is n times its squared order, which is the rule of section 4; for a disordered group it is the group's susceptibility.
+
+**What you see.** Left: the true threshold divided by the rule, computed exactly for magnets, a 4×4 short-range lattice at four temperatures, a random network of 16 spins, antiferromagnetic lattices, and diluted spin-1 groups. Right: the order of the next level for up to 30,000 groups.
+
+**What to notice.** Every ferromagnetic group sits exactly on 1 (to six decimals), as the theorem requires, including the short-range lattice that the earlier mean-field derivation did not cover. Groups whose total has heavy tails (negative λ) line up **earlier and with a jump**: antiferromagnetic 4×4 groups at 0.17 of the rule at strong coupling, 0.88 at moderate coupling. In the diluted groups the departure starts exactly where the tails turn heavy (λ = 0).
+
+## 6. Why loose oscillator clusters synchronise early (derived, exact in the Ott–Antonsen reduction)
+
+![Left: measured growth rates of global synchrony against predicted, dots on the diagonal for the new formula, crosses off the diagonal for the earlier phase-only formula. Right: threshold against cluster order, three curves, the new one through all simulation points](/n-prime/emergence-theory/g3_oscillators.jpg)
+
+Clusters of oscillators are not in equilibrium, so the theorem does not apply directly. The principle carries over: the next level sees each cluster through how it *responds* to a common pull. A global pull acts on a partly locked cluster in two ways. It turns the cluster's phase more easily than a rigid rotor (a factor (1 + r²)/2 instead of r², found by Skardal and Restrepo in 2012), and it also pumps the cluster's own order up and down in step with the global rhythm (new here). Together:
+
+**1 = (K₂/4) · [ (1 + r²)/Δ₂ + (1 − r²)/(K₁r² + Δ₂) ]**
+
+**What to notice.** Fifteen measured growth rates in simulations of 8,000 clusters agree with this formula to about 1 part in 100,000; the thresholds agree within 0.6%. The phase-only formula is off by up to 21% and predicts decay where synchrony in fact grows; the rigid rule is off by up to a factor 7.6. Loose clusters lock early because the pull works on their unlocked members and on their own order, not only on their locked core.
+
+## 7. How many levels can N parts support? (proven, checked exactly)
+
+![Left: information per node at six levels against coupling, all rising through one nat and levelling at three ln 2. Middle: share of the total correlation spent by the hierarchy, between 0.85 and 1. Right: share of levels that are emergent against correlation per part, full hierarchies only to the right of dotted budget lines](/n-prime/emergence-theory/g3_levels.jpg)
+
+The nat ledger is a budget, and it answers the question in three steps.
+
+1. **Each node has its own budget**: the correlation between its children's parts. The budgets add up exactly to the total correlation, and no node can carry more than its own.
+2. **A full hierarchy needs wide branching.** If every node is emergent, nodes need at least 1 + 1/τ children, where τ is the total correlation per part. With even branching the depth is at most **ln N / ln(1 + 1/τ)**.
+3. **Two ordered on/off units never make an emergent pair**: a node can carry at most (k − 1) ln 2 nats from k ordered on/off children, less than one nat for k = 2. Ternary trees of ordered units work, with the budget spent to the last nat.
+
+**Checked exactly** on 228 nested hierarchical magnets (up to 4,096 parts, branching 2, 3, 4 and 8): every bound holds. Three regimes appear: ordered (every level emergent when k ≥ 3, none when k = 2), disordered (only the lowest levels), and in between, where **emergence can start in the middle**: upper levels are emergent while the lowest is not (0.68, 1.26, 1.84, 2.08 nats from level 1 up).
+
+## 8. Neurons, brain areas, brain (measured)
+
+![Left: predicted against measured correlation between brain areas for three mice, points along a line of slope about one half. Right: brain-level information for three sessions and three time bins, all below 0.07 nats](/n-prime/emergence-theory/g3_brain.jpg)
+
+**The data.** 1,346 neurons in 17 brain areas of three mice (Steinmetz et al. 2019, open data on DANDI), recorded with Neuropixels probes during quiet waking. A neuron's part is whether it fired in a 50 ms window, an area's total is how many of its neurons fired, the brain's total is the sum.
+
+**The test.** Fit the couplings between all neurons, then let the theorem predict how areas move together using only each area's internal fluctuation and the couplings projected onto area totals, with nothing fitted at the area level.
+
+**What to notice.** The prediction gets the *pattern* of which areas move together right (correlation 0.84 to 1.00 across sessions) and about **half the size**: areas share activity partly through their totals and partly through other patterns. The whole-brain level sits at a renormalised coupling of 0.24 to 0.40, far below the threshold of 1, and indeed carries only 0.03 to 0.04 nats beyond shuffled areas: in quiet waking the brain level is collective but not emergent. One area (orbital cortex, 153 neurons) passes one nat on its own. **Prediction (conjecture):** the area totals have heavy, skewed tails, so if areas were coupled more strongly (deep sleep, anaesthesia), brain-wide order should switch on abruptly rather than gradually.
+
+## 9. Is time emergent? Gravity? The constants?
 
 | Candidate | Evidence under the criteria | Verdict | Confidence |
 |---|---|---|---|
@@ -94,22 +156,22 @@ Anderson's *More is different* (1972) made the point. Landau theory says when a 
 | Relational time (Page–Wootters) | Time is the clock–world correlation, ln N_T = I(t; X). Emergent when N_T ≥ e. Memoryless systems never qualify (N_T ≤ 1.142); record clocks after Np ≥ 1.72 records; counting clocks need at least about 93 nats of entropy production. | **Emergent** where defined | Medium |
 | Thermal time (Connes–Rovelli) | Time flow from the statistical state; no parts/null computed yet. | Plausibly emergent, untested | Low |
 | Temperature, pressure (ideal gas) | Parts independent, so collective information is exactly zero. They sharpen only by averaging (1/√N). Interactions add an emergent part (non-ideal gases, phase changes). | **Aggregate, not emergent** | High |
-| Gravity | Einstein's equations follow from thermodynamics of horizons (Jacobson 1995); entropic gravity (Verlinde 2011) is disputed; the microscopic parts are unknown, so C cannot be computed. | Open; plausibly emergent | Low–medium |
+| Gravity | Einstein's equations follow from thermodynamics of horizons (Jacobson 1995); entropic gravity (Verlinde 2011) is disputed; the microscopic parts are unknown, so C cannot be computed. **Run in models where the parts are known** ([Does gravity pass the test?](/n-prime/emergent-gravity/)): geometry is an ordered phase of entanglement in random tensor networks, and the gravity sector of the SYK black-hole model carries one nat when cold enough. | **Emergent in every model tested**; open for nature | High (models), low (nature) |
 | Spacetime geometry | In holography, area equals entanglement (Ryu–Takayanagi); removing entanglement pulls regions apart (Van Raamsdonk); ER = EPR. A product state has no geometry, as the theory requires. Shown in model universes, not ours. | Emergent in holographic models; open for ours | Medium (models), low (nature) |
 | c, ħ, G | Unit conversion factors, not macro variables of any parts. | Outside the test | High |
 | Running couplings (α at a scale) | 1/137.036 at low energy vs about 1/128 at the Z mass: screening by the vacuum. The scale dependence is a coarse-graining effect; the deepest value is unexplained. | Scale dependence **emergent**; base value open | Medium–high |
 | Proton and other hadron masses | About 99% of the proton's mass is QCD binding, reproduced by lattice QCD. | **Emergent** | High |
-| Dimensionless constants (α at zero energy, mass ratios) | No accepted micro theory, no parts, no null. | Untestable now | — |
+| Dimensionless constants (α at zero energy, mass ratios) | No parts, but a flow: a "forgetting" test from the Planck scale down (one loop). The top and Higgs couplings forget more than one nat of their starting values; the strong coupling and the proton mass scale amplify it. | **Mixed**: some outputs of the flow, some inputs | Medium (one loop) |
 | Classical facts (quantum Darwinism) | A fact is classical when many pieces of the environment hold copies of it: collective information in correlations. | **Emergent** | Medium–high |
 | Life | Autocatalytic sets switch on above a catalysis level; molecules → cells → organisms are nested levels. Not computed here. | **Emergent** (many levels) | High (qualitative) |
 | Consciousness | Speculative. Any integration-based theory must pass C ≥ 1 nat, but a 4×4 magnet passes too, so this is necessary only. | Not decidable by this test | Speculative |
 
 **Two verdicts that may surprise.** Temperature is often called emergent. Under this test it is an aggregate: an ideal gas is a crowd of independent particles, and its temperature becomes sharp only by averaging. The arrow of time, by contrast, is a clean case of emergence, with an exchange rate of one nat per k_B of entropy produced.
 
-## 6. Where this stops
+## 10. Where this stops
 
-The parts must be known: for quantum gravity and the dimensionless constants they are not, so the test cannot run. The second-level rule is derived for well-mixed (mean-field) levels; magnets on a short-range grid and systems with frozen disorder need their own treatment. One nat is a convention, like 95%; a different threshold changes the constants, not the laws.
+The parts must be known: for quantum gravity and the dimensionless constants they are not, so the test cannot run. The hierarchy theorem assumes that groups talk to each other through their totals; in the mouse brain that carries the pattern but only about half the size of what areas share. Out of equilibrium (oscillators) each case must be worked out, as in section 6. Systems with frozen disorder need their own treatment. One nat is a convention, like 95%; a different threshold changes the constants, not the laws.
 
 ## Data and code
 
-Every number comes from `nprime emergence-theory` (about 6 minutes on four cores) and `nprime emergence-theory-paper` in [nprime](https://github.com/nihalunfc/nprime). Paper status: Draft v1.0, on the [Publications](/publications/) page.
+Every number comes from `nprime emergence-theory` (about 6 minutes on four cores) and `nprime emergence-theory-paper` in [nprime](https://github.com/nihalunfc/nprime). Sections 5 to 8 come from `nprime emergence-hierarchy` and `nprime emergence-hierarchy-paper` (about 10 minutes; downloads 0.8 GB of open data). Paper status: Draft v2.0, on the [Publications](/publications/) page.
