@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
-date: 2026-12-07T18:05:00-05:00
+version: "1.2"
+date: 2026-12-08T00:30:00-05:00
 abstract: >-
   Let G(2n) be the number of ways to write 2n as p + q with primes p ≤ q. We compute G(2n) exactly for every 2n ≤ 4·10^8 by one fast Fourier
   transform, and in two exact windows of 2^23 consecutive even numbers at 10^9 and 10^10 by a blocked transform, and test five hypotheses
@@ -13,18 +13,19 @@ abstract: >-
   sieved Cramér-type random models give 0.45–0.89 by the same estimator. (iii) For partial counts in which the smaller prime is at most y, the Fano
   factor falls linearly in u = ln y / ln 2n, F ≈ 0.855 − 0.569u (rms 0.021), with the same slope at 10^7, 10^8 and 10^9; the random model shows
   no decline. This is an analogue for Goldbach counts of the Montgomery–Soundararajan variance of primes in short intervals, with a different
-  slope. A parameter-free calculation from the Hardy–Littlewood local densities reproduces the shape at all 41 measured points but only
-  49% ± 2% of the drop below 1; with the drop doubled it fits to rms 0.025, and the missing factor of two is open. (iv) The normalised residuals of 2n and 2n + 2h are correlated in proportion to S₂(2h) − 1, the pair singular series of the shift
+  slope. A parameter-free calculation from the Hardy–Littlewood local densities, evaluated with the actual primes, accounts for this law in shape and
+  size once the local factor of the prime 2 is included (q = 2n − p is odd, so prime with probability 2/ln q; without it the calculation gives
+  exactly half the drop). Out-of-sample windows at 10^10, 10^12 and 10^14 agree with it to rms 0.004, 0.004 and 0.018, and the predicted slope is 0.574 at every height. (iv) The normalised residuals of 2n and 2n + 2h are correlated in proportion to S₂(2h) − 1, the pair singular series of the shift
   normalised to mean 1 (Pearson r = 0.94–0.97 in all fourteen windows above 3·10^5, zero intercept). (v) Negative results: the minimal prime
   follows a local independence model, and the entropy of partition positions shows no structure beyond the same sub-Poissonian factor. All 32
   record values of the minimal prime below 4·10^8 agree with the published list. Nothing here bears on the truth of Goldbach's conjecture.
 keywords: [Goldbach conjecture, Goldbach comet, Hardy–Littlewood conjecture, singular series, sub-Poissonian fluctuations, Montgomery–Soundararajan, minimal Goldbach prime, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Goldbach-Structure-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Goldbach-Structure-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Goldbach-Structure-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Goldbach-Structure-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/goldbach
 page: n-prime/goldbach
 bibkey: sulaiman2026goldbach
 order: 6
-pdfSha256: 058f3029e524e2e95068bc2f0c68c0a2b6e0bbd5726e816740ef395078cd844f
+pdfSha256: 8ddde6122bb670f78c17795b8d7692bfb2a95d5d77adaab0c678602debb99c17
