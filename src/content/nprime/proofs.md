@@ -1,10 +1,10 @@
 ---
 title: "Machine-checked proofs"
-summary: "The proofs in the N Prime studies, checked by a computer proof assistant. 63 theorems from eight studies are written in Lean 4 and verified against Mathlib, with no unproved steps and only Lean's three standard axioms. One gap was found, in an earlier version of the chakravala paper. Results that cannot be checked yet are listed with the reason."
+summary: "The proofs in the N Prime studies, checked by a computer proof assistant. 73 theorems from eight studies are written in Lean 4 and verified against Mathlib, with no unproved steps and only Lean's three standard axioms. One gap was found, in an earlier version of the chakravala paper. Results that cannot be checked yet are listed with the reason."
 status: Live
 order: 1.65
 date: 2026-12-07T18:43:00-05:00
-updated: 2026-12-08T00:55:00-05:00
+updated: 2026-12-08T00:59:00-05:00
 links:
   - { label: "Lean source (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/lean" }
   - { label: "What is and is not verified (PROOFS.md)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PROOFS.md" }
@@ -29,7 +29,7 @@ parts:
 
 **Why this page exists.** A proof written in a paper can hide a slip that a reader does not notice. A proof checked by a *proof assistant* cannot. Every step is reduced to a few logical rules and checked by a small, independent program, the kernel. We use [Lean 4](https://lean-lang.org) with [Mathlib](https://leanprover-community.github.io/mathlib4_docs/), the largest library of checked mathematics, which many mathematicians use for exactly this purpose.
 
-**The rules we hold the code to.** The check runs on every change in GitHub Actions. It fails if any file has an unproved step (`sorry`), adds an axiom, or uses `native_decide`, which would trust compiled code instead of the kernel. It also prints the axioms behind each of the 63 headline theorems and fails if anything beyond Lean's standard three appears (`propext`, `Classical.choice`, `Quot.sound`). Anyone can rerun it with `lake build` in the [lean folder](https://github.com/nihalunfc/nprime/tree/main/lean).
+**The rules we hold the code to.** The check runs on every change in GitHub Actions. It fails if any file has an unproved step (`sorry`), adds an axiom, or uses `native_decide`, which would trust compiled code instead of the kernel. It also prints the axioms behind each of the 73 headline theorems and fails if anything beyond Lean's standard three appears (`propext`, `Classical.choice`, `Quot.sound`). Anyone can rerun it with `lake build` in the [lean folder](https://github.com/nihalunfc/nprime/tree/main/lean).
 
 ## What is checked
 
@@ -41,8 +41,9 @@ parts:
 | [Entropic time](/n-prime/entropic-time/) | There are exactly x^n jump histories, so S = k ln W = k n ln x (Boltzmann and Shannon forms) | Full statement |
 | [Hodge conjecture study](/n-prime/hodge/) | The coset characters are non-zero, distinct and pair-free, and meet the Hodge condition for every unit. There are exactly (p+1)!(m−p)/p of them, which is 144(m − 5) for p = 5. | Character statement. The step to Hodge classes is Shioda's and Ran's cited theorems |
 | [Kaprekar](/n-prime/kaprekar/) | The two-digit routine acts by j ↦ \|B+1−2j\| ≡ ±2j. When B + 1 = p is prime, every state has cycle length exactly λ(p), so there are (p−1)/(2λ(p)) cycles, and a single cycle exactly when 2 or −2 is a primitive root mod p. | Theorem for prime B + 1, and the criterion |
+| [Quantity of time](/n-prime/quantity-of-time/) and [its predictions](/n-prime/time-predictions/) | A clock read through d possible values tells at most d instants apart; a clock that records every tick tells all n + 1 apart, so in the entropic-time cavity N_T − 1 = S/(k ln x); the uncertainty relation caps a counter at √(Σ/4πk); a resonator beats that cap by 2Q; the quantum record count is at least (N+1)p/(2−p); Planck times per Hubble time = √(S/π) | Finite statements (the asymptotic laws are not formalised) |
 | [Chakravala](/n-prime/chakravala/) | Arithmetic of the first (v1.1) proof of the exact-middle stop: \|k\| = 1 or 2 at the middle, no ties for p ≡ 3 (mod 4), and an odd cycle only at p = 3 or 5 | Core of v1.1 |
-| [How much time is there?](/n-prime/quantity-of-time/) | The quantity of time `N_T = e^{I(t;X_t)}` is defined from the Shannon mutual information. For a deterministic clock, ln N_T = ln M − (1/M) Σ g ln g over its cells, 1 ≤ N_T ≤ M, a readout with d values gives N_T ≤ d, and reading less never tells more instants apart. In the cavity, after n changes N_T = n + 1, so **N_T − 1 = S/(k ln x)**. A record clock with write probability p has **N_T/(N+1) → e^(−h(p)/p)**, proved as a limit. The prime clock identity ln N_T = ln(N−2) − (1/(N−2)) Σ g ln g holds exactly, and each cell is a prime gap. | Full statements for the entropic-time law, the classical record law and the exact prime identity |
+| [How much time is there?](/n-prime/quantity-of-time/), mutual-information form and limits | The quantity of time `N_T = e^{I(t;X_t)}` is defined from the Shannon mutual information. For a deterministic clock, ln N_T = ln M − (1/M) Σ g ln g over its cells, 1 ≤ N_T ≤ M, a readout with d values gives N_T ≤ d, and reading less never tells more instants apart. In the cavity, after n changes N_T = n + 1, so **N_T − 1 = S/(k ln x)**. A record clock with write probability p has **N_T/(N+1) → e^(−h(p)/p)**, proved as a limit. The prime clock identity ln N_T = ln(N−2) − (1/(N−2)) Σ g ln g holds exactly, and each cell is a prime gap. | Full statements for the entropic-time law, the classical record law and the exact prime identity |
 
 ## What the check found
 
