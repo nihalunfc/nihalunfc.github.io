@@ -4,7 +4,7 @@ summary: "The capstone of the time, entropy, emergence and primes studies. Entro
 status: Live
 order: 0.6
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-08T01:05:00-05:00
+updated: 2026-12-08T01:10:00-05:00
 links:
   - { label: "Paper v1.3 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.3.pdf" }
   - { label: "Short journal version v1.1 (PDF, 3 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf" }
@@ -16,6 +16,8 @@ links:
   - { label: "Code: nprime onset-theorem (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/onset_theorem.py" }
   - { label: "Onset-theorem numbers (JSON)", href: "/n-prime/quantity-of-time/onset-theorem.json" }
   - { label: "Second-law numbers (JSON)", href: "/n-prime/quantity-of-time/second-law.json" }
+  - { label: "Code: nprime optclock (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/optclock.py" }
+  - { label: "Optimal-clock numbers (JSON)", href: "/n-prime/quantity-of-time/optimal-clock.json" }
   - { label: "Emergence of entropy-based time", href: "/n-prime/entropic-time/" }
   - { label: "Record time", href: "/n-prime/record-time/" }
   - { label: "Emergence onset", href: "/n-prime/emergence/" }
@@ -65,6 +67,7 @@ parts:
   - { name: "Short journal version (3 pages)", done: true }
   - { name: "A second law for time: accumulation, stretches, entropy price, coarse-graining, composition", done: true }
   - { name: "Quantum clocks: coherence ceiling, ideal clock, Page–Wootters deficit", done: true }
+  - { name: "Are the primes the optimal clock? Comparison sequences, frontier theorem, e^(γ−1) universality", done: true }
   - { name: "Experiment: count instants in a real clock (qubit or molecular motor)", done: false }
   - { name: "Prove the onset rule beyond the Gaussian argument (theorem for Curie–Weiss; where 2β+γ fails)", done: true }
 ---
@@ -144,6 +147,39 @@ and, if the Hardy–Littlewood conjecture holds, `$N_T \to e^{\gamma - 1}\,\pi(N
 **Where the order of the primes lives.** Kerr's limit `$D = 0.0696$` nats is the order a single prime gap carries compared with chance. It is a small part of the story. Consecutive primes avoid multiples of 3, 5, 7, … and their remainders form a memory that is worth `$\ln\frac{q}{q-1}$` nats per gap for each small prime `$q$`: 0.405 for 3, 0.223 for 5, 0.154 for 7. Summed over all `$q$` (Mertens' theorem) this has no finite limit; at a given height only `$q$` up to about the mean gap count, so it grows like `$\ln\ln\ln x$`. Measured in exact windows at `$10^{18}$`: the remainders mod 3 to 13 carry **1.00 nats per gap**, a single gap only 0.059, about 17 times less. A test that uses this memory tells real primes from random numbers with 90% accuracy from **two gaps** on; single gaps alone need about 64. Much of this is the sieve itself (random numbers often land on multiples of 3, 5, 7), stated here in nats.
 
 ![The primes as a clock](/n-prime/quantity-of-time/fig4_primes.png)
+
+### Are the primes the optimal clock? (new, 8 December 2026)
+
+If the primes kept better time than every other sequence of the same density, `$e^{\gamma-1}$` would be the answer to an optimisation problem. I tested this, and they do not. The reason for `$e^{\gamma-1}$` is the opposite one: it is the time count of a clock whose ticks are as unpredictable as possible.
+
+**What the count measures.** Writing `$S$` for a gap divided by the mean gap, the time count per tick is exactly `$r = N_T/\#\text{ticks} = e^{-\mathbb E[S\ln S]}$`. A moment picked at random lands in a long gap more often than in a short one, and `$r$` is one over the geometric mean of the gap it lands in. For gaps that are as random as possible (exponential), that geometric mean is `$e^{1-\gamma}$` mean gaps, and this is all that `$e^{\gamma-1}$` is.
+
+**Same height, different clocks.** At `$N = 10^7$`, with five random seeds where there is randomness:
+
+| sequence (same density as the primes) | `$r$` at `$10^7$` | at `$10^8$` |
+|---|---|---|
+| primes | 0.7419 | 0.7329 |
+| Granville's sieved random model (coprime to 30030) | 0.7361 | 0.7269 |
+| ludic numbers | 0.7358 | – |
+| lucky numbers | 0.7281 | – |
+| Cramér's random model with parity | 0.6960 | 0.6910 |
+| Cramér's random model | 0.6745 | 0.6725 |
+| Hawkins' random sieve | 0.6740 | 0.6718 |
+| Beurling primes `$p_k = \mathrm{li}^{-1}(k)$` (same counting function, no randomness) | 0.9972 | 0.9980 |
+| greedy admissible set (coprime to 30030, no randomness) | 0.9612 | 0.9723 |
+
+Among sequences that look like primes, the primes come first at every height: they are the most thoroughly sieved, and sieving removes short gaps. But all of them drift down with height, and a smooth system of generalised primes with the same counting function keeps almost perfect time. **Measured**
+
+**Three results (proven).**
+1. *Ceiling.* `$r \le 1$` for any sequence, with equality only for equal gaps; clustering can push `$r$` to zero. So the primes neither maximise nor minimise the count.
+2. *Every maximum-entropy clock gives `$e^{\gamma-1}$`.* For any gap law `$P(g) \propto w(g)\,e^{-g/L}$` whose residue weights `$w$` average to a constant, `$r \to e^{\gamma-1}$`. This covers Cramér, Cramér with parity, Granville's model and the first-order Hardy–Littlewood law of the prime gaps. Residue rules change the base measure and then average out.
+3. *The time–order frontier.* For a given mean gap and gap entropy, the best possible clock has the Gibbs law `$P(g) \propto e^{-\alpha g - \beta g\ln g}$`. Near maximum entropy, `$\ln r^* = \gamma - 1 + c\sqrt{\Delta h}$` with `$c = \sqrt{2(\pi^2/3 - 3)} = 0.7614$`: the first nats of order buy time at a square-root rate, the same square-root exchange as the counting law.
+
+**The primes' order buys no time.** The prime gaps keep Kerr's entropy deficit `$D = 0.0696$` nats for ever, yet their count tends to `$e^{\gamma-1}$`. Spent on the frontier, the same 0.0696 nats would give `$r = 0.774$`, 18 % more. The share of that possible gain the primes actually get falls from 0.228 at `$10^{18}$` to 0.154 at `$10^{30}$` in exact windows, and to zero in the Hardy–Littlewood model (0.001 at mean gap 30,000). The reason is a separation of scales: a clock reads the shape of the gaps on the scale of the mean gap, `$\ln x$`, which grows; the primes' order lives in remainders modulo 3, 5, 7, …, on scales that do not grow. The clock cannot see it, while an observer who tracks remainders can (above). **Proven for the model; for the primes, conditional on Hardy–Littlewood**
+
+**Answer.** The primes are not the optimal clock. `$e^{\gamma-1}$` is the signature of maximum entropy, not of optimality: of all clocks with the primes' density, the primes are, in the long run, among the least informative about when it is.
+
+![Are the primes the optimal clock?](/n-prime/quantity-of-time/fig_optclock.png)
 
 ## 5. A second law for time (new in v1.2)
 
