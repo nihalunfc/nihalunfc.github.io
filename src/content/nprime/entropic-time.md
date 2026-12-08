@@ -52,7 +52,7 @@ parts:
 ---
 **Study T1b of N Prime.** Nihal Vellaramkallingal Sulaiman (Nihal Sulaiman, V. S. Nihal), Principal Investigator. The model was first formulated about 2021 under the title "Emergence of Entropy based Time"; this page develops and tests it (7 December 2026: development steps D1–D6 at 1:40 AM ET; next steps A1, A2, G1, Q1 and the paper at 1:00 PM ET). It follows [Time, entropy, structure and observation](/n-prime/time-entropy/).
 
-**✓ Machine-checked (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the count W = x^n of jump histories and S = k ln W = k n ln x are checked, in both Boltzmann and Shannon form.
+**✓ Machine-checked (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the count W = x^n of jump histories and S = k ln W = k n ln x are checked, in both Boltzmann and Shannon form. The flagship paper's reading of the law is checked too: after n changes the cavity tells exactly n + 1 instants apart, so N_T − 1 = S/(k ln x).
 
 **The idea in one line.** If time is nothing more than "something happening", then counting what *could* have happened measures how much time has passed: the entropy of a particle's possible histories grows in exact proportion to time, `$S = C n$`.
 
