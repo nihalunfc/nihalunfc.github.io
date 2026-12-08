@@ -13,6 +13,7 @@ links:
   - { label: "Flagship: how much time is there?", href: "/n-prime/quantity-of-time/" }
   - { label: "Emergence of entropy-based time", href: "/n-prime/entropic-time/" }
   - { label: "Cosmology study", href: "/n-prime/cosmology/" }
+  - { label: "Follow-up: is there a relativity of entropy?", href: "/n-prime/relativity-of-entropy/" }
 versions:
   - version: "1.0"
     time: 2026-12-08T00:25:00-05:00
