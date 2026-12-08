@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Preprint
 type: Preprint
-version: "2.0"
+version: "2.1"
 date: 2026-12-08T02:49:00-05:00
 published: 2026-12-08T12:45:00-05:00
 abstract: >-
@@ -16,24 +16,24 @@ abstract: >-
   spins, and the next level orders at G Var(M_b)/n = 1 if and only if the group macro is strictly sub-Gaussian; every ferromagnetic Ising group
   qualifies, short-range lattices included, while leptokurtic groups order earlier and abruptly. Derived: for oscillator clusters the exact
   Ott-Antonsen threshold 1 = (K2/4)[(1+r^2)/D2 + (1-r^2)/(K1 r^2 + D2)] explains why loosely locked clusters synchronise early (simulated growth
-  rates match to 1e-5). Proven: a hierarchy in which every node is emergent needs nodes with at least 1 + 1/tau children (tau = total
-  correlation per part), so with even branching its depth is at most ln N / ln(1 + 1/tau). Measured: in 1,346 mouse neurons in 17 brain areas,
+  rates match to 1e-5). Proven: a hierarchy in which every node is emergent needs some node with at least 1 + (N-1)/TC = about 1 + 1/tau children (tau = total
+  correlation per part), so with even branching its depth is at most ln N / ln(1 + 1/tau). Measured: in 1,346 mouse neurons in 16 brain areas,
   the theorem predicts the pattern of inter-area correlations from bare couplings alone (r = 0.84-1.00, about half their size) and places the
   brain level far below emergence. Applied to fundamental candidates, the arrow of time, hadron masses and running couplings are emergent,
   ideal-gas temperature is an aggregate, dimensionful constants are outside the test, and gravity passes the test in every model where its
-  parts are known (geometry as an ordered phase of entanglement with an Onsager area coefficient; an extensive Schwarzian sector in SYK), while
+  parts are known (geometry as an ordered phase of entanglement with an Onsager area coefficient; an extensive Schwarzian entropy in SYK, an analogue of the test), while
   our own gravity stays open.
 keywords: [emergence, total correlation, hierarchy, hierarchy theorem, sub-Gaussian, finite-size scaling, Curie-Weiss, Kuramoto, Ott-Antonsen, neural populations, arrow of time, emergent gravity, tensor networks]
 subjects: [cond-mat.stat-mech, nlin.AO, cs.IT, q-bio.NC, gr-qc]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.0.pdf
-source: /downloads/science/n-prime/Emergence-Theory-Paper-v2.0-source.tar.gz
+pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.1.pdf
+source: /downloads/science/n-prime/Emergence-Theory-Paper-v2.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/emergence-theory
 page: n-prime/emergence-theory
 bibkey: sulaiman2026emergencetheory
 order: 0.5
-note: "Companion to the flagship paper"
-pdfSha256: b9177e6ad8f10162c4c2fdd5b9a4f4cc7ae976853f246f2ca8a3f4387faf65e0
+note: "Companion to the flagship paper. v2.1 (8 Dec 2026) follows an independent two-pass verification; the Zenodo record holds v2.0 until a new Zenodo version is published."
+pdfSha256: 1ec61e88e06c9f3c7a0697419768d218a63af472c19ce7d789ff76d6684037f9
 doi: "10.5281/zenodo.24982327"
 conceptDoi: "10.5281/zenodo.24982326"
 zenodo: https://zenodo.org/records/24982327
