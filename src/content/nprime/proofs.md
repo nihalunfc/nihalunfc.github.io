@@ -1,10 +1,10 @@
 ---
 title: "Machine-checked proofs"
-summary: "The proofs in the N Prime studies, checked by a computer proof assistant. 34 theorems from seven studies are written in Lean 4 and verified against Mathlib, with no unproved steps and only Lean's three standard axioms. One gap was found, in an earlier version of the chakravala paper. Results that cannot be checked yet are listed with the reason."
+summary: "The proofs in the N Prime studies, checked by a computer proof assistant. 42 theorems from seven studies are written in Lean 4 and verified against Mathlib, with no unproved steps and only Lean's three standard axioms. One gap was found, in an earlier version of the chakravala paper. Results that cannot be checked yet are listed with the reason."
 status: Live
 order: 1.65
 date: 2026-12-07T18:43:00-05:00
-updated: 2026-12-07T18:43:00-05:00
+updated: 2026-12-07T19:02:00-05:00
 links:
   - { label: "Lean source (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/lean" }
   - { label: "What is and is not verified (PROOFS.md)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PROOFS.md" }
@@ -12,32 +12,32 @@ links:
 parts:
   - { name: "Lean 4 + Mathlib project with a CI check that forbids unproved steps and extra axioms", done: true }
   - { name: "Odd perfect numbers: parity lemma (full)", done: true }
-  - { name: "Erdős #458: exponent budget, at least three prime powers per failing gap", done: true }
+  - { name: "Erdős #458: lcm reformulation and exponent budget, at least three prime powers per failing gap", done: true }
   - { name: "Collatz family: cycle bound and no cycles just above 2^(L/a) (full)", done: true }
   - { name: "Entropic time: W = x^n and S = k n ln x (full)", done: true }
   - { name: "Hodge H1: coset characters and the (p+1)!(m−p)/p count", done: true }
   - { name: "Kaprekar: two-digit step and the primitive-root criterion", done: true }
   - { name: "Chakravala: arithmetic of the v1.1 middle-stop proof", done: true }
   - { name: "Chakravala v1.3 palindrome proof", done: false }
-  - { name: "Kaprekar orbit count φ(d)/(2λ(d))", done: false }
-  - { name: "Erdős #458 lcm reformulation", done: false }
+  - { name: "Kaprekar cycle length λ(p) for every state, prime B + 1", done: true }
+  - { name: "Kaprekar orbit count φ(d)/(2λ(d)) for composite B + 1", done: false }
 ---
 **N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.
 
 **Why this page exists.** A proof written in a paper can hide a slip that a reader does not notice. A proof checked by a *proof assistant* cannot. Every step is reduced to a few logical rules and checked by a small, independent program, the kernel. We use [Lean 4](https://lean-lang.org) with [Mathlib](https://leanprover-community.github.io/mathlib4_docs/), the largest library of checked mathematics, which many mathematicians use for exactly this purpose.
 
-**The rules we hold the code to.** The check runs on every change in GitHub Actions. It fails if any file has an unproved step (`sorry`), adds an axiom, or uses `native_decide`, which would trust compiled code instead of the kernel. It also prints the axioms behind each of the 34 headline theorems and fails if anything beyond Lean's standard three appears (`propext`, `Classical.choice`, `Quot.sound`). Anyone can rerun it with `lake build` in the [lean folder](https://github.com/nihalunfc/nprime/tree/main/lean).
+**The rules we hold the code to.** The check runs on every change in GitHub Actions. It fails if any file has an unproved step (`sorry`), adds an axiom, or uses `native_decide`, which would trust compiled code instead of the kernel. It also prints the axioms behind each of the 42 headline theorems and fails if anything beyond Lean's standard three appears (`propext`, `Classical.choice`, `Quot.sound`). Anyone can rerun it with `lake build` in the [lean folder](https://github.com/nihalunfc/nprime/tree/main/lean).
 
 ## What is checked
 
 | Study | What the computer checked | Status |
 |---|---|---|
 | [Odd perfect numbers](/n-prime/odd-perfect/) | An odd Descartes-type spoof (σ(m)(x+1) = 2mx) with odd x needs m to be a perfect square, with d(m) dividing m and x ≡ 1 (mod 4). If m is not a square, x is even. | Full statement |
-| [Erdős problems](/n-prime/erdos/) | For #458: a short prime gap holds at most one d-th power, the exponents in a gap are distinct and coprime, and a failure needs at least three prime powers in one gap | Parts 1 and 3 of the lemma |
+| [Erdős problems](/n-prime/erdos/) | For #458: lcm(1..p'−1) = lcm(1..p) · J, so the problem at p is exactly J < p. A short prime gap holds at most one d-th power, the exponents in a gap are distinct and coprime, and a failure needs at least three prime powers in one gap | Reformulation lemma, and parts 1 and 3 of the exponent-budget lemma |
 | [Collatz as an emergent system](/n-prime/collatz/) | A cycle with a odd and L even steps needs θ^a < 2^L, and its smallest odd member is below 1/(2^(L/a) − θ). So no cycle of that type exists for θ ≥ 2^(L/a). The 2-cycles are counted exactly. | Full statement |
 | [Entropic time](/n-prime/entropic-time/) | There are exactly x^n jump histories, so S = k ln W = k n ln x (Boltzmann and Shannon forms) | Full statement |
 | [Hodge conjecture study](/n-prime/hodge/) | The coset characters are non-zero, distinct and pair-free, and meet the Hodge condition for every unit. There are exactly (p+1)!(m−p)/p of them, which is 144(m − 5) for p = 5. | Character statement. The step to Hodge classes is Shioda's and Ran's cited theorems |
-| [Kaprekar](/n-prime/kaprekar/) | The two-digit routine acts by j ↦ \|B+1−2j\| ≡ ±2j. A prime base B = p − 1 has one cycle exactly when 2 or −2 is a primitive root mod p. | Step and criterion |
+| [Kaprekar](/n-prime/kaprekar/) | The two-digit routine acts by j ↦ \|B+1−2j\| ≡ ±2j. When B + 1 = p is prime, every state has cycle length exactly λ(p), so there are (p−1)/(2λ(p)) cycles, and a single cycle exactly when 2 or −2 is a primitive root mod p. | Theorem for prime B + 1, and the criterion |
 | [Chakravala](/n-prime/chakravala/) | Arithmetic of the first (v1.1) proof of the exact-middle stop: \|k\| = 1 or 2 at the middle, no ties for p ≡ 3 (mod 4), and an odd cycle only at p = 3 or 5 | Core of v1.1 |
 
 ## What the check found
@@ -50,6 +50,6 @@ parts:
 
 - **Record time, e^E ≃ 1 + Np.** This is a limit law proved through Szegő's theorem on Toeplitz matrices, which is not yet in Mathlib.
 - **Hodge classes themselves.** Hodge theory of complex varieties is not in Mathlib. The computer checks the characters, and the link to geometry rests on Shioda's and Ran's published theorems.
-- **Kaprekar orbit count and the 3A/2 density.** The full count φ(d)/(2λ(d)) is a planned next step. The density depends on Hooley's theorem, which assumes the generalised Riemann hypothesis.
+- **Kaprekar for composite B + 1, and the 3A/2 density.** The prime case is checked. The general count φ(d)/(2λ(d)) is a planned next step. The density depends on Hooley's theorem, which assumes the generalised Riemann hypothesis.
 - **Chakravala v1.3 proof.** This is the continued-fraction palindrome argument, and it is the next target.
 - **Computations.** Exhaustive searches (for example, odd squares up to 2.25 × 10^18) are checked by independent code and exact arithmetic, not by Lean.
