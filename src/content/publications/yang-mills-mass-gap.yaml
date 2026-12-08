@@ -1,10 +1,11 @@
 title: "The Yang–Mills mass gap on small lattices: a reproducible SU(2) measurement, a fault map of analytic approximations, and the volume at which deconfinement switches on"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   The Clay Millennium problem on Yang–Mills theory asks for a mathematical construction of four-dimensional quantum Yang–Mills theory with a
   positive mass gap. This paper does not address the construction. It reports an open, self-contained numerical study of the two physical facts
@@ -27,3 +28,6 @@ note: "Numerical study only; it does not address the Clay existence proof. Refer
 bibkey: sulaiman2026yangmills
 order: 7
 pdfSha256: 149f65d8d3fec8f1074594063c9fc692a2a8ab6a9984bff9f6b13a6aafe29cf6
+doi: "10.5281/zenodo.24982432"
+conceptDoi: "10.5281/zenodo.24982431"
+zenodo: https://zenodo.org/records/24982432

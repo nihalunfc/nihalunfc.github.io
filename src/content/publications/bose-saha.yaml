@@ -1,10 +1,11 @@
 title: "Integers with many prime factors are a Bose–Einstein condensate: the ground level 2, the occupation law 2/(p−2), a Saha ladder, and a null test on ionisation energies"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   Euler's product makes the Riemann zeta function the partition function of an ideal Bose gas whose levels are the primes (the primon gas).
   We test this reading on exact factorisations of every integer up to 10^10. The mean exponent of p is the Bose–Einstein occupation 1/(p−1)
@@ -26,3 +27,6 @@ page: n-prime/bose-saha
 bibkey: sulaiman2026bosesaha
 order: 5
 pdfSha256: 745b4c081ca69550897c663203b397b9f89e71234178bab08f03678976fff336
+doi: "10.5281/zenodo.24982298"
+conceptDoi: "10.5281/zenodo.24982297"
+zenodo: https://zenodo.org/records/24982298

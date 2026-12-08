@@ -1,10 +1,11 @@
 title: "Primes in nature are a sieve or a resonance: fault lines of natural prime detectors, the drifting clock sieve, and where primes do physical work"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   Periodical cicadas, biological clocks, interfering waves, crystals and quantum-chaotic spectra are often said to "know" the prime numbers.
   We build a faithful numerical model of each, read off the arithmetic function it actually computes, and measure the size at which it stops
@@ -33,3 +34,6 @@ note: "The surrogate-spectrum test and the ranking bandwidth law were reported f
 bibkey: sulaiman2026primesnature
 order: 4
 pdfSha256: 2552babc510fdf076c36fc96878c348f59d610c857604908ec92d6dbebd8bfcf
+doi: "10.5281/zenodo.24982416"
+conceptDoi: "10.5281/zenodo.24982415"
+zenodo: https://zenodo.org/records/24982416

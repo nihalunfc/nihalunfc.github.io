@@ -1,10 +1,11 @@
 title: "Prime gaps from the typical to the record: a pre-registered test of the Hardy–Littlewood conjectures in 4.8 billion primes to 3·10^18 and the maximal gaps to 10^20"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "2.1"
 date: 2026-12-08T05:35:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   How well does the Hardy–Littlewood prime k-tuple conjecture describe consecutive primes, from the most common gaps to the record ones? We
   test it in exact data with two pre-registered studies that share one parameter-free expansion. Typical gaps. All 4,834,016,652 primes in
@@ -35,3 +36,6 @@ page: n-prime/anomaly
 bibkey: sulaiman2026primegaps
 order: 9
 pdfSha256: b42510a453411199a116f6f3449c04f52082d54553d44cb69a86655e61a7d413
+doi: "10.5281/zenodo.24982414"
+conceptDoi: "10.5281/zenodo.24982413"
+zenodo: https://zenodo.org/records/24982414

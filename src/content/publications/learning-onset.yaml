@@ -1,10 +1,11 @@
 title: "When does a deep sparse network start to learn? Light cones, a closed-form onset depth, coverage-predicted accuracy and the placement of inputs"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.1"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   A deep network whose every layer is wired by one fixed sparse graph learns nothing until its depth reaches the graph distance from the input
   neurons to the read-out neurons, and then reaches near-final accuracy in a single layer. The lower bound is the elementary light-cone
@@ -30,3 +31,6 @@ page: n-prime/onset
 bibkey: sulaiman2026learningonset
 order: 4
 pdfSha256: 071c3da1c1c2f82d436085c7315672bfe30b58b0b440a02fdf9c7c505d15ae68
+doi: "10.5281/zenodo.24982365"
+conceptDoi: "10.5281/zenodo.24982364"
+zenodo: https://zenodo.org/records/24982365

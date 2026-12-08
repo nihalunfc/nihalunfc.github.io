@@ -1,10 +1,11 @@
 title: "Differences of perfect powers in data: a counting law for Pillai's equation across exponent pairs, and the arithmetic clustering of c = a^x − b^y"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.3"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   Pillai's conjecture asserts that each positive integer c is a difference a^x − b^y of perfect powers in only finitely many ways. We report a
   pre-registered computational study of the equation in exact integer arithmetic. (i) For distinct primes p, q we test the counting law
@@ -28,3 +29,6 @@ page: n-prime/pillai
 bibkey: sulaiman2026pillai
 order: 9
 pdfSha256: 152b4a3702d26810791b9c80ac62f0550e8bc4173811a091ec36abea82cfce6c
+doi: "10.5281/zenodo.24982412"
+conceptDoi: "10.5281/zenodo.24982411"
+zenodo: https://zenodo.org/records/24982412

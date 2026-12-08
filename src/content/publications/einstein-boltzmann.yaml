@@ -1,10 +1,11 @@
 title: "Einstein's constant, Boltzmann's entropy and the cosmic horizon: six dark-energy models against DESI DR2, Pantheon+ and Planck, and cosmic composition as a Fisher–Rao gradient flow"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "2.1"
 date: 2026-12-08T05:35:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   We fit six flat dark-energy models to the Pantheon+SH0ES supernova compilation with its full covariance, the DESI DR2 baryon acoustic
   oscillation (BAO) measurements and the Planck 2018 distance priors, in seven data combinations, and follow each fitted history into the
@@ -39,3 +40,6 @@ page: n-prime/cosmology
 bibkey: sulaiman2026einsteinboltzmann
 order: 8
 pdfSha256: 6290725fc1052c438fa0eff11328cae9f9ed1f483a168d9c7660aa4bb3af5256
+doi: "10.5281/zenodo.24982319"
+conceptDoi: "10.5281/zenodo.24982318"
+zenodo: https://zenodo.org/records/24982319

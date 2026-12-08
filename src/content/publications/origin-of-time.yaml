@@ -1,10 +1,11 @@
 title: "Does motion make time, or does time make motion? Order, duration and direction without a clock, the relativity of entropy, density versus order, and what survives at the Big Bang"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "2.1"
 date: 2026-12-08T05:35:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   It is often said that time began with the Big Bang. But for the Big Bang to happen, conditions had to be met, and meeting conditions seems
   to need change, and change seems to need time. I try to answer this question precisely, without assuming a background clock. I split “time”
@@ -45,3 +46,6 @@ note: "Companion to the flagship paper: does motion make time?"
 bibkey: sulaiman2026originoftime
 order: 0.1
 pdfSha256: e9594bb2db8339e814e40c5429aa045d4d28c8dc06d6c83d468e19ca6ce8a771
+doi: "10.5281/zenodo.24982400"
+conceptDoi: "10.5281/zenodo.24982399"
+zenodo: https://zenodo.org/records/24982400

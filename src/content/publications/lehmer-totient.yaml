@@ -1,10 +1,11 @@
 title: "Lehmer's totient problem: index three needs thousands of prime factors, the case 3 | n needs billions, and why the Carmichael numbers stop short"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-08T05:35:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   Lehmer asked in 1932 whether a composite n can satisfy φ(n) ∣ n − 1. Such an n (a Lehmer number) is odd, squarefree and a Carmichael number,
   and its Lehmer index k = (n−1)/φ(n) is an integer with n/φ(n) = k + 1/φ(n). We do not decide the question. We prove sharper lower bounds for
@@ -32,3 +33,6 @@ page: n-prime/lehmer
 bibkey: sulaiman2026lehmer
 order: 8
 pdfSha256: a6294dcfde5d282f5ea47225746b849edf4c3926721b8cfe42737442047469a0
+doi: "10.5281/zenodo.24982370"
+conceptDoi: "10.5281/zenodo.24982369"
+zenodo: https://zenodo.org/records/24982370

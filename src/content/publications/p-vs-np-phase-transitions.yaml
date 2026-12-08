@@ -1,10 +1,11 @@
 title: "Phase transitions in random constraint satisfaction: solution-space geometry, solver cost, and factoring as SAT"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   Random constraint satisfaction problems pass sharply from almost-surely satisfiable to almost-surely unsatisfiable
   at a critical clause density. We study this transition computationally across four families chosen to span
@@ -32,3 +33,6 @@ page: n-prime/p-vs-np
 bibkey: sulaiman2026satphase
 order: 10
 pdfSha256: f03e8b2f40804d410947e2aeaf078970b02dfb96ae62d9dad71d21191fdd35a5
+doi: "10.5281/zenodo.24982406"
+conceptDoi: "10.5281/zenodo.24982405"
+zenodo: https://zenodo.org/records/24982406

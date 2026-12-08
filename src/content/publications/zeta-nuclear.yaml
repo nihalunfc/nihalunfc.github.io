@@ -1,10 +1,11 @@
 title: "Riemann zeros and real nuclear spectra: a calibrated test of the Montgomery–Dyson correspondence"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   The pair correlation of the nontrivial zeros of the Riemann zeta function coincides with that of the Gaussian Unitary Ensemble (GUE), the
   random-matrix class of chaotic quantum systems without time-reversal symmetry, while compound-nucleus resonances are usually described by the
@@ -28,3 +29,6 @@ page: n-prime/zeta-nuclear
 bibkey: sulaiman2026zetanuclear
 order: 6
 pdfSha256: e8669f6c436d72076dc0a38e4cec8e71f2f57cfb68b2d7638c363c37f5a15883
+doi: "10.5281/zenodo.24982438"
+conceptDoi: "10.5281/zenodo.24982437"
+zenodo: https://zenodo.org/records/24982438

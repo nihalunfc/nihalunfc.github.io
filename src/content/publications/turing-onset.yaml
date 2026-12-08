@@ -1,10 +1,11 @@
 title: "How sharply does a Turing pattern switch on? Onset-size laws under noise and frozen heterogeneity, a robustness law for random kinetics, and subcritical onset on networks"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.2"
 date: 2026-12-08T02:45:00-05:00
+published: 2026-12-08T12:45:00-05:00
 abstract: >-
   The robustness problem of Turing patterns asks why reaction-diffusion patterning is reliable in biology although linear theory confines it
   to a thin region of parameter space. We study the sharpness of the onset rather than the size of the Turing space. With a twin test (the
@@ -29,3 +30,6 @@ page: n-prime/turing
 bibkey: sulaiman2026turingonset
 order: 7
 pdfSha256: 6ed3fa17c835ff19b47b760f65750dbaba2b0b49ae572d999a196429acf45059
+doi: "10.5281/zenodo.24982428"
+conceptDoi: "10.5281/zenodo.24982427"
+zenodo: https://zenodo.org/records/24982428
