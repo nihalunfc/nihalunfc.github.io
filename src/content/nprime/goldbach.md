@@ -1,18 +1,25 @@
 ---
 title: "Goldbach's comet up close: how much the counts wobble, and why"
-summary: "Every even number from 4 to 400 million, and two exact windows at ten billion, split into sums of two primes. The Hardy–Littlewood formula gets the average right. The new part is the wobble around it: it is about three times smaller than chance, it shrinks in a regular way as the sum gets longer, and neighbouring even numbers wobble together exactly where a twin-prime factor says they should. The smallest prime in each sum shows nothing special. Tests fixed in advance, failures shown. No proof is claimed."
+summary: "Every even number from 4 to 400 million, and exact windows up to a hundred trillion, split into sums of two primes. The Hardy–Littlewood formula gets the average right. The new part is the wobble around it: it is about three times smaller than chance, it shrinks in a regular way as the sum gets longer (and the Hardy–Littlewood rules, counted with the prime 2, predict exactly how much), and neighbouring even numbers wobble together exactly where a twin-prime factor says they should. The smallest prime in each sum shows nothing special. Tests fixed in advance, failures shown. No proof is claimed."
 status: In progress
 order: 7.58
 date: 2026-12-07T16:20:00-05:00
-updated: 2026-12-07T18:05:00-05:00
+updated: 2026-12-08T00:30:00-05:00
 links:
-  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Goldbach-Structure-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Goldbach-Structure-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Goldbach-Structure-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Goldbach-Structure-Paper-v1.2-source.tar.gz" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/GOLDBACH.md" }
   - { label: "Tests fixed before the run (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/GOLDBACH_PREREG.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/goldbach/results.json" }
   - { label: "Related: Collatz as an emergent system", href: "/n-prime/collatz/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-08T00:30:00-05:00
+    pdf: /downloads/science/n-prime/Goldbach-Structure-Paper-v1.2.pdf
+    changes:
+      - "The factor of two is found: it is the Hardy–Littlewood local factor of the prime 2 (2n − p is always odd, so it is prime with odds 2/ln q). With it the prediction has no fitted parameter and matches exact partial counts out of sample at 10^10, 10^12 and 10^14 (χ²/n = 0.24, 0.29, 1.6). New sections 3.4–3.5, Figure 5, Table 2. 10 pages."
+      - "PDF SHA-256 8ddde6122bb670f78c17795b8d7692bfb2a95d5d77adaab0c678602debb99c17"
+      - "Source bundle SHA-256 f30b2a153d66480c884feb3c8e99adda574756f7fa6334b7284c6c93457a6942"
   - version: "1.1"
     time: 2026-12-07T18:05:00-05:00
     pdf: /downloads/science/n-prime/Goldbach-Structure-Paper-v1.1.pdf
@@ -33,9 +40,10 @@ parts:
   - { name: "Five tests fixed in advance (mean, wobble, neighbours, smallest prime, entropy)", done: true }
   - { name: "Scaling law for partial sums (found after the tests, flagged)", done: true }
   - { name: "Paper draft (on Publications as Draft)", done: true }
-  - { name: "Hardy–Littlewood derivation of the wobble: shape and half the size", done: true }
-  - { name: "The missing factor of two", done: false }
-  - { name: "Windows at 10¹¹ and beyond", done: false }
+  - { name: "Hardy–Littlewood derivation of the wobble: shape and size", done: true }
+  - { name: "The factor of two: the prime 2", done: true }
+  - { name: "Partial-count windows at 10¹², 10¹⁴ (out of sample)", done: true }
+  - { name: "Closed form for the slope 0.574", done: false }
 ---
 **N Prime study GB1.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run, 7 December 2026.
 
@@ -47,7 +55,7 @@ parts:
 
 1. The Hardy–Littlewood formula is right on average, to 1 part in 100,000 at ten billion. **Known**, reproduced.
 2. The leftover is **far quieter than chance**: about three times less variance than if the pairs were independent coin flips. Random models of the primes do not reproduce this. **Measured, new as far as we found.**
-3. The quieting follows **one straight line**: count only sums whose smaller prime is at most y, and the wobble falls in proportion to ln y / ln 2n, with the same slope at 10⁷, 10⁸ and 10⁹. **Measured, found after the fixed tests, so flagged.**
+3. The quieting follows **one straight line**: count only sums whose smaller prime is at most y, and the wobble falls in proportion to ln y / ln 2n, with the same slope at 10⁷, 10⁸ and 10⁹. **Measured, found after the fixed tests, so flagged.** The Hardy–Littlewood rules predict this line, size included, once the prime 2 is counted, and the prediction holds out of sample up to 10¹⁴ (section 3c). **Model, passed.**
 4. **Neighbours wobble together** where the twin-prime factor of their distance says they should (correlation 0.94–0.97 with the prediction at every height). **Model**, derived from Hardy–Littlewood, first tested here as far as we found.
 5. The **smallest prime** in each sum behaves like independent trials. A useful negative.
 
@@ -98,15 +106,31 @@ The slope, measured separately at each height, is 0.584, 0.539 and 0.576 (times 
 
 **Why it matters.** For primes in a short stretch of length h, Montgomery and Soundararajan's formula has the same shape, 1 − (ln h)/(ln x), with slope 1. Here the slope is about 0.57. Nobody (as far as we found) has derived the Goldbach version, so this gives theory a number to aim at.
 
-## 3b. Can Hardy–Littlewood explain the line? Half of it
+## 3b. Can Hardy–Littlewood explain the line?
 
-![Line chart of the Fano factor against u for three heights. Solid measured lines fall from 0.7 to 0.3. Dashed Hardy–Littlewood predictions fall in parallel from 0.85 to 0.65. Dotted lines with the predicted drop doubled lie on top of the measurements](/n-prime/goldbach/gb07_theory.png)
+![Line chart of the Fano factor against u for three heights. Solid measured lines fall from 0.7 to 0.3. Dashed predictions using odd primes only fall in parallel from 0.85 to 0.65. Dotted full predictions, with the prime 2, lie on top of the measurements](/n-prime/goldbach/gb07_theory.png)
 
 **What we did.** We worked out, with pen and paper and then by computer, what the Hardy–Littlewood rules predict for the wobble, with **no number fitted to the data**. Keep the real small primes p, treat 2n as random, and use Hardy–Littlewood's odds for 2n − p (and for two such numbers together) being prime, prime by prime. We checked each step of the algebra by listing all 15,015 cases modulo 3·5·7·11·13.
 
-**What came out.** The prediction is below 1 (sub-Poissonian) and falls on a straight line in ln y, the same shape as the data. So the order is built into the Hardy–Littlewood local structure. **But it gets only half the size:** at all 41 measured points the predicted drop below 1 is 0.49 ± 0.02 of the real drop, with no trend. Double the predicted drop and it matches the data to within 0.025 (dotted lines).
+**First pass (7 December, v1.1).** Using the odds for the odd primes 3, 5, 7, … only, the prediction had the right shape but only half the size: at all 41 points the predicted drop below 1 was 0.49 ± 0.02 of the real drop. That left a factor of two open.
 
-**Honest status: partial.** The shape is explained, the size is not. A clean factor of two usually means a missing symmetric piece. Our guess is the small primes' own pattern relative to 2n, which a model that keeps them fixed cannot see. That is not shown yet. **Model (partial).**
+## 3c. The factor of two is the prime 2
+
+![Left: Fano factor against u at 10^8, 10^10, 10^12 and 10^14; measured points with error bars sit on solid prediction lines; dotted lines without the prime 2 sit far above. Right: histogram of predicted over measured drop, grey bars near 0.5 without the prime 2, blue bars near 1.0 with it](/n-prime/goldbach/gb08_parity.png)
+
+**The answer.** 2n − p is always odd. An odd number near x is prime with odds **2/ln x**, not 1/ln x, because half of all numbers (the even ones) are already ruled out. That factor 2 is Hardy–Littlewood's local factor for the prime 2, exactly like the factor 3/2 for the prime 3 and 5/4 for 5. The drop of the wobble below 1 is proportional to these odds, so leaving out the 2 halves it, at every point, which is the 0.49 seen on 7 December.
+
+**Why the odds set the wobble.** A sum of yes/no events is quietest when each event is nearly certain. After the small primes have ruled out most candidates, each surviving 2n − p is prime with fairly high odds, and a coin that lands heads with probability w varies by w(1 − w), less than w. The higher the odds, the quieter the count. Counting the prime 2 doubles the odds, so it doubles the quieting.
+
+**Test out of sample.** We counted partial sums exactly in windows of 8.4 million consecutive even numbers at 10⁸, 10¹⁰, **10¹²** and **10¹⁴** (the last two never used before), for y from 1,000 to 1,000,000. With the prime 2 counted, prediction and data agree with no fitted number: χ²/n = 0.24 at 10¹⁰, 0.29 at 10¹², 1.6 at 10¹⁴, and predicted over measured drop = 1.02 ± 0.04 over all 40 points (0.51 without the 2). The predicted slope of the line is 0.574 at every height; the slope measured on 7 December was 0.569. **Model, passed.**
+
+**Other suspects, ruled out.** Counting each pair twice: the partial counts count each p once, and doubling the pair term instead gives nonsense (F between 6 and 4,000). The Montgomery–Soundararajan pair sum: it is what makes the line slope, and it was already in. Second-order Hardy–Littlewood terms: too small by a factor of 1,000. We also re-derived the whole formula a second way, for a sieve model we can simulate, and it matches simulations.
+
+**Link to the time study.** In the flagship paper on the quantity of time, consecutive primes "remember" their residue modulo each small prime q, worth ln(q/(q − 1)) nats per gap. The factor 2 here is e raised to the q = 2 member of that family, ln 2: prime gaps are always even. The odd members were already in the first pass; only the prime 2 was missing.
+
+**A measuring detail.** The first measurements removed a slow trend in blocks of 260,000 even numbers. When y is longer than a block, part of the real wobble is slow and gets removed, so the wobble looked a little smaller at large y than it is. The new test uses one scale for the whole window. **Measured.**
+
+**What it means.** The extra regularity of Goldbach counts is not a new law beyond Hardy–Littlewood: it is what the Hardy–Littlewood rules predict, once every prime, including 2, is counted. **Model (conditional on Hardy–Littlewood).**
 
 ## 4. Neighbours wobble together, where the twin factor says
 
@@ -134,6 +158,7 @@ We also binned *where* the smaller prime falls (p/2n from 0 to ½) for 80 even n
 
 - **Can:** Goldbach counts are much more regular than independent pairs, in a way that random models of the primes miss, with a clean slope law and a neighbour law tied to the twin-prime factor.
 - **Cannot:** say anything about whether some huge even number has no partition. Regularity of the average says nothing about one exception.
-- **Open:** find the missing factor of two in the Hardy–Littlewood derivation (section 3b), and test the line at 10¹¹ and 10¹² (each window at 10¹¹ takes about 3 hours on 4 cores).
+- **Can (8 December):** the size of the regularity follows from Hardy–Littlewood with no fitted number, once the prime 2 is counted, tested up to 10¹⁴.
+- **Open:** a closed formula for the slope 0.574, the size β of the neighbour correlations, and a prediction for the full sums (where the measuring method matters most).
 
 **Sources.** Hardy and Littlewood (Acta Math. 1923); Oliveira e Silva, Herzog and Pardi (Math. Comp. 2014); Montgomery and Soundararajan (Comm. Math. Phys. 2004); Granville, van de Lune and te Riele (1989); Fujii (1991) and Goldston and Suriajaya (2023) on average Goldbach counts; Friedlander and Goldston (1995) and Goldston, Ziegler Hunts and Ngotiaoco (2017) on singular-series averages; Gaudin (Zenodo 2026) on correlations of the singular factor itself; Wang Liang et al. (2006) on the comet's self-similarity. Full references in the paper.
