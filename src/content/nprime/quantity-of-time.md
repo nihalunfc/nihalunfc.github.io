@@ -4,7 +4,7 @@ summary: "The capstone of the time, entropy, emergence and primes studies. Entro
 status: Live
 order: 0.6
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-08T00:30:00-05:00
+updated: 2026-12-08T00:35:00-05:00
 links:
   - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf" }
   - { label: "Short journal version v1.1 (PDF, 3 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf" }
@@ -55,6 +55,7 @@ parts:
   - { name: "Two-pass verification and v1.1", done: true }
   - { name: "Short journal version (3 pages)", done: true }
   - { name: "A second law for time: accumulation, stretches, entropy price, coarse-graining, composition", done: true }
+  - { name: "Quantum clocks: coherence ceiling, ideal clock, Page–Wootters deficit", done: true }
   - { name: "Experiment: count instants in a real clock (qubit or molecular motor)", done: false }
   - { name: "Prove the onset rule beyond the Gaussian argument", done: false }
 ---
@@ -154,11 +155,43 @@ where `$\sigma$` is the entropy production rate. Instants are lost only through 
 
 ![The entropy price of lost instants, and local clocks](/n-prime/quantity-of-time/fig6_price.png)
 
-## 6. A cosmological remark (speculative)
+## 6. Quantum clocks (new, 8 December 2026)
+
+Law L0 says a system without memory has a finite amount of time. For quantum clocks this becomes a theorem with an exact ceiling, and the gap between what a quantum state holds and what anyone can read from it can be computed in closed form. Code: `nprime qclock` (about 10 seconds); all numbers in [quantum-results.json](/n-prime/quantity-of-time/quantum-results.json).
+
+**Ceiling (proven).** For an isolated quantum clock, read at a moment chosen uniformly in any window `$T$`,
+
+```math
+\ln N_T \;\le\; \chi_T \;\le\; C_r(\rho) \;\le\; S_{\rm th}(\bar E)/k_B ,
+```
+
+where `$C_r(\rho)=S(\Delta\rho)-S(\rho)$` is the clock's energy coherence (Baumgratz et al.; the asymmetry of Vaccaro et al.) and `$S_{\rm th}$` is the Gibbs entropy at the clock's energy. As `$T\to\infty$`, `$\chi_T \to C_r$`. A clock in an energy eigenstate or a thermal mixture tells no time at all, and no clock tells more instants than it has microstates at its energy. Quantum speed limits (Mandelstam–Tamm, Margolus–Levitin) count orthogonal passages, revisits included; this count does not grow with revisits.
+
+**The ideal clock (formula proven).** A `$d$`-level clock with equally spaced levels in equal superposition passes through `$d$` orthogonal states per period, so Holevo allows `$d$` instants. Read by the canonical phase measurement it gives exactly
+
+```math
+\ln N_T = 2\,(H_d-1)-\ln d, \qquad \frac{N_T}{d} \to e^{2(\gamma-1)} = 0.4293 ,
+```
+
+with `$H_d$` the harmonic number. A qubit clock tells `$e^{1-\ln 2}=1.36$` instants, not 2. A free search over every measurement finds nothing better for `$d=2,3,4$`, so I conjecture this is the true limit of the ideal clock. The best possible `$d$`-level state does better, about `$0.546\,d$` (a loss of 0.606 nats, numerical).
+
+**Energy spread and long windows.** For any measurement, `$N_T \lesssim 0.484\,T\Delta E/\hbar$` (the quantum Fisher information in the Bayesian Cramér–Rao inequality of Efroimovich). Gaussian clocks reach this bound, and that is exactly `$2/e$` of their Holevo count.
+
+**Page–Wootters time.** In a Page–Wootters history state the clock–system entanglement `$E$` equals the Holevo count. So `$e^E$` overstates the time an internal observer can read: by `$2(1-\gamma)=0.846$` nats for the ideal clock and `$1-\ln 2$` for Gaussian clocks. When the clock writes orthogonal records (as in [record time](/n-prime/record-time/)) nothing is lost, and `$e^E = N+1$`.
+
+**Ticking clocks.** An autonomous clock that ticks irreversibly is a counter (law L1): `$N_T\simeq\sqrt{nR/2\pi}$` after `$n$` ticks of accuracy `$R$`. With the classical uncertainty relation this is the entropy–accuracy trade-off of Erker et al. read as a count. Coherent quantum clockwork beats it (Woods et al.: accuracy near `$d^2$` against `$d$`), so a quantum ticking clock can reach `$N_T\sim d\sqrt{n/2\pi}$`.
+
+**Motion and records.** The ceiling separates two ingredients of time. Motion (energy coherence) lets a system change, but a closed system that only moves tells at most `$e^{C_r}$` instants and then repeats. Time accumulates only when records are written into something else, and each record costs entropy (law L2). Motion supplies the change; entropy supplies the amount.
+
+**The same constant again.** `$1-\gamma$` sets the prime clock (`$N_T/\pi(N)\to e^{\gamma-1}$`) and the accessible information of a random quantum state (Jozsa–Robb–Wootters), and twice it sets the ideal quantum clock: `$N_T/d \to (e^{\gamma-1})^2$`. I record this without claiming a mechanism.
+
+![Quantum clocks: time counts over one period, the coherence ceiling, and the Page–Wootters deficit](/n-prime/quantity-of-time/fig5_quantum.png)
+
+## 7. A cosmological remark (speculative)
 
 For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx 10^{122.5}$` (with `$\Lambda$` from my [cosmology fits](/n-prime/cosmology/)). The number of Planck times in one de Sitter Hubble time is exactly `$\sqrt{S/\pi} \approx 10^{61}$`: the square-root form of law L1. The horizon could hold about `$4.6\times10^{122}$` one-bit records: the linear form of L2. This is the usual holographic scaling and not evidence for either law; I note it only as a pointer.
 
-## 7. What is proven, what is not
+## 8. What is proven, what is not
 
 | Result | Status |
 |---|---|
@@ -175,10 +208,14 @@ For a de Sitter universe the horizon entropy is `$S = 3\pi/\Lambda L_P^2 \approx
 | C: instants lost = `$\langle\sigma\rangle-\sigma(\bar p)$`, at most the entropy produced | Proven (master equation, local detailed balance); checked in 400 systems |
 | D: coarse-graining lowers `$N_T$`; fine-grained conserved, coarse-grained recurs | Proven; cat-map example exact |
 | E: local clocks combine between max and product; synergy possible | Proven |
+| Quantum ceiling `$\ln N_T\le\chi_T\le C_r(\rho)\le S_{\rm th}/k_B$` | Proven |
+| Ideal quantum clock `$\ln N_T = 2(H_d-1)-\ln d$`; optimal over all measurements | Formula proven; optimality conjectured (checked `$d\le4$`) |
+| Best `$d$`-level clock `$\approx0.546\,d$`; Gaussian clocks `$2/e$` of Holevo | Numerical; Fisher bound proven asymptotically |
+| Page–Wootters deficit `$2(1-\gamma)$` | Proven (ideal clock) |
 | Cosmological remark | Speculative |
 
 **Credits.** The limit D is J. C. Kerr's (Zenodo, 5 December 2026). The uncertainty relations (Barato–Seifert, Gingrich et al., Di Terlizzi–Baiesi), the arrow-of-time entropy (Kawai–Parrondo–Van den Broeck) and work on the precision of clocks (Erker et al., Pearson et al., Meier et al., Prech et al.) are the known ingredients; the paper lists them in full.
 
-## 8. Paper
+## 9. Paper
 
 **How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes.** Nihal Vellaramkallingal Sulaiman, draft v1.2, 15 pages, letter plus supplement (v1.2 adds Section 6, a second law for time, and Supplement S5 with its proofs). [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2.pdf) · [LaTeX source](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.2-source.tar.gz) · reviewed v1.1: [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.1.pdf). A short version for a journal letter (3 pages, two-column) is [here](/downloads/science/n-prime/Quantity-of-Time-Letter-v1.1.pdf). Both were checked twice; the record is on the [verification page](/n-prime/verification-flagship/). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT. Reproduce everything with `nprime quantity --out q/` (about 15 minutes on 4 cores) and `nprime quantity-paper`; the second-law checks with `nprime time-second-law` (about 15 seconds).
