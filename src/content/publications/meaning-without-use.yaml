@@ -21,3 +21,7 @@ pdfSha256: 4539d052c457a89ca64ae949f4a5b0305c8c498f8024928063b2d7162f12cf12
 doi: "10.5281/zenodo.24982378"
 conceptDoi: "10.5281/zenodo.24982377"
 zenodo: https://zenodo.org/records/24982378
+theme: physics
+negatives:
+  - "Octonions and the Goodstein sequence: no physical meaning found."
+  - "Sporadic-group networks are worse than random ones (10 of 12 break the bound); one molecule per hat tile gives no flat bands; no physical measurement involves exotic spheres."

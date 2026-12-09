@@ -3,6 +3,7 @@ title: "Verification of the number-theory papers, group A"
 summary: "Eight papers checked twice: every proof step re-derived and the key numbers recomputed with independent code, then a referee pass on assumptions, novelty, statistics and citations. Two papers stand unchanged, five get a new version, and the Kaprekar paper was corrected in its own round 2. One comparison is withdrawn from the entropy-based time paper."
 status: Live
 order: 1.6
+theme: verification
 date: 2026-12-07T18:22:00-05:00
 updated: 2026-12-07T18:22:00-05:00
 links:

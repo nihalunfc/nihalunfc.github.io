@@ -3,6 +3,7 @@ title: "Verification of the applied and Clay papers"
 summary: "Nine papers checked twice: every proof step re-derived and the key numbers recomputed with independent code, then a referee pass on assumptions, novelty, statistics and citations. Two stand as written, six get a new version, and two statements in the P vs NP study are withdrawn."
 status: Live
 order: 1.62
+theme: verification
 date: 2026-12-07T18:35:00-05:00
 updated: 2026-12-07T18:42:00-05:00
 links:

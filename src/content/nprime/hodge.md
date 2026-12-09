@@ -3,6 +3,7 @@ title: "The Hodge conjecture, computed"
 summary: "Study H1 (Clay problem track): the Hodge conjecture is one of the seven Millennium Prize problems. It cannot be settled by computer, but on Fermat varieties, K3 surfaces and CM abelian varieties every Hodge class can be listed exactly. A validated census of billions of classes, where the simple constructions stop, an exact 'atom length' for each degree, the first exceptional classes on cyclotomic CM abelian varieties, and what did not work."
 status: In progress
 order: 6.7
+theme: clay
 date: 2026-12-07T16:15:00-05:00
 updated: 2026-12-07T18:43:00-05:00
 links:

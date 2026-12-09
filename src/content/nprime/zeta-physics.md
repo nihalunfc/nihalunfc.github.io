@@ -3,6 +3,7 @@ title: "Where the primes enter physics"
 summary: "A checked catalogue of every place we could verify where numbers built from the primes (zeta values, Euler products, L-functions) appear in the laws of physics: blackbody radiation, the cosmic microwave background, crystals, metals, Bose–Einstein condensates, superconductors, the Casimir effect, the electron's magnetism, domino tilings and more. 26 entries, each labelled theorem, law, theory, model or analogy, each checked three ways."
 status: In progress
 order: 6.6
+theme: zeros
 date: 2026-12-06T15:32:00-05:00
 updated: 2026-12-06T15:32:00-05:00
 links:

@@ -3,6 +3,7 @@ title: "How many instants do the Riemann zeros tell apart?"
 summary: "The flagship paper counts time as the number of instants a clock can tell apart. Used as a clock, the primes tell apart e^(γ−1) ≈ 0.655 instants per tick. The zeros of the Riemann zeta function, which repel each other like the energy levels of a random matrix, tell apart 0.9126 per tick in the limit: 39% more. In the simplest random-matrix model the value is (2/√π)·e^((γ−1)/2), the square root of the primes' constant, a mirror of the quantum clock that squares it. At finite height the count rises by Λ/log²(T/2π), with Λ the Bogomolny constant built from γ and a sum over primes. Tested, after a stored prediction, on 3 million zeros from the 1st to the 10²²nd."
 status: Live
 order: 0.635
+theme: time
 date: 2026-12-08T16:40:00-05:00
 updated: 2026-12-08T16:40:00-05:00
 links:

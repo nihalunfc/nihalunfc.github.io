@@ -3,6 +3,7 @@ title: "Constants map (interactive)"
 summary: "Explore phase 6 yourself: 43 mathematical and physical constants and the 50 links between them, colour-coded as theorem, law, condition or numerology. Click any constant or line for a plain explanation and the numbers behind it, trace every route from the primes into physics, and move energy, temperature and distance sliders to watch 'constants' like 1/137 change."
 status: Live
 order: 6.6
+theme: primes
 date: 2026-12-06T15:38:00-05:00
 updated: 2026-12-06T15:38:00-05:00
 links:

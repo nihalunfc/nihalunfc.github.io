@@ -3,6 +3,7 @@ title: "Time, entropy, structure and observation"
 summary: "Why time has a direction, how entropy measures the order of matter, why entropy depends on what an observer can see, why looking changes the quantum world (and why humans are not needed for it), at what scale new behaviour appears, and where the primes genuinely enter: the primon gas, chaotic recurrence times, and a measured entropy of the prime gaps up to 10¹⁸. Twelve simulations, every claim labelled Proven, Established physics, Model, Conjecture or Speculative."
 status: In progress
 order: 6.8
+theme: time
 date: 2026-12-07T00:05:00-05:00
 updated: 2026-12-07T14:10:00-05:00
 links:

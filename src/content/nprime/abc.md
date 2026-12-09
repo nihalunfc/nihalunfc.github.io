@@ -3,6 +3,7 @@ title: "The abc conjecture by three routes: every triple to a billion, why simpl
 summary: "The abc conjecture says that when a + b = c, the primes in a, b and c can't all be few and small. A pre-registered study comes at it three ways. An exhaustive search for every abc hit up to 10⁹ matches the published ABC@Home counts exactly. Three prime-by-prime probability models all miss the count, which is an honest negative result, but all of them get the shape of its growth right. Near-collisions of cubes and squares turn out to be only weak abc triples. Paper v1.0 (draft)."
 status: In progress
 order: 7.66
+theme: conjectures
 date: 2026-12-07T18:12:00-05:00
 updated: 2026-12-07T18:42:00-05:00
 links:

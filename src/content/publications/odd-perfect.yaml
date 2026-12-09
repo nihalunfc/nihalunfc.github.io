@@ -30,3 +30,6 @@ pdfSha256: 7dbd663c0afe721234f4d27dc495fbc650e7650cc5508b240ae0e8992e8f56cb
 doi: "10.5281/zenodo.24982398"
 conceptDoi: "10.5281/zenodo.24982397"
 zenodo: https://zenodo.org/records/24982398
+theme: conjectures
+negatives:
+  - "A growth law for the spoof set fails, and two near-misses are not multiples of 105, against expectation."

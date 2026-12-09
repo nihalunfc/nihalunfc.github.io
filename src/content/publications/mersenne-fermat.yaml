@@ -36,3 +36,7 @@ pdfSha256: 592ec43337ea7fd4808056e9a5390d9b083f58eb6a0256f352092cf67c95886f
 doi: "10.5281/zenodo.24982385"
 conceptDoi: "10.5281/zenodo.24982384"
 zenodo: https://zenodo.org/records/24982385
+theme: primes
+negatives:
+  - "The sharper per-exponent model adds nothing beyond Euler's k = 1 case."
+  - "Our advance prediction that it would explain the τ(p − 1) pattern failed, and the excess of Mersenne exponents ≡ 1 (mod 8) does not replicate."

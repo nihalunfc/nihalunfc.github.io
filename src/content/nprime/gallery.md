@@ -3,6 +3,7 @@ title: "Visual gallery"
 summary: "Every N Prime picture explained in plain language: what you are looking at, how to read it, what to notice, why it matters and where the idea breaks. Spirals, polar rays, prime-counting formulas, Euler's prime-making formula, prime gaps, Goldbach's comet and Gaussian primes."
 status: In progress
 order: 4
+theme: atlas
 date: 2026-12-06T01:28:00-05:00
 updated: 2026-12-06T14:03:00-05:00
 parts:

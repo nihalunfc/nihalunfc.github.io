@@ -3,6 +3,7 @@ title: "Does viscosity stop a blow-up? A numerical probe of the Navier–Stokes 
 summary: "The Navier–Stokes Millennium problem asks whether a smooth flow of water can develop an infinite spin in finite time. Most candidate blow-ups are found for frictionless fluids, and the question is whether friction (viscosity) stops them. We test the standard rule of thumb on three model problems that can be computed exactly enough: it works for the Hou–Luo wall collapse (viscosity always wins, slowly), it fails for part of the Constantin–Lax–Majda family (blow-up survives viscosity even though the rule says it should not), and the switch between the two follows a clean power law. No claim about the Millennium problem itself. Paper draft v1.1."
 status: In progress
 order: 7.74
+theme: clay
 date: 2026-12-07T16:50:00-05:00
 updated: 2026-12-07T18:34:00-05:00
 links:

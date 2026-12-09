@@ -3,6 +3,7 @@ title: "Meaning for maths with no known use"
 summary: "Phase 7M. Twelve experiments that take celebrated but 'useless' mathematics (the Monster, the Banach–Tarski rotations, primes as knots, p-adic numbers, octonions, sporadic groups, irregular primes, unprovable theorems, Ramanujan's tau) and test one physical meaning for each through emergence, networks and entropy. Three candidate-new measurements, three honest negatives, and a draft paper."
 status: Live
 order: 7.65
+theme: physics
 date: 2026-12-07T16:10:00-05:00
 updated: 2026-12-07T18:35:00-05:00
 links:

@@ -35,3 +35,6 @@ pdfSha256: 3d3a00cba1d6619a06ff494203d4857a53007f792381a2cd43d47538e9774753
 doi: "10.5281/zenodo.24982290"
 conceptDoi: "10.5281/zenodo.24982289"
 zenodo: https://zenodo.org/records/24982290
+theme: conjectures
+negatives:
+  - "All three prime-by-prime heuristic models fail their pre-registered test: their predicted hit counts are off by factors of 4.5 to 15."

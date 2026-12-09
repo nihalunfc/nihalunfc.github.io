@@ -32,3 +32,8 @@ pdfSha256: 4f3583483cca3e40bc802fa40c858775ce6ec74f47515ec6bd4825bbd0cc629e
 doi: "10.5281/zenodo.24982424"
 conceptDoi: "10.5281/zenodo.24982423"
 zenodo: https://zenodo.org/records/24982424
+theme: indian
+result: "null"
+negatives:
+  - "None of the six open problems was solved and no record was beaten; the random model behind each expected answer passes every test."
+  - "Ramanujan's prime-count inequality fails at 1,684,504 primes below 200 million."

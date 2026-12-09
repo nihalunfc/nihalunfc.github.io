@@ -3,6 +3,7 @@ title: "Does the arrow of time emerge in stages? From molecules to heartbeats"
 summary: "The emergence theory applied to the arrow of time itself, level by level: molecules, motors, chemical networks, cells, organisms. One entropy budget is shared by all levels and is never exceeded (a theorem, checked exactly in a model motor and against kinesin, 86,654 E. coli cell cycles and 54 human 24-hour heart recordings). Going up a level never creates arrow, but each level carries it in a new collective variable, with its own onset. E. coli lineages carry up to 2.35 times the arrow of their shuffled cycles; the heart's arrow does not build up at all."
 status: In progress
 order: 0.657
+theme: emergence
 date: 2026-12-08T16:13:00-05:00
 updated: 2026-12-08T16:13:00-05:00
 links:

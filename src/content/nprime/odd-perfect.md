@@ -3,6 +3,7 @@ title: "Odd perfect numbers: how close do odd numbers come?"
 summary: "No one knows if an odd perfect number exists. This study does not settle it. It measures how close odd numbers get: every Descartes-type fake (spoof) among odd squares up to 2.25 × 10^18, every odd number up to 10^11 sieved for its divisor sum, and a common back-of-envelope argument tested against the data. Result: only Descartes' 1638 spoof and Voight's spoof exist in that range, a published growth law for spoofs does not hold, and the near-misses turn out to be Descartes spoofs with a nearby real prime swapped in."
 status: In progress
 order: 6.45
+theme: conjectures
 date: 2026-12-07T16:29:00-05:00
 updated: 2026-12-07T18:43:00-05:00
 links:

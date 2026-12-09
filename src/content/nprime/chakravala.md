@@ -3,6 +3,7 @@ title: "Why is the chakravala so efficient?"
 summary: "Phase 7E. Brahmagupta's and Bhaskara II's cyclic method for x² − dy² = 1, measured exactly against continued fractions for every d up to 50,000,000. Two separate reasons for its speed, which multiply: the nearest-square step needs log₂φ = 69.42% of the continued-fraction steps, and Bhaskara's stopping rule fires at exactly the middle of the cycle for every prime p ≢ 5 (mod 8). Every variant tested, negative results included. Paper draft v1.2."
 status: Live
 order: 7.65
+theme: indian
 date: 2026-12-07T16:30:00-05:00
 updated: 2026-12-07T18:43:00-05:00
 links:

@@ -3,6 +3,7 @@ title: "Unusual shapes, physical meaning"
 summary: "Phase 7E: one tile that never repeats (the 2023 hat), the Penrose tiling, E8 and the Leech lattice, four-dimensional polytopes, knots and exotic spheres. For each shape: does its famous property do real physical work? Our own computations, checked against theorems and, where possible, against measured data. Includes the failures."
 status: In progress
 order: 7.73
+theme: physics
 date: 2026-12-07T16:30:00-05:00
 updated: 2026-12-07T18:34:00-05:00
 links:

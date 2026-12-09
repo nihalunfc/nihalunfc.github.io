@@ -43,3 +43,6 @@ pdfSha256: 6290725fc1052c438fa0eff11328cae9f9ed1f483a168d9c7660aa4bb3af5256
 doi: "10.5281/zenodo.24982319"
 conceptDoi: "10.5281/zenodo.24982318"
 zenodo: https://zenodo.org/records/24982319
+theme: physics
+negatives:
+  - "The Hubble tension survives every model tried (4.7 to 5.1σ), and holographic dark energy is ruled out."

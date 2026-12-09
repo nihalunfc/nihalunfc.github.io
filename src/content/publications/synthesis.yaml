@@ -37,3 +37,4 @@ pdfSha256: b3ee415ccb8d174ac4b02ab89a866e881e735f4f3fc6c18caf49e047b8e1dac7
 doi: "10.5281/zenodo.24951174"
 conceptDoi: "10.5281/zenodo.24951173"
 zenodo: https://zenodo.org/records/24951174
+theme: primes

@@ -3,6 +3,7 @@ title: "Bose and Saha in the integers: prime factors condense into 2"
 summary: "S. N. Bose's counting and Meghnad Saha's ionisation ladder, applied to the whole numbers and tested on every integer up to 10¹⁰. Integers with many prime factors behave exactly like a Bose–Einstein condensate: past k = 2 log log x every extra factor is a 2, the odd primes settle at the occupation 2/(p − 2), and everything depends on x/2^k alone. Squarefree numbers fill a Fermi sea. A search of all 5,847 NIST ionisation energies for prime structure comes back empty, and the one weak tendency is explained by atomic shell structure. Paper v1.1 (draft): the Bose–Einstein law is now proven."
 status: In progress
 order: 7.65
+theme: indian
 date: 2026-12-07T16:10:00-05:00
 updated: 2026-12-07T18:16:00-05:00
 links:

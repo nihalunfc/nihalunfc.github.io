@@ -39,3 +39,7 @@ pdfSha256: b42510a453411199a116f6f3449c04f52082d54553d44cb69a86655e61a7d413
 doi: "10.5281/zenodo.24982414"
 conceptDoi: "10.5281/zenodo.24982413"
 zenodo: https://zenodo.org/records/24982414
+theme: primes
+result: "null"
+negatives:
+  - "Pre-registered search, 316 tests on 4.8 billion primes up to 3 × 10^18: no anomaly. Every apparent deviation from the first-order prediction disappears once Hardy–Littlewood is carried to fourth order."

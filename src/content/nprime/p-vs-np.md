@@ -3,6 +3,7 @@ title: "P vs NP, seen through phase transitions"
 summary: "Random puzzles flip from almost-always-solvable to almost-never at a razor-sharp clause density. This study watches that flip for four problem families, measures the shape of the solution space on both sides, and times how hard a real solver works near the edge. Two clean results: the 2-SAT window closes exactly as the proven N^(-1/3) law, and factoring written as a puzzle costs a solver the same square-root work as schoolbook trial division. A documented negative too: a problem that is genuinely easy can still defeat the obvious heuristic. Nothing here touches the real, worst-case P vs NP question, and the page says so throughout."
 status: In progress
 order: 6.76
+theme: clay
 date: 2026-12-07T17:15:00-05:00
 updated: 2026-12-07T18:40:00-05:00
 links:

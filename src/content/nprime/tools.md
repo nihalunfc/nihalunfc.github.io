@@ -3,6 +3,7 @@ title: "Tools"
 summary: "Open tools to rebuild every N Prime figure on your own computer and export images, GIFs, videos and wallpapers, with a light watermark that never blocks the picture."
 status: Live
 order: 5
+theme: atlas
 date: 2026-12-06T01:28:00-05:00
 updated: 2026-12-07T15:31:00-05:00
 links:

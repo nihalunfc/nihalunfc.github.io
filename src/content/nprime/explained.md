@@ -3,6 +3,7 @@ title: "What N Prime has found, in plain words"
 summary: "One readable article on the whole study so far: why the primes resist a useful formula, the two tricks nature uses to find them (a sieve or a resonance), where primes do real work in 5G phones, radar and concert halls, an idea about time as entropy, a constant hidden in the gaps between primes (first published by J. C. Kerr), and two side findings on when crowds and neural networks switch on. Honest about what is new and what is known. A good place to start."
 status: Live
 order: 0.5
+theme: start
 date: 2026-12-07T15:15:00-05:00
 updated: 2026-12-07T15:44:00-05:00
 links:

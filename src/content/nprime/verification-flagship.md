@@ -3,6 +3,7 @@ title: "Verification of the flagship paper"
 summary: "The flagship paper, How much time is there?, checked twice: every proof re-derived and the key numbers recomputed with separate code, then a referee pass on assumptions, novelty and comparisons. No result is withdrawn. One error estimate and four claims are made precise in v1.1, which also comes as a 3-page short version."
 status: Live
 order: 1.63
+theme: verification
 date: 2026-12-08T00:15:00-05:00
 updated: 2026-12-08T00:15:00-05:00
 links:

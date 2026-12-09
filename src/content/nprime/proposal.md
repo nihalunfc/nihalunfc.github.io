@@ -3,6 +3,7 @@ title: "Research proposal"
 summary: "The living, versioned research proposal for N Prime, by Nihal Sulaiman as Principal Investigator: research questions, eight pre-registered hypotheses (H8, constants and primes, added in v1.1), methods from mathematics, physics, data analysis, machine learning and AI, the data plan and the work plan."
 status: Live
 order: 1
+theme: start
 date: 2026-12-06T01:18:43-05:00
 updated: 2026-12-06T15:56:00-05:00
 parts:

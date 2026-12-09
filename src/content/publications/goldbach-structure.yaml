@@ -33,3 +33,6 @@ pdfSha256: e301c5855ea178ef47e32ccdddd4ef80d8dea179be07749aa14d0605f92cc284
 doi: "10.5281/zenodo.24982336"
 conceptDoi: "10.5281/zenodo.24982335"
 zenodo: https://zenodo.org/records/24982336
+theme: primes
+negatives:
+  - "One pre-set calibration test failed: the random model did not land within 0.05 of 1, because detrending removes part of its wobble."

@@ -3,6 +3,7 @@ title: "Verification of the number-theory papers, group B"
 summary: "Eight papers checked twice: every proof step re-derived and the key numbers recomputed, both by rerunning the study code and with independent code, then a referee pass on assumptions, novelty, statistics and citations. Goldbach stands as written; the other seven get a new version (two of them for citations only), and no result is withdrawn."
 status: Live
 order: 1.61
+theme: verification
 date: 2026-12-07T18:30:00-05:00
 updated: 2026-12-07T18:30:00-05:00
 links:

@@ -3,6 +3,7 @@ title: "When does a crowd become more than its members?"
 summary: "A side study on emergence: at what group size does a new collective behaviour appear, and what starting conditions switch it on? Four systems measured the same way (giant clusters, fireflies flashing in step, crazes that sweep a network, and a bell curve hidden in the primes), one rule that predicts the onset size, and one unexpected result about layouts built from the primes."
 status: In progress
 order: 7.5
+theme: emergence
 date: 2026-12-07T00:35:00-05:00
 updated: 2026-12-07T18:35:00-05:00
 links:

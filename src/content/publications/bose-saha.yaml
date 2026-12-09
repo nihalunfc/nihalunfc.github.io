@@ -30,3 +30,6 @@ pdfSha256: 745b4c081ca69550897c663203b397b9f89e71234178bab08f03678976fff336
 doi: "10.5281/zenodo.24982298"
 conceptDoi: "10.5281/zenodo.24982297"
 zenodo: https://zenodo.org/records/24982298
+theme: indian
+negatives:
+  - "NIST ionisation energies show no prime effect (null result)."

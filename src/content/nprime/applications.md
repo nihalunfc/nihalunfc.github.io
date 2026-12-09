@@ -3,6 +3,7 @@ title: "Applications"
 summary: "A searchable catalogue of where prime numbers are actually used today: cryptography, blockchains, computing, ID numbers, mobile networks, satellite navigation, acoustics, imaging, gears, experiment design, music and more. Each entry says why primes specifically matter and links its sources."
 status: In progress
 order: 8
+theme: atlas
 date: 2026-12-06T02:28:00-05:00
 updated: 2026-12-06T02:54:00-05:00
 links:

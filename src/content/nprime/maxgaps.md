@@ -3,6 +3,7 @@ title: "How big can a prime gap get? Maximal gaps to 10²⁰ and Cramér's conje
 summary: "Cramér guessed in 1936 that gaps between primes never grow faster than (log p)². We tested every probabilistic model of large gaps against all 85 known record gaps up to 10²⁰ and 1,400 new exact block maxima, with tests fixed in advance. Cramér's model puts the records far too early. Two independent routes, the Hardy–Littlewood singular series to third order and a pure extreme-value fit, describe the records, the new data and the four records found above 2⁶⁴, and agree that the next record (a gap of at least 1856) should appear near 4 × 10²⁰. Paper v1.0 (draft)."
 status: In progress
 order: 6.835
+theme: primes
 date: 2026-12-07T18:35:00-05:00
 updated: 2026-12-07T18:35:00-05:00
 links:

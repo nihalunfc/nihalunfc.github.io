@@ -3,6 +3,7 @@ title: "Results"
 summary: "Results from the full runs: primes verified to 10¹², eleven prime formulas scored on where they fail, tests of hypotheses H1 to H6, and a phase 2a pass over all 37.6 billion primes below 10¹² (twin primes, record gaps, Chebyshev races, Goldbach), and phase 2b past 10¹²: every prime to 10¹³, exact counts to 10¹⁶ and exact windows up to 10¹⁸."
 status: In progress
 order: 6
+theme: primes
 date: 2026-12-06T01:28:00-05:00
 updated: 2026-12-06T17:55:00-05:00
 links:

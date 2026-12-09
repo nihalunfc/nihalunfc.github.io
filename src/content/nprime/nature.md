@@ -3,6 +3,7 @@ title: "Primes in nature"
 summary: "Phase 7: can nature derive the primes? Cicadas, living clocks, interfering waves, crystals and quantum chaos, each modelled, reverse-engineered into the function it really computes, and drawn where it fails. Then the reverse question: where do primes do real physical work, in networks, neural wiring, concert-hall diffusers, telescopes, radar and 4G/5G phones? Plus N6 (adopted), a literature check, the unexpected findings, and the paper (v1.0, PDF and LaTeX source)."
 status: In progress
 order: 7.5
+theme: primes
 date: 2026-12-06T23:59:00-05:00
 updated: 2026-12-07T18:35:00-05:00
 links:

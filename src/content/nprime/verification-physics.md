@@ -3,6 +3,7 @@ title: "Verification of the physics papers"
 summary: "Eight physics papers checked twice: proofs re-derived and key computations rerun with independent code, then a referee pass on assumptions, novelty, statistics and citations. No claim is withdrawn. Two papers get substantive corrections (record time, Navier–Stokes), five get sharper wording and added citations, and the Bose–Saha paper stands with its novelty left for a specialist."
 status: Live
 order: 1.62
+theme: verification
 date: 2026-12-07T18:36:00-05:00
 updated: 2026-12-07T18:36:00-05:00
 links:

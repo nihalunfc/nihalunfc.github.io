@@ -3,6 +3,7 @@ title: "The Clay Millennium problems, with data"
 summary: "Four of the seven Millennium Prize problems, probed with real data and simulations: the Birch and Swinnerton-Dyer conjecture on all 1.28 million elliptic curves below conductor 200,000, P vs NP through random 3-SAT and factoring written as a puzzle, the Yang-Mills mass gap on small lattices, and the Hodge conjecture by exact counting. Nothing here solves any of them. What it does is reproduce the known evidence from scratch, add a few new measurements, and record honestly what did not work."
 status: In progress
 order: 6.75
+theme: clay
 date: 2026-12-07T16:56:00-05:00
 updated: 2026-12-07T18:35:00-05:00
 links:

@@ -3,6 +3,7 @@ title: "N Prime Bench"
 summary: "A fair test for new prime equations, built so that a computer cannot cheat by memorising the primes: four tasks, training data that stops far below the test data, fixed rules and scores. Classic formulas, N Prime's own candidates and machine-learning models are all scored on it. Its first find: N5, a quadratic that beats N1 by 19% on numbers it never saw."
 status: In progress
 order: 7.1
+theme: primes
 date: 2026-12-06T20:52:00-05:00
 updated: 2026-12-06T23:59:00-05:00
 links:

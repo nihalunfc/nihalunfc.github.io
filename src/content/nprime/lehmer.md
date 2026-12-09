@@ -3,6 +3,7 @@ title: "Lehmer's totient problem: billions of prime factors, and why Carmichael 
 summary: "Could a composite n have φ(n) dividing n − 1? Lehmer asked in 1932 and nobody knows. New rigorous bounds: if the 'Lehmer index' is 3 or more, n needs at least 5,370 prime factors (was 1,991, Hagis 1988); if 3 divides n, at least 4.76 billion (was 40 million). Each bound is checked a second, independent way. All 8,241 Carmichael numbers up to 10¹² checked; the closest miss is 1729. Paper draft v1.0."
 status: In progress
 order: 7.76
+theme: conjectures
 date: 2026-12-07T18:56:00-05:00
 updated: 2026-12-07T18:56:00-05:00
 links:

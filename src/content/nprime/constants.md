@@ -3,6 +3,7 @@ title: "Constants and primes"
 summary: "Phase 6. Do the universal constants (π, e, φ, γ, the fine-structure constant, the proton/electron mass ratio and more) connect to each other, and do the primes take part? A map of every proven link, the physical laws that join the measured constants under stated conditions, and a brute-force search of 123 formula families scored against random numbers so that coincidence cannot pass as discovery."
 status: In progress
 order: 6.5
+theme: primes
 date: 2026-12-06T14:07:00-05:00
 updated: 2026-12-06T15:38:00-05:00
 links:

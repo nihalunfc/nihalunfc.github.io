@@ -3,6 +3,7 @@ title: "Seeing primes: new angles, nature and constants"
 summary: "Sixteen new pictures and five animations of the primes: a landscape seen from four camera angles, a cylinder, a sunflower, a 360° dial, a clock, a calendar, cicadas, the 'sound' of the primes, a race over time, and where π, e and other constants really come out of the primes. Each one is explained for a school student and labelled as proven, conjecture or coincidence."
 status: In progress
 order: 4.1
+theme: atlas
 date: 2026-12-06T14:15:00-05:00
 updated: 2026-12-06T15:38:00-05:00
 links:

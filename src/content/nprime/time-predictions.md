@@ -3,6 +3,7 @@ title: "Ten ways to break the quantity of time"
 summary: "A companion to the flagship paper. The quantity of time, the number of instants a system can tell apart, makes predictions that can be wrong. Ten are listed, each with a value, an uncertainty, the measurement that would refute it and the published numbers that already bear on it: a kinesin run tells about 7 instants apart, a circadian clock read from its phase alone forgets which day it is, a resonator clock beats the counter limit by exactly twice its quality factor, and a forecast for the primes was registered and then checked at 10^10, 10^11 and 10^12, with two more forecasts hit at 10^13. The core laws are machine-checked in Lean."
 status: Live
 order: 0.63
+theme: time
 date: 2026-12-08T00:55:00-05:00
 updated: 2026-12-08T18:40:00-05:00
 links:

@@ -3,6 +3,7 @@ title: "Kaprekar's unexplained patterns: 6174 in every base, self numbers, and w
 summary: "Phase 7. D. R. Kaprekar's digit routine (6174), self numbers and Kaprekar numbers, tested exhaustively in every base. Results: a complete two-digit theorem; the one place primes enter (2 or −2 a primitive root, share 3A/2 = 0.5609, checked on 11 million primes); a rule for four digits in even bases that holds on all 3,000 bases tested and explains a 2026 open remark; new infinite families of unique cycles for five and seven digits; and the density of self numbers as an exact carry series, which shows that the near-perfect fit 22/225 in base 10 is not the true value. Plus the null results."
 status: Live
 order: 7.62
+theme: indian
 date: 2026-12-07T16:12:00-05:00
 updated: 2026-12-07T19:02:00-05:00
 links:

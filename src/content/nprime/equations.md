@@ -3,6 +3,7 @@ title: "New equations"
 summary: "Phase 5, the final phase of N Prime: my own candidate equations, each designed from a fault the atlas found in a classic formula, tested to large numbers, scored against the classics and drawn where it fails. First draft: four candidates, N1 to N4, with an honest label on what is new and what is not."
 status: In progress
 order: 7
+theme: primes
 date: 2026-12-06T01:28:00-05:00
 updated: 2026-12-06T20:52:00-05:00
 links:

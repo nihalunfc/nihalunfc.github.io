@@ -3,6 +3,7 @@ title: "The universe as an entropy optimisation"
 summary: "Study C2. Can the Big Bang be described in entropy, as the most structured state, and cosmic history as an optimisation toward equilibrium? For a flat universe the answer is exact: the Friedmann equations are a replicator equation, so the expansion is steepest ascent in information geometry, and the horizon's entropy deficit is a Kullback–Leibler divergence. Tested on DESI DR2, Pantheon+ and Planck posteriors with Fisher's theorem, a Price-equation split, PCA and diffusion maps. With supernovae the measured history follows the gradient; DESI BAO alone hints it stopped. Paper draft v0.1."
 status: In progress
 order: 6.84
+theme: physics
 date: 2026-12-08T00:35:00-05:00
 links:
   - { label: "Paper draft v0.1 (PDF)", href: "/downloads/science/n-prime/Entropy-Optimisation-Paper-v0.1.pdf" }

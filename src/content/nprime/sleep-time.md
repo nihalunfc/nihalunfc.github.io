@@ -3,6 +3,7 @@ title: "How much time does a sleeping brain keep? Emergence and the time count i
 summary: "Two pre-registered tests on 57 open recordings from rats and mice. First, does natural sleep switch on brain-wide order the way the emergence theory predicts? No: order rises a little but stays far below one nat, and falling asleep is a drift, not a jump. Second, the flagship paper's quantity of time N_T, measured in a living brain: the brain tells fewer instants apart in deep (NREM) sleep and under anaesthesia, the most in REM sleep, and the count runs against entropy production, not with it. More collective order means less time."
 status: In progress
 order: 0.656
+theme: emergence
 date: 2026-12-08T16:50:00-05:00
 updated: 2026-12-08T16:50:00-05:00
 links:

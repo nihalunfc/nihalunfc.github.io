@@ -3,6 +3,7 @@ title: "Goldbach's comet up close: how much the counts wobble, and why"
 summary: "Every even number from 4 to 400 million, and exact windows up to a hundred trillion, split into sums of two primes. The Hardy–Littlewood formula gets the average right. The new part is the wobble around it: it is about three times smaller than chance, it shrinks in a regular way as the sum gets longer (and the Hardy–Littlewood rules, counted with the prime 2, predict exactly how much), and neighbouring even numbers wobble together exactly where a twin-prime factor says they should. The smallest prime in each sum shows nothing special. Tests fixed in advance, failures shown. No proof is claimed."
 status: In progress
 order: 7.58
+theme: primes
 date: 2026-12-07T16:20:00-05:00
 updated: 2026-12-08T00:30:00-05:00
 links:

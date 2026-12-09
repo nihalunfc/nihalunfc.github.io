@@ -32,3 +32,7 @@ pdfSha256: e8669f6c436d72076dc0a38e4cec8e71f2f57cfb68b2d7638c363c37f5a15883
 doi: "10.5281/zenodo.24982438"
 conceptDoi: "10.5281/zenodo.24982437"
 zenodo: https://zenodo.org/records/24982438
+theme: zeros
+result: negative
+negatives:
+  - "Real nuclei are not a copy of the Riemann zeros: GUE statistics are rejected for 30 of 31 nuclei with neutron-resonance data; nuclei behave as GOE."

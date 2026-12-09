@@ -3,6 +3,7 @@ title: "Synthesis paper: where formulas for the primes fail"
 summary: "One paper for the whole N Prime study. Every classic prime formula measured on one harness against exact data, a taxonomy of the four ways they fail, the candidate equations N1–N6 with an honest status for each, natural systems shown to be either a sieve or a resonance on the zeta zeros, why primes resist a useful formula, constants and numerology, and Ramanujan's open ends. Prepared for arXiv."
 status: In progress
 order: 1.5
+theme: primes
 date: 2026-12-07T13:35:00-05:00
 updated: 2026-12-07T18:22:00-05:00
 links:

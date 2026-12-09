@@ -3,6 +3,7 @@ title: "Erdős problems by computation: Grimm past 10¹², prime powers in prime
 summary: "Four open Erdős problems that a finite search can settle against: Grimm's conjecture (#375), the lcm jump across a prime gap (#458), equal lcms of blocks of consecutive integers (#677) and the Erdős–Woods question (#850). New: Grimm checked on [10¹², 2.675×10¹²), a proof that a failure of #458 needs three prime powers in one prime gap, the fact that no prime gap between 32,771 and 4×10¹⁸ holds two prime powers, and two lcm coincidences beyond Erdős's list. Nothing is solved; every range is labelled new or replicated. Paper draft v1.1."
 status: In progress
 order: 7.72
+theme: conjectures
 date: 2026-12-07T16:16:00-05:00
 updated: 2026-12-07T18:43:00-05:00
 links:

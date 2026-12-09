@@ -148,6 +148,9 @@ const swarm = defineCollection({
 
 // N Prime: nihal's research on prime-number formulas. One file per sub-page in src/content/nprime/<id>.md,
 // served at /n-prime/<id>/ by src/pages/n-prime/[page].astro. The overview is src/pages/n-prime/index.astro.
+// Thesis-style parts (src/data/research-themes.ts). Papers and study pages join a part via `theme`.
+const THEME_IDS = ['time', 'emergence', 'primes', 'zeros', 'clay', 'conjectures', 'indian', 'physics', 'negative', 'start', 'verification', 'atlas'] as const;
+
 const nprime = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/nprime' }),
   schema: z.object({
@@ -155,6 +158,7 @@ const nprime = defineCollection({
     summary: z.string(),
     status: z.enum(['Live', 'In progress', 'Planned']),
     order: z.number().default(50),
+    theme: z.enum(THEME_IDS).optional(), // part of the study this page belongs to (grouping on /n-prime/)
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     parts,
@@ -244,6 +248,12 @@ const publications = defineCollection({
     order: z.number().default(50),
     pdfSha256: z.string().optional(),
     supersededBy: z.string().optional(), // id of the publication that now carries this draft's content (merged or absorbed)
+    theme: z.enum(THEME_IDS).optional(), // thesis-style part on /publications/ and /n-prime/ (src/data/research-themes.ts)
+    // Negative results are published on purpose. result: 'negative' = the headline finding is a failure;
+    // 'null' = a search that found nothing; 'positive' (default) = a finding, possibly with failed tests,
+    // which are listed in `negatives` (one plain sentence each) and shown on the card and in Part IX.
+    result: z.enum(['positive', 'negative', 'null']).default('positive'),
+    negatives: z.array(z.string()).default([]),
   }),
 });
 

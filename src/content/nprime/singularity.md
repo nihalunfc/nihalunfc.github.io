@@ -3,6 +3,7 @@ title: "Density is not order: the densest objects, and what still works at a sin
 summary: "Study S2: is the densest structure the lowest-entropy one, and what still works where the rules break? An entropy ladder from a kilogram of water to the Sun, a white dwarf, neutron stars, black holes and the early universe, with a new measure, the order deficit, that separates density from order. Tested on six neutron-star measurements (NICER, GW170817), 167 black-hole mergers (GWTC-4) and the EHT shadows; Einstein's equations integrated toward a singularity, where the bounces follow the continued-fraction map to one part in a billion. Paper draft v0.1."
 status: In progress
 order: 6.86
+theme: time
 date: 2026-12-08T00:44:00-05:00
 links:
   - { label: "Paper draft v0.1 (PDF)", href: "/downloads/science/n-prime/Density-Is-Not-Order-Paper-v0.1.pdf" }

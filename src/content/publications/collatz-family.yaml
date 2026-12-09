@@ -33,3 +33,6 @@ pdfSha256: 7b5a8b10d119f09dfc51886ae0711cb874d9905b87b16fe0da5d8c375c736a5e
 doi: "10.5281/zenodo.24982315"
 conceptDoi: "10.5281/zenodo.24982314"
 zenodo: https://zenodo.org/records/24982315
+theme: conjectures
+negatives:
+  - "Five pre-registered tests failed, among them the coin-fair pattern over whole orbits (0.954 bit per step against ≥ 0.99) and the highway tail exponent (1.65 against 2)."

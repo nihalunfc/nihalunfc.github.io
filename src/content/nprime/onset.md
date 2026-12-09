@@ -3,6 +3,7 @@ title: "When does a deep sparse network start to learn?"
 summary: "A side study grown out of phase 7. A network wired by one sparse graph learns nothing until it is deep enough for the input to reach the read-out, then jumps to 97% in one layer. This page predicts that depth before training from three numbers, explains how high the jump goes, shows that the prime graph's extra layer came from where the inputs sit, and finds where the trainable window closes."
 status: In progress
 order: 7.55
+theme: emergence
 date: 2026-12-07T14:25:00-05:00
 updated: 2026-12-07T16:00:00-05:00
 links:

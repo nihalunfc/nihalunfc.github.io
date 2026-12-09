@@ -3,6 +3,7 @@ title: "Machine-checked proofs"
 summary: "The proofs in the N Prime studies, checked by a computer proof assistant. 73 theorems from eight studies are written in Lean 4 and verified against Mathlib, with no unproved steps and only Lean's three standard axioms. One gap was found, in an earlier version of the chakravala paper. Results that cannot be checked yet are listed with the reason."
 status: Live
 order: 1.65
+theme: verification
 date: 2026-12-07T18:43:00-05:00
 updated: 2026-12-08T00:59:00-05:00
 links:

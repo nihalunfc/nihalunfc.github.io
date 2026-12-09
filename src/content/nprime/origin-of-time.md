@@ -3,6 +3,7 @@ title: "Does motion make time, or does time make motion?"
 summary: "A companion to the flagship paper. It splits time into the three things a clock gives (order, duration, direction) and tests which come from motion and which from entropy, with no background clock anywhere. Motion gives order and duration, entropy gives direction and the count of instants, and entropic time always has a finite past that starts at the entropy minimum. It also covers how local and global time fit together, in what sense entropy is relative, and what this means for the Big Bang: the direct form of 'entropy caused the Big Bang' only moves the beginning earlier, and a refined form, the Big Bang as the place where the arrow of time starts, is consistent with the data but untestable for now."
 status: Live
 order: 0.61
+theme: time
 date: 2026-12-08T00:25:00-05:00
 updated: 2026-12-08T00:25:00-05:00
 links:
