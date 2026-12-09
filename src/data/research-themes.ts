@@ -65,7 +65,7 @@ export const THEMES: Theme[] = [
     id: 'negative', part: 'IX', research: true,
     title: 'Negative and null results',
     short: 'Every failed prediction, null search and unsupported hypothesis, in one place',
-    intro: 'Failures are published on purpose. They are proof that each study was done, and they show where the methods stop. The register paper below collects every negative and null result of the study; the list after it points to the same failures inside each topical paper.',
+    intro: 'Negative and null results show where the methods stop. The register paper below collects every negative and null result of the study; the list after it points to the same failures inside each topical paper.',
   },
   {
     id: 'start', part: '', research: false,

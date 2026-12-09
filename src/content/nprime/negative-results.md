@@ -1,19 +1,19 @@
 ---
 title: "Negative and null results: everything that failed"
-summary: "Every failed prediction, empty search and unsupported hypothesis of the study in one place: 33 results from 25 papers and 3 study pages, with the register paper that makes them citable. Failures are published on purpose, as proof that each study was done and as a map of where the methods stop."
+summary: "Every failed prediction, empty search and unsupported hypothesis of the study in one place: 33 results from 25 papers and 3 study pages, with the register paper that makes them citable. Together they map where the methods stop."
 status: Live
 order: 0.9
 theme: negative
 date: 2026-12-09T00:15:00-05:00
 updated: 2026-12-09T00:15:00-05:00
 links:
-  - { label: "Register paper (PDF)", href: "/downloads/science/n-prime/Negative-Results-Register-v1.0.pdf" }
+  - { label: "Register paper (PDF)", href: "/downloads/science/n-prime/Negative-Results-Register-v1.1.pdf" }
   - { label: "Failed tests, paper by paper (Publications, Part IX)", href: "/publications/#part-negative" }
 parts:
   - { name: "Failed tests labelled on every paper", done: true }
-  - { name: "Register paper v1.0 (draft)", done: true }
+  - { name: "Register paper v1.1 (draft)", done: true }
 ---
-**Why publish failures.** Most N Prime papers report a finding, and almost all of them also report tests that did not pass. Many of those tests were pre-registered: the prediction and its pass/fail rule were committed to GitHub before the data were analysed. A failed test is proof that the test was run, it tells a reader how strong the successes are, and it saves the next person from repeating an empty search.
+**Why they matter.** Most N Prime papers report a finding, and almost all of them also report tests that did not pass. Many of those tests were pre-registered: the prediction and its pass/fail rule were committed to GitHub before the data were analysed. A failed test tells a reader how strong the successes are, and it saves the next person from repeating an empty search.
 
 **Where to find them.** Every paper on [Publications](/publications/) that contains a failed test carries a red label and a short "What failed" list. [Part IX](/publications/#part-negative) gathers all of them in one list, and the register paper below makes them citable as one document.
 

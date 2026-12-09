@@ -3,8 +3,8 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
-date: 2026-12-09T00:15:00-05:00
+version: "1.1"
+date: 2026-12-09T00:45:00-05:00
 abstract: >-
   Positive results are easy to publish and negative ones are easy to lose. This register collects, in one citable place, every negative and
   null result of the N Prime study: 33 failed predictions, empty searches and unsupported hypotheses from 25 papers and 3 study pages, grouped
@@ -14,16 +14,16 @@ abstract: >-
   distinguishable instants and entropy production, the failure of every prime-by-prime heuristic for abc hits, and the failure of pure
   machine learning to extrapolate the primes. Each entry gives the claim that was tested, what was found, and the paper or page where the full
   method and data are. No entry is new: the register adds no computation, and it exists so that no failure is buried inside a paper that
-  reports a success. It is a record that each study was carried out as planned, and a map of where the methods stop.
+  reports a success. Together the entries map where the methods stop.
 keywords: [negative results, null results, pre-registration, reproducibility, prime numbers, emergence, entropy, research integrity]
 subjects: [math.NT, physics.data-an, stat.OT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Negative-Results-Register-v1.0.pdf
-source: /downloads/science/n-prime/Negative-Results-Register-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Negative-Results-Register-v1.1.pdf
+source: /downloads/science/n-prime/Negative-Results-Register-v1.1-source.tar.gz
 page: n-prime/negative-results
 bibkey: sulaiman2026negative
 order: 1
-pdfSha256: 8669f95a2b564c1d369e89be619a484a0c24d8db6853eca86c335649fa3d75aa
+pdfSha256: d47bed06d50bc84fbf25b980a140ca8c5b81f12b1c4c7069fc5e049266a1f1c6
 theme: negative
 result: negative
 note: "Generated from the same list that labels failed tests on every paper on this page, so the two cannot disagree. A new version is issued whenever a study adds a negative result."

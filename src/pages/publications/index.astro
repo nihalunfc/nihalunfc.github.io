@@ -42,11 +42,11 @@ const ld = {
 };
 ---
 <Base title="Publications" description="Papers and preprints by Nihal Vellaramkallingal Sulaiman, with DOIs, PDFs and citations." jsonld={ld}>
-  <PageHero title="Publications" crumbs={[{ label: 'Publications' }]} lead="My papers, grouped by theme like the parts of a thesis. Open a part to see its papers; each one lists its version, DOI, files and a ready-to-copy citation. Negative and null results are published too, and labelled as such." />
+  <PageHero title="Publications" crumbs={[{ label: 'Publications' }]} lead="My papers, grouped by topic. Open a part to see its papers; each one lists its version, DOI, files and a ready-to-copy citation." />
   <main>
     <div class="detail">
       <article class="prose">
-        <p class="muted">{live.length} papers in {parts.filter((g) => g.items.length).length} parts, like the chapters of a thesis: {nDoi} published with a DOI{nDraft > 0 && <>, {nDraft} still drafts</>}. Failed tests are published too, and marked in red.</p>
+        <p class="muted">{live.length} papers in {parts.filter((g) => g.items.length).length} parts: {nDoi} published with a DOI{nDraft > 0 && <>, {nDraft} still drafts</>}. Tests that did not pass are marked in red.</p>
         <nav class="pub-toc" aria-label="Parts">
           <ol>
             {parts.map((g) => (
@@ -62,7 +62,7 @@ const ld = {
             {g.id === 'negative' && (
               <>
                 <h3>Failed tests inside the topical papers</h3>
-                <p class="muted">Each of these papers reports a finding and also the tests that did not pass. They are listed here so that no failure is buried.</p>
+                <p class="muted">Each of these papers reports a finding and also the tests that did not pass. All of them are collected here.</p>
                 <ul class="neg-index">
                   {withNeg.map((p) => (
                     <li><a href={`#pub-${p.id}`}>{p.data.title.split(':')[0]}</a>{p.data.result !== 'positive' && <span class="neg-tag">{p.data.result === 'null' ? 'Null result' : 'Negative result'}</span>}

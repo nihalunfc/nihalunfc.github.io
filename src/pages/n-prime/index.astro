@@ -38,7 +38,7 @@ const updated = new Date(Math.max(...times.map((t) => t.valueOf())));
   <main>
     <section class="np-parts">
       <h2>The study, part by part</h2>
-      <p class="muted">The work is grouped like a thesis: each part holds its study pages and its papers. Open a part to see them.</p>
+      <p class="muted">Each part holds its study pages and its papers. Open a part to see them.</p>
       <ol class="np-toc">
         {groups.map((g) => <li><a href={`#part-${g.id}`}><b>{g.label}</b></a> <span class="muted">({g.pages.length} page{g.pages.length === 1 ? '' : 's'}{g.papers.length > 0 && `, ${g.papers.length} paper${g.papers.length === 1 ? '' : 's'}`})</span></li>)}
       </ol>
