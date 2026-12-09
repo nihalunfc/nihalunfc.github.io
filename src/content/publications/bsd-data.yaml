@@ -21,3 +21,6 @@ pdfSha256: ed08eb93d03fc1f22ee0fb7164db86e34025e291421dc6fcae9e23e41a10c513
 doi: "10.5281/zenodo.24982306"
 conceptDoi: "10.5281/zenodo.24982305"
 zenodo: https://zenodo.org/records/24982306
+theme: clay
+negatives:
+  - "Sha statistics below conductor 200,000 cannot test Delaunay's heuristic, and primes alone read the rank of a curve only 63% of the time."

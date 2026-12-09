@@ -3,6 +3,7 @@ title: "Does the brain switch on as a whole? Testing the emergence theory under 
 summary: "A pre-registered test of the hierarchy theorem's prediction that brain-wide order should appear abruptly, below the linear threshold, when brain areas couple more strongly. 17 mouse recordings from open data (awake, through isoflurane induction, under isoflurane). The brain level orders more under anaesthesia in every mouse, and where the change can be timed it is a jump, not a ramp. But it crosses the one-nat emergence line in only 3 of 17 mice, the areas do not switch together, and the brain total does not become two-state. Verdict: partly supported."
 status: In progress
 order: 0.655
+theme: emergence
 date: 2026-12-08T15:20:00-05:00
 updated: 2026-12-08T16:50:00-05:00
 links:

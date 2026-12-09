@@ -33,3 +33,6 @@ pdfSha256: 93eebca97bd84d77b74bf4ddaa21185e202db08268b30d84bb2d2cef380b7dd7
 doi: "10.5281/zenodo.24982390"
 conceptDoi: "10.5281/zenodo.24982389"
 zenodo: https://zenodo.org/records/24982390
+theme: clay
+negatives:
+  - "Entropy over scales, a natural blow-up detector, misses localised collapse."

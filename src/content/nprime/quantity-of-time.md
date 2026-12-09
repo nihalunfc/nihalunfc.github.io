@@ -3,6 +3,7 @@ title: "How much time is there? (flagship paper)"
 summary: "The capstone of the time, entropy, emergence and primes studies. Entropy counts the states a system can tell apart; here time is counted the same way, as the number of instants a system can tell apart. Four laws follow: no memory means no time, counting gives time that grows as the square root of entropy, records give time that grows in proportion to entropy (the entropic-time law S = k n ln x is exactly this count), and the primes are a deterministic record clock with Euler's constant in its limit. Emergence is the first step of the same count: the arrow of time is a 3.3-nat event, a clock learns its direction about four times sooner, in entropy, than it learns the time, and the arithmetic of the primes shows within two gaps."
 status: Live
 order: 0.6
+theme: time
 date: 2026-12-07T18:55:00-05:00
 updated: 2026-12-08T02:40:00-05:00
 links:

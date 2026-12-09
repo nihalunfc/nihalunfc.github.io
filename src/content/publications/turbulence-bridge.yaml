@@ -30,3 +30,6 @@ pdfSha256: d999f57bcf0e02ca492a5ad3325931536366af12e4dcbef601c440f93b861e5f
 doi: "10.5281/zenodo.24982426"
 conceptDoi: "10.5281/zenodo.24982425"
 zenodo: https://zenodo.org/records/24982426
+theme: physics
+negatives:
+  - "Visibility graphs do not see intermittency at all, and exponents up to p = 8 cannot measure the shape of the violent structures."

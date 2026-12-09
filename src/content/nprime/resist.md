@@ -3,6 +3,7 @@ title: "Why primes resist a formula"
 summary: "Why has nobody cracked the primes with one simple equation? Exact formulas already exist, and every one is useless for a reason we can show. This study separates what is proven from what is open: the walls every simple formula hits, how random the primes really look, why sieves are blind to them, and why encryption depends on a different hardness altogether. Eleven figures a school student can follow."
 status: In progress
 order: 6.4
+theme: primes
 date: 2026-12-07T00:03:00-05:00
 updated: 2026-12-07T00:03:00-05:00
 links:

@@ -31,3 +31,6 @@ pdfSha256: 149f65d8d3fec8f1074594063c9fc692a2a8ab6a9984bff9f6b13a6aafe29cf6
 doi: "10.5281/zenodo.24982432"
 conceptDoi: "10.5281/zenodo.24982431"
 zenodo: https://zenodo.org/records/24982432
+theme: clay
+negatives:
+  - "Entropy adds nothing to the mass gap: the information shared between time slices decays at exactly twice the gap, the same number as the correlation, only noisier."

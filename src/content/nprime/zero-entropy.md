@@ -3,6 +3,7 @@ title: "How much information is in a gap between Riemann zeros?"
 summary: "The zeros of the Riemann zeta function repel each other like the energy levels of a large random matrix. At finite height they repel a little more, and their gaps carry less information. This study computes the information (Shannon entropy) of the gaps, derives how much it should fall short at each height, and measures it on 1,701,855 zeros computed here from zero number 10⁴ to 10¹³ and stress-tested. The shortfall is real (up to 29 standard errors), but smaller than random-matrix theory with Bogomolny's effective size predicts, by a term that falls like 1/N³. Paper v1.2 (Draft, PDF and LaTeX source)."
 status: In progress
 order: 6.81
+theme: zeros
 date: 2026-12-07T16:35:00-05:00
 updated: 2026-12-07T18:30:00-05:00
 links:

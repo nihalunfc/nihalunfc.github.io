@@ -3,6 +3,7 @@ title: "Einstein's constant, Boltzmann's entropy and the cosmic horizon"
 summary: "Study C1: is Einstein's cosmological constant really constant, can entropy-based dark energy fix the Hubble tension, and how far is the universe from Boltzmann's maximum entropy? Six dark-energy models fitted to 1,701 supernovae (Pantheon+), DESI's 2025 BAO and Planck, in seven data combinations; then each fitted universe followed into the future. Evolving dark energy at 2.2σ, holographic dark energy ruled out, the Hubble tension intact in every model, and the Boltzmann-brain question decided only by extrapolation. Paper v1.0 (PDF and LaTeX)."
 status: In progress
 order: 6.83
+theme: physics
 date: 2026-12-07T16:20:00-05:00
 updated: 2026-12-07T18:34:00-05:00
 links:

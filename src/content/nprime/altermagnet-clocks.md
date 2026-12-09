@@ -3,6 +3,7 @@ title: "Altermagnets as emergent clocks"
 summary: "Study AM1. Altermagnets are a new kind of magnet: no net magnetism, yet their electrons and spin waves split by spin like a ferromagnet's. Two questions from this project, asked of them. Is altermagnetic order emergent in the one-nat sense, and do the split bands form a second level? And how much time can a spin-wave (magnon) clock tell, with and without the altermagnet's chiral splitting? Answers: the order emerges exactly like an ordinary antiferromagnet's; the split bands are a perfect copy of it, not a new level, but they let a simple probe read which way the order points; and the chiral splitting turns a spin wave into a clock with a second, slow hand."
 status: In progress
 order: 0.657
+theme: emergence
 date: 2026-12-08T16:25:00-05:00
 updated: 2026-12-08T16:25:00-05:00
 links:

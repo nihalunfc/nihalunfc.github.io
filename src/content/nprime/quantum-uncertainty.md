@@ -3,6 +3,7 @@ title: "Below the uncertainty border: entropy, quantum memory and the light cone
 summary: "Part of the flagship paper. Can entropy define the uncertainty limit more sharply, can entropy and time take an observer below it, and can entanglement carry anything faster than light? Entropy gives a sharper border than Heisenberg's, and a lone observer cannot get under it. An observer holding a quantum memory can: their uncertainty drops by exactly the entanglement they hold, and the number of instants they can count rises by exactly the same amount. Entangled clocks count time like records (N+1 instants from N qubits) where unentangled ones count like a counter (square root of N). Nothing of this travels faster than light: shared time stays inside the light cone."
 status: Live
 order: 0.62
+theme: time
 date: 2026-12-08T00:45:00-05:00
 updated: 2026-12-08T00:45:00-05:00
 links:

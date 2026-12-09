@@ -3,6 +3,7 @@ title: "When is something emergent? A general theory of emergence"
 summary: "One rule for three questions: when something counts as emergent (one nat of information beyond its parts), when it can emerge (onset sizes and three grades), and when a second level emerges on top of the first (a nat ledger and a proven hierarchy theorem). It explains why loose oscillator clusters synchronise early, bounds how many levels N parts can support, is tested on neurons, brain areas and the mouse brain, and is applied to time, gravity, constants, temperature, life and consciousness."
 status: In progress
 order: 0.65
+theme: emergence
 date: 2026-12-08T01:05:00-05:00
 updated: 2026-12-08T16:55:00-05:00
 links:

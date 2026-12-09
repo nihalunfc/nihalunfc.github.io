@@ -32,3 +32,6 @@ pdfSha256: 152b4a3702d26810791b9c80ac62f0550e8bc4173811a091ec36abea82cfce6c
 doi: "10.5281/zenodo.24982412"
 conceptDoi: "10.5281/zenodo.24982411"
 zenodo: https://zenodo.org/records/24982412
+theme: conjectures
+negatives:
+  - "The pre-registered independence test failed: the share of numbers 4k + 2 that are hit sits up to 33 standard errors below the independent-landing line."

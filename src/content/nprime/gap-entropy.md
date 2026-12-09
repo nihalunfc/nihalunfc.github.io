@@ -3,6 +3,7 @@ title: "How much order is in a prime gap? The entropy deficit to 10³⁰"
 summary: "Gaps between primes carry less entropy than random gaps with the same average. The shortfall tends to a limit, D = 0.1004 bits per gap, first published by J. C. Kerr (his κ − ln 2). This study proves the limit for the Hardy–Littlewood model, gives a conditional result for the primes, explains why the limit is approached so slowly, counts every gap in windows up to 10³⁰, and fits them with a parameter-free three-point model. Paper v1.0 (PDF and LaTeX source)."
 status: In progress
 order: 6.805
+theme: primes
 date: 2026-12-07T14:10:00-05:00
 updated: 2026-12-07T14:10:00-05:00
 links:

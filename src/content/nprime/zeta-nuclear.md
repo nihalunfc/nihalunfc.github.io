@@ -3,6 +3,7 @@ title: "Zeta zeros against real nuclei"
 summary: "Study Z1: the zeros of the zeta function are spaced like the energy levels of a random quantum system. Heavy nuclei were the first systems described that way. So do real nuclear energy levels look like the zeros? Odlyzko's zeros up to height 10²² against 4,224 measured neutron resonances in 31 nuclei, one pipeline, honest comparison of GOE vs GUE."
 status: In progress
 order: 6.65
+theme: zeros
 date: 2026-12-07T15:45:00-05:00
 updated: 2026-12-07T18:34:00-05:00
 links:

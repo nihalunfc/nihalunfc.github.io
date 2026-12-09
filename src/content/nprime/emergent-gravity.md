@@ -3,6 +3,7 @@ title: "Does gravity pass the emergence test?"
 summary: "The one-nat test of the general theory of emergence, run inside models where gravity and spacetime are built from known parts: random tensor networks, the SYK model of a black hole, causal sets, and the renormalisation flow of the Standard Model. Geometry turns out to be an ordered phase of entanglement that switches on at a definite bond dimension, with Newton's constant diverging at the threshold and an 'area' grade of emergence."
 status: In progress
 order: 0.66
+theme: emergence
 date: 2026-12-08T02:25:00-05:00
 updated: 2026-12-08T15:05:00-05:00
 links:

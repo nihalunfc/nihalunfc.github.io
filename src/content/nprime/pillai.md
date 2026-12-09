@@ -3,6 +3,7 @@ title: "Pillai's conjecture with data: gaps between perfect powers, and which nu
 summary: "S. S. Pillai conjectured that each number is a difference of two perfect powers (like 3² − 2³ = 1) in only finitely many ways. A pre-registered computation over 16 exponent pairs and every c up to 4·10⁸ tests a counting law for near-misses, the growth of the gaps, and a new picture of which numbers are differences at all: they cluster by the arithmetic of the curves y² = x³ + c. Failures reported alongside passes. Paper v1.1 (draft)."
 status: In progress
 order: 7.65
+theme: conjectures
 date: 2026-12-07T16:25:00-05:00
 updated: 2026-12-07T18:22:00-05:00
 links:

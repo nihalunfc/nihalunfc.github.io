@@ -31,3 +31,4 @@ pdfSha256: 1abc56025aef9970813b7d562c0a2f2ca3749b1157ff28e033c73dccc8a94867
 doi: "10.5281/zenodo.24982436"
 conceptDoi: "10.5281/zenodo.24982435"
 zenodo: https://zenodo.org/records/24982436
+theme: zeros

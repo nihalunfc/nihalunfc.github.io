@@ -3,6 +3,7 @@ title: "Mersenne and Fermat primes: the heuristics put to the test"
 summary: "Are there infinitely many Mersenne primes 2^p − 1? Is there any Fermat prime after 65537? Nobody can prove either. This study tests the heuristics that everyone relies on against every known exponent and two complete factor censuses, with all tests fixed in advance. The classical laws hold; a sharper per-exponent model adds nothing yet; a reported pattern in p − 1 replicates; our follow-up lead on it did not survive a fresh pre-registered test. Paper draft v1.1 (PDF and LaTeX)."
 status: Live
 order: 7.7
+theme: primes
 date: 2026-12-07T16:08:00-05:00
 updated: 2026-12-07T18:30:00-05:00
 links:

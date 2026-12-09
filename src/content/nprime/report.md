@@ -3,6 +3,7 @@ title: "Progress report"
 summary: "Where N Prime stands now: what is done, what is in progress, results so far and what comes next. Readable here and downloadable as a PDF, with every earlier report kept and timestamped."
 status: Live
 order: 2
+theme: start
 date: 2026-12-06T01:36:00-05:00
 updated: 2026-12-07T18:00:00-05:00
 links:

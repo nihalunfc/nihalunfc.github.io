@@ -3,6 +3,7 @@ title: "Hearing the Riemann zeros in class numbers: Harish-Chandra's tools on th
 summary: "Phase 7H. Harish-Chandra's Plancherel theory, through the Selberg trace formula, links the quantum energies of the modular surface to its closed geodesics, whose counts are class numbers of quadratic forms. We count every geodesic exactly up to x = 3.6 billion and test the formula term by term. The quantum energies come back out of the class numbers, and so do the Riemann zeros, with the predicted size and phase. The count also runs exactly 2√x below its main term on average, and v1.1 derives why: the scattering coefficient of the surface at its centre is −1. Paper v1.1 (draft)."
 status: In progress
 order: 7.65
+theme: zeros
 date: 2026-12-07T16:00:00-05:00
 updated: 2026-12-07T18:30:00-05:00
 links:

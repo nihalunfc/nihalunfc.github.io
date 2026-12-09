@@ -3,6 +3,7 @@ title: "Verification of the last six papers"
 summary: "The six papers of the final set that had not yet been checked independently were checked twice: every proof step re-derived and the key numbers recomputed with independent code, then a hostile-referee pass on claims, prior work, statistics and labels. All six get a new version; no headline result is withdrawn."
 status: Live
 order: 1.63
+theme: verification
 date: 2026-12-08T05:40:00-05:00
 updated: 2026-12-08T05:40:00-05:00
 links:

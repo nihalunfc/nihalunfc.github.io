@@ -3,6 +3,7 @@ title: "Yang–Mills mass gap on a lattice"
 summary: "Clay Millennium problem study Y1: the Yang–Mills mass gap and confinement measured from scratch in SU(2) lattice gauge theory, checked against published results, with a map of where every analytic approximation fails, a test of the N Prime onset-size rule at the deconfinement transition, and an entropy view of the gap (a negative result). No claim about the existence proof. Paper draft v1.0 (PDF and LaTeX)."
 status: Live
 order: 7.7
+theme: clay
 date: 2026-12-07T17:06:00-05:00
 updated: 2026-12-07T18:34:00-05:00
 links:

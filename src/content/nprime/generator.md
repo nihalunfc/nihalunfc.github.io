@@ -3,6 +3,7 @@ title: "Prime generator"
 summary: "Generate primes in your browser with the method of your choice: four sieves, two primality tests, or two famous failing formulas. Watch the algorithm work in a live, mathematically exact visual, then download the result as CSV, TXT or compact binary."
 status: Live
 order: 5.5
+theme: atlas
 date: 2026-12-06T02:35:00-05:00
 links:
   - { label: "Command-line tool for bigger runs", href: "/n-prime/tools/" }

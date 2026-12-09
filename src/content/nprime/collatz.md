@@ -3,6 +3,7 @@ title: "Collatz as an emergent system: where the 3x+1 rule changes behaviour"
 summary: "The Collatz rule (halve if even, 3n+1 if odd) studied as a system with a control knob. One family of rules contains 3x+1, 5x+1 and 7x+1; a single random-walk model predicts both sides of its tipping point at θ = 2; cycles are born at every number 2^(L/a); and the 3x+1 tree has traffic highways. Tests fixed in advance, failures shown. No proof is claimed."
 status: In progress
 order: 7.57
+theme: conjectures
 date: 2026-12-07T16:10:00-05:00
 updated: 2026-12-07T18:43:00-05:00
 links:

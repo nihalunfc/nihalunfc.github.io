@@ -3,6 +3,7 @@ title: "Record time: time as the number of records"
 summary: "A candidate new definition of time from the entropy-based time studies: the time that has passed is the number of instants the universe's records can tell apart. For records that form with probability p per tick this is 1 + N p, and in continuous time it accumulates at twice the decoherence rate. Applied to Loschmidt's paradox: a perfect reversal returns a system and lowers its entropy, but cannot remove a record or change the record time already written without erasing records."
 status: In progress
 order: 6.82
+theme: time
 date: 2026-12-07T15:50:00-05:00
 updated: 2026-12-07T18:43:00-05:00
 links:

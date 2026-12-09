@@ -3,6 +3,7 @@ title: "Turbulence: testing Kolmogorov's intermittency problem on real data"
 summary: "A phase 7 study on one of the famous open problems of physics. Why do the violent small-scale events in a turbulent flow break Kolmogorov's 1941 scaling law, and which formula gets the correction right? Two independent simulations (one public, one our own) and a shell model up to a Reynolds number of a billion, six models scored, a test that separates models the usual fit cannot, the Reynolds number where intermittency switches on, and what entropy, networks and geometry add."
 status: In progress
 order: 7.7
+theme: physics
 date: 2026-12-07T16:36:00-05:00
 updated: 2026-12-07T18:34:00-05:00
 links:

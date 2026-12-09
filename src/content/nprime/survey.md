@@ -3,6 +3,7 @@ title: "Survey of prime research"
 summary: "A cited survey of 2,300 years of prime-number research, from Euclid to the Lean-checked Riemann hypothesis proof of November 2026: what each result established, what it left open, and what N Prime can add. With an independent re-check of classic results on all 50,847,534 primes below one billion."
 status: Live
 order: 2.1
+theme: start
 date: 2026-12-06T02:35:00-05:00
 links:
   - { label: "Roadmap: every approach N Prime will take", href: "/n-prime/roadmap/" }

@@ -8,7 +8,17 @@ import Progress from '../../components/Progress.astro';
 import LogList from '../../components/LogList.astro';
 import NpDates from '../../components/NpDates.astro';
 import { getLog } from '../../lib';
+import { THEMES, themeLabel } from '../../data/research-themes';
 const pages = (await getCollection('nprime')).sort((a, b) => a.data.order - b.data.order);
+// Thesis-style parts (src/data/research-themes.ts): project pages first, then Parts I-IX with their study pages and papers.
+const pubs = (await getCollection('publications')).filter((p) => !p.data.supersededBy).sort((a, b) => a.data.order - b.data.order);
+const known = new Set(THEMES.map((t) => t.id));
+const ordered = [...THEMES.filter((t) => t.id === 'start'), ...THEMES.filter((t) => t.research), ...THEMES.filter((t) => !t.research && t.id !== 'start')];
+const groups = [
+  ...ordered.map((t) => ({ id: t.id, label: themeLabel(t), short: t.short, intro: t.intro, pages: pages.filter((p) => p.data.theme === t.id), papers: pubs.filter((p) => p.data.theme === t.id) })),
+  { id: 'other', label: 'Other pages', short: '', intro: '', pages: pages.filter((p) => !p.data.theme || !known.has(p.data.theme)), papers: [] as typeof pubs },
+].filter((g) => g.pages.length || g.papers.length || g.id === 'negative');
+const failedIn = pubs.filter((p) => p.data.theme !== 'negative' && (p.data.negatives.length || p.data.result !== 'positive'));
 const updates = (await getLog()).filter((e) => e.data.project === 'N Prime');
 const proposal = pages.find((p) => p.id === 'proposal')!;
 const report = pages.find((p) => p.id === 'report');
@@ -26,18 +36,48 @@ const updated = new Date(Math.max(...times.map((t) => t.valueOf())));
     <div class="btns"><a class="btn primary" href="/n-prime/explained/">Start here: the findings in plain words</a><a class="btn ghost" href="/n-prime/report/">Latest progress report</a><a class="btn ghost" href="/n-prime/proposal/">Read the proposal</a><a class="btn ghost" href={PDF}>Proposal (PDF)</a><a class="btn ghost" href="/n-prime/research-log/">Research log</a></div>
   </PageHero>
   <main>
-    <section>
-      <div class="now-grid two">
-        {pages.map((p) => (
-          <article class="card swarm-item">
-            <div class="top" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><p class="eyebrow" style="margin:0">N Prime</p><span class={`status ${p.data.status.replace(' ', '')}`}>{p.data.status}</span></div>
-            <h2><a href={`/n-prime/${p.id}/`}>{p.data.title}</a></h2>
-            <p>{p.data.summary}</p>
-            {p.data.parts.length > 0 && <Progress parts={p.data.parts} compact />}
-            <div class="acts"><a class="btn primary sm" href={`/n-prime/${p.id}/`}>Open</a></div>
-          </article>
-        ))}
-      </div>
+    <section class="np-parts">
+      <h2>The study, part by part</h2>
+      <p class="muted">The work is grouped like a thesis: each part holds its study pages and its papers. Open a part to see them.</p>
+      <ol class="np-toc">
+        {groups.map((g) => <li><a href={`#part-${g.id}`}><b>{g.label}</b></a> <span class="muted">({g.pages.length} page{g.pages.length === 1 ? '' : 's'}{g.papers.length > 0 && `, ${g.papers.length} paper${g.papers.length === 1 ? '' : 's'}`})</span></li>)}
+      </ol>
+      {groups.map((g) => (
+        <details class="np-part" id={`part-${g.id}`} open={g.id === 'start'}>
+          <summary><h2>{g.label}</h2><span class="muted">{g.short}</span></summary>
+          {g.intro && <p class="np-intro">{g.intro}</p>}
+          {g.papers.length > 0 && (
+            <div class="np-papers">
+              <h3>Papers</h3>
+              <ul>
+                {g.papers.map((p) => (
+                  <li>
+                    <a href={`/publications/#pub-${p.id}`}>{p.data.title}</a>
+                    <span class={`np-chip ${p.data.doi ? 'ok' : 'draft'}`}>{p.data.doi ? `v${p.data.version} · DOI` : `Draft v${p.data.version}`}</span>
+                    {p.data.result !== 'positive' && <span class="np-chip neg">{p.data.result === 'null' ? 'Null result' : 'Negative result'}</span>}
+                    {p.data.result === 'positive' && p.data.negatives.length > 0 && <span class="np-chip negsoft">includes failed tests</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {g.id === 'negative' && failedIn.length > 0 && (
+            <p class="np-intro">Failed tests inside the topical papers: {failedIn.map((p, i) => <>{i > 0 && ', '}<a href={`/publications/#pub-${p.id}-neg`}>{p.data.title.split(':')[0]}</a></>)}. All of them are listed in full under <a href="/publications/#part-negative">Part IX on Publications</a>.</p>
+          )}
+          {g.pages.length > 0 && <h3>Study pages</h3>}
+          <div class="now-grid two">
+            {g.pages.map((p) => (
+              <article class="card swarm-item">
+                <div class="top" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><p class="eyebrow" style="margin:0">N Prime</p><span class={`status ${p.data.status.replace(' ', '')}`}>{p.data.status}</span></div>
+                <h2><a href={`/n-prime/${p.id}/`}>{p.data.title}</a></h2>
+                <p>{p.data.summary}</p>
+                {p.data.parts.length > 0 && <Progress parts={p.data.parts} compact />}
+                <div class="acts"><a class="btn primary sm" href={`/n-prime/${p.id}/`}>Open</a></div>
+              </article>
+            ))}
+          </div>
+        </details>
+      ))}
     </section>
     <div class="detail" style="margin-top:28px">
       <article class="prose">
@@ -67,10 +107,41 @@ const updated = new Date(Math.max(...times.map((t) => t.valueOf())));
       </article>
       <aside>
         <div class="card lk"><h2>Proposal and reports</h2><a href="/n-prime/proposal/">Proposal: summary and hypotheses →</a><a href={PDF}>Proposal, latest version (PDF) →</a><a href="/n-prime/proposal/#versions">All proposal versions →</a><a href="/n-prime/report/">Latest progress report →</a>{REPORT_PDF && <a href={REPORT_PDF}>Progress report (PDF) →</a>}</div>
-        <div class="card lk"><h2>Pages</h2>{pages.map((p) => <a href={`/n-prime/${p.id}/`}>{p.data.title} →</a>)}</div>
+        <div class="card lk"><h2>Parts</h2>{groups.map((g) => <a href={`#part-${g.id}`}>{g.label} →</a>)}<a href="/publications/">All papers on Publications →</a></div>
         <div class="card"><h2>Principal Investigator</h2><p>Nihal Sulaiman. MSc in Physics (cosmology), Master's in Data Analytics. <a href="/about/">About me</a></p></div>
         <div class="card"><h2>Licence</h2><p>Text and figures CC BY 4.0. Code MIT. Use the figures freely with credit to N Prime, nihalsulaiman.com.</p></div>
       </aside>
     </div>
   </main>
 </Base>
+<script is:inline>
+  (function () {
+    function go() {
+      var h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+      var el = document.getElementById(h); if (!el) return;
+      if (el.tagName === 'DETAILS') el.open = true; var d = el.closest('details'); if (d) d.open = true;
+      setTimeout(function () { el.scrollIntoView(); }, 0);
+    }
+    window.addEventListener('hashchange', go); go();
+  })();
+</script>
+<style>
+  .np-toc { padding-left: 22px; margin-bottom: 18px; }
+  .np-toc li { margin: 0 0 4px; }
+  .np-part { border-top: 1px solid var(--line); padding: 2px 0 8px; }
+  .np-part > summary { cursor: pointer; list-style: none; padding: 10px 0; }
+  .np-part > summary::-webkit-details-marker { display: none; }
+  .np-part > summary h2 { display: inline; margin: 0; font-size: 1.3em; }
+  .np-part > summary h2::before { content: '▸ '; color: var(--ink-2); }
+  .np-part[open] > summary h2::before { content: '▾ '; }
+  .np-part > summary .muted { display: block; font-size: 14px; margin-top: 2px; }
+  #part-negative > summary h2 { color: var(--bad); }
+  .np-intro { max-width: 820px; }
+  .np-papers ul { padding-left: 18px; }
+  .np-papers li { margin: 0 0 6px; }
+  .np-chip { font-size: 12px; font-weight: 600; border-radius: 99px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
+  .np-chip.ok { background: var(--good-soft); color: var(--good); }
+  .np-chip.draft { background: var(--warn-soft); color: var(--warn); }
+  .np-chip.neg { background: var(--bad-soft); color: var(--bad); }
+  .np-chip.negsoft { color: var(--bad); border: 1px solid var(--line); }
+</style>

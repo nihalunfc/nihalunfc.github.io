@@ -18,9 +18,11 @@ const id = `pub-${pub.id}`;
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const sup = (t: string) => esc(t).replace(/\^\(([^)]*)\)|\^([\w.−-]+)/g, (_m, a, b) => `<sup>${a ?? b}</sup>`);
 ---
-<section class={`pubcard ${cls}`} id={id} aria-labelledby={`${id}-t`}>
+<section class={`pubcard ${cls}${d.result !== 'positive' ? ' isneg' : ''}`} id={id} aria-labelledby={`${id}-t`}>
   <div class="pc-top">
     <span class={`pc-status ${cls}`}>{label}</span>
+    {d.result !== 'positive' && <span class="pc-status neg">{d.result === 'null' ? 'Null result' : 'Negative result'}</span>}
+    {d.result === 'positive' && d.negatives.length > 0 && !sup_by && <a class="pc-status negsoft" href={`#${id}-neg`}>Includes failed tests</a>}
     {d.doi && (
       <a class="doi-badge" href={doiUrl(d.doi)} title="Digital Object Identifier"><span>DOI</span><span>{d.doi}</span></a>
     )}
@@ -41,6 +43,12 @@ const sup = (t: string) => esc(t).replace(/\^\(([^)]*)\)|\^([\w.−-]+)/g, (_m, 
   {!sup_by && d.status === 'Draft' && <p class="pc-note">Draft: this is the exact version posted for reading. It is archived on Zenodo with a DOI only after the author approves it; the DOI and citation details then appear here.</p>}
   {d.status === 'In preparation' && <p class="pc-note">Being written. The paper will appear here as a draft first, then with its DOI.</p>}
   {d.note && <p class="pc-note">{d.note}</p>}
+  {d.negatives.length > 0 && !sup_by && (
+    <div class="pc-neg" id={`${id}-neg`}>
+      <p class="pc-lbl">{d.result === 'positive' ? 'What failed (reported in the paper)' : 'The result'}</p>
+      <ul>{d.negatives.map((n) => <li set:html={sup(n)} />)}</ul>
+    </div>
+  )}
   {hasFiles && (
     <div class="btns pc-btns">
       {d.pdf && <a class="btn primary" href={d.pdf}>PDF{d.version && ` (v${d.version})`}</a>}
@@ -87,6 +95,12 @@ const sup = (t: string) => esc(t).replace(/\^\(([^)]*)\)|\^([\w.−-]+)/g, (_m, 
   .pc-status.draft { background: var(--warn-soft); color: var(--warn); }
   .pc-status.prep { background: var(--surface-2); color: var(--ink-2); }
   .pc-status.pre, .pc-status.pub { background: var(--good-soft); color: var(--good); }
+  .pc-status.neg { background: var(--bad-soft, #fbe4e4); color: var(--bad, #b42318); }
+  .pc-status.negsoft { background: var(--surface-2); color: var(--bad, #b42318); text-decoration: none; border: 1px solid var(--line); }
+  .pubcard.isneg { border-left: 4px solid var(--bad, #b42318); }
+  .pc-neg { margin: 8px 0 4px; padding: 6px 12px; border-left: 3px solid var(--bad, #b42318); background: var(--surface-2); border-radius: 0 8px 8px 0; }
+  .pc-neg .pc-lbl { margin: 4px 0; }
+  .pc-neg ul { margin: 0 0 4px; padding-left: 18px; font-size: 14px; }
   .doi-badge { display: inline-flex; font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; border-radius: 4px; overflow: hidden; text-decoration: none; }
   .doi-badge span { padding: 5px 7px; }
   .doi-badge span:first-child { background: #555; color: #fff; }

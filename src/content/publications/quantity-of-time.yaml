@@ -22,3 +22,6 @@ pdfSha256: 7f1438a35fb0800b0449c72b5334cd1d59ad0ccc6a693b0379302d7c15dce65a
 doi: "10.5281/zenodo.24982418"
 conceptDoi: "10.5281/zenodo.24982417"
 zenodo: https://zenodo.org/records/24982418
+theme: time
+negatives:
+  - "The 2β + γ form of the onset law fails at a first-order transition: for the three-state Potts model the onset size grows as ε^−1 (measured exponent 1.05)."

@@ -22,3 +22,6 @@ pdfSha256: 5ec36994ccc47e97a4287daa14a57f56285de26c50a23fe14897d896450f2d91
 doi: "10.5281/zenodo.24982311"
 conceptDoi: "10.5281/zenodo.24982310"
 zenodo: https://zenodo.org/records/24982311
+theme: indian
+negatives:
+  - "The fluctuations of the step count have no closed form."

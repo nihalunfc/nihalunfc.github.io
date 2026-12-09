@@ -38,3 +38,6 @@ pdfSha256: 05dc2f2d006be39c5df3a4e3331d03e07d16d650352d51223be09e18f44b7ca4
 doi: "10.5281/zenodo.24982387"
 conceptDoi: "10.5281/zenodo.24982386"
 zenodo: https://zenodo.org/records/24982387
+theme: primes
+negatives:
+  - "Used directly, neither half beats the standard design: radar pulses at the primes are worse than random ones (worst side-lobe 12 against 3.4)."

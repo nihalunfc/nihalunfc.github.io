@@ -3,6 +3,7 @@ title: "N6 at work"
 summary: "Phase 7D: the adopted prime detector N6 taken into real systems. Can it choose the prime sizes that 4G/5G phones, radar, sonar, error-correcting codes, concert-hall diffusers and telescope masks depend on? What happens when it gets one wrong? And can either half of N6, the sieve or the zeta-zero resonance, be used directly as a design? Honest numbers against the standard designs."
 status: In progress
 order: 7.55
+theme: primes
 date: 2026-12-07T13:40:00-05:00
 updated: 2026-12-07T18:35:00-05:00
 links:

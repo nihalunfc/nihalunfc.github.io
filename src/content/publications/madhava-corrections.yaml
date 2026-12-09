@@ -33,3 +33,6 @@ pdfSha256: 6ccf9caefe4183302aab8b69162a4dda34d5dfbddefa6fb16a1f70faa1e5ebbc
 doi: "10.5281/zenodo.24982373"
 conceptDoi: "10.5281/zenodo.24982372"
 zenodo: https://zenodo.org/records/24982373
+theme: indian
+negatives:
+  - "One of nine pre-registered tests failed: at small p (0.37) a second, slowly fading term remains that the leading formula misses."

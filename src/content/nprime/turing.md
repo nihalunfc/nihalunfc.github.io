@@ -3,6 +3,7 @@ title: "When do Turing patterns appear, and why are they robust?"
 summary: "Study T2. Leopard spots, zebrafish stripes and finger bones are thought to come from Turing's reaction-diffusion mechanism, but the maths says it should need fine tuning. Five mechanisms tested with one yardstick: random chemistry, parameter jitter, molecular noise, cell-to-cell differences and network shape. Two new scaling laws for how sharply a pattern switches on, one simple robustness law, one negative result, and one surprise on networks."
 status: In progress
 order: 7.56
+theme: emergence
 date: 2026-12-07T16:14:00-05:00
 updated: 2026-12-07T18:35:00-05:00
 links:

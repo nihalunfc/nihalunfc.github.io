@@ -3,6 +3,7 @@ title: "Emergence of entropy-based time"
 summary: "A timeless universe with one particle in a closed cavity. Once the particle starts to move, the entropy of its possible histories grows in exact proportion to the number of time units: S = C n. This study develops the model, places it beside related physics (entropy rate, entropic time, thermal time, Page–Wootters, the thermodynamics of clocks), tests it with four simulations, develops it in six steps (no background clock, direction, chaos, records, quantum, heat death), adds closed-form results, an interacting gas and a quantum many-body clock, and presents it as a paper prepared for arXiv."
 status: In progress
 order: 6.81
+theme: time
 date: 2026-12-07T00:45:00-05:00
 updated: 2026-12-07T18:43:00-05:00
 links:

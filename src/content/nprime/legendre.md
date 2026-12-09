@@ -3,6 +3,7 @@ title: "How far is Legendre's conjecture from failing? Three independent routes"
 summary: "Legendre's conjecture says there is always a prime between n² and (n+1)². It is unproved, even if the Riemann hypothesis is true. We measured how close it comes to failing in three ways that share no input: exact data (every n up to 10⁸, blocks up to 10¹⁶), a square-aware sieve model, and what proven theorems guarantee. All three agree: the worst case grows like log² n, while the conjecture allows 2n + 1. Several small exact facts are proved along the way, and the Erdős problem #458 range to 10²⁴ no longer assumes Legendre's conjecture. Paper v1.2 (draft, independently verified)."
 status: In progress
 order: 7.74
+theme: primes
 date: 2026-12-07T18:40:00-05:00
 updated: 2026-12-07T18:40:00-05:00
 links:

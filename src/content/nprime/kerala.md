@@ -3,6 +3,7 @@ title: "The Kerala school: Madhava's corrections taken to every depth"
 summary: "Phase 7. Madhava, Nilakantha and the Yuktibhasa sped up the series π/4 = 1 − 1/3 + 1/5 − … with a correction after the last term. We take that idea to every depth, find one formula for how fast it converges, show that its best use is exactly Lagrange's 1776 continued fraction, and carry the idea to Euler's product over the primes, tested on every prime below 10¹¹. Nine pre-registered tests, eight pass. The link to Lagrange is now proven. Paper draft v1.1 (PDF and LaTeX)."
 status: Live
 order: 7.65
+theme: indian
 date: 2026-12-07T16:02:00-05:00
 updated: 2026-12-07T17:56:00-05:00
 links:

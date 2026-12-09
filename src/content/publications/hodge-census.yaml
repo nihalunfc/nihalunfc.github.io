@@ -34,3 +34,6 @@ pdfSha256: fbeb54f0b6c8f508e4fbe8c74a74263dd44874ee4765beda53588371641520f6
 doi: "10.5281/zenodo.24982345"
 conceptDoi: "10.5281/zenodo.24982344"
 zenodo: https://zenodo.org/records/24982345
+theme: clay
+negatives:
+  - "Counting does not single out the degrees where the conjecture is still open (44, 51 and 52 look like settled degrees)."

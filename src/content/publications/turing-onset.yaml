@@ -33,3 +33,6 @@ pdfSha256: 6ed3fa17c835ff19b47b760f65750dbaba2b0b49ae572d999a196429acf45059
 doi: "10.5281/zenodo.24982428"
 conceptDoi: "10.5281/zenodo.24982427"
 zenodo: https://zenodo.org/records/24982428
+theme: emergence
+negatives:
+  - "Molecular noise does not rescue random chemistry: it only makes faint patterns where real ones are already possible."

@@ -3,6 +3,7 @@ title: "Verification of the emergence paper"
 summary: "\"When is something emergent?\" was checked twice more, like the other 36 papers: every proof step re-derived, every headline number recomputed with independent code (including a fresh reanalysis of the mouse-brain recordings), then a hostile-referee pass. Version 2.1 follows; no result is withdrawn."
 status: Live
 order: 1.64
+theme: verification
 date: 2026-12-08T15:05:00-05:00
 updated: 2026-12-08T15:05:00-05:00
 links:

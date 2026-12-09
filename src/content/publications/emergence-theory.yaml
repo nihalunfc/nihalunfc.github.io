@@ -40,3 +40,8 @@ pdfSha256: 6607967cb2e7a626602ec59e27c7d9324490654c97a659ee6f79ddb131ff4fba
 doi: "10.5281/zenodo.24982327"
 conceptDoi: "10.5281/zenodo.24982326"
 zenodo: https://zenodo.org/records/24982327
+theme: emergence
+negatives:
+  - "Brain-wide test under anaesthesia (pre-registered, 17 mice): 3 of 6 predictions failed. The brain reaches one nat in only 3 of 17 mice, areas do not switch together, and the brain total is not cleanly two-state."
+  - "Natural sleep (pre-registered, 39 sessions): emergence not supported. 0 of 29 sessions reach one nat (largest 0.14) and 0 of 7 transitions are abrupt."
+  - "Time count against entropy production (pre-registered): contradicted. The more irreversible the brain's activity, the fewer instants it tells apart (Spearman ρ = −0.31)."

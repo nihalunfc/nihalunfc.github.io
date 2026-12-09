@@ -3,6 +3,7 @@ title: "Roadmap of approaches"
 summary: "Every approach N Prime will take next, across mathematics, physics, statistics, machine learning, 3D and manifold visuals, computation and formal proof: for each, the goal, method, pros, cons, limitations, compute cost and expected outcome, ranked by priority."
 status: Live
 order: 2.2
+theme: start
 date: 2026-12-06T02:37:00-05:00
 updated: 2026-12-06T14:24:00-05:00
 links:

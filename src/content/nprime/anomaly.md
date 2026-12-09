@@ -3,6 +3,7 @@ title: "Is anything in the primes not yet predicted? A pre-registered search to 
 summary: "We wrote down 316 tests in advance, counted 4.8 billion primes exactly in 16 windows up to 3 × 10¹⁸, and compared every statistic with the best Hardy–Littlewood predictions, with multiple-comparison control and held-out replication. Prime pairs, triples and quadruples match to 1 part in 10,000. The consecutive-prime statistics deviate from the usual first-order model by hundreds of standard errors, but the deviations vanish when the same conjecture is carried to fourth order, with no fitted parameter. Result: negative, and documented. Paper v1.0 (draft)."
 status: In progress
 order: 6.83
+theme: primes
 date: 2026-12-07T16:35:00-05:00
 updated: 2026-12-07T18:30:00-05:00
 links:

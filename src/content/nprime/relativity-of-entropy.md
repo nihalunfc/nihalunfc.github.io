@@ -3,6 +3,7 @@ title: "Is there a relativity of entropy?"
 summary: "Time is relative. Is entropy? This study works out how entropy and the count of distinguishable instants transform between moving, accelerated and gravitating observers. Counts are invariant and rates are relative, as for time. In gravity, the entropy ledger runs on far-away (Killing) time. At horizons, entropy depends on what an observer can reach. One theorem ties it together: every instant has a free-energy price, so a system in equilibrium, even one full of entropy, has no time. Entropy does not make time; entropy being produced does."
 status: Live
 order: 0.615
+theme: time
 date: 2026-12-08T02:15:00-05:00
 updated: 2026-12-08T02:15:00-05:00
 links:

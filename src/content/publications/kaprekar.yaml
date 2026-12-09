@@ -36,3 +36,6 @@ pdfSha256: 5851682ce52b4d6ace8429c58d5fe47aa86ff1f7a5d5748a642064ad75f485da
 doi: "10.5281/zenodo.24982356"
 conceptDoi: "10.5281/zenodo.24982355"
 zenodo: https://zenodo.org/records/24982356
+theme: indian
+negatives:
+  - "Null results: self primes, Harshad, Demlo and Kaprekar numbers show nothing special about primes (5,263,827 self primes below 10^9 against 5,266,421 expected)."
