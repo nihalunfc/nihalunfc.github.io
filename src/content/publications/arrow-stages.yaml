@@ -1,0 +1,30 @@
+title: "Does the arrow of time emerge in stages? One entropy budget from molecules to organisms"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-08T16:13:00-05:00
+abstract: >-
+  The arrow of a level is the relative entropy between the forward and time-reversed path of that level's observable; its onset is where this
+  reaches one nat or 3.285 nats (a 90 % correct verdict on direction). (i) Ledger (proven): for nested coarse-grainings the arrow splits exactly
+  into the arrow seen at the top plus a non-negative arrow hidden at each level; going up a level never creates arrow. In an exactly solvable
+  six-state motor the rate falls from 3.73 (reactions) to 2.32 (states), 1.13 (position) and about 0 (a binary readout). (ii) Any single linear
+  readout of a stationary Gaussian process is reversible, so a linear chemical network's arrow lives only in the joint motion of species; in
+  coupled noisy oscillators the collective phase carries the whole budget at every coupling and synchrony copies it into every cell.
+  (iii) The rhythm arrow a = 2/r nats per cycle is bounded by 2n tanh(A/2n). (iv) Data: kinesin-1 carries 0.38–2.7 nats per step; E. coli
+  division cycles (86,654 cycles, 8 conditions) carry 38–292 nats per cycle and, over 8 generations, up to 2.35 times the arrow of their
+  shuffled cycles (significant in 7 of 8 sets); human heartbeats (54 subjects, 24 h) carry 63 nats per beat but only 134 over 3,000 beats,
+  against 216,000 shuffled. One budget, obeyed at every level by 10 to 10^21 times; the arrow is not created level by level but re-expressed
+  in new collective variables, in three regimes (renewal, error-corrected, controlled).
+keywords: [arrow of time, entropy production, coarse graining, emergence, thermodynamic uncertainty relation, molecular motors, kinesin, cell cycle, E. coli, heart rate, synchronization]
+subjects: [cond-mat.stat-mech, physics.bio-ph, q-bio.QM]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Arrow-Stages-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Arrow-Stages-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/arrow-stages
+page: n-prime/arrow-stages
+note: "Study G5, companion to When is something emergent? and How much time is there?"
+bibkey: sulaiman2026arrowstages
+order: 4.5
+pdfSha256: 7d50fb8f03e6e6d0860b0cbc65b269b7c0f4ff1afc3dc0c4431e1173837bdf55
