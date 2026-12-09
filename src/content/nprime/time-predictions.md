@@ -1,16 +1,18 @@
 ---
 title: "Ten ways to break the quantity of time"
-summary: "A companion to the flagship paper. The quantity of time, the number of instants a system can tell apart, makes predictions that can be wrong. Ten are listed, each with a value, an uncertainty, the measurement that would refute it and the published numbers that already bear on it: a kinesin run tells about 7 instants apart, a circadian clock read from its phase alone forgets which day it is, a resonator clock beats the counter limit by exactly twice its quality factor, and a forecast for the primes was registered and then checked at 10^10 and 10^11. The core laws are machine-checked in Lean."
+summary: "A companion to the flagship paper. The quantity of time, the number of instants a system can tell apart, makes predictions that can be wrong. Ten are listed, each with a value, an uncertainty, the measurement that would refute it and the published numbers that already bear on it: a kinesin run tells about 7 instants apart, a circadian clock read from its phase alone forgets which day it is, a resonator clock beats the counter limit by exactly twice its quality factor, and a forecast for the primes was registered and then checked at 10^10, 10^11 and 10^12, with two more forecasts hit at 10^13. The core laws are machine-checked in Lean."
 status: Live
 order: 0.63
 date: 2026-12-08T00:55:00-05:00
-updated: 2026-12-08T00:55:00-05:00
+updated: 2026-12-08T18:40:00-05:00
 links:
   - { label: "Note v1.0 (PDF)", href: "/downloads/science/n-prime/Time-Predictions-Note-v1.0.pdf" }
   - { label: "Note source (.tar.gz)", href: "/downloads/science/n-prime/Time-Predictions-Note-v1.0-source.tar.gz" }
   - { label: "Code: nprime.quantity_predictions (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/quantity_predictions.py" }
   - { label: "Lean proofs: QuantityOfTime.lean (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/QuantityOfTime.lean" }
   - { label: "All numbers (JSON)", href: "/n-prime/time-predictions/results.json" }
+  - { label: "Prime clock to 10^13 (JSON)", href: "/n-prime/time-predictions/primeclock-1e13.json" }
+  - { label: "Code: nprime.primeclock_check (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/primeclock_check.py" }
   - { label: "Flagship: how much time is there?", href: "/n-prime/quantity-of-time/" }
   - { label: "Machine-checked proofs", href: "/n-prime/proofs/" }
 versions:
@@ -27,7 +29,9 @@ parts:
   - { name: "Resonator law 2Q, Langevin check", done: true }
   - { name: "Prime-clock forecast registered, checked at 10^10 and 10^11", done: true }
   - { name: "Core laws machine-checked in Lean 4", done: true }
-  - { name: "Prime clock at 10^12 (open to anyone)", done: false }
+  - { name: "Prime clock at 10^12: hit (0.710205)", done: true }
+  - { name: "Prime clock at 10^13: both forecasts hit (0.706598)", done: true }
+  - { name: "Prime clock at 10^14 to 10^18 (forecasts registered, open to anyone)", done: false }
 ---
 
 **Companion to the [flagship paper](/n-prime/quantity-of-time/).** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 8 December 2026, 12:55 AM ET.
@@ -48,7 +52,7 @@ parts:
 | P6 | Resonator clock beats the counter limit by | exactly 2Q | new |
 | P7 | Quantum (Page–Wootters) clock with record strength p | ≈ 1 + Np (table in the note) | proven |
 | P8 | Size at which a phase emerges, exponent | 2β+γ = dν (3D Ising 1.890) | inherited + new |
-| P9 | The primes as a clock, N_T/π(N) at 10^12 | 0.7096 ± 0.0009 | forecast |
+| P9 | The primes as a clock, N_T/π(N) at 10^12 | 0.7096 ± 0.0009 | forecast, hit (0.710205) |
 | P10 | Planck times per Hubble time; counter limit | √(S/π); exactly half | speculative |
 
 ## The predictions in brief
@@ -78,9 +82,23 @@ with `$Q$` the quality factor (`$2Q/\sqrt{F}$` with amplifier noise figure `$F$`
 | N | 10^10 | 10^11 | 10^12 | 10^15 | 10^18 |
 |---|---|---|---|---|---|
 | forecast | 0.7191(4) | 0.7140(6) | 0.7096(9) | 0.7000(14) | 0.6934(19) |
-| exact | **0.71941** | **0.71442** | open | open | open |
+| exact | **0.71941** | **0.71442** | **0.710205** | open | open |
 
-Both checks hit, at the upper edge of the forecast. Anyone with a fast sieve can test `$10^{12}$` in minutes; a value outside 0.7087 to 0.7105 refutes the forecast. **[Forecast]**
+All three checks hit, each about two-thirds of the way to the upper edge. **[Forecast, held to 10^12]**
+
+**P9 at `$10^{13}$` (8 December 2026, 6:40 PM ET).** While an exact sieve pass was still at `$2\times10^{11}$`, I committed two forecasts for `$10^{13}$` to GitHub ([registration](https://github.com/nihalunfc/nprime/blob/main/docs/research/PRIMECLOCK_1E13_PREREG.md), 2:41 PM ET). The first applies the frozen P9 code at a new height: 0.70596 ± 0.00106. The second integrates the order-3 Hardy–Littlewood gap law over the whole history and adds the measured remainder, which shrinks like `$L^{-2.8}$` with `$L=\ln N$`: 0.70659 ± 0.00010. The exact value is **0.706598** (`$\pi(10^{13}) = 346{,}065{,}536{,}839$`, as published). Both forecasts hit, the sharp one by 0.000008.
+
+![Prime clock to 10^13](/n-prime/time-predictions/fig_primeclock_1e13.png)
+
+**How fast the limit is reached.** At `$10^{13}$` the ratio is still 7.8% above `$e^{\gamma-1} = 0.65522$`. Its distance in nats, `$\ln(N_T/\pi) - (\gamma-1) = 0.0755$`, follows the first-order law `$(\ln 2\pi L - 1)/2L$` to within 4.8% (6.0% at `$10^{10}$`, closing). The order-3 law explains all but 0.00058 nats, and that remainder falls like `$L^{-2.84}$`, as a next term of order `$1/L^3$` would. In 70 exact shells between `$10^8$` and `$10^{13}$`, the local `$E[S\ln S]$` follows the same pattern. The approach is the slow Hardy–Littlewood one: within 1% only near `$10^{145}$`.
+
+**New forecasts, registered before any computation above `$10^{13}$`:**
+
+| N | 10^14 | 10^15 | 10^16 | 10^18 |
+|---|---|---|---|---|
+| forecast | 0.70347(5) | 0.70073(10) | 0.69832(20) | 0.69422(40) |
+
+Each sits inside the wider P9 band where P9 named a height. An exact pass to `$10^{14}$` takes about a day on four cores; a value outside 0.70342 to 0.70352 refutes the method. **[Forecast]**
 
 **P10. How much time the universe can hold.** The number of Planck times in a de Sitter Hubble time is exactly `$\sqrt{S_{\rm dS}/\pi} \approx 10^{61}$`, and a counter with the horizon's entropy could tell exactly half that many instants apart. With today's entropy (`$3.1\times10^{104}\,k_B$`, mostly black holes) a counter could resolve only about `$9\times10^{-35}$` s, while records could hold `$4.5\times10^{104}$` instants, far more than the Planck times since the Big Bang. The universe has entropy enough to record its history at Planck resolution, but not to count it. Nothing can test this today. **[Speculative]**
 
