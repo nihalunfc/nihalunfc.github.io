@@ -20,7 +20,7 @@ parts:
   - { name: "Entropy and information in the odd/even pattern", done: true }
   - { name: "The 3x+1 tree as a network (traffic, highways)", done: true }
   - { name: "Paper draft (on Publications as Draft)", done: true }
-  - { name: "Constant C(a, L) of the cycle law, and the highway exponent at larger sizes", done: false }
+  - { name: "Constant C(a, L) of the cycle law, and the highway exponent at larger sizes", done: true, note: "C(a, L) derived with no free parameter (0.94 to 1.22 of measured); highway exponent 1.88 to 2.18 at 10× size" }
 versions:
   - version: "1.2"
     time: 2026-12-07T18:30:00-05:00
@@ -115,7 +115,15 @@ So every number 2^(L/a) is a birth point. Just above it, that kind of loop is im
 
 ![Left: fitted exponent for each of 21 resonances, labelled L/a, all between 0.94 and 1.12, blue below θ = 2 and red above it, inside a ±15% band around 1. Right: the constant C(a, L) on a log scale, falling from 0.5 for a = 1 to below 0.01 for a = 7](/n-prime/collatz/k10_resonances.jpg)
 
-**Result.** All 21 exponents lie between 0.94 and 1.12, so the 1/distance law held at every resonance tested (the bar was 80% within 15%). It holds above θ = 2 too, where almost every orbit escapes: loops are still born at the resonances there. Of 144,589 loops, none breaks the bound and none appears just above a resonance. **Measured.** The number in front, C(a, L), falls fast as loops get longer (0.5 for one odd step, about 0.09 for two, 0.0006 to 0.005 for seven) and grows with L. Its exact form is open.
+**Result.** All 21 exponents lie between 0.94 and 1.12, so the 1/distance law held at every resonance tested (the bar was 80% within 15%). It holds above θ = 2 too, where almost every orbit escapes: loops are still born at the resonances there. Of 144,589 loops, none breaks the bound and none appears just above a resonance. **Measured.** The number in front, C(a, L), falls fast as loops get longer (0.5 for one odd step, about 0.09 for two, 0.0006 to 0.005 for seven) and grows with L. Its form is derived in the next paragraph.
+
+**The constant C(a, L), derived (added 10 December 2026).** Count the loops by their parity pattern. A loop with a odd steps and L halvings has a pattern of a + L symbols, and for coprime a and L there are binom(a+L, a)/(a+L) distinct patterns up to rotation. Treat the parities along an orbit as fair coin flips, so a given pattern of a + L steps is followed with probability 2^−(a+L). Over one loop the start is multiplied by θ^a/2^L = 1 − ε, with ε ≈ a·δ·2^(−L/a) just below the resonance, while the rounding up at each odd step adds a bounded amount R. A start x closes the loop when εx = R, and summing over x gives 1/ε loops per pattern. Together:
+
+```math
+C(a, L) \approx \frac{1}{a+L}\binom{a+L}{a}\, 2^{-(a+L)}\, \frac{2^{L/a}}{a}.
+```
+
+There is no free parameter. It gives exactly 1/2 for a = 1 (the proven 2-cycle count) and 0.0884 for a = 2, L = 1 (measured 0.0884). Across all 21 measured resonances, measured over predicted is between 0.94 and 1.22, median 1.06 ([numbers](https://github.com/nihalunfc/nprime/blob/main/docs/results/collatz/C_followup.json)). The excess grows with L/a, which points to the coin-flip assumption: after many halvings the parities are not quite fair. **Model (heuristic derivation), exact for a = 1.**
 
 **Why it matters.** The Collatz rule sits at θ = 3/2. The resonances closest above it are 2^(3/5), 2^(10/17), 2^(17/29), ... which come ever closer to 3/2. A loop in 3x+1 would have to be one of these, with its smallest member below 1/(2^(L/a) − 3/2). The computer checks to 2⁷¹ already rule out every such loop up to enormous lengths. This page re-derives that picture from the family; it does not add a new bound for 3x+1.
 
@@ -139,6 +147,8 @@ So every number 2^(L/a) is a birth point. Just above it, that kind of loop is im
 - There are **highways**: 94% of all starts pass through 5, 48% through 13, 46% through 40 and 17.
 
 **What failed.** We predicted (in advance) that the heaviest highways thin out with tail exponent 2. On the planned range we measured 1.65: **failed**. A follow-up on larger numbers moves it to 1.95 to 2.1, so it may hold in the limit, but we did not plan that follow-up, so it stays a hint.
+
+**At ten times the size (added 10 December 2026).** We repeated the tail measurement with every start below 10⁹ and every node below 10⁷, ten times the earlier sizes. In the decade 10⁵ to 10⁶ the Hill estimate is 1.95 to 2.18, as before, and in the new decade 10⁶ to 10⁷ it is 1.88 to 2.01 (nodes 1 and 2 mod 3, top 1% and 0.2%). At both sizes the exponent sits within about 0.2 of 2 and does not drift away. That supports exponent 2 in the limit, but the pre-registered test on the planned range still counts as failed. **Measured.**
 
 ## 7. Things that gave nothing
 

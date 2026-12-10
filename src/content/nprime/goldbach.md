@@ -44,7 +44,7 @@ parts:
   - { name: "Hardy–Littlewood derivation of the wobble: shape and size", done: true }
   - { name: "The factor of two: the prime 2", done: true }
   - { name: "Partial-count windows at 10¹², 10¹⁴ (out of sample)", done: true }
-  - { name: "Closed form for the slope 0.574", done: false }
+  - { name: "Closed form for the slope 0.574", done: false, state: limit, note: "Reduced exactly to one prime-pair sum; the slope drifts from 0.60 to 0.50 and seems to tend to ½. A derivation needs second-order Hardy–Littlewood pair counts over primes, which are unproven" }
 ---
 **N Prime study GB1.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run, 7 December 2026.
 
@@ -124,6 +124,14 @@ The slope, measured separately at each height, is 0.584, 0.539 and 0.576 (times 
 **Why the odds set the wobble.** A sum of yes/no events is quietest when each event is nearly certain. After the small primes have ruled out most candidates, each surviving 2n − p is prime with fairly high odds, and a coin that lands heads with probability w varies by w(1 − w), less than w. The higher the odds, the quieter the count. Counting the prime 2 doubles the odds, so it doubles the quieting.
 
 **Test out of sample.** We counted partial sums exactly in windows of 8.4 million consecutive even numbers at 10⁸, 10¹⁰, **10¹²** and **10¹⁴** (the last two never used before), for y from 1,000 to 1,000,000. With the prime 2 counted, prediction and data agree with no fitted number: χ²/n = 0.24 at 10¹⁰, 0.29 at 10¹², 1.6 at 10¹⁴, and predicted over measured drop = 1.02 ± 0.04 over all 40 points (0.51 without the 2). The predicted slope of the line is 0.574 at every height; the slope measured on 7 December was 0.569. **Model, passed.**
+
+**Where the slope comes from (added 10 December 2026).** The prediction can be reduced to one sum over pairs of the small primes. Up to terms of order 1/π(y),
+
+```math
+(1-F)\,\ln 2n \;=\; 2\,\big(1 - D(y)\big),\qquad D(y)=\frac{1}{\pi(y)}\sum_{p\ne p'\le y}\Big(Q(p'-p)\,g_p\,g_{p'}-1\Big),
+```
+
+where Q is the pair factor of the Hardy–Littlewood rules and g_p = 1/(1 − 1/((p − 1)(p − 2))). This matches the full prediction to 10⁻³. So the height 2n only enters through 1/ln 2n, which is why the slope is the same at every height, and the slope is twice the rate at which D(y) falls with ln y. Computing D(y) up to y = 10⁸ shows the slope is **not constant**: 0.60 for y up to 10⁶, 0.53 from 10⁴ to 10⁶, and 0.50 from 10⁶ to 10⁸. It seems to approach **½**, half the slope of 1 in Montgomery and Soundararajan's formula for primes in short intervals. The 0.574 we measured is the value over the range we could test, not a constant. **Numerical; the limit ½ is a conjecture.** A derivation would need the Hardy–Littlewood pair counts over primes with their second-order terms, which are themselves unproven, and we did not finish it. [Code](https://github.com/nihalunfc/nprime/blob/main/nprime/goldbach_slope.py) · [numbers](https://github.com/nihalunfc/nprime/blob/main/docs/results/GB2_slope_pair_sum.json).
 
 **Other suspects, ruled out.** Counting each pair twice: the partial counts count each p once, and doubling the pair term instead gives nonsense (F between 6 and 4,000). The Montgomery–Soundararajan pair sum: it is what makes the line slope, and it was already in. Second-order Hardy–Littlewood terms: too small by a factor of 1,000. We also re-derived the whole formula a second way, for a sieve model we can simulate, and it matches simulations.
 
