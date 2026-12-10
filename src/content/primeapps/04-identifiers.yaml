@@ -29,7 +29,7 @@ items:
     why: "The weighted sum 10·d₁ + 9·d₂ + … + 1·d₁₀ must be divisible by the prime 11 (with 'X' for 10). It detects every single-digit error and every transposition. ISBN-13 switched to mod 10 for barcode compatibility and lost part of that guarantee."
     src:
       - { t: "Wikipedia: ISBN (check digits)", u: "https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits" }
-      - { t: "International ISBN Agency: ISBN users' manual", u: "https://www.isbn-international.org/content/isbn-users-manual" }
+      - { t: "ISO 2108:2017, International Standard Book Number (ISBN)", u: "https://www.iso.org/standard/65483.html" }
     tags: [books, libraries]
   - name: "ISSN"
     sub: "Publishing and research"
