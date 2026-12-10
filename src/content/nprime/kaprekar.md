@@ -5,7 +5,7 @@ status: Live
 order: 7.62
 theme: indian
 date: 2026-12-07T16:12:00-05:00
-updated: 2026-12-07T19:02:00-05:00
+updated: 2026-12-10T06:02:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Kaprekar.lean" }
   - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Kaprekar-Paper-v1.1.pdf" }
@@ -39,7 +39,7 @@ parts:
 ---
 **Phase 7.** Nihal Vellaramkallingal Sulaiman. 7 December 2026.
 
-**✓ Machine-checked (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the two-digit step (the routine acts by j ↦ |B + 1 − 2j| ≡ ±2j), the cycle length λ(p) of every state when B + 1 = p is prime, and the criterion (λ(p) = (p − 1)/2 exactly when 2 or −2 is a primitive root mod p) are checked. The orbit count φ(d)/(2λ(d)) for composite B + 1 and the GRH density 3A/2 are not part of the formal check.
+**✓ Machine-checked (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the two-digit step (the routine acts by j ↦ |B + 1 − 2j| ≡ ±2j), the cycle length λ(p) of every state when B + 1 = p is prime, and the criterion (λ(p) = (p − 1)/2 exactly when 2 or −2 is a primitive root mod p) are checked. For composite B + 1 the orbit count φ(d)/(2λ(d)) is checked on the group (ℤ/d)^×/{±1} for every odd d > 2; the step from digit states to that group is checked by computer to base 10⁴. The GRH density 3A/2 is not part of the formal check.
 
 **The short answer.** D. R. Kaprekar (1905–1986) was a school teacher in Devlali who found 6174: take any four-digit number with two different digits, sort its digits high-to-low and low-to-high, subtract, and repeat. Within seven steps you reach 6174, and 7641 − 1467 = 6174 again. He also found *self numbers*: numbers that are not "a number plus its own digit sum" (20 is one; 21 = 15 + 1 + 5 is not). Both were published as puzzles. This study runs them in **every base and every digit length** a computer can reach, and asks why they behave as they do and whether prime numbers play any part.
 

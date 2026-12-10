@@ -5,7 +5,7 @@ status: In progress
 order: 0.657
 theme: emergence
 date: 2026-12-08T16:25:00-05:00
-updated: 2026-12-10T05:10:00-05:00
+updated: 2026-12-10T06:18:00-05:00
 links:
   - { label: "Paper draft v0.1 (PDF)", href: "/downloads/science/n-prime/Altermagnet-Clocks-Paper-v0.1.pdf" }
   - { label: "Code and write-up: nprime altermagnet", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ALTERMAGNET.md" }
@@ -21,7 +21,8 @@ parts:
   - { name: "Comparison with MnTe neutron data and prior work", done: true }
   - { name: "Paper draft v0.1", done: true }
   - { name: "Freely decaying magnons", done: true, note: "Section 4: a magnon excited once and left to decay; two hands give 4 to 12 times the instants of one." }
-  - { name: "Many-wavevector packets and a 3D MnTe model", done: false }
+  - { name: "Many-wavevector packets (many hands)", done: true }
+  - { name: "A 3D MnTe model with the published couplings", done: false, state: limit, note: "The fitted exchange couplings that split MnTe's magnons are given in papers on arxiv.org, which this analysis cannot reach, so a 3D model with the published values could not be built and checked here" }
 ---
 **Study AM1.** Nihal Vellaramkallingal Sulaiman, 8 December 2026.
 
@@ -88,13 +89,37 @@ Left: the best count against Q. Grey (antiferromagnet) follows √(2Q) to within
 
 One hand can only tell where it is within one turn, so its count is set by the read-out noise alone (about 2π/σ divided by a constant) and hardly grows with the lifetime. Two hands keep counting turns for as long as the signal lasts, so the gain grows roughly as the square root of the lifetime. The best split here is 10–20% of the frequency, larger than for a driven spin wave, because a fading signal leaves less time for a slow hand. For MnTe's measured split of about 6% the advantage needs spin waves that last tens of turns. *(Data: `docs/results/AM_decay.json`, code `nprime/altermagnet_decay.py`.)*
 
+### Packets of many wavevectors (added 10 December 2026)
+
+A real spin-wave signal is rarely one wave. A packet holds several wavevectors, and each one ticks at its own rate, so the packet is a clock with many hands. Here each hand has its own phase noise, the quality is Q = 300, and the count is the exact information about the time carried by one snapshot of all the hands (estimated by Monte Carlo and checked against the exact two-hand calculation to within 1%).
+
+| hands | best count N_T |
+|---|---|
+| 1 | 16 |
+| 2 | 44 |
+| 3 | 69–75 |
+| 4 | 104 |
+| 6 | at least 137 |
+
+**More hands, more instants, roughly in proportion.** Beyond two hands each extra hand adds about 20–30 instants. The best spread of rates grows with the number of hands: about 25% of the mean frequency for two hands, 40–60% for three and four. Spreading the rates evenly works about as well as nesting them like the hands of a watch. The six-hand value was only scanned up to a 25% spread, so it is a lower bound.
+
+**The altermagnet's edge shrinks in a packet.** In an ordinary antiferromagnet the two spin-wave chiralities have the same frequency, so each wavevector gives two hands that tick together; an altermagnet splits them. With MnTe's measured split (6%) and both antiferromagnet hands counted:
+
+| wavevectors | spread of rates | antiferromagnet | altermagnet | gain |
+|---|---|---|---|---|
+| 1 | 0 | 22.8 | 25.9 | 1.14× |
+| 2 | 5% | 38.6 | 50.9 | 1.32× |
+| 2 | 15% | 70.8 | 84.9 | 1.20× |
+
+Different wavevectors already tick at different rates in any magnet, so a packet gives an antiferromagnet its own second hand. The altermagnet still wins, but by 15–30% rather than by the larger factors of a single, isolated wave. Counting only one antiferromagnet hand per wavevector, as a single chirality measurement would, the gain is about 2× for packets and 1.6× for a single wave. *(Data: `docs/results/AM_packets.json`, code `nprime/altermagnet_packets.py`.)*
+
 ## Prior work and credit
 
 Altermagnetism: Šmejkal, Sinova, Jungwirth, *Phys. Rev. X* 12, 031042 and 040501 (2022). Chiral magnons: Šmejkal *et al.*, *Phys. Rev. Lett.* 131, 256703 (2023, RuO₂). MnTe: band splitting, Krempaský *et al.*, *Nature* 626, 517 (2024); chiral split magnons by neutrons, Liu *et al.*, arXiv:2408.16490; switchable chirality, Liu *et al.*, arXiv:2605.14124; chiral altermagnon by RIXS, Jost *et al.*, arXiv:2501.17380. FeF₂ splitting about 35 μeV: Sears *et al.*, arXiv:2601.04303. RuO₂ is contested (no order seen by muons and neutrons: Hiraishi *et al.* 2024; Kessler *et al.* 2024). Magnon interactions: Gohlke *et al.*, *Phys. Rev. Lett.* 131, 186702 (2023). Magnon pseudospin precession in altermagnets: Denisov and Žutić, arXiv:2610.09035. Oscillator linewidth model: Kim, Tiberkevich, Slavin, *Phys. Rev. Lett.* 100, 017207 (2008). New here: the one-nat comparison, the band-level information budget, and the snapshot time count with its Q^(2/3) vernier law.
 
 ## Limits
 
-Classical spins and linear spin waves; a 2D grid with an easy axis stands in for the real 3D crystals; spin waves are driven at constant size or, in the last part of section 4, left to decay; the simulation's information values carry about 10 % noise; the vernier rule is a heuristic, not a proof. Next: packets of many wavelengths (many hands) and a 3D MnTe model with the published couplings.
+Classical spins and linear spin waves; a 2D grid with an easy axis stands in for the real 3D crystals; spin waves are driven at constant size or, in the last part of section 4, left to decay; the simulation's information values carry about 10 % noise; the vernier rule is a heuristic, not a proof; the packet calculation treats the phase noise of different wavevectors as independent. A 3D MnTe model with the published couplings is still to be built.
 
 ## Try it
 
