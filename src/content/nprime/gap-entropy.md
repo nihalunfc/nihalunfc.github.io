@@ -5,7 +5,7 @@ status: In progress
 order: 6.805
 theme: primes
 date: 2026-12-07T14:10:00-05:00
-updated: 2026-12-10T02:55:00-05:00
+updated: 2026-12-10T04:22:00-05:00
 links:
   - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.1-source.tar.gz" }
@@ -42,7 +42,7 @@ parts:
   - { name: "Three-point model, tested on predictions stored before counting", done: true }
   - { name: "Rate of approach to D, with all constants (v1.1)", done: true }
   - { name: "Rate for the primes up to the constant term (conditional, v1.1)", done: true }
-  - { name: "Compare with the registered windows at 10³⁵ … 10¹⁰⁰ (study F1)", done: false, state: running }
+  - { name: "Compare with the registered windows at 10³⁵ … 10¹⁰⁰ (study F1)", done: true }
   - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study T1c of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026; version 1.1 (the rate of approach) 10 December 2026. A follow-up to experiment E12 of [study T1](/n-prime/time-entropy/), where we measured the entropy of prime gaps up to 10¹⁸ and found a limiting value D.
@@ -102,7 +102,7 @@ with γ Euler's constant. *(Proven: Theorem 4.)* So the distance shrinks like ln
 
 **For the real primes.** If the primes' gap law differs from the model only by relative corrections of size about (ln *g*)/*L*, which is what the three-point model below predicts, the same formula holds for the primes except for the constant *c*₀. *(Conditional: Proposition.)* The ln *g* correction itself moves the deficit by less than 0.05/*L*.
 
-**Checks.** The formula agrees with the exact model to 0.02% at *L* = 10⁶. The elementary steps of the proof (divisibility under the geometric law, the local identities behind −ln 2, the sign of every term of the constant *R*₁, and the second-order reduction) are machine-checked in Lean 4 with Mathlib. The contour integral at the heart of the proof is beyond what Mathlib formalises today. At the heights where primes can be counted (ℓ ≈ 3.5–4) the series is not yet accurate, so the data are compared with the exact model, as before. New windows at 10³⁵ … 10¹⁰⁰, with predictions registered before counting, are being counted in study F1 ([pre-registration](https://github.com/nihalunfc/nprime/blob/claude/project-thread-8kdmn7/docs/research/FORECASTS_BIG_PREREG.md)).
+**Checks.** The formula agrees with the exact model to 0.02% at *L* = 10⁶. The elementary steps of the proof (divisibility under the geometric law, the local identities behind −ln 2, the sign of every term of the constant *R*₁, and the second-order reduction) are machine-checked in Lean 4 with Mathlib. The contour integral at the heart of the proof is beyond what Mathlib formalises today. At the heights where primes can be counted (ℓ ≈ 3.5–4) the series is not yet accurate, so the data are compared with the exact model, as before. **Test at 10³⁵ … 10¹⁰⁰ (study F1, 10 December).** Six new windows of a billion numbers each, at 10³⁵, 10⁴⁰, 10⁵⁰, 10⁶², 10⁷⁵ and 10¹⁰⁰ (49 million gaps), were counted after their predictions had been registered. The deficit keeps rising, from 0.0888 to 0.0941 bits, and the three-point model passes all six (χ² = 9.0 for 6 points; the simple model gives 48.9). They also test the transfer to the primes: the theorem says the primes and the model may differ only by a term of size 1/*L*. Across all 16 windows from 10¹⁸ to 10¹⁰⁰ (*L* from 41 to 230), *L* × (primes − model) stays between 0.03 and 0.07 nats, with no trend, while *L* × (distance to D) grows with ln *L* · ln ln *L*, as proved. In Kerr's normalisation the deficit stays below κ, by 1.75 to 2.18 thousandths of a nat, and has nearly levelled off by 10¹⁰⁰. That matches the model's predicted turning point near 10⁶², after which it must come back to κ from below. *(Numerical.)*
 
 ## A three-point model that fits
 
@@ -129,4 +129,4 @@ Kerr's deficit falls steadily from 10⁶ to 10¹⁶, which suggests it approache
 | Same rate for the primes, up to the constant | Conditional |
 | A(*g*) = *g* − ln *g* + O(1); three-point fit; overshoot in the data | Numerical |
 
-**Next.** Find the constant *c*₀ for the primes. Compare with the windows at 10³⁵ … 10¹⁰⁰. Add the next term to the three-point model. Measure the extra order carried by *pairs* of consecutive gaps.
+**Next.** Find the constant *c*₀ for the primes (the data put it roughly at 0.46, against 0.575 for the model). Add the next term to the three-point model. Measure the extra order carried by *pairs* of consecutive gaps.
