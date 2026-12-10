@@ -1,0 +1,34 @@
+title: "Irreversible but poor in instants: the brain's count of distinguishable moments follows its energy use, not the arrow visible in its activity"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-10T04:15:00-05:00
+abstract: >-
+  A pre-registered re-test of the finding that the brain's count of distinguishable instants N_T = exp I(t; X_t) falls as its activity
+  becomes more irreversible. The entropy estimate used earlier was about 90% finite-sample bias (0.031 nats per bin on time-shuffled data
+  against 0.035 on real data). With a cross-validated many-variable estimator, checked on processes with known entropy production, the
+  finding holds within sessions: the more irreversible state keeps fewer instants in 40 of 48 state pairs in rat neocortex, 217 of 337 in
+  human sleep EEG and 61 of 78 in awake mice, with NREM sleep the clearest case. Firing rate, the brain's main energy cost, moves with
+  N_T (96/107 and 43/48 pairs in sleep and anaesthesia; 49/78 in awake mice). The single-history count is invariant under time reversal,
+  and in a simulated process a fast rhythm raises entropy production by four orders of magnitude while cutting the count five-fold. The
+  heat spent rises with the count; the visible arrow, at timescales up to a few seconds, falls with it.
+keywords: [quantity of time, entropy production, time irreversibility, sleep, neural decoding, pre-registration, thermodynamics of the brain]
+subjects: [q-bio.NC, cond-mat.stat-mech]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Time-Dissipation-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Time-Dissipation-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/time-dissipation
+page: n-prime/time-dissipation
+note: "Pre-registered; three fresh data sets."
+bibkey: sulaiman2026timedissipation
+order: 0.13
+pdfSha256: a024cc00d6c2dbec762396f5da2210fad6201d1dccd358f91b294e0bbaee8885
+theme: time
+negatives:
+  - "The earlier entropy-production estimate was about 90% finite-sample bias; its sign flips once all recorded time is pooled."
+  - "Slow (5 s) irreversibility does not rise with the time count in the pooled pre-registered test, in any data set."
+  - "Fast (50 ms) irreversibility falls with the count only in rat neocortex, not in the earlier data, awake mice or EEG."
+  - "Firing rate moves with the count in only 63% of awake-mouse state pairs, below the 75% threshold; EEG power cannot stand in for energy."
+  - "The registered rule 'contradiction robust' gives a mixed verdict: the earlier data and 1 of 3 fresh sets."

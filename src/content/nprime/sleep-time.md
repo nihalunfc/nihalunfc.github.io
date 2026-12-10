@@ -5,12 +5,13 @@ status: In progress
 order: 0.656
 theme: emergence
 date: 2026-12-08T16:50:00-05:00
-updated: 2026-12-08T16:50:00-05:00
+updated: 2026-12-10T04:15:00-05:00
 links:
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/SLEEP_TIME_PREREG.md" }
   - { label: "Code and write-up: nprime sleep-time", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/SLEEP_TIME.md" }
   - { label: "Every number (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/G5_sleep_time.json" }
   - { label: "Summary per session (JSON)", href: "/n-prime/sleep-time/summary.json" }
+  - { label: "Re-test of the entropy result (study TD)", href: "/n-prime/time-dissipation/" }
   - { label: "Anaesthesia test (study G4)", href: "/n-prime/brain-onset/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
   - { label: "When is something emergent?", href: "/n-prime/emergence-theory/" }
@@ -19,8 +20,8 @@ parts:
   - { name: "39 sleep sessions (24 rat, 15 mouse) + 18 isoflurane sessions", done: true }
   - { name: "Sleep emergence: six predictions, 1 passes", done: true }
   - { name: "Time count N_T awake vs NREM vs REM vs isoflurane, with controls", done: true }
-  - { name: "Neocortex-wide sleep recordings (more areas)", done: false, state: running, note: "Running in the brain-recordings study of time count and entropy production" }
-  - { name: "A better entropy-production estimator (many variables, longer memory)", done: false, state: running, note: "Running in the brain-recordings study of time count and entropy production" }
+  - { name: "Neocortex-wide sleep recordings (more areas)", done: true, note: "Rat neocortex, 18 sessions: see /n-prime/time-dissipation/" }
+  - { name: "A better entropy-production estimator (many variables, longer memory)", done: true, note: "Cross-validated many-variable estimator: see /n-prime/time-dissipation/" }
 ---
 **Study G5.** Nihal Vellaramkallingal Sulaiman, 8 December 2026.
 
@@ -65,6 +66,8 @@ parts:
 ## 4. Time against entropy, and order against time
 
 ![Left: time count against entropy production, NREM points on the right with low counts. Middle: time count against state entropy. Right: change in brain-level order against change in time count, almost all points in the lower-right quadrant](/n-prime/sleep-time/g5_entropy_order.jpg)
+
+> **Update, 10 December 2026.** A pre-registered re-test ([study TD](/n-prime/time-dissipation/)) found that the entropy-production estimate used here was about 90% finite-sample bias, so the number below cannot decide the question. With a better estimator and three fresh data sets the main finding holds inside one brain: the more irreversible state keeps fewer instants, and NREM sleep is the clearest case. Energy use (firing rate) moves the other way.
 
 **Entropy production (pre-registered T3: contradicted).** The more irreversible the activity, the fewer moments it tells apart: Spearman ρ = −0.31 (p = 0.0002), and −0.36 with firing rate held fixed. Within single sessions, the time count and irreversibility move in opposite directions in 73 of 107 state pairs. NREM sleep is the most irreversible state and keeps the least time.
 
