@@ -5,7 +5,7 @@ status: In progress
 order: 6.805
 theme: primes
 date: 2026-12-07T14:10:00-05:00
-updated: 2026-12-10T04:22:00-05:00
+updated: 2026-12-10T07:23:00-05:00
 links:
   - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.1-source.tar.gz" }
@@ -117,6 +117,10 @@ This **three-point model has no adjustable parameter**. We wrote its predictions
 ![Left: distance of the model from D against the scale L, on log axes, with the version 1.0 fit (0.537 ln L − 2.03)/L, now replaced by the proved formula above. Right: the all-integer deficit minus κ against the mean gap: data from 10⁴ to 10¹⁷ fall toward zero from above, data from 10¹⁸ to 10³⁰ cross zero near 10²³ and go below; the model curve dips to a minimum near L ≈ 143 and returns to zero from below.](/n-prime/gap-entropy/fig2_approach.png)
 
 Kerr's deficit falls steadily from 10⁶ to 10¹⁶, which suggests it approaches κ from above. Converted to his normalisation, our windows at 10⁶ and 10¹⁶ reproduce his two end values, 0.7888 and 0.7656 nats, which checks both computations. Further out, the deficit **crosses κ between 10²³ and 10²⁴** and is 12 standard errors below it at 10³⁰. The model predicts a minimum near 10⁶², after which it climbs back to κ from below; version 1.1 proves that it must come back from below. Our even-gap version does not overshoot. *(Numerical.)*
+
+## Tested far out: 10³⁵ to 10¹⁰⁰ (10 December 2026)
+
+The three-point model's values for six new windows of 10⁹ integers, at 10³⁵, 10⁴⁰, 10⁵⁰, 10⁶², 10⁷⁵ and 10¹⁰⁰, were committed to GitHub before any of them was counted. All six land within two standard errors: χ² = 9.0 for six windows, while the first-order model gives 48.9. The deficit rises from 0.08882 to 0.09413 bits and is still about 6% short of D at 10¹⁰⁰. In Kerr's normalisation it stays below κ in all six windows, as the model says. Details and the full table: [forecasts put to the test](/n-prime/forecasts/).
 
 ## Status
 

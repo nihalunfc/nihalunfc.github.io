@@ -5,7 +5,7 @@ status: Live
 order: 0.63
 theme: time
 date: 2026-12-08T00:55:00-05:00
-updated: 2026-12-08T18:40:00-05:00
+updated: 2026-12-10T07:23:00-05:00
 links:
   - { label: "Note v1.0 (PDF)", href: "/downloads/science/n-prime/Time-Predictions-Note-v1.0.pdf" }
   - { label: "Note source (.tar.gz)", href: "/downloads/science/n-prime/Time-Predictions-Note-v1.0-source.tar.gz" }
@@ -32,7 +32,8 @@ parts:
   - { name: "Core laws machine-checked in Lean 4", done: true }
   - { name: "Prime clock at 10^12: hit (0.710205)", done: true }
   - { name: "Prime clock at 10^13: both forecasts hit (0.706598)", done: true }
-  - { name: "Prime clock at 10^14 to 10^18 (forecasts registered, open to anyone)", done: false, state: running, note: "Running in the open-forecasts study (10¹⁴ pass under way)" }
+  - { name: "Prime clock at 10^14: both forecasts hit (0.703472)", done: true }
+  - { name: "Prime clock at 10^15 to 10^18 (forecasts registered, open to anyone)", done: false }
 ---
 
 **Companion to the [flagship paper](/n-prime/quantity-of-time/).** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 8 December 2026, 12:55 AM ET.
@@ -99,7 +100,9 @@ All three checks hit, each about two-thirds of the way to the upper edge. **[For
 |---|---|---|---|---|
 | forecast | 0.70347(5) | 0.70073(10) | 0.69832(20) | 0.69422(40) |
 
-Each sits inside the wider P9 band where P9 named a height. An exact pass to `$10^{14}$` takes about a day on four cores; a value outside 0.70342 to 0.70352 refutes the method. **[Forecast]**
+Each sits inside the wider P9 band where P9 named a height. A value outside 0.70342 to 0.70352 at `$10^{14}$` would refute the method. **[Forecast]**
+
+**Checked at `$10^{14}$` (10 December 2026).** Every prime up to `$10^{14}$` was counted exactly, 3,204,941,750,802 of them, which matches the published value. The rate is **0.703472**, 0.000002 from the forecast 0.70347 ± 0.00005, so it is a **hit**. The frozen P9 code (0.70278 ± 0.00125) also hits. The forecasts for `$10^{15}$` to `$10^{18}$` stay open. Details: [forecasts put to the test](/n-prime/forecasts/).
 
 **P10. How much time the universe can hold.** The number of Planck times in a de Sitter Hubble time is exactly `$\sqrt{S_{\rm dS}/\pi} \approx 10^{61}$`, and a counter with the horizon's entropy could tell exactly half that many instants apart. With today's entropy (`$3.1\times10^{104}\,k_B$`, mostly black holes) a counter could resolve only about `$9\times10^{-35}$` s, while records could hold `$4.5\times10^{104}$` instants, far more than the Planck times since the Big Bang. The universe has entropy enough to record its history at Planck resolution, but not to count it. Nothing can test this today. **[Speculative]**
 
