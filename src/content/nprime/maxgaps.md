@@ -5,7 +5,7 @@ status: In progress
 order: 6.835
 theme: primes
 date: 2026-12-07T18:35:00-05:00
-updated: 2026-12-07T18:35:00-05:00
+updated: 2026-12-10T07:23:00-05:00
 links:
   - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Maximal-Prime-Gaps-Paper-v1.0.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Maximal-Prime-Gaps-Paper-v1.0-source.tar.gz" }
@@ -90,6 +90,10 @@ No gap of 1856 or more is known below about 1.014 × 10²⁰. Both passing route
 | 2000 | 2.1–2.3 × 10²¹ | 0.8–4.4 × 10²¹ |
 
 A record of 1856+ below 1.5 × 10²⁰, or none below 8 × 10²⁰, would each be about a 5–7% event under both routes, so the ongoing search will test these forecasts.
+
+## Tested above 10²⁰ (10 December 2026)
+
+The models were frozen as they stood. They were then tested on 300 new blocks of 10⁸ integers in windows at 10²⁰, 10²¹, 10²², 10²³, 10²⁴ and 10²⁵, all above the exhaustive record search. The third-order Hardy–Littlewood law stays calibrated (KS p = 0.36). At 10²⁵ the median largest gap per block is 794, against 792 forecast. The extreme-value fit, which agreed with it up to 5 × 10¹⁸, now forecasts gaps that are too small (p = 10⁻⁷), and the miss grows with height. Of the two routes, only the one built on the singular series carries over. Cramér's model fails again. The record forecast (a first gap of at least 1856 near 4 × 10²⁰) is still open: no record above 1854 has been published. Details: [forecasts put to the test](/n-prime/forecasts/).
 
 ## What this says about Cramér's conjecture
 
