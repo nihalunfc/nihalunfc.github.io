@@ -31,8 +31,8 @@ parts:
   - { name: "Theorem: entropic time has a finite past", done: true }
   - { name: "Local vs global time; relativity of entropy", done: true }
   - { name: "Big Bang proposals compared with the hypothesis", done: true }
-  - { name: "Lab test: global time with no local time (two photons)", done: false }
-  - { name: "Lab test: entropy production rate vs height, like clocks", done: false }
+  - { name: "Lab test: global time with no local time (two photons)", done: false, state: limit, note: "Needs a quantum-optics lab with entangled photon pairs; the protocol is written on the page for any group that has one" }
+  - { name: "Lab test: entropy production rate vs height, like clocks", done: false, state: limit, note: "Needs two calibrated stochastic clocks at different heights in a lab; the protocol and the expected size of the effect are on the page" }
 ---
 **Companion to the [flagship paper](/n-prime/quantity-of-time/).** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 8 December 2026, 12:25 AM ET. It builds on my 2021 model [Emergence of entropy-based time](/n-prime/entropic-time/) (`$S = k_B\, n \ln x$`) and on the count of distinguishable instants `$N_T = e^{I(t;X_t)}$` from the flagship paper.
 

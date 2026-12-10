@@ -51,7 +51,7 @@ parts:
   - { name: "Stress tests: 3 new heights predicted first, independent Arb zeros, leave-one-out, error bars", done: true }
   - { name: "Test at 10²³ on Odlyzko's zeros (needs his data set)", done: false }
   - { name: "Derive the 1/N³ coefficient from theory", done: false }
-  - { name: "arXiv submission (math.NT, cross-list math-ph)", done: false }
+  - { name: "arXiv submission (math.NT, cross-list math-ph)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study Z2 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the work on famous open problems with data. Subject: the zeros of the Riemann zeta function, the objects behind the Riemann Hypothesis. **This study does not claim anything about the truth of the Riemann Hypothesis.** It measures a new statistic of the zeros and tests a theory of how they behave.
 

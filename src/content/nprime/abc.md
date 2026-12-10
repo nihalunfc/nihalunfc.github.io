@@ -30,7 +30,7 @@ parts:
   - { name: "Three probability models against the counts to 10¹⁸", done: true }
   - { name: "Cubes and squares (Hall, Pillai) up to x = 10⁹", done: true }
   - { name: "Check the growth-law prediction against counts above 10¹⁸", done: false }
-  - { name: "arXiv submission (math.NT)", done: false }
+  - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study ABC1 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of phase 7, testing open problems next to the prime work, each by more than one method.
 

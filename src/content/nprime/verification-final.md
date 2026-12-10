@@ -17,7 +17,7 @@ parts:
   - { name: "Pass 1: proofs re-derived, key numbers recomputed", done: true }
   - { name: "Pass 2: claims, prior work, statistics, labels", done: true }
   - { name: "New versions on the paper pages and Publications", done: true }
-  - { name: "Specialist checks of the items listed below", done: false }
+  - { name: "Specialist checks of the items listed below", done: false, state: waiting, note: "Needs outside specialists in each field to read the flagged items; requests go out with the paper" }
 ---
 **Verification pass, 8 December 2026.** These six papers were the last of the final publication set without an independent check. Each was checked twice. The first pass re-derived every theorem, lemma and closed-form step and recomputed the key numbers with code written separately from the study code. The second pass read each paper the way a hostile referee would: overstated claims, prior work and citations, statistics, and whether each statement is labelled correctly as proven, measured, model or conjecture.
 

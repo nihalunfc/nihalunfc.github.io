@@ -25,7 +25,7 @@ parts:
   - { name: "More primes at work: radar, codes, 4G/5G", done: true }
   - { name: "Clock-sieve plateau explained", done: true }
   - { name: "Paper v1.0 (arXiv-ready LaTeX)", done: true }
-  - { name: "arXiv submission (math.NT)", done: false }
+  - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 versions:
   - version: "1.1"
     time: 2026-12-07T18:35:00-05:00

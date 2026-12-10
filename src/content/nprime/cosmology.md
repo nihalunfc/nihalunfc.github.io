@@ -24,7 +24,7 @@ parts:
   - { name: "Negative results recorded", done: true }
   - { name: "Paper v1.0 (arXiv-ready LaTeX)", done: true }
   - { name: "Full Planck likelihood and growth data (next)", done: false }
-  - { name: "arXiv submission (astro-ph.CO)", done: false }
+  - { name: "arXiv submission (astro-ph.CO)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 versions:
   - version: "1.1"
     time: 2026-12-07T18:34:00-05:00

@@ -36,7 +36,7 @@ parts:
   - { name: "Madhava's best scheme = Lagrange's continued fraction: proven (v1.1)", done: true }
   - { name: "Kerala-style correction for Euler's prime product, primes to 10¹¹", done: true }
   - { name: "Proofs of the speed formula and the diagonal constant", done: false }
-  - { name: "arXiv submission (math.CA, cross-list math.HO, math.NT)", done: false }
+  - { name: "arXiv submission (math.CA, cross-list math.HO, math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Phase 7.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.
 

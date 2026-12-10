@@ -15,7 +15,7 @@ parts:
   - { name: "Pass 1: proofs re-derived, key numbers recomputed", done: true }
   - { name: "Pass 2: assumptions, novelty, statistics, citations", done: true }
   - { name: "New versions on the paper pages and Publications", done: true }
-  - { name: "Specialist checks of the novelty items listed below", done: false }
+  - { name: "Specialist checks of the novelty items listed below", done: false, state: waiting, note: "Needs outside specialists in each field to read the flagged items; requests go out with the paper" }
 ---
 **Verification pass, 7 December 2026.** Each paper was checked twice. The first pass re-derived every proof step, reran the study code from a clean copy of the repository, and recomputed the main numbers with code written separately from the study code. The second pass read each paper the way a hostile referee would: hidden assumptions, novelty claims against the literature, statistical claims, circular arguments, missing citations and categories.
 

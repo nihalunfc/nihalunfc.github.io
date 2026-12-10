@@ -34,7 +34,7 @@ parts:
   - { name: "Loschmidt's paradox: classical gas (L1) and quantum echo (L2)", done: true }
   - { name: "Draft paper v0.1", done: true }
   - { name: "General formula when the system's own motion also tells time", done: false }
-  - { name: "Experimental test (photonic or superconducting qubit)", done: false }
+  - { name: "Experimental test (photonic or superconducting qubit)", done: false, state: limit, note: "Needs a photonic or superconducting qubit lab; the protocol is on the page" }
 ---
 **Study T1c of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 3:50 PM ET. It builds on [Emergence of entropy-based time](/n-prime/entropic-time/), where the entropy of a universe's history grows in proportion to time, `$S = k_B\, n \ln x$`, and where records turned out to be what makes quantum ticks distinguishable.
 

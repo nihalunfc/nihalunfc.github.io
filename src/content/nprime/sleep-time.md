@@ -19,8 +19,8 @@ parts:
   - { name: "39 sleep sessions (24 rat, 15 mouse) + 18 isoflurane sessions", done: true }
   - { name: "Sleep emergence: six predictions, 1 passes", done: true }
   - { name: "Time count N_T awake vs NREM vs REM vs isoflurane, with controls", done: true }
-  - { name: "Neocortex-wide sleep recordings (more areas)", done: false }
-  - { name: "A better entropy-production estimator (many variables, longer memory)", done: false }
+  - { name: "Neocortex-wide sleep recordings (more areas)", done: false, state: running, note: "Running in the brain-recordings study of time count and entropy production" }
+  - { name: "A better entropy-production estimator (many variables, longer memory)", done: false, state: running, note: "Running in the brain-recordings study of time count and entropy production" }
 ---
 **Study G5.** Nihal Vellaramkallingal Sulaiman, 8 December 2026.
 

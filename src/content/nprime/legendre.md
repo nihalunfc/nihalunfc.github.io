@@ -29,7 +29,7 @@ parts:
   - { name: "Route 3: theorems made explicit", done: true }
   - { name: "Erdős #458 tie-in", done: true }
   - { name: "Higher-order model to remove the small M2 residual", done: false }
-  - { name: "arXiv submission (math.NT)", done: false }
+  - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study L1 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.
 

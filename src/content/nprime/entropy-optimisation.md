@@ -21,7 +21,7 @@ parts:
   - { name: "Functional PCA, diffusion maps, Fisher–Rao path length", done: true }
   - { name: "Entropy ledger, Weyl curvature, causal-entropic Λ", done: true }
   - { name: "Paper draft v0.1", done: true }
-  - { name: "Test P1 with DESI DR3 / Euclid when public (next)", done: false }
+  - { name: "Test P1 with DESI DR3 / Euclid when public (next)", done: false, state: waiting, note: "DESI DR3 and Euclid cosmology results are not public yet; the test is registered and runs the day they are" }
 versions:
   - version: "0.1"
     time: 2026-12-08T00:35:00-05:00

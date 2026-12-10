@@ -15,7 +15,7 @@ parts:
   - { name: "Pass 1: proofs re-derived, key computations rerun", done: true }
   - { name: "Pass 2: assumptions, novelty, statistics, citations", done: true }
   - { name: "Corrected versions on the paper pages and Publications", done: true }
-  - { name: "Specialist checks of the novelty items listed below", done: false }
+  - { name: "Specialist checks of the novelty items listed below", done: false, state: waiting, note: "Needs outside specialists in each field to read the flagged items; requests go out with the paper" }
 ---
 **Verification pass, 7 December 2026.** Each physics paper was checked twice. The first pass re-derived every proof step and reran the main computations with code written separately from the study code: a new gCLM solver, a new divisor enumeration for the Bose–Saha counts, a new spacing-statistics pipeline for the nuclear data, and hand checks of the lattice and cosmology arithmetic. The second pass read each paper as a hostile referee would: hidden assumptions, novelty against the literature, statistics, and missing citations.
 

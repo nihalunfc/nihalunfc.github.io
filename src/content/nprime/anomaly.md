@@ -43,7 +43,7 @@ parts:
   - { name: "Higher-order Hardy–Littlewood model (post hoc)", done: true }
   - { name: "Gap pairs to fourth order", done: true }
   - { name: "Largest gaps against Cramér and Hardy–Littlewood", done: true }
-  - { name: "arXiv submission (math.NT)", done: false }
+  - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study A1 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.
 

@@ -29,7 +29,7 @@ parts:
   - { name: "Extreme-value route", done: true }
   - { name: "Forecasts for the next records", done: true }
   - { name: "Prove the k₂ = −½ g log g law (end effects)", done: false }
-  - { name: "arXiv submission (math.NT)", done: false }
+  - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study M1 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.
 

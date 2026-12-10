@@ -30,8 +30,8 @@ parts:
   - { name: "Horizon entropy on a lattice (Bisognano–Wichmann)", done: true }
   - { name: "Accelerated quantum memory loses instants", done: true }
   - { name: "Local entropy to a global arrow in every foliation", done: true }
-  - { name: "Lab test of the free-energy price in a calibrated stochastic clock", done: false }
-  - { name: "Analogue-Unruh test: a detector counts only while it relaxes", done: false }
+  - { name: "Lab test of the free-energy price in a calibrated stochastic clock", done: false, state: limit, note: "Needs a calibrated stochastic clock in a lab (for example a colloid in an optical trap); the protocol and expected numbers are on the page" }
+  - { name: "Analogue-Unruh test: a detector counts only while it relaxes", done: false, state: limit, note: "Needs an analogue-gravity experiment (fluid or optical); the prediction is stated on the page for groups that run one" }
 ---
 **Companion to [Does motion make time?](/n-prime/origin-of-time/) and the [flagship paper](/n-prime/quantity-of-time/).** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 8 December 2026, 2:15 AM ET.
 

@@ -20,7 +20,7 @@ parts:
   - { name: "Theorem: shared time stays in the light cone", done: true }
   - { name: "Entanglement and the second law (equilibration hides time)", done: true }
   - { name: "Section in the flagship paper (next PDF version)", done: true }
-  - { name: "Experiment: a two-qubit clock with and without its memory", done: false }
+  - { name: "Experiment: a two-qubit clock with and without its memory", done: false, state: limit, note: "Needs a two-qubit device with a quantum memory; the protocol and a noisy simulation of the expected result are on the page" }
 ---
 **Section of the flagship paper.** Nihal Vellaramkallingal Sulaiman. 8 December 2026, 12:45 AM ET. It extends [How much time is there?](/n-prime/quantity-of-time/), where the quantity of time is the number of instants a system can tell apart, `$N_T = e^{I}$`, into the quantum world.
 

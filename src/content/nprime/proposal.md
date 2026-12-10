@@ -9,7 +9,7 @@ updated: 2026-12-06T15:56:00-05:00
 parts:
   - { name: "Proposal written", done: true }
   - { name: "Formal PDF v1.0 published", done: true }
-  - { name: "Scope confirmed by the Principal Investigator", done: false }
+  - { name: "Scope confirmed by the Principal Investigator", done: false, state: waiting, note: "Waiting on the Principal Investigator's sign-off" }
 links:
   - { label: "Latest version in the browser", href: "/n-prime/proposal/full/" }
   - { label: "All versions", href: "/n-prime/proposal/#versions" }

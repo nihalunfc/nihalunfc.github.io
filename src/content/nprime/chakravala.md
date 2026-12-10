@@ -51,7 +51,7 @@ parts:
   - { name: "Paper draft v1.0", done: true }
   - { name: "Proof of the exact middle for every prime p ≢ 5 (mod 8) (v1.2)", done: true }
   - { name: "Fluctuations: doubling confirmed, cap and start effects found", done: true }
-  - { name: "Intrinsic proof of the mirror condition (no longer needed for the theorem)", done: false }
+  - { name: "Intrinsic proof of the mirror condition (no longer needed for the theorem)", done: false, state: closed, note: "Superseded: the v1.2 palindrome proof gives the exact-middle law without the mirror condition" }
   - { name: "Explain the remaining calm of the half-periods", done: false }
 ---
 **Phase 7E of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the push to find what Indian mathematicians left unexplained.

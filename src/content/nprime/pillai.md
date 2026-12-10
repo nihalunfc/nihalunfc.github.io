@@ -43,7 +43,7 @@ parts:
   - { name: "Census of every c up to 4·10⁸; counting law on 16 exponent pairs to 10⁴⁰", done: true }
   - { name: "Occupancy law with hold-out ranges up to 10¹⁰", done: true }
   - { name: "Derive the c^(1/6) cutoff instead of fitting it", done: false }
-  - { name: "arXiv submission (math.NT)", done: false }
+  - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study P8 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of phase 7, the hunt for overlooked structure in the work of Indian mathematicians.
 

@@ -5,7 +5,11 @@ import { FIELD_IDS, KIND_IDS } from './data/fields';
 const field = z.enum(FIELD_IDS);   // one of the eight fields, see src/data/fields.ts
 const kind = z.enum(KIND_IDS);     // bi | optimisation | tools | pipelines | ml
 // Progress ticker parts. `added` marks a part added after the original plan.
-const parts = z.array(z.object({ name: z.string(), done: z.boolean().default(false), added: z.coerce.date().optional() })).default([]);
+// `state` says why an open part is open: running (in another study now), waiting (an outside step such as an
+// arXiv endorser, specialist referees or a data release), limit (out of reach with public data and this
+// project's hardware: the reason is the `note`), closed (settled without doing it, e.g. superseded).
+// `note` is shown in the part list under the ticker.
+const parts = z.array(z.object({ name: z.string(), done: z.boolean().default(false), added: z.coerce.date().optional(), state: z.enum(['running', 'waiting', 'limit', 'closed']).optional(), note: z.string().optional() })).default([]);
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
