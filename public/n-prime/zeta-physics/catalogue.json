@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T20:30:16Z",
+ "generated": "2026-12-10T10:15:10Z",
  "primes_upto": 100000000,
  "primes_used": 5761455,
  "entries": [
@@ -845,14 +845,131 @@
    "measured": null,
    "prime_series": null,
    "check": null
+  },
+  {
+   "id": "nuclear-level-density",
+   "field": "Nuclei",
+   "zeta": "η(2) (twice: ζ(2))",
+   "route": "euler-2",
+   "label": "law",
+   "name": "Level density of a hot nucleus (Bethe's Fermi-gas formula)",
+   "formula": "E = a T²,  a = (π²/6) g,  ρ(E) ∝ exp(2√(aE))",
+   "why": "A heated nucleus is a gas of protons and neutrons near their Fermi level. Adding up the excitations of particles and of holes gives 2 × ∫x/(eˣ+1)dx = 2η(2) = π²/6, so the number of quantum states grows as exp(2√(aE)) with a = (π²/6) × (single-particle levels per MeV).",
+   "check": {
+    "what": "2 ∫₀^∞ x/(eˣ+1) dx vs ζ(2)",
+    "got": 1.6449340668482264,
+    "want": 1.6449340668482264,
+    "relerr": 0.0,
+    "pass": true
+   },
+   "value": 1.6449340668482264,
+   "unit": "(coefficient of g in a)",
+   "measured": {
+    "value": null,
+    "src": "Gilbert & Cameron 1965; Egidy & Bucurescu 2005 (fits to neutron-resonance spacings)",
+    "note": "Measured a is about A/8 per MeV; the plain Fermi-gas g gives about A/15, so the shape of the law holds but g needs an effective mass and surface terms."
+   },
+   "prime_series": {
+    "s": 2,
+    "target": 1.6449340668482264,
+    "relerr": {
+     "10": 0.030324609672939373,
+     "100": 0.0018170152149852292,
+     "1000": 0.0001269817518905203,
+     "10000": 9.815652958655718e-06,
+     "100000": 8.022486899239567e-07,
+     "1000000": 6.77756891720449e-08,
+     "10000000": 5.860056440099015e-09,
+     "100000000": 5.161588934043948e-10
+    }
+   },
+   "src": "Bethe 1936"
+  },
+  {
+   "id": "qgp-sb",
+   "field": "Plasma",
+   "zeta": "ζ(4), η(4)",
+   "route": "euler-2",
+   "label": "law",
+   "name": "Pressure of the quark–gluon plasma (Stefan–Boltzmann limit, 3 light quarks)",
+   "formula": "p/T⁴ = (π²/90)(16 + (7/8)·36) = 5.21",
+   "why": "Above about 155 MeV protons and neutrons melt into a plasma of quarks and gluons. If they moved freely, the pressure would be the blackbody sum over 16 gluon states and 36 quark states, the quarks counting 7/8 each: the same ζ(4) with the prime 2 changed for fermions.",
+   "check": {
+    "what": "∫₀^∞ x³/(eˣ+1) dx vs (7/8)·6ζ(4)",
+    "got": 5.682196976983476,
+    "want": 5.682196976983475,
+    "relerr": 2.220446049250313e-16,
+    "pass": true
+   },
+   "value": 5.208957878352717,
+   "unit": "(p/T⁴)",
+   "measured": {
+    "value": null,
+    "src": "Borsányi et al. 2014, Phys. Lett. B 730, 99; HotQCD, Bazavov et al. 2014, Phys. Rev. D 90, 094503",
+    "note": "Lattice QCD reaches about three quarters of this limit at two to three times the transition temperature; the rest is interaction."
+   },
+   "prime_series": {
+    "s": 4,
+    "target": 5.208957878352717,
+    "relerr": {
+     "10": 0.00013096210273222386,
+     "100": 7.242116417671696e-08,
+     "1000": 4.5989434482862634e-11,
+     "10000": 3.441691376337985e-14,
+     "100000": 0.0,
+     "1000000": 0.0,
+     "10000000": 0.0,
+     "100000000": 0.0
+    }
+   },
+   "src": "Stefan–Boltzmann counting; Collins & Perry 1975"
+  },
+  {
+   "id": "hawking-power",
+   "field": "Gravity",
+   "zeta": "ζ(4)",
+   "route": "euler",
+   "label": "theory",
+   "name": "Power radiated by a black hole as photons (Hawking, geometric-optics limit)",
+   "formula": "P = σ T_H⁴ · 27πG²M²/c⁴ = 27/(245760π) · ħc⁶/(G²M²)",
+   "why": "A black hole glows at the Hawking temperature T_H = ħc³/(8πGMk). Treating it as a blackbody of the size of its photon-capture area gives the Stefan–Boltzmann law, ζ(4) and all, and a power that grows as 1/M².",
+   "check": {
+    "what": "(π²/60)·27π/(8π)⁴ vs 27/(245760π)",
+    "got": 3.497056855046529e-05,
+    "want": 3.4970568550465285e-05,
+    "relerr": 2.220446049250313e-16,
+    "pass": true
+   },
+   "value": 3.497056855046529e-05,
+   "unit": "(coefficient of ħc⁶/(G²M²))",
+   "measured": {
+    "value": null,
+    "src": "Page 1976, Phys. Rev. D 13, 198 (exact greybody factors)",
+    "note": "Never observed: a solar-mass black hole is at 6 × 10⁻⁸ K, colder than the microwave background. The exact greybody calculation gives a somewhat lower photon power than this blackbody estimate."
+   },
+   "prime_series": {
+    "s": 4,
+    "target": 3.497056855046529e-05,
+    "relerr": {
+     "10": 0.00013096210273222386,
+     "100": 7.242116417671696e-08,
+     "1000": 4.5989434482862634e-11,
+     "10000": 3.452793606584237e-14,
+     "100000": 0.0,
+     "1000000": 0.0,
+     "10000000": 0.0,
+     "100000000": 0.0
+    }
+   },
+   "src": "Hawking 1974; Page 1976"
   }
  ],
- "checks": 17,
- "checks_passed": 17,
+ "checks": 20,
+ "checks_passed": 20,
  "figures": [
   "z01_map.jpg",
   "z02_convergence.jpg",
   "z03_prime_two.jpg"
  ],
- "seconds": 4.3
+ "seconds": 6.6
 }

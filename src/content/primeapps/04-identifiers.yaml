@@ -29,6 +29,7 @@ items:
     why: "The weighted sum 10·d₁ + 9·d₂ + … + 1·d₁₀ must be divisible by the prime 11 (with 'X' for 10). It detects every single-digit error and every transposition. ISBN-13 switched to mod 10 for barcode compatibility and lost part of that guarantee."
     src:
       - { t: "Wikipedia: ISBN (check digits)", u: "https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits" }
+      - { t: "International ISBN Agency: ISBN users' manual", u: "https://www.isbn-international.org/content/isbn-users-manual" }
     tags: [books, libraries]
   - name: "ISSN"
     sub: "Publishing and research"
@@ -64,6 +65,7 @@ items:
     why: "The two check digits make the rearranged account number ≡ 1 (mod 97). 97 is the largest two-digit prime, so the check catches all single-character errors and nearly all transpositions before money is sent to the wrong account."
     src:
       - { t: "Wikipedia: International Bank Account Number", u: "https://en.wikipedia.org/wiki/International_Bank_Account_Number" }
+      - { t: "SWIFT: IBAN standard and registry (ISO 13616)", u: "https://www.swift.com/standards/data-standards/iban-international-bank-account-number" }
     tags: [finance, payments]
   - name: "Legal Entity Identifier (LEI)"
     sub: "Banking and business"
@@ -123,6 +125,7 @@ items:
     why: "Check digit = 11 − (weighted sum mod 11) with weights 10 to 2; a result of 10 is never issued. A wrong patient record is a safety risk, so catching every single-digit error matters."
     src:
       - { t: "Wikipedia: NHS number", u: "https://en.wikipedia.org/wiki/NHS_number" }
+      - { t: "NHS Data Model and Dictionary: NHS number", u: "https://www.datadictionary.nhs.uk/attributes/nhs_number.html" }
     tags: [health]
   - name: "China resident identity card number"
     sub: "Government IDs"
@@ -254,6 +257,7 @@ items:
     why: "Letters are mapped to numbers, multiplied by position weights and summed modulo 11; 10 is written as X. It catches transcription errors in registrations, insurance and recalls."
     src:
       - { t: "Wikipedia: Vehicle identification number (check digit)", u: "https://en.wikipedia.org/wiki/Vehicle_identification_number#Check-digit_calculation" }
+      - { t: "eCFR: 49 CFR Part 565, VIN requirements (check digit)", u: "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-565" }
     tags: [automotive]
   - name: "Shipping container codes (ISO 6346)"
     sub: "Transport and logistics"

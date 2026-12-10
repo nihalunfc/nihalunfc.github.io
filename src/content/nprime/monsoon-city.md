@@ -5,7 +5,7 @@ status: In progress
 order: 0.659
 theme: emergence
 date: 2026-12-10T03:20:00-05:00
-updated: 2026-12-10T03:20:00-05:00
+updated: 2026-12-10T05:29:00-05:00
 links:
   - { label: "Paper (Draft v1.0, PDF)", href: "/downloads/science/n-prime/Monsoon-City-Paper-v1.0.pdf" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MONSOON_CITY_PREREG.md" }
@@ -20,7 +20,7 @@ parts:
   - { name: "8 dry seasons of clear, moon-free VIIRS nights, 146 settlements", done: true }
   - { name: "Checks after the run: rank estimator, grid oversampling, regional sharing", done: true }
   - { name: "Rerun on ISRO MOSDAC (INSAT-3D), Bhuvan land use and NASA GPM IMERG", done: false, state: limit, note: "Needs logins and hosts this analysis could not reach" }
-  - { name: "Census town populations alongside lit area", done: false }
+  - { name: "Census town populations alongside lit area", done: false, state: limit, note: "Town-level Census of India tables are served from censusindia.gov.in, which this analysis cannot reach, and no verified copy is published elsewhere" }
 ---
 **Study GE1.** Nihal Vellaramkallingal Sulaiman, 10 December 2026.
 

@@ -10,6 +10,7 @@ items:
     src:
       - { t: "Wikipedia: Orthogonal array", u: "https://en.wikipedia.org/wiki/Orthogonal_array" }
       - { t: "Wikipedia: Taguchi methods", u: "https://en.wikipedia.org/wiki/Taguchi_methods" }
+      - { t: "Hedayat, Sloane and Stufken (1999), Orthogonal Arrays: Theory and Applications, Springer", u: "https://doi.org/10.1007/978-1-4612-1478-6" }
     tags: [quality, manufacturing]
   - name: "Mutually orthogonal Latin squares"
     sub: "Design of experiments"
@@ -24,6 +25,7 @@ items:
     why: "Many designs (N = 12, 20, 24, 44 …) come from Paley's Hadamard matrices, built from quadratic residues modulo a prime p ≡ 3 (mod 4) with N = p + 1."
     src:
       - { t: "Wikipedia: Plackett–Burman design", u: "https://en.wikipedia.org/wiki/Plackett%E2%80%93Burman_design" }
+      - { t: "Plackett and Burman (1946), The design of optimum multifactorial experiments, Biometrika", u: "https://doi.org/10.1093/biomet/33.4.305" }
     tags: [screening, chemistry]
   - name: "Orthogonal-array software testing"
     sub: "Design of experiments"

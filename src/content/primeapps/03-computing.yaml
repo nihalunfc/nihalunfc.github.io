@@ -11,6 +11,7 @@ items:
     src:
       - { t: "Wikipedia: Hash function (division method)", u: "https://en.wikipedia.org/wiki/Hash_function#Division_method" }
       - { t: "Wikipedia: Hash table", u: "https://en.wikipedia.org/wiki/Hash_table" }
+      - { t: "GCC libstdc++ source: prime bucket-count table (hashtable-aux.cc)", u: "https://github.com/gcc-mirror/gcc/blob/master/libstdc++-v3/src/shared/hashtable-aux.cc" }
     tags: [data structures]
   - name: ".NET Dictionary and HashSet"
     sub: "Hash tables and hashing"
@@ -47,6 +48,7 @@ items:
     why: "Modulo a prime p, a·x + b is a bijection for any a ≠ 0, so two different keys collide with probability at most 1/m over the random choice. The guarantee fails for composite p."
     src:
       - { t: "Wikipedia: Universal hashing", u: "https://en.wikipedia.org/wiki/Universal_hashing" }
+      - { t: "Carter and Wegman (1979), Universal classes of hash functions, J. Comput. Syst. Sci.", u: "https://doi.org/10.1016/0022-0000(79)90044-8" }
     tags: [hashing, theory]
   - name: "Rabin–Karp rolling hash"
     sub: "Hash tables and hashing"
@@ -212,6 +214,7 @@ items:
     why: "An FFT of length n needs an n-th root of unity. Modulo a prime p = c·2^k + 1 (such as 998244353 = 119·2^23 + 1) such roots exist for every power of two up to 2^k, and every nonzero value is invertible, so the transform is exact with no rounding error."
     src:
       - { t: "Wikipedia: Number-theoretic transform", u: "https://en.wikipedia.org/wiki/Number-theoretic_transform" }
+      - { t: "NIST FIPS 203: ML-KEM (NTT modulo the prime q = 3329)", u: "https://csrc.nist.gov/pubs/fips/203/final" }
     tags: [FFT, NTT]
   - name: "Multi-modular arithmetic (CRT) in computer algebra"
     sub: "Algorithms and exact arithmetic"
@@ -263,6 +266,7 @@ items:
     src:
       - { t: "Wikipedia: Reed–Solomon error correction", u: "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction" }
       - { t: "Wikipedia: Finite field", u: "https://en.wikipedia.org/wiki/Finite_field" }
+      - { t: "Reed and Solomon (1960), Polynomial codes over certain finite fields, J. SIAM", u: "https://doi.org/10.1137/0108018" }
     tags: [error correction, storage]
   - name: "RAID-DP / Row-Diagonal Parity"
     sub: "Data integrity"

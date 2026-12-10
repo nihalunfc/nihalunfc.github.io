@@ -1,21 +1,21 @@
 ---
 title: "Where the primes enter physics"
-summary: "A checked catalogue of every place we could verify where numbers built from the primes (zeta values, Euler products, L-functions) appear in the laws of physics: blackbody radiation, the cosmic microwave background, crystals, metals, Bose–Einstein condensates, superconductors, the Casimir effect, the electron's magnetism, domino tilings and more. 26 entries, each labelled theorem, law, theory, model or analogy, each checked three ways."
+summary: "A checked catalogue of every place we could verify where numbers built from the primes (zeta values, Euler products, L-functions) appear in the laws of physics: blackbody radiation, the cosmic microwave background, crystals, metals, Bose–Einstein condensates, superconductors, the Casimir effect, the electron's magnetism, domino tilings, hot nuclei, the quark–gluon plasma, black holes and more. 29 entries, each labelled theorem, law, theory, model or analogy, each checked three ways."
 status: In progress
 order: 6.6
 theme: zeros
 date: 2026-12-06T15:32:00-05:00
-updated: 2026-12-06T15:32:00-05:00
+updated: 2026-12-10T05:15:00-05:00
 links:
   - { label: "Code: nprime zetaphys (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ZETA_PHYSICS.md" }
   - { label: "All entries (JSON)", href: "/n-prime/zeta-physics/catalogue.json" }
   - { label: "Constants and primes (phase 6)", href: "/n-prime/constants/" }
 parts:
-  - { name: "Catalogue: 26 entries in 13 fields", done: true }
-  - { name: "Every zeta identity checked numerically (17 of 17 pass)", done: true }
+  - { name: "Catalogue: 29 entries in 16 fields", done: true }
+  - { name: "Every zeta identity checked numerically (20 of 20 pass)", done: true }
   - { name: "Each law rebuilt from the primes up to 10⁸", done: true }
   - { name: "Measurements and where each law breaks, with sources", done: true }
-  - { name: "More fields: plasma physics, nuclear level densities, gravity (Hawking radiation)", done: false }
+  - { name: "More fields: plasma physics, nuclear level densities, gravity (Hawking radiation)", done: true, note: "Three entries added: Bethe's nuclear level density, the quark–gluon plasma's Stefan–Boltzmann limit and the Hawking power of a black hole; 29 entries, 20 of 20 checks pass." }
 ---
 **Roadmap K5, part of phase 6 (constants and primes).** Nihal Sulaiman, Principal Investigator. The [constants page](/n-prime/constants/) found that the primes reach physics through only a few proven doors. This page goes through every door we could find, one by one, and checks each.
 
@@ -86,7 +86,7 @@ The error after the primes up to *x* is about the tail Σ<sub>p > x</sub> p<sup>
 
 ## 4. The catalogue
 
-All 26 entries, grouped by field. Click a name to jump to its entry in section 5, then open it for the explanation, the check and the measurement. The same data is in [catalogue.json](/n-prime/zeta-physics/catalogue.json).
+All 29 entries, grouped by field. Click a name to jump to its entry in section 5, then open it for the explanation, the check and the measurement. The same data is in [catalogue.json](/n-prime/zeta-physics/catalogue.json).
 
 | Law or quantity | Prime-built number | How the primes get in | Kind | Value | Error using primes ≤ 10<sup>8</sup> |
 |---|---|---|---|---|---|
@@ -125,6 +125,12 @@ All 26 entries, grouped by field. Click a name to jump to its entry in section 5
 | [Domino tilings (dimers) on a square lattice](#dimers) | G = L(2, χ₄) | L-function (primes weighted ±1) | Theorem | 0.291561 per lattice site | 3 × 10<sup>−14</sup> |
 | **String theory** | | | | | |
 | [Critical dimension of the bosonic string](#string-26) | ζ(−1) = −1/12 | only through the functional equation | Theory | 26 dimensions | – |
+| **Nuclei** | | | | | |
+| [Level density of a hot nucleus (Bethe's Fermi-gas formula)](#nuclear-level-density) | η(2) (twice: ζ(2)) | Euler product, prime 2 changed | Law | 1.64493 (coefficient of g in a) | 5e-10 |
+| **Plasma** | | | | | |
+| [Pressure of the quark–gluon plasma (Stefan–Boltzmann limit, 3 light quarks)](#qgp-sb) | ζ(4), η(4) | Euler product, prime 2 changed | Law | 5.20896 (p/T⁴) | exact to 16 digits |
+| **Gravity** | | | | | |
+| [Power radiated by a black hole as photons (Hawking, geometric-optics limit)](#hawking-power) | ζ(4) | Euler product over all primes | Theory | 3.49706e-05 (coefficient of ħc⁶/(G²M²)) | exact to 16 digits |
 | **Model systems** | | | | | |
 | [The primon (Riemann) gas](#primon-gas) | ζ(β) | Euler product over all primes | Model | 1.64493 Z at β = 2 | 5 × 10<sup>−10</sup> |
 | **Quantum chaos** | | | | | |
@@ -571,12 +577,68 @@ All 26 entries, grouped by field. Click a name to jump to its entry in section 5
 </details>
 
 
+### Nuclei, plasma and black holes (added 10 December 2026)
+
+<details id="nuclear-level-density"><summary><b>Level density of a hot nucleus (Bethe's Fermi-gas formula)</b> · Law · η(2) (twice: ζ(2))</summary>
+
+**Formula.** E = a T²,  a = (π²/6) g,  ρ(E) ∝ exp(2√(aE))
+
+**In plain words.** A heated nucleus is a gas of protons and neutrons near their Fermi level. Adding up the excitations of particles and of holes gives 2 × ∫x/(eˣ+1)dx = 2η(2) = π²/6, so the number of quantum states grows as exp(2√(aE)) with a = (π²/6) × (single-particle levels per MeV).
+
+**How the primes get in.** euler product, prime 2 changed.
+
+**Maths check (passes).** 2 ∫₀^∞ x/(eˣ+1) dx vs ζ(2): computed 1.64493406685, expected 1.64493406685 (relative difference 0.0e+00).
+
+**Rebuilt from the primes.** Using every prime up to 100 million instead of the zeta value: relative error 5e-10.
+
+**Nature check.** Gilbert & Cameron 1965; Egidy & Bucurescu 2005 (fits to neutron-resonance spacings). Measured a is about A/8 per MeV; the plain Fermi-gas g gives about A/15, so the shape of the law holds but g needs an effective mass and surface terms.
+
+**Source.** Bethe 1936
+
+</details>
+
+<details id="qgp-sb"><summary><b>Pressure of the quark–gluon plasma (Stefan–Boltzmann limit, 3 light quarks)</b> · Law · ζ(4), η(4)</summary>
+
+**Formula.** p/T⁴ = (π²/90)(16 + (7/8)·36) = 5.21
+
+**In plain words.** Above about 155 MeV protons and neutrons melt into a plasma of quarks and gluons. If they moved freely, the pressure would be the blackbody sum over 16 gluon states and 36 quark states, the quarks counting 7/8 each: the same ζ(4) with the prime 2 changed for fermions.
+
+**How the primes get in.** euler product, prime 2 changed.
+
+**Maths check (passes).** ∫₀^∞ x³/(eˣ+1) dx vs (7/8)·6ζ(4): computed 5.68219697698, expected 5.68219697698 (relative difference 2.2e-16).
+
+**Rebuilt from the primes.** Using every prime up to 100 million instead of the zeta value: exact to 16 digits.
+
+**Nature check.** Borsányi et al. 2014, Phys. Lett. B 730, 99; HotQCD, Bazavov et al. 2014, Phys. Rev. D 90, 094503. Lattice QCD reaches about three quarters of this limit at two to three times the transition temperature; the rest is interaction.
+
+**Source.** Stefan–Boltzmann counting; Collins & Perry 1975
+
+</details>
+
+<details id="hawking-power"><summary><b>Power radiated by a black hole as photons (Hawking, geometric-optics limit)</b> · Theory · ζ(4)</summary>
+
+**Formula.** P = σ T_H⁴ · 27πG²M²/c⁴ = 27/(245760π) · ħc⁶/(G²M²)
+
+**In plain words.** A black hole glows at the Hawking temperature T_H = ħc³/(8πGMk). Treating it as a blackbody of the size of its photon-capture area gives the Stefan–Boltzmann law, ζ(4) and all, and a power that grows as 1/M².
+
+**How the primes get in.** euler product over all primes.
+
+**Maths check (passes).** (π²/60)·27π/(8π)⁴ vs 27/(245760π): computed 3.49705685505e-05, expected 3.49705685505e-05 (relative difference 2.2e-16).
+
+**Rebuilt from the primes.** Using every prime up to 100 million instead of the zeta value: exact to 16 digits.
+
+**Nature check.** Page 1976, Phys. Rev. D 13, 198 (exact greybody factors). Never observed: a solar-mass black hole is at 6 × 10⁻⁸ K, colder than the microwave background. The exact greybody calculation gives a somewhat lower photon power than this blackbody estimate.
+
+**Source.** Hawking 1974; Page 1976
+
+</details>
+
 ## 6. What this shows, and what it does not
 
-- **Shown:** prime products enter 18 tested or calculated laws in 10 fields, always through the same door: adding up waves turns into ζ(s), and ζ(s) is a product over primes. Fermions change only the factor for the prime 2. Lattice problems such as domino tilings bring in L-functions, products where each prime is weighted by its remainder.
+- **Shown:** prime products enter 21 tested or calculated laws in 13 fields, always through the same door: adding up waves turns into ζ(s), and ζ(s) is a product over primes. Fermions change only the factor for the prime 2. Lattice problems such as domino tilings bring in L-functions, products where each prime is weighted by its remainder.
 - **Not shown:** that any single prime has a physical role on its own (the prime 2 for fermions is the closest case), or that the primes explain why the constants have their values. The zeta zeros look like the energy levels of chaotic quantum systems, but no physical system with them as its levels is known.
 - **Honest limits:** the comparison of σ with CODATA is exact by construction since the 2019 redefinition of the SI; the physics test is the T⁴ law itself. Measurement comparisons quote the published level of agreement; we did not re-analyse those experiments.
 
 ## Sources
 
-Planck 1900; Stefan 1879; Boltzmann 1884; Fixsen 2009 (ApJ 707, 916); PDG Review of Particle Physics; Debye 1912; Schwab et al. 2000 (Nature 404, 974); Jezouin et al. 2013 (Science 342, 601); Kittel, *Introduction to Solid State Physics*, ch. 6; Bennett et al. 2021 (JCAP 04, 073); Einstein 1925; Ensher et al. 1996 (PRL 77, 4984); Gerbier et al. 2004 (PRL 92, 030405); Bardeen, Cooper & Schrieffer 1957; Gor'kov 1959; Carbotte 1990 (Rev. Mod. Phys. 62, 1027); Tinkham, *Introduction to Superconductivity*; Casimir 1948; Lamoreaux 1997 (PRL 78, 5); Mohideen & Roy 1998 (PRL 81, 4549); Bressi et al. 2002 (PRL 88, 041804); Sushkov et al. 2011 (Nature Phys. 7, 230); Petermann 1957; Sommerfield 1957; Laporta & Remiddi 1996 (Phys. Lett. B 379, 283); Fan et al. 2023 (PRL 130, 071801); van Ritbergen, Vermaseren & Larin 1997 (Phys. Lett. B 400, 379); Kasteleyn 1961; Temperley & Fisher 1961; Polchinski, *String Theory*; Julia 1990; Spector 1990 (Commun. Math. Phys. 127, 239); Montgomery 1973; Odlyzko 1987; Berry & Keating 1999.
+Planck 1900; Stefan 1879; Boltzmann 1884; Fixsen 2009 (ApJ 707, 916); PDG Review of Particle Physics; Debye 1912; Schwab et al. 2000 (Nature 404, 974); Jezouin et al. 2013 (Science 342, 601); Kittel, *Introduction to Solid State Physics*, ch. 6; Bennett et al. 2021 (JCAP 04, 073); Einstein 1925; Ensher et al. 1996 (PRL 77, 4984); Gerbier et al. 2004 (PRL 92, 030405); Bardeen, Cooper & Schrieffer 1957; Gor'kov 1959; Carbotte 1990 (Rev. Mod. Phys. 62, 1027); Tinkham, *Introduction to Superconductivity*; Casimir 1948; Lamoreaux 1997 (PRL 78, 5); Mohideen & Roy 1998 (PRL 81, 4549); Bressi et al. 2002 (PRL 88, 041804); Sushkov et al. 2011 (Nature Phys. 7, 230); Petermann 1957; Sommerfield 1957; Laporta & Remiddi 1996 (Phys. Lett. B 379, 283); Fan et al. 2023 (PRL 130, 071801); van Ritbergen, Vermaseren & Larin 1997 (Phys. Lett. B 400, 379); Kasteleyn 1961; Temperley & Fisher 1961; Polchinski, *String Theory*; Julia 1990; Spector 1990 (Commun. Math. Phys. 127, 239); Montgomery 1973; Odlyzko 1987; Berry & Keating 1999. Bethe 1936; Gilbert & Cameron 1965; Collins & Perry 1975; Borsányi et al. 2014; Bazavov et al. 2014; Hawking 1974; Page 1976.

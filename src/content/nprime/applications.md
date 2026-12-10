@@ -5,7 +5,7 @@ status: In progress
 order: 8
 theme: atlas
 date: 2026-12-06T02:28:00-05:00
-updated: 2026-12-06T02:54:00-05:00
+updated: 2026-12-10T05:20:00-05:00
 links:
   - { label: "Download the catalogue (JSON)", href: "/n-prime/applications-data.json" }
   - { label: "Download the catalogue (CSV)", href: "/n-prime/applications-data.csv" }
@@ -13,7 +13,7 @@ parts:
   - { name: "Catalogue structure: sectors, sub-sectors, search and filters", done: true }
   - { name: "First release: cryptography, computing, identifiers, telecom, physics, engineering, design of experiments, culture", done: true }
   - { name: "Every listed prime machine-checked; every source link checked", done: true }
-  - { name: "Second pass: more sectors and entries, with primary sources", done: false }
+  - { name: "Second pass: more sectors and entries, with primary sources", done: true, note: "Primary sources (standards, original papers, official manuals) added to 11 of the 15 highlighted entries that cited only Wikipedia, plus Plackett–Burman. A search for further uses (Halton and Faure sequences, Costas arrays, Zadoff–Chu, the UMTS interleaver, Weil codes, hunting-tooth gears and others) found them already listed, so no new sector was needed. Four highlighted entries (check-digit principle, Schroeder diffusers, just intonation, Arecibo message) still rely on encyclopaedia sources." }
 ---
 This page collects real uses of prime numbers: places where a specific prime, or the fact that a number is prime, does actual work in a product, standard, machine or natural system. It feeds a separate N Prime study, so accuracy comes before volume.
 

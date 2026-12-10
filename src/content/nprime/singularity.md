@@ -5,6 +5,7 @@ status: In progress
 order: 6.86
 theme: time
 date: 2026-12-08T00:44:00-05:00
+updated: 2026-12-10T05:29:00-05:00
 links:
   - { label: "Paper draft v0.1 (PDF)", href: "/downloads/science/n-prime/Density-Is-Not-Order-Paper-v0.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Density-Is-Not-Order-Paper-v0.1-source.tar.gz" }
@@ -22,7 +23,8 @@ parts:
   - { name: "EHT shadows of Sgr A* and M87*", done: true }
   - { name: "Einstein's equations toward a singularity (Bianchi IX vs the BKL map)", done: true }
   - { name: "Paper draft v0.1", done: true }
-  - { name: "Full posterior samples for the area test; inhomogeneous (Weyl) entropy measure", done: false }
+  - { name: "Inhomogeneous (Weyl) entropy measure along the approach to a singularity", done: true }
+  - { name: "Full posterior samples for the area test", done: false, state: limit, note: "The posterior-sample releases sit on gwosc.org and Zenodo (many gigabytes per catalogue); neither host is reachable from this analysis, so the test uses the catalogue medians and 90% ranges" }
 versions:
   - version: "0.1"
     time: 2026-12-08T00:44:00-05:00
@@ -101,7 +103,9 @@ where $S_{\max}$ is the most entropy that mass-energy can hold in that size once
 ![Left: the Kasner parameter at successive epochs from Einstein's equations (blue dots) falling exactly inside the circles predicted by the continued-fraction map. Right: probability of era lengths 1 to 12, bars from the map and orange dots from the Gauss–Kuzmin law, matching.](/n-prime/singularity/sg05_bkl.jpg)
 
 5. **A count of epochs (Model; the time-count link is Speculative).** Each epoch takes longer in log-time than the one before, so between the Hubble length and the Planck length there is room for only about **eight** Kasner epochs. If quantum gravity cuts the approach off at the Planck scale, a singularity has a small, finite number of distinguishable instants, a finite [quantity of time](/n-prime/quantity-of-time/).
-6. **A density cap (Model).** In loop quantum cosmology the singularity is replaced by a bounce at 0.41 times the Planck density (about 2 × 10⁹⁶ kg/m³). Planck stars and fuzzballs carry the same idea into black holes (Speculative: no signal seen yet).
+6. **A Weyl measure (Computation; exact formula).** Penrose proposed the Weyl curvature, the part of gravity that distorts shape rather than squeezing volume, as the entropy of the gravitational field: zero for a smooth Friedmann start, large for a generic collapse. In empty space it is the whole curvature, and for a Kasner epoch it has a closed form. Measured against the expansion rate, **W = C²/H⁴ = 1296 u²(1+u)²/(1+u+u²)³**: at most **192** (at u = 1), close to 0 in long eras where the universe stretches almost along one axis. So W does not climb as the singularity nears; it jumps up and down with every bounce. Over two million eras of the map, each era adds a Weyl sum of about **310** (median 283), and the values read off the Bianchi IX integration agree with the formula to 10⁻¹³. A Friedmann start has W = 0. In Penrose's measure the generic singularity is a high-Weyl, high-entropy state and a smooth Big Bang the special, low one; the measure records how far the shape is from round, not how near the singularity is. *(Data: `docs/results/S2_weyl.json`, code `nprime/singularity_weyl.py`.)*
+
+7. **A density cap (Model).** In loop quantum cosmology the singularity is replaced by a bounce at 0.41 times the Planck density (about 2 × 10⁹⁶ kg/m³). Planck stars and fuzzballs carry the same idea into black holes (Speculative: no signal seen yet).
 
 ![Density against time near t = 0: the classical curve shoots to infinity, the loop-quantum-cosmology curve turns over smoothly at 0.41 of the Planck density.](/n-prime/singularity/sg06_lqc_bounce.jpg)
 
