@@ -5,7 +5,7 @@ status: Live
 order: 7.65
 theme: physics
 date: 2026-12-07T16:10:00-05:00
-updated: 2026-12-07T18:35:00-05:00
+updated: 2026-12-10T03:42:00-05:00
 links:
   - { label: "Draft paper v1.2 (PDF)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Meaning-Without-Use-Paper-v1.2-source.tar.gz" }
@@ -42,8 +42,8 @@ parts:
   - { name: "p-adic entropy clock, octonions, sporadic groups, irregular primes, Goodstein, Sato–Tate (E4–E9)", done: true }
   - { name: "Draft paper v1.0", done: true }
   - { name: "Find the Hecke operator behind the Banach–Tarski pair (E12)", done: true }
-  - { name: "Explain why the two-rotation walk inherits the bound", done: false }
-  - { name: "Edge deficit of quadratic-symbol matrices to n = 20,000", done: false }
+  - { name: "Explain why the two-rotation walk inherits the bound", done: false, state: limit, note: "Known theorems (Bourgain and Gamburd; Benoist and de Saxcé, 2016) prove that rotations with algebraic entries like these have a spectral gap, but they give no constant, so they cannot show that the gap reaches the Ramanujan value. The full Hecke operator is Ramanujan by Blasius' theorem, and nothing known passes that down to two of its ten generators" }
+  - { name: "Edge deficit of quadratic-symbol matrices to n = 20,000", done: true }
 ---
 **Phase 7M of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 4:10 PM ET; updated 4:20 PM ET (E12). It follows [Ramanujan's open ends and maths without a known use](/n-prime/ramanujan/), which listed the structures, and asks the next question: can each of them be given a *meaning* that a measurement can confirm or refute?
 
@@ -125,6 +125,18 @@ In arithmetic topology, primes behave like knots, and the Legendre symbol (q/p),
 ![Primes vs square-free integers](/n-prime/meaning/m11_jacobi_control.jpg)
 
 **Meaning (Empirical, flagged as unexpected).** Read as knots, the primes form a link that is random pair by pair but a little more rigid than chance as a whole. No theorem we know predicts the edge.
+
+**Larger sizes (10 December 2026).** The edge was followed to n = 20,000 (primes up to about 490,000), using Lanczos iteration for the extreme eigenvalues so that the 20,000 × 20,000 table fits in memory.
+
+| n | Primes ≡ 1 (mod 4) | Square-free ≡ 1 (mod 4) | Random ±1 |
+|---|---|---|---|
+| 4,000 | 1.920 | 1.868 | 1.994 |
+| 8,000 | 1.923 | 1.877 | – |
+| 12,000 | 1.922 | 1.885 | – |
+| 16,000 | 1.927 | 1.892 | – |
+| 20,000 | 1.928 | 1.896 | 1.997 |
+
+The deficit against random shrinks, but slowly: from 0.074 to 0.069 for primes over a fivefold increase in n, and faster for square-free numbers (0.126 to 0.101). A power law fitted to the prime deficit has exponent only about 0.05, which is hard to tell apart from a decay like 1/ln n. So the rigidity is real at every size we can reach, but these data cannot decide whether it survives as n grows without bound. *(Empirical; [results](https://github.com/nihalunfc/nprime/blob/main/docs/results/M13_edge_deficit.json).)*
 
 ## E4. p-adic numbers keep a logarithmic clock
 

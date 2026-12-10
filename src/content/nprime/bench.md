@@ -5,7 +5,7 @@ status: In progress
 order: 7.1
 theme: primes
 date: 2026-12-06T20:52:00-05:00
-updated: 2026-12-06T23:59:00-05:00
+updated: 2026-12-10T03:42:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/BENCH.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/bench/results.json" }
@@ -16,6 +16,7 @@ parts:
   - { name: "First find: N5", done: true }
   - { name: "Kaggle-ready package", done: true }
   - { name: "Kaggle publishing dropped (Principal Investigator, 6 Dec 2026)", done: true }
+  - { name: "Task T: exact answers under a time limit", done: true, added: 2026-12-10 }
   - { name: "Bigger searches (GPU), more tasks", done: false, state: closed, note: "Not pursued: the CPU runs found no formula that beats the known ones (see the negative-results register), so a GPU scale-up of the same search was dropped in favour of the derivation-from-nature track" }
 ---
 **Phase 5 of N Prime.** Nihal Sulaiman, Principal Investigator. Version 1, 6 December 2026.
@@ -34,7 +35,7 @@ parts:
 
 **The colour key.** Cream bars are classic formulas, **blue** bars are N Prime's own candidates, **orange** bars are machine learning or computer search.
 
-## The four tasks
+## The tasks
 
 | Task | You give | Learn from | Scored on (never seen) | Score |
 |---|---|---|---|---|
@@ -42,6 +43,7 @@ parts:
 | **C**, counting | a formula for π(x), the number of primes up to x | x up to 100 million | 24 values of x between 1 billion and 1 trillion | average error in RH units |
 | **N**, n-th prime | a formula for the n-th prime | n up to 5 million | 24 values of n between 100 million and 30 billion | how many primes away the answer lands (median) |
 | **K**, constant | one number that holds all the primes in its digits | | the first million primes | digits needed per prime |
+| **T**, time limit | any method that returns the exact n-th prime | | n = 1, 10, 100, … | the largest n = 10<sup>k</sup> answered exactly within 10 seconds on one core |
 
 ## Rules that stop cheating
 
@@ -77,6 +79,17 @@ parts:
 N5's numbers start large (over 200 trillion), so at first they are less likely to be prime, but they keep their rate far better as n grows. Only data the model never saw shows which formula really is better. That is the reason this benchmark exists.
 
 ![Bar chart, task K: information floor 1.27 digits per prime, N4c 2.38, N4u 2.78, Fridman et al. 6.72](/n-prime/bench/b04_constant.jpg)
+
+**Task T, exact answers against the clock (added 10 December 2026).** Tasks C and N reward small error; task T rewards speed with no error at all. Any method may enter, sieves included, and each answer is checked against two independent referees (the segmented sieve and Lucy's π(*x*) with a local sieve).
+
+| Method | Largest n = 10<sup>k</sup> within 10 s | Time at that n |
+|---|---|---|
+| Willans' formula (exact, built on Wilson's theorem) | 10<sup>1</sup> | 0.001 s; n = 100 needs 2<sup>100</sup> terms |
+| Counting primes by Wilson's theorem | 10<sup>3</sup> | 1.1 s |
+| Segmented sieve | 10<sup>8</sup> | 5.0 s |
+| Lucy's π(*x*), then a local sieve | **10<sup>11</sup>** | 5.7 s (p = 2,760,727,302,517) |
+
+A closed formula that deserves the name would reach far beyond the last row. The exact formulas we know (Willans, Mills, N4) sit at the bottom, which is the measured form of the point made on [why primes resist a formula](/n-prime/resist/): being exact is easy, being fast is the hard part. *(Measured; [results](https://github.com/nihalunfc/nprime/blob/main/docs/results/NPB_task_T.json).)*
 
 **Task K, constants.** N4 needs 2.4 to 2.8 digits per prime against 6.7 for the best earlier all-primes constant, and the information in the gaps sets a floor of about 1.3. No entry can go below that floor.
 

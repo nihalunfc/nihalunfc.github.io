@@ -5,7 +5,7 @@ status: In progress
 order: 6.4
 theme: primes
 date: 2026-12-07T00:03:00-05:00
-updated: 2026-12-07T00:03:00-05:00
+updated: 2026-12-10T03:42:00-05:00
 links:
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/RESIST.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/resist/results.json" }
@@ -18,7 +18,7 @@ parts:
   - { name: "Proven walls drawn: polynomials, sieves (parity), automata, weak circuits", done: true }
   - { name: "Randomness measured: addition vs multiplication, Cramér model, last digits", done: true }
   - { name: "Encryption: testing vs factoring, timed", done: true }
-  - { name: "Add an evaluation-time limit to N Prime Bench (task T)", done: false }
+  - { name: "Add an evaluation-time limit to N Prime Bench (task T)", done: true }
 ---
 **Phase 7C of N Prime.** Nihal Sulaiman, Principal Investigator. First draft, 7 December 2026.
 
@@ -149,7 +149,7 @@ A prime is defined by the *absence* of a multiplication. We step through the num
 
 ## What this changes for N Prime
 
-- New equations will be judged on **speed and size**, not only on being exact. Being exact is easy; N4 is exact. Next step: add a time limit to [N Prime Bench](/n-prime/bench/).
+- New equations will be judged on **speed and size**, not only on being exact. Being exact is easy; N4 is exact. [N Prime Bench](/n-prime/bench/) now has task T for this: the largest n = 10<sup>k</sup> whose n-th prime a method returns exactly within 10 seconds. Willans' formula reaches 10, Wilson counting 1,000, a sieve 10<sup>8</sup>, and Lucy's π(*x*) 10<sup>11</sup>.
 - The most promising honest target is narrow and testable: beat the square-root barrier for some explicit family of numbers, or reduce how many zeta zeros N2 needs for a given accuracy.
 - Every new idea is set up so that it can fail on numbers it has never seen. No unlikely idea propped up by picked examples.
 

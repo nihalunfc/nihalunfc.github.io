@@ -5,7 +5,7 @@ status: In progress
 order: 6.5
 theme: primes
 date: 2026-12-06T14:07:00-05:00
-updated: 2026-12-06T15:38:00-05:00
+updated: 2026-12-10T04:02:00-05:00
 links:
   - { label: "Code: nprime constants (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CONSTANTS.md" }
   - { label: "Explore the interactive map", href: "/n-prime/constants-map/" }
@@ -18,8 +18,8 @@ parts:
   - { name: "Formula search (123 tests) against a random-number baseline", done: true }
   - { name: "Constants that change with energy (running couplings)", done: true }
   - { name: "Primes inside the digits and continued fractions", done: true }
-  - { name: "Search over sums and nested formulas (larger null run)", done: false }
-  - { name: "More conditions: temperature, density, gravity (Planck scale)", done: false }
+  - { name: "Search over sums and nested formulas (larger null run)", done: true }
+  - { name: "More conditions: temperature, density, gravity (Planck scale)", done: true }
   - { name: "Interactive constants map", done: true }
 ---
 **Phase 6 of N Prime**, added to the proposal in v1.1. Nihal Sulaiman, Principal Investigator. Started 6 December 2026. It runs alongside the other phases: its number marks when it was added.
@@ -92,6 +92,12 @@ Euler product ζ(*s*) = ∏<sub>*p*</sub> (1 − *p*<sup>−*s*</sup>)<sup>−1<
 Formulas: (*p*/*q*)·∏ *b*<sub>*i*</sub><sup>*e*<sub>*i*</sub></sup>, *p*, *q* ≤ 12, six alphabets up to 10.7 million formulas. Score: best relative error, floored at the measurement's relative uncertainty. Null: 20,000 numbers drawn log-uniformly within ±½ decade of the target; p = share that get a fit at least as close (Poisson estimate below 10 hits). Holm correction over 123 tests. Constants from CODATA 2022 and PDG 2024. Full table in the [results file](https://github.com/nihalunfc/nprime/blob/main/docs/results/P6_constants.md).
 </details>
 
+### Sums and nested formulas (10 December 2026)
+
+A second search allowed sums and differences of two products, m₁ ± m₂, built from π, *e*, φ, 2 and 3 with powers up to ±2 and small fractions up to 4/4: 161 million values in all. Square roots, cube roots and reciprocals of such sums were covered by also matching each target's square, cube and inverse, so every target had four tests (84 tests in all), each against 20,000 random look-alike numbers, with Holm's correction.
+
+Only four tests passed: ζ(2) = π²/6 (found as a sum and as a reciprocal) and the two planted controls, π²/6 + 1 and *e* − φ, each found exactly. **No physical constant passed.** The best sum for 1/α comes within 6 parts in 100 million, yet 24% of random numbers of the same size get as close. (For large targets such as 1/α³ the space has no values that big, so those tests cannot pass.) Larger formula spaces make near-misses cheaper, not rarer. *(Measured; [results](https://github.com/nihalunfc/nprime/blob/main/docs/results/K3_sums.json).)*
+
 ## 4. Why "137 equals a formula in π" means nothing
 
 ![Two histograms. Left: for 20,000 random numbers near 137, how close the best formula gets; the real 1/α sits inside the left tail, not beyond it. Right: the same for the proton/electron mass ratio, which sits well inside the random spread. A dashed line far to the left marks the measurement precision](/n-prime/constants/c04_baseline.jpg)
@@ -130,9 +136,25 @@ Formulas: (*p*/*q*)·∏ *b*<sub>*i*</sub><sup>*e*<sub>*i*</sub></sup>, *p*, *q*
 
 **What to notice.** "137" is the value at everyday energies only. At the Z boson's energy, 1/α is about 128. The three forces get close at around 10<sup>14</sup> GeV but are still 3.7 apart: they do not meet at one point.
 
-**Why it matters.** This is the "limited conditions" in nihal's question made exact. The constants mingle where energies are high: electricity and the weak force merge into one electroweak force near 100 GeV, which is why sin²θ and the W/Z mass ratio are tied (*m*<sub>W</sub>/*m*<sub>Z</sub> = cos θ). Any formula claiming to "explain 137" has to say which energy it means.
+**Why it matters.** This makes "universal, under conditions" exact. The constants mingle where energies are high: electricity and the weak force merge into one electroweak force near 100 GeV, which is why sin²θ and the W/Z mass ratio are tied (*m*<sub>W</sub>/*m*<sub>Z</sub> = cos θ). Any formula claiming to "explain 137" has to say which energy it means.
 
 **Where it breaks.** The right chart uses the simplest (one-loop) running and no new particles. Whether the forces unify with new physics (such as supersymmetry) is an open question.
+
+### Other conditions: temperature, density and gravity (10 December 2026)
+
+![The inverse strengths of the three forces and of gravity against energy. Gravity's line falls steeply and crosses the three force lines between 10^18.2 and 10^18.3 GeV. Dotted lines mark the electroweak epoch and the Planck temperature](/n-prime/constants/c09_conditions.jpg)
+
+Temperature and density act through the same running. A hot plasma probes couplings at about 2π times its temperature, and dense quark matter at about its quark chemical potential. Gravity has a strength too, α<sub>G</sub> = (E/E<sub>Planck</sub>)², tiny at everyday energies and equal to 1 at the Planck energy, 1.22 × 10<sup>19</sup> GeV.
+
+| Condition | Scale probed | What changes |
+|---|---|---|
+| Room temperature, centre of the Sun | 10<sup>−10</sup> to 10<sup>−5</sup> GeV | nothing measurable: 1/α = 137.036; α<sub>G</sub> ≈ 10<sup>−58</sup> to 10<sup>−49</sup> |
+| QCD crossover (156 MeV), quark–gluon plasma at the LHC (300 MeV) | 1 to 2 GeV | α<sub>s</sub> ≈ 0.36 and 0.27 (one-loop): strong but no longer confining |
+| Neutron-star core (quark chemical potential ≈ 0.45 GeV) | 0.45 GeV | α<sub>s</sub> is not perturbative here: no reliable value from running alone |
+| Electroweak epoch (160 GeV) | 1 TeV | 1/α<sub>1,2,3</sub> = 57.5, 30.8, 11.1 |
+| Planck temperature (1.4 × 10<sup>32</sup> K) | 7.7 × 10<sup>19</sup> GeV | gravity is the strongest force (α<sub>G</sub> ≈ 39) |
+
+**What to notice.** Gravity does not meet the three forces at one point either: it crosses the strong, weak and hypercharge lines at 10<sup>18.24</sup>, 10<sup>18.24</sup> and 10<sup>18.32</sup> GeV, about 2 × 10<sup>18</sup> GeV, one sixth of the Planck energy. *(Established physics, one-loop estimates; code `nprime.constants_conditions`.)*
 
 ## 7. Are the primes hiding in the digits?
 
@@ -155,6 +177,6 @@ Formulas: (*p*/*q*)·∏ *b*<sub>*i*</sub><sup>*e*<sub>*i*</sub></sup>, *p*, *q*
 3. **Real:** the physical constants change with energy, and some of them (α, sin²θ, the W/Z mass ratio) merge into one law at high energy.
 4. **Not real:** every formula that "connects" the physical constants to π, *e*, φ or the primes is matched just as well by random numbers. The famous ones are excluded by today's measurements.
 
-**Next:** search sums and nested formulas against a larger random baseline; add other conditions (temperature, density, gravity at the Planck scale); an interactive version of the map. This phase is part of the [proposal](/n-prime/proposal/) from v1.1 and the [roadmap](/n-prime/roadmap/) from v1.1 (track K).
+**Done since:** the search over sums and nested formulas (section 3) and the other conditions (section 6). This phase is part of the [proposal](/n-prime/proposal/) from v1.1 and the [roadmap](/n-prime/roadmap/) from v1.1 (track K).
 
 All figures are made by the open tool [`nprime`](https://github.com/nihalunfc/nprime) with `nprime constants` (about 15 seconds). CC BY 4.0: free to use with credit to Nihal Sulaiman, N Prime, nihalsulaiman.com.

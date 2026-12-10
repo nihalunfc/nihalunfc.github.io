@@ -5,7 +5,7 @@ status: In progress
 order: 7.5
 theme: emergence
 date: 2026-12-07T00:35:00-05:00
-updated: 2026-12-07T18:35:00-05:00
+updated: 2026-12-10T03:59:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/EMERGENCE.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/emergence/results.json" }
@@ -22,7 +22,7 @@ parts:
   - { name: "Test the rule on real data (fireflies, neurons, social tipping, power grids)", done: true }
   - { name: "Controlled test of hypothesis H-E1 (13 layouts, spread fixed by hand)", done: true }
   - { name: "Paper draft (arXiv-ready LaTeX)", done: true }
-  - { name: "Swarms and flocks (Vicsek) on the same test", done: false }
+  - { name: "Swarms and flocks (Vicsek) on the same test", done: true }
 versions:
   - version: "1.1"
     time: 2026-12-07T18:35:00-05:00
@@ -179,6 +179,21 @@ Section 5 suggested that *how* the members' differences are laid out matters, no
 **Status.** H-E1 is upgraded from *hypothesis* to *measured, with one known exception*. The next step is a real laboratory version, with electronic or chemical oscillators whose natural frequencies can be set by hand.
 
 **Paper.** Everything on this page, including the real-data tests and the floor correction, is written up as a paper draft: *How large must a crowd be? A twin test for the onset of emergence, a floor correction, and the role of how differences are laid out* ([PDF](/downloads/science/n-prime/Emergence-Onset-Paper-v1.0.pdf), [LaTeX source](/downloads/science/n-prime/Emergence-Onset-Paper-v1.0-source.tar.gz)). Listed on [Publications](/publications/) as a draft. The DOI is pending.
+
+## 10. Swarms: a flock on the same test
+
+The Vicsek model is the standard picture of a flock: each bird moves at a fixed speed and turns toward the average heading of its neighbours, with some random error η. Little error gives a flock that moves together; much error gives a milling crowd. We ran it on the twin test with the settings used for the giant cluster: the same distance ε on either side of the tipping point, groups of 64 to 4,096 birds, four seeds each, 3,000 steps.
+
+**The tipping point.** The order of the flock falls fastest near η ≈ 0.45 for 4,096 birds and higher for smaller flocks (0.52 for 256), the known drift of this model; we used η<sub>c</sub> = 0.45. The Binder cumulant dips instead of crossing, a sign that for very large flocks the switch becomes abrupt (bands form), as Grégoire and Chaté found in 2004.
+
+| ε | flock size N\* where the ordered flock is 4 times more aligned than its twin |
+|---|---|
+| 0.40 | 84 |
+| 0.25 | 326 |
+| 0.15 | 1,564 |
+| 0.08, 0.04 | above 4,096 (the ratio reached 2.8 and 1.6) |
+
+**Result.** N\* grows as ε<sup>−ν̄</sup> with **ν̄ ≈ 3.0** across the three distances, the same exponent as the giant cluster and not the 2 of the fireflies. There is no equilibrium prediction to compare with: a flock is driven, and its large-size switch is abrupt, so the measured value describes flocks of tens to thousands of members, which is the range of real flocks and swarms. *(Measured; [results](https://github.com/nihalunfc/nprime/blob/main/docs/results/EM_vicsek_twin.json).)*
 
 ## What is new, and what is not
 

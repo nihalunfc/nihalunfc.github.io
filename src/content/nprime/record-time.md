@@ -5,7 +5,7 @@ status: In progress
 order: 6.82
 theme: time
 date: 2026-12-07T15:50:00-05:00
-updated: 2026-12-07T18:43:00-05:00
+updated: 2026-12-10T03:55:00-05:00
 links:
   - { label: "Draft paper v0.2 (PDF)", href: "/downloads/science/n-prime/Record-Time-Paper-v0.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Record-Time-Paper-v0.2-source.tar.gz" }
@@ -33,7 +33,7 @@ parts:
   - { name: "Mixed record strengths (R3) and continuous time (R4)", done: true }
   - { name: "Loschmidt's paradox: classical gas (L1) and quantum echo (L2)", done: true }
   - { name: "Draft paper v0.1", done: true }
-  - { name: "General formula when the system's own motion also tells time", done: false }
+  - { name: "General formula when the system's own motion also tells time", done: true }
   - { name: "Experimental test (photonic or superconducting qubit)", done: false, state: limit, note: "Needs a photonic or superconducting qubit lab; the protocol and the expected curves are on the page" }
 ---
 **Study T1c of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 3:50 PM ET. It builds on [Emergence of entropy-based time](/n-prime/entropic-time/), where the entropy of a universe's history grows in proportion to time, `$S = k_B\, n \ln x$`, and where records turned out to be what makes quantum ticks distinguishable.
@@ -73,6 +73,14 @@ e^{E} \;\simeq\; 1 + N p ,
 **Fragments.** If each tick leaves `$M$` independent fragments of strength `$\varepsilon$`, then `$p = 1 - (1-\varepsilon)^M$`.
 
 **A physical model.** A qubit meets fresh environment qubits through a standard decoherence coupling with strength `$\theta$`. Built qubit by qubit (up to 13 qubits), the universe obeys the law exactly with `$p = 1 - \cos^{2M}\theta$` (middle panel). *(Proven.)* If the qubit also moves on its own, its motion adds a few more instants, at most a factor of its number of states.
+
+**When the system's own motion also tells time (10 December 2026).** Suppose the system also moves on its own, with frequencies ω<sub>j</sub> carrying weights w<sub>j</sub> (its spectral weights). The overlap between two instants is then the record overlap times the motion overlap, and the matrix of overlaps is again a Toeplitz matrix. Its symbol is the record kernel smeared over the motion's spectrum, `$f(\theta) = \sum_j w_j P_r(\theta - \omega_j)$` with `$r = \sqrt{1-p}$` and `$P_r$` the Poisson kernel. Szegő's theorem then gives the general law
+
+```math
+e^{E} \;\simeq\; \min\Big(N+1,\; (1 + N p)\, \exp\big(\langle P_r \ln P_r\rangle - \langle f \ln f\rangle\big)\Big),
+```
+
+where ⟨·⟩ is the average over the circle. The motion multiplies the record count by a factor set by how much the records' blur overlaps the motion's lines. When the frequencies are well separated the factor tends to e<sup>H(w)</sup>, the exponential of the spectral entropy, which is at most the number of system states d; this makes the earlier rule "at most a factor of its number of states" exact. On 40 random universes (100 to 400 ticks, 1 to 5 frequencies, record probabilities from 0.003 to 0.5) the law matches the exact count to 1.5% on average (largest error 4.5%). *(Leading order proven by Szegő's theorem; finite-size accuracy measured; [results](https://github.com/nihalunfc/nprime/blob/main/docs/results/RT_motion.json).)*
 
 **Mixed strengths.** When record strengths vary from tick to tick, `$1 + \sum_k p_k$` still predicts the count to within 11% (mean 4%), always slightly high. *(Model.)*
 
@@ -131,7 +139,7 @@ Code: [nprime/lab_protocols.py](https://github.com/nihalunfc/nprime/blob/main/np
 
 - **Proven.** The definition's range, the record-probability law (to leading order for many ticks, within 1.5% at finite size), the collision model, the continuous-time law, the invariance of the records and of the record time already written under any operation on the system, and the echo law.
 - **Model.** The mixed-strength law (within 11%).
-- **Open.** A general formula when the system's own motion also distinguishes instants; larger simulations; an experimental test.
+- **Open.** Larger simulations and an experimental test. The general formula with the system's own motion is now in section 2.
 
 **Paper.** *Record time: elapsed time as the expected number of records, and what it says about Loschmidt's paradox.* Nihal Vellaramkallingal Sulaiman, Independent Researcher. Draft v0.1, 6 pages. [PDF](/downloads/science/n-prime/Record-Time-Paper-v0.1.pdf) · [LaTeX source](/downloads/science/n-prime/Record-Time-Paper-v0.1-source.tar.gz).
 

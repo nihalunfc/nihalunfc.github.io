@@ -5,7 +5,7 @@ status: In progress
 order: 0.65
 theme: emergence
 date: 2026-12-08T01:05:00-05:00
-updated: 2026-12-08T16:55:00-05:00
+updated: 2026-12-10T04:20:00-05:00
 links:
   - { label: "Paper v2.3 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.3.pdf" }
   - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.3-source.tar.gz" }
@@ -28,7 +28,8 @@ parts:
   - { name: "How many levels N parts can support: budget bounds, exact nested magnets", done: true }
   - { name: "Real multi-level data: neurons → brain areas → mouse brain", done: true }
   - { name: "Gravity under the test (tensor networks, SYK, causal sets, constants)", done: true }
-  - { name: "Frozen disorder; cells → tissues data", done: false }
+  - { name: "Frozen disorder (random-field Ising onset)", done: false, state: running, note: "Exact-moment computation under way. With no disorder N* eps^2 falls from 9.6 to 6.1 as eps goes from 0.4 to 0.1; with field spread 0.3 it is 10.4, 10.2, 9.6 so far, more slowly." }
+  - { name: "Cells → tissues data", done: false, state: limit, note: "A suitable open dataset exists (epithelial monolayers at graded density, Dryad doi:10.5061/dryad.sk512), but its host is not reachable from the computing environment used here. The brain data in section 8 is the nearest level that could be tested." }
 versions:
   - version: "2.3"
     time: 2026-12-08T16:55:00-05:00

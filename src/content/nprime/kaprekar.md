@@ -34,7 +34,7 @@ parts:
   - { name: "Five and seven digits: new unique-cycle families (existence proved)", done: true }
   - { name: "Self numbers: density as an exact carry series (rational guess refuted)", done: true }
   - { name: "Null results: self primes, Harshad, Demlo, Kaprekar numbers", done: true }
-  - { name: "Proof of the even-base rule", done: false }
+  - { name: "Proof of the even-base rule", done: false, state: limit, note: "Still a conjecture. The route would be the projective-doubling method of the 2026 paper with a 2-adic layer on top, and the extra loops would have to be found as fixed classes of doubling mod 2ᵉ; this pass did not produce a proof. The rule holds on every even base to 3,000" }
   - { name: "Self-number density: is it irrational for every base?", done: false, state: limit, note: "Open in every base: no method is known to prove that a density given by a carry series is irrational. The exact series and its bounds are on the page; the best we can state is that the rational guess 22/225 is refuted" }
 ---
 **Phase 7.** Nihal Vellaramkallingal Sulaiman. 7 December 2026.

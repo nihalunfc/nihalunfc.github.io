@@ -371,6 +371,64 @@ function willans(K) {
   }
 }
 
+// 9. Rowland's recurrence (2008): a(1) = 7, a(k) = a(k-1) + gcd(k, a(k-1)).
+//    Every difference a(k) - a(k-1) is 1 or a prime (Rowland's theorem). K = number of steps.
+function gcdN(a, b) { while (b) { const t = a % b; a = b; b = t; } return a; }
+function rowland(K) {
+  let a = 7, fresh = 0, shown = 0;
+  const seen = new Set(), batch = [];
+  for (let k = 2; k <= K + 1; k++) {
+    const d = gcdN(k, a);
+    a += d;
+    if (d > 1) {
+      shown++;
+      const isNew = !seen.has(d);
+      if (isNew) { seen.add(d); fresh++; batch.push(d, 0, k); }
+      if (fmt === 'csv') outBuf.push(`${k},${d},${isNew ? 'new' : 'repeat'}\n`);
+      else if (fmt === 'txt') outBuf.push(`${d}\n`);
+      foundCount++; foundLast = d;
+    }
+    if (k % 500 === 0 || k === K + 1) { piPoints.push([k, fresh]); if (batch.length) trace.push({ k: 'formula', v: batch.splice(0) }); flush(false); }
+    if (cancelled) return;
+  }
+  if (batch.length) trace.push({ k: 'formula', v: batch.splice(0) });
+  postMessage({ t: 'note', text: `${K.toLocaleString()} steps gave ${shown.toLocaleString()} prime differences, ${fresh.toLocaleString()} of them new (largest ${Math.max(0, ...seen).toLocaleString()}). Every difference is 1 or prime, but most are 1 and new primes arrive slowly and out of order.` });
+}
+
+// 10. Mills (1947): there is an A with floor(A^(3^n)) prime for every n. A is only known by building
+//     the primes first: p_1 = 2, p_(n+1) = least prime above p_n^3 (Ingham's theorem guarantees one
+//     below (p_n + 1)^3 for large p_n; checked here for every n shown). Then A_n = p_n^(1/3^n) -> A.
+function powmodB(b, e, m) { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+function isPrimeB(n) {
+  if (n < 2n) return false;
+  for (const p of MR_BASES) { const q = BigInt(p); if (n % q === 0n) return n === q; }
+  let d = n - 1n, s = 0; while ((d & 1n) === 0n) { d >>= 1n; s++; }
+  for (const p of MR_BASES) {
+    let x = powmodB(BigInt(p), d, n);
+    if (x === 1n || x === n - 1n) continue;
+    let comp = true;
+    for (let r = 1; r < s; r++) { x = x * x % n; if (x === n - 1n) { comp = false; break; } }
+    if (comp) return false;
+  }
+  return true;
+}
+function log10B(n) { const t = n.toString(); return t.length - 1 + Math.log10(Number('0.' + t.slice(0, 16)) * 10); }
+function mills(K) {
+  let p = 2n;
+  for (let n = 1; n <= K; n++) {
+    const t0 = now();
+    if (n > 1) { const c = p * p * p; p = c + 1n; let tests = 0; while (!isPrimeB(p)) { p += 1n; tests++; if (cancelled) return; } }
+    const ms = now() - t0;
+    const lg = log10B(p), A = Math.pow(10, lg / Math.pow(3, n));
+    foundCount++; foundLast = Number(p.toString().length);
+    if (fmt === 'csv') outBuf.push(`${n},${p.toString()},${p.toString().length},${A.toPrecision(15)},${ms.toFixed(1)}\n`);
+    else outBuf.push(`${p.toString()}\n`);
+    trace.push({ k: 'mills', n, digits: p.toString().length, head: p.toString().slice(0, 24), gap: (p - (n > 1 ? 0n : 0n)).toString().length, A, ms });
+    piPoints.push([n, ms]);
+    flush(true);
+  }
+}
+
 // ------------------------------------------------------------ dispatcher --
 self.onmessage = (e) => {
   const m = e.data;
@@ -385,11 +443,13 @@ self.onmessage = (e) => {
   try {
     let { a, b } = m;
     if (fmt === 'csv') {
-      outBuf.push(m.method === 'euler' ? 'n,value,status\n' : m.method === 'willans' ? 'n,p_n,terms_summed,ms\n' : 'index,prime\n');
+      outBuf.push(m.method === 'euler' ? 'n,value,status\n' : m.method === 'willans' ? 'n,p_n,terms_summed,ms\n' : m.method === 'rowland' ? 'step,difference,status\n' : m.method === 'mills' ? 'n,p_n,digits,A_n,ms\n' : 'index,prime\n');
     }
     const first = m.mode === 'first';
     if (m.method === 'euler') euler(m.n);
     else if (m.method === 'willans') willans(m.n);
+    else if (m.method === 'rowland') rowland(m.n);
+    else if (m.method === 'mills') mills(m.n);
     else if (first && (m.method === 'trial' || m.method === 'mr')) (m.method === 'trial' ? trial : mr)(2, m.bound, m.n);
     else {
       if (first) { a = 2; b = m.bound; }

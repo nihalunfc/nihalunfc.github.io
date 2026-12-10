@@ -5,7 +5,7 @@ status: Live
 order: 7.65
 theme: indian
 date: 2026-12-07T16:30:00-05:00
-updated: 2026-12-07T18:43:00-05:00
+updated: 2026-12-10T03:44:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Chakravala.lean" }
   - { label: "Paper draft v1.3 (PDF)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.3.pdf" }
@@ -52,7 +52,7 @@ parts:
   - { name: "Proof of the exact middle for every prime p ≢ 5 (mod 8) (v1.2)", done: true }
   - { name: "Fluctuations: doubling confirmed, cap and start effects found", done: true }
   - { name: "Intrinsic proof of the mirror condition (no longer needed for the theorem)", done: false, state: closed, note: "Superseded: the v1.2 palindrome proof gives the exact-middle law without the mirror condition" }
-  - { name: "Explain the remaining calm of the half-periods", done: false }
+  - { name: "Explain the remaining calm of the half-periods", done: true }
 ---
 **Phase 7E of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the push to find what Indian mathematicians left unexplained.
 
@@ -146,7 +146,7 @@ Pooled over all non-square d ≤ 20,000, steps divided by plain RCF steps. Colum
 
 ## What did not work
 
-* **Fluctuations.** Periods of √d read the same backwards (they are palindromes). A model in which each half behaves like a typical random number predicts a scatter of about 0.40·√ℓ in the number of skipped steps at period length ℓ. The data say otherwise: the scatter falls from 0.39·√ℓ at ℓ ≈ 20 to 0.28·√ℓ at ℓ ≈ 15,000. **Second look (v1.1):** the doubling itself is right, but each half-period is calmer than random digits: 0.22 to 0.25 times √(ℓ/2) against 0.284. Two causes are measurable. Long periods sit near the largest size the answer can have, which squeezes the count of 1s (0.237 against 0.260). And just after the big quotient 2⌊√d⌋ the next quotient is 1 half the time (0.4996 measured), against 41.5% for random digits. The rest of the gap is still unexplained.
+* **Fluctuations.** Periods of √d read the same backwards (they are palindromes). A model in which each half behaves like a typical random number predicts a scatter of about 0.40·√ℓ in the number of skipped steps at period length ℓ. The data say otherwise: the scatter falls from 0.39·√ℓ at ℓ ≈ 20 to 0.28·√ℓ at ℓ ≈ 15,000. **Second look (v1.1):** the doubling itself is right, but each half-period is calmer than random digits: 0.22 to 0.25 times √(ℓ/2) against 0.284. Two causes are measurable. Long periods sit near the largest size the answer can have, which squeezes the count of 1s (0.237 against 0.260). And just after the big quotient 2⌊√d⌋ the next quotient is 1 half the time (0.4996 measured), against 41.5% for random digits. **Third look (10 December 2026): the rest of the gap is the size of the answer.** For random digits the number of skipped steps and the size of the continuant are tied: more 1s mean a smaller number (correlation −0.47 per half-period, simulated on 100,000 Gauss-typical strings). For √d the size is not free, because long periods sit at the largest size the answer can have. Holding the size fixed in the random model lowers the scatter from 0.284·√(ℓ/2) to **0.250·√(ℓ/2)**, the top of the measured 0.22 to 0.25. What is left at the very longest periods (0.22) fits an even tighter pin on the size there. *(Observation; [results](https://github.com/nihalunfc/nprime/blob/main/docs/results/CH_calm.json).)*
 * **No formula for the step count.** Outside short families such as d = n² ± 1, n² ± 2, n² ± 4, we have no closed form for C(d), and none is expected: C(d) carries the size of the answer, which has no known formula.
 
 ## Credits

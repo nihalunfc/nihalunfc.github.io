@@ -1,23 +1,23 @@
 ---
 title: "Constants map (interactive)"
-summary: "Explore phase 6 yourself: 43 mathematical and physical constants and the 50 links between them, colour-coded as theorem, law, condition or numerology. Click any constant or line for a plain explanation and the numbers behind it, trace every route from the primes into physics, and move energy, temperature and distance sliders to watch 'constants' like 1/137 change."
+summary: "Explore phase 6 yourself: 51 mathematical and physical constants and the 63 links between them, colour-coded as theorem, law, condition or numerology. Click any constant or line for a plain explanation and the numbers behind it, trace every route from the primes into physics, and move energy, temperature and distance sliders to watch 'constants' like 1/137 change."
 status: Live
 order: 6.6
 theme: primes
 date: 2026-12-06T15:38:00-05:00
-updated: 2026-12-06T15:38:00-05:00
+updated: 2026-12-10T04:05:00-05:00
 links:
   - { label: "The full study: Constants and primes", href: "/n-prime/constants/" }
   - { label: "Where ζ and the primes enter physics", href: "/n-prime/zeta-physics/" }
   - { label: "Map data (JSON)", href: "/n-prime/constants-map/map-data.json" }
   - { label: "Code: nprime constmap (MIT)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/constmap.py" }
 parts:
-  - { name: "Network of 43 constants and 50 typed links", done: true }
+  - { name: "Network of 51 constants and 63 typed links", done: true }
   - { name: "Plain explanation and the measured numbers for every circle and line", done: true }
   - { name: "Filters by link type and constant type; search; trace the prime routes", done: true }
   - { name: "Conditions: energy (running couplings), temperature, Casimir plate gap", done: true }
   - { name: "Key entries from the ζ-in-physics catalogue (track K5) folded in", done: true }
-  - { name: "The rest of the K5 catalogue, and sums/nested formulas (K3) when they land", done: false }
+  - { name: "The rest of the K5 catalogue, and sums/nested formulas (K3) when they land", done: true, note: "Eight more constants and 13 links from the catalogue (ζ(5), heat capacity of metals, the 7/8 fermion rule, entropy per photon, the string dimension, the primon gas, zeta zeros, Wien's peak as a control). The sums search found no new link to add" }
 ---
 <link rel="stylesheet" href="/n-prime/constants-map/map.css">
 

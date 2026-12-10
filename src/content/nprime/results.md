@@ -5,7 +5,7 @@ status: In progress
 order: 6
 theme: primes
 date: 2026-12-06T01:28:00-05:00
-updated: 2026-12-06T17:55:00-05:00
+updated: 2026-12-10T03:48:00-05:00
 links:
   - { label: "Code and raw results (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/docs/results" }
   - { label: "All figures", href: "/n-prime/gallery/" }
@@ -18,7 +18,7 @@ parts:
   - { name: "Phase 2a: twin primes, record gaps, races and Goldbach to 10¹²", done: true, added: 2026-12-06 }
   - { name: "Calibrated permutation test for H3; Cramér vs Granville gap models for H4", done: true, added: 2026-12-06 }
   - { name: "Phase 2b: every prime to 10¹³, exact π to 10¹⁶, windows to 10¹⁸", done: true, added: 2026-12-06 }
-  - { name: "Full-scale tests (10⁵ zeros, LOS second-order term)", done: false, added: 2026-12-06 }
+  - { name: "Full-scale tests (10⁵ zeros, LOS second-order term)", done: true, added: 2026-12-06, note: "Zeros: 1.7 million zeros in 13 windows up to height 10¹³ in the zero-entropy study. Last digits: second-order term fitted at ten heights to 10¹⁸ (table below)" }
   - { name: "Paper", done: true, note: "Done: the phase 1 results are part of the synthesis paper (/n-prime/paper/)" }
 ---
 Every number on this page comes from one run of `nprime atlas`, the open tool in [github.com/nihalunfc/nprime](https://github.com/nihalunfc/nprime), on a 4-core cloud machine on 6 December 2026. The raw results are JSON files in the repository's [`docs/results`](https://github.com/nihalunfc/nprime/tree/main/docs/results) folder, and anyone can regenerate them with one command.
@@ -85,7 +85,7 @@ At *x* = 10<sup>12</sup> (π = 37,607,912,018):
 |---|---|---|---|
 | **H2** Ulam diagonals follow Bateman–Horn | Observed primes on 1,005 quadratic diagonals 4*n*² + *bn* + *c* (values to 10<sup>10</sup>) against the Bateman–Horn prediction | Pearson *r* = 0.99989 (threshold 0.95); median error 0.8% | Supported |
 | **H3** Polar-plot rays are residue classes | χ² of prime angles (*p* mod 2π, 7,100 bins) against a model of integers coprime to all primes ≤ 71 | Residue model *p* = 1.00; model without residues *p* = 10<sup>−273</sup>; 0 primes in the 844 empty rays | Supported |
-| **H4** Gaps tend to exponential, with last-digit bias | Kolmogorov–Smirnov distance of *g*/ln *p* to Exp(1) by decade; consecutive last digits below 10<sup>9</sup> | KS *D* falls from 0.147 (10<sup>6</sup>) to 0.115 (10<sup>10</sup>); a prime's last digit repeats in the next prime 17.9% of the time, against 25% if independent | Partly supported: the bias is confirmed; the second-order comparison with Lemke Oliver–Soundararajan is still to do |
+| **H4** Gaps tend to exponential, with last-digit bias | Kolmogorov–Smirnov distance of *g*/ln *p* to Exp(1) by decade; consecutive last digits below 10<sup>9</sup> | KS *D* falls from 0.147 (10<sup>6</sup>) to 0.115 (10<sup>10</sup>); a prime's last digit repeats in the next prime 17.9% of the time, against 25% if independent | Partly supported: the bias is confirmed, and the second-order comparison with Lemke Oliver–Soundararajan is in the "Last-digit bias" row of section 7 below |
 | **H5** Zeta zeros behave like random-matrix eigenvalues | Normalised spacings of the first 12,000 zeros against GUE, GOE and Poisson | Best fit GUE: ΔlogL(GUE − GOE) = 900, ΔlogL(GUE − Poisson) = 6,398; pair correlation follows Montgomery's 1 − (sin π*x* / π*x*)² | Supported |
 | **H6** Machine learning cannot learn primality beyond divisibility | Train on *n* in [10<sup>6</sup>, 3 × 10<sup>6</sup>), test on [10<sup>9</sup>, 10<sup>9</sup> + 2 × 10<sup>6</sup>), all *n* coprime to 210 | Binary digits: logistic 0.499, gradient boosting 0.500, neural net 0.500 ROC AUC. Residues mod 11 to 37: 0.721 | Supported |
 
@@ -107,7 +107,7 @@ At *x* = 10<sup>12</sup> (π = 37,607,912,018):
 
 - *Corrected at 2:52 AM.* An earlier version of this page said H3's low χ² might point to extra order ("hyperuniformity"). The calibrated permutation test in section 6 rules that out: the low χ² is what the residue model itself produces (*p* = 0.088). H3 stands, with no extra order.
 - H4's KS distance against the exponential is inflated because gaps are even integers while the exponential is continuous. Section 6 compares them with discrete Cramér and Granville models instead.
-- H5 used 12,000 zeros; the proposal fixes 10<sup>5</sup>.
+- H5 used 12,000 zeros here; the full-scale test, with 1.7 million zeros up to height 10<sup>13</sup>, is the [zero-spacing entropy study](/n-prime/zero-entropy/), and it supports GUE with a measured finite-height correction.
 - H6 tested three model families on one split. More architectures (transformers on digit strings) and more ranges come in phase 2.
 - H7 (designing new formulas) is phase 5 and not tested yet.
 
