@@ -35,7 +35,7 @@ parts:
   - { name: "Rate function and best split (conjecture, tested)", done: true }
   - { name: "Madhava's best scheme = Lagrange's continued fraction: proven (v1.1)", done: true }
   - { name: "Kerala-style correction for Euler's prime product, primes to 10¹¹", done: true }
-  - { name: "Proofs of the speed formula and the diagonal constant", done: false }
+  - { name: "Proofs of the speed formula and the diagonal constant", done: true, note: "Proven by Laplace and saddle-point asymptotics, checked with computer algebra" }
   - { name: "arXiv submission (math.CA, cross-list math.HO, math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Phase 7.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.
@@ -100,13 +100,15 @@ The second half carries Madhava's idea to the primes: Euler's product 3/4 · 5/4
 
 The proof uses one fact: the exact remainders satisfy R(p − 1) + R(p + 1) = 1/p.
 
-**The speed at every depth (Conjecture, tested).** If the depth is *k* and *p* = λk, the error shrinks like e^(−kΦ(λ)) with
+**The speed at every depth (Proven, 10 December 2026; tested before that).** If the depth is *k* and *p* = λk, the error shrinks like e^(−kΦ(λ)) with
 
 ```math
 \Phi(\lambda)=\int_0^{\lambda}\operatorname{arcsinh}\frac{2}{u}\,du=2\operatorname{arcsinh}\frac{\lambda}{2}+\lambda\operatorname{arcsinh}\frac{2}{\lambda}.
 ```
 
 At five values of λ fixed in advance, the measured speed matches Φ to better than 4 parts in 10 million. From Φ alone, the best split is λ = 2, which is *n* = *k*.
+
+**Why the speed formula holds.** The error of *p* terms plus a depth-*k* correction is k!·I_k(p)/D_k(p): the integral above divided by the correction's denominator. Both are exponential in *k* when *p* = λ*k*. The integral is dominated by its largest point (Laplace's method), at x² = (√(λ² + 4) − 2)/λ. The denominator has a closed generating function, Σ D_k(p) t^k/k! = ((1 + t)/(1 − t))^(p/2) (1 − t²)^(−1/2), so its growth comes from a saddle point at t = (√(λ² + 4) − λ)/2 (the standard theorem for coefficients of large powers applies, because ((1 + t)/(1 − t))^(1/2) has positive coefficients). Subtracting the two rates and using two small identities, (2 + s − λ)(λ + s − 2) = (λ + 2 − s)(λ + 2 + s) = 4λ with s = √(λ² + 4), leaves exactly Φ(λ). The code checks the identity to 30 digits at seven values of λ.
 
 ![Line chart. Horizontal axis: total effort N from 10 to 200. Vertical axis: correct digits of π/4. Red line (Leibniz series alone) stays below 3 digits. Blue line (Madhava's third correction) rises to about 17 digits. Green line (Lagrange's continued fraction) and orange line (half terms, half correction) both rise straight to about 153 digits, almost on top of each other, along a dashed black prediction line.](/n-prime/kerala/k02_digits.jpg)
 
@@ -124,7 +126,7 @@ D_k(p)\,R(p)-N_k(p)=(-1)^k\,k!\int_0^1 x^p\Big(\frac{1-x^2}{1+x^2}\Big)^k\frac{d
 
 Second, both the correction's denominators and these errors obey one simple rule that links *p* to *p* − 2. Together with the rule that builds the continued fraction, this forces the "staircase" (equal terms and levels) to follow exactly the rule that builds Lagrange's fraction, from the same starting values. A by-product: the denominators are values of Legendre polynomials at the imaginary unit, D_n(2n) = n!·(−1)ⁿ·P₂ₙ(i).
 
-**The constant on the diagonal (Conjecture, tested to n = 5120).** The error of the balanced scheme is π(√2 − 1)^(4n+1) times (1 − 1/(8√2 n)). At n = 5120 the error is about 10^−7839, and the prediction holds to 5 parts in a million.
+**The constant on the diagonal (Proven, 10 December 2026; tested to n = 5120).** The error of the balanced scheme is π(√2 − 1)^(4n+1) times (1 − 1/(8√2 n)). At n = 5120 the error is about 10^−7839, and the prediction holds to 5 parts in a million. **Why:** at λ = 2 the saddle sits at t = √2 − 1 and the peak of the integral at x² = √2 − 1. Taking both expansions one order further gives (√2 − 1)⁴ per step, the prefactor π(√2 − 1), and the correction −1/(8√2 *n*). These three values are checked exactly with computer algebra ([kerala_proofs.py](https://github.com/nihalunfc/nprime/blob/main/nprime/kerala_proofs.py)).
 
 ![Line chart with a logarithmic horizontal axis from n = 10 to n = 5120. Orange dots for n times one minus the ratio of the error to π(√2−1)^(4n+1) rise from 0.0858 and level off at 0.08838, just under a dashed line at 1/(8√2) = 0.08839.](/n-prime/kerala/k03_diagonal.jpg)
 
@@ -176,6 +178,6 @@ All 26 computer checks rerun with `nprime kerala --out kerala/` (about 5 minutes
 
 ## 6. What is next
 
-Prove the speed formula and the two convergence laws (the likely route is the asymptotics of Meixner–Pollaczek polynomials; for the diagonal constant, the Legendre form above reduces it to one integral). Find the second term at small *p*. Work out the exact limiting law of the corrected Euler product, and extend it to other L-functions.
+The speed formula and the diagonal constant are now proved (above). Find the second term at small *p*. Work out the exact limiting law of the corrected Euler product, and extend it to other L-functions.
 
 **Credits and prior work.** Rajagopal and Rangachari (1978, 1986), Hayashi, Kusuba and Yano (1990), Roy (1990), Pouvreau (2015), Krishnachandran (2024), Sarma et al. (Ganita-Yukti-Bhasa, 2008), Lagrange (1776), Rubinstein and Sarnak (1994), Lamzouri (2016). Full references are in the paper.

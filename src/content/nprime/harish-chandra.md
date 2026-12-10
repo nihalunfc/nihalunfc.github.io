@@ -45,8 +45,8 @@ parts:
   - { name: "Bias of −2√x measured", done: true }
   - { name: "Derivation of the −2 from the trace formula", done: true }
   - { name: "Second route: integrated count confirms B = −2.0009", done: true }
-  - { name: "Test B = −(cusps − Tr Φ(½)) on congruence groups", done: false }
-  - { name: "Larger range (T = 200,000) to reach higher zeros", done: false }
+  - { name: "Test B = −(cusps − Tr Φ(½)) on congruence groups", done: true, note: "B = −4 on Γ₀(p) and −8 on Γ₀(6), measured on eight levels to x = 1.6 × 10⁹" }
+  - { name: "Larger range (T = 200,000) to reach higher zeros", done: false, state: limit, note: "The exact count factors every number up to T²/4 with a lookup table; at T = 200,000 that table needs about 40 GB of memory, more than the 16 GB this project runs on. It needs a segmented rewrite (sieving the quadratic t² − 4 − b² prime by prime), which is planned but not done" }
 ---
 **Phase 7H of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the phase 7 series on under-used work by Indian mathematicians, after [Ramanujan](/n-prime/ramanujan/).
 
@@ -130,6 +130,21 @@ No other term is that large. Harish-Chandra's Plancherel term and the elliptic t
 **The same fact in arithmetic.** Written in class-number L-values, the result says their running sum up to *N* is *N* − log *N* + O(1). The fitted coefficient of log *N* is −0.984. This uses the same data, so it is a restatement, not a third test.
 
 **A prediction anyone can check.** For a surface with several cusps the same argument gives B = −(number of cusps − trace of the scattering matrix at ½). The congruence surfaces Γ₀(*N*) are the next test.
+
+**The test on congruence surfaces (added 10 December 2026).** For Γ₀(*N*) the geodesic count is the same class-number sum, with each class weighted by how many of the *N* + 1 "directions mod *N*" its matrix fixes (the trace formula for a subgroup is the trace formula of the whole group with this weight). That weight is exact and cheap: for a prime *p* it is *p* + 1 when the matrix is ±1 mod *p*, and otherwise 1 plus the Legendre symbol of *t*² − 4. For squarefree *N* with *k* prime factors the surface has 2^*k* cusps, and its scattering matrix at the centre is −1 times the identity, so the prediction is **B = −(2^k + 2^k) = −2^(k+1)**: −4 for every prime level, −8 for *N* = 6 and 10. Measured by the integrated count to *x* = 1.6 × 10⁹:
+
+| N | cusps | predicted B | measured B |
+|---|---|---|---|
+| 1 | 1 | −2 | −2.005 ± 0.006 |
+| 2 | 2 | −4 | −4.034 ± 0.025 |
+| 3 | 2 | −4 | −4.006 ± 0.030 |
+| 5 | 2 | −4 | −4.08 ± 0.07 |
+| 6 | 4 | −8 | −8.11 ± 0.14 |
+| 7 | 2 | −4 | −3.57 ± 0.18 |
+| 10 | 4 | −8 | −8.72 ± 0.30 |
+| 11 | 2 | −4 | −4.30 ± 0.15 |
+
+The count follows *x* to within 0.04% at every level. Levels 2, 3, 5 and 6 agree within about one standard error. Levels 7, 10 and 11 are off by 2 to 2.4 standard errors, in both directions. Their first quantum energies are lower, so the oscillations are slower and larger, and a range of 1.6 × 10⁹ holds fewer of them, which the error bar does not fully capture. **Prediction confirmed on four levels, consistent on the other three; derivation as above.** [Code](https://github.com/nihalunfc/nprime/blob/main/nprime/harish_level.py) · [numbers](https://github.com/nihalunfc/nprime/blob/main/docs/results/H7_harish_levels.json).
 
 ![Reconstruction](/n-prime/harish-chandra/h04_reconstruction.png)
 

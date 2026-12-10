@@ -29,7 +29,7 @@ parts:
   - { name: "Every abc hit up to 10⁹", done: true }
   - { name: "Three probability models against the counts to 10¹⁸", done: true }
   - { name: "Cubes and squares (Hall, Pillai) up to x = 10⁹", done: true }
-  - { name: "Check the growth-law prediction against counts above 10¹⁸", done: false }
+  - { name: "Check the growth-law prediction against counts above 10¹⁸", done: false, state: limit, note: "No complete count above 10¹⁸ exists: ABC@Home's search to 2⁶³ does not claim completeness, and a complete count to 10¹⁹ is a multi-year volunteer-computing job. The prediction stays registered (see the page)" }
   - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study ABC1 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of phase 7, testing open problems next to the prime work, each by more than one method.
@@ -79,6 +79,8 @@ N(X)\approx e^{-13.49}\,\exp\!\Big(8.99\sqrt{\ln X/\ln\ln X}\Big)
 ```
 
 reproduces all six hold-out counts within **0.5%**, while the best power law is off by a factor of 6.6. **Pass.** The same shape appears in the refined abc conjecture of Robert, Stewart and Tenenbaum. **Prediction, open to check:** about 26.5 million hits with c below 10¹⁹ and 47.5 million below 10²⁰. ABC@Home has found at least 23.8 million below 2⁶³, where the law gives 26.0 million: either that search is incomplete (it does not claim completeness) or the law runs about 9% high there.
+
+**Why this cannot be checked yet (10 December 2026).** No complete count of abc hits above 10¹⁸ has been published. ABC@Home's search to 2⁶³ does not claim to be complete, and a complete search to 10¹⁹ would need roughly 10 times the work of the whole 10¹⁸ effort, which took a volunteer computing network years. Sampling does not help either: hits are about one in 10¹² numbers near 10¹⁸, so a random sample finds none. The prediction (26.5 million below 10¹⁹, 47.5 million below 10²⁰) stays registered for whoever completes the count.
 
 ## Route 3: cubes and squares
 
