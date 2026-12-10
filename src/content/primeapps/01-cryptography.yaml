@@ -78,6 +78,8 @@ items:
     why: "Working modulo a prime gives a cyclic multiplicative group where exponentiation is easy and the inverse (the discrete logarithm) is hard. Safe primes p = 2q + 1 with q prime are preferred so the group has no small subgroups an attacker could exploit."
     src:
       - { t: "Wikipedia: Diffie–Hellman key exchange", u: "https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange" }
+      - { t: "Diffie and Hellman (1976), New directions in cryptography, IEEE Trans. Inf. Theory", u: "https://doi.org/10.1109/TIT.1976.1055638" }
+      - { t: "RFC 2631: Diffie-Hellman key agreement method", u: "https://www.rfc-editor.org/rfc/rfc2631" }
     tags: [discrete log, TLS, SSH, IPsec]
   - name: "RFC 3526 MODP groups (IKE, SSH)"
     sub: "Key exchange"
@@ -737,6 +739,7 @@ items:
     why: "Offline data authentication (SDA, DDA, CDA) uses RSA certificates issued by the card schemes and banks: an RSA key pair, i.e. two secret primes, inside each DDA/CDA card."
     src:
       - { t: "Wikipedia: EMV", u: "https://en.wikipedia.org/wiki/EMV" }
+      - { t: "EMVCo specifications (Book 2: security and key management)", u: "https://www.emvco.com/specifications/" }
     tags: [payments, finance, RSA]
   - name: "Electronic passports and ID cards"
     sub: "Protocols and products"

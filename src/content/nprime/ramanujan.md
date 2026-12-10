@@ -5,7 +5,7 @@ status: Live
 order: 7.6
 theme: indian
 date: 2026-12-07T00:10:00-05:00
-updated: 2026-12-10T04:42:00-05:00
+updated: 2026-12-10T05:29:00-05:00
 links:
   - { label: "Code: nprime ramanujan (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/RAMANUJAN.md" }
   - { label: "All entries and check results (JSON)", href: "/n-prime/ramanujan/catalogue.json" }
@@ -32,7 +32,7 @@ parts:
   - { name: "56 computer checks (all pass)", done: true }
   - { name: "Unexpected finds, incl. a measured onset of emergence", done: true }
   - { name: "The six open problems pushed by computer, with a paper draft", done: true }
-  - { name: "Page-by-page audit of entries Berndt marks unproven", done: false }
+  - { name: "Page-by-page audit of entries Berndt marks unproven", done: false, state: limit, note: "Berndt's Notebooks Parts I-V and Andrews-Berndt's Lost Notebook I-V are printed Springer volumes with no open text; an entry-by-entry audit needs the books in hand. The open items that matter most are covered on this page" }
   - { name: "Same emergence-onset test on prime data (gaps, Sato–Tate)", done: true, note: "Section 6: Sato–Tate reaches 5% at 168 primes, as random draws do; the gap law has no onset at any fixed height." }
 ---
 **Phase 7.** Nihal Sulaiman, Principal Investigator. Compiled 7 December 2026.

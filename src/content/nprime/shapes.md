@@ -5,7 +5,7 @@ status: In progress
 order: 7.73
 theme: physics
 date: 2026-12-07T16:30:00-05:00
-updated: 2026-12-07T18:34:00-05:00
+updated: 2026-12-10T05:41:00-05:00
 links:
   - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Shapes-Paper-v1.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Shapes-Paper-v1.2-source.tar.gz" }
@@ -41,7 +41,8 @@ parts:
   - { name: "Knots in random loops and DNA", done: true }
   - { name: "Exotic spheres and their primes", done: true }
   - { name: "Hat hyperuniformity on million-tile patches with error bars", done: true }
-  - { name: "Spectre tiling, longer liquid runs, larger magnet chains", done: false }
+  - { name: "Longer liquid runs (500 atoms, two seeds) and larger magnet chains (24 spins)", done: true }
+  - { name: "Spectre tiling", done: false, state: limit, note: "No spectre generator could be checked against the published construction in this project; the spectre is proven to be the same kind of aperiodic tiling as the hat, so the hat result is expected to carry over" }
 ---
 **Phase 7E of N Prime.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version, 7 December 2026.
 
@@ -78,13 +79,13 @@ parts:
 | T6 | Penrose | trapped electrons | 9.79–9.83% of states at zero energy; theory 81 − 50τ = 9.83% | Empirical check |
 | T6–T7 | Hat, one molecule per tile | electrons | no zero modes; nearly spread-out states | Empirical, Negative for flat bands |
 | T8 | Hat | entropy | 114 → 2,080 different neighbourhoods at radius 1 → 6: slow growth, zero entropy | Empirical |
-| E1–E4 | E8 | a real magnet | simulated mass ratio 1.600–1.611 (golden ratio 1.618); CoNb₂O₆ fits E8 (error 0.046 vs ≥ 0.27 for others) | Proven + Empirical |
+| E1–E4 | E8 | a real magnet | simulated mass ratio 1.600–1.612 at 24 spins, 1.615–1.618 extrapolated to zero field (golden ratio 1.618); CoNb₂O₆ fits E8 (error 0.046 vs ≥ 0.27 for others) | Proven + Empirical |
 | E5–E6 | E8 | data compression | rounding error 0.071681 (published 0.0716821); 1.5–2.0 dB gain on a noisy channel | Empirical check |
 | E7 | E8 | self-assembly | 38 of 40 random starts build E8; 2 get stuck | Empirical |
 | E8 | Leech | 24-D code | 196,560 neighbours built from the Golay code, all checked | Proven, checked |
 | K1 | 600-cell | self-assembly in 4D | every start for usual forces; 0 of 12 for one Gaussian force | Empirical |
 | K2 | 24-cell | ground state | beaten for 7 of 21 forces, same numbers as Cohn et al. 2007 | Empirical reproduction |
-| K3–K4 | Icosahedron | metallic glass | 13-atom icosahedron wins clearly; liquid signal weak | Empirical / Negative |
+| K3–K4 | Icosahedron | metallic glass | 13-atom icosahedron wins clearly; five-fold bonds rise from 0.13 to 0.23 on cooling, reproducible, but full icosahedra stay under 1% | Empirical |
 | K5–K6 | Knots | DNA, polymers | loops stay unknotted with chance e^(−N/246); thickness cuts knotting 45× | Empirical |
 | K7–K8 | Exotic spheres | primes | counts = power of 2 × Mersenne × irregular primes | Proven formula, exact |
 | — | Exotic spheres | gravity | no measurable prediction found | Speculative |
@@ -155,7 +156,7 @@ parts:
 
 ![Ratio m2 over m1 against chain length for six field strengths; lines for fields 0.15 to 0.4 settle between 1.60 and 1.61 near the golden ratio line; the weakest field line wanders lower](/n-prime/shapes/e02_ising_ed_golden_ratio.jpg)
 
-**Our own simulation.** We solved the quantum magnet exactly for chains up to 20 spins. Where the answer has stopped changing with length, the mass ratio is 1.600–1.611, within 1% of the golden ratio. For the weakest fields a 20-spin chain is too short.
+**Our own simulation.** We solved the quantum magnet exactly for chains up to 20 spins. Where the answer has stopped changing with length, the mass ratio is 1.600–1.611, within 1% of the golden ratio. For the weakest fields a 20-spin chain is too short. A second run went to **24 spins**: for fields 0.2–0.4 the ratio no longer changes with length (by less than 10⁻⁴), but it sits slightly lower the stronger the field (1.610 at 0.2, 1.600 at 0.4), which is the lattice correction away from the ideal limit. Extrapolated to zero field, quadratic fits give **1.615–1.618**, against the golden ratio 1.6180. *(Data: `docs/results/shapes/SH_ising_big.json`, code `nprime/shapes_more.py`.)*
 
 ![Log-log plot of the lightest mass against field strength: points on a straight line, fitted slope 0.530 against theory 8/15 = 0.533](/n-prime/shapes/e03_ising_mass_scaling.jpg)
 
@@ -197,7 +198,7 @@ parts:
 
 ![Fractions of local environments against temperature in a cooling liquid: five-fold bonds rise from 0.15 to about 0.2 with a spike, crystal-like bonds flat near 0.08, full icosahedra below 1 percent](/n-prime/shapes/k04_lj_liquid_icosahedral_order.jpg)
 
-**In a liquid: weak.** In a cooling 256-atom liquid the share of five-fold bonds rises from 0.15 to about 0.2, but noisily. A bigger, longer run is needed (Negative/weak).
+**In a liquid: weak.** In a cooling 256-atom liquid the share of five-fold bonds rises from 0.15 to about 0.2, but noisily. A larger and longer run settles it: **500 atoms, four times the sweeps, two independent starts**. Five-fold bonds rise smoothly from 0.13 at T = 2 to 0.22–0.235 at T = 0.6–0.7, the same in both runs to within 0.02, while crystal-like bonds stay flat at 0.08–0.09. Full 13-atom icosahedra stay below 1%. At T = 0.5 one run crystallised (five-fold bonds fell to 0.11, crystal bonds rose to 0.12) and the other stayed liquid. So the five-fold signal is real and grows on cooling, as Frank's picture says, but it lives in bonds and fragments, not in whole icosahedra (Empirical). *(Data: `docs/results/shapes/SH_liquid_big.json`.)*
 
 ![Probability that a random loop is unknotted against its length on a log scale: two straight lines, N0 = 246 for equal-length steps and 291 for Gaussian steps](/n-prime/shapes/k05_unknot_probability.jpg)
 
@@ -217,8 +218,8 @@ parts:
 
 ## What failed or stayed weak
 
-- Icosahedral order in a simple liquid is a weak signal at 256 atoms.
-- Our 20-spin magnet is too short for the weakest fields; only the settled values are quoted.
+- Whole icosahedra stay rare (under 1%) in a simple liquid even at 500 atoms; the five-fold order is in bonds, not in complete clusters.
+- Even 24 spins are too short for the weakest fields (0.05 and 0.1); only the settled values are quoted.
 - One molecule per hat tile gives no flat electron bands.
 - No physical measurement involves exotic spheres.
 

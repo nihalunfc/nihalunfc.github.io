@@ -5,7 +5,7 @@ status: In progress
 order: 7.7
 theme: physics
 date: 2026-12-07T16:36:00-05:00
-updated: 2026-12-07T18:34:00-05:00
+updated: 2026-12-10T05:29:00-05:00
 links:
   - { label: "Paper draft (PDF, v1.1)", href: "/downloads/science/n-prime/Turbulence-Bridge-Paper-v1.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Turbulence-Bridge-Paper-v1.1-source.tar.gz" }
@@ -33,7 +33,7 @@ parts:
   - { name: "Bridge test: inertial exponents predict the small scales", done: true }
   - { name: "Onset of intermittency against Reynolds number", done: true }
   - { name: "Entropy, network and geometry views", done: true }
-  - { name: "Own DNS at 256³ (higher Reynolds number)", done: false }
+  - { name: "Own DNS at 256³ (higher Reynolds number)", done: false, state: limit, note: "Timed on the cloud machine: one time step at 256³ takes 8 s on 4 cores, so spin-up plus five large-eddy times (about 5,000 steps) needs about 11 hours, longer than one run can stay alive. The public NREL run already covers 256³; a 256³ run of our own needs a GPU or a local machine" }
   - { name: "Bridge test in DNS above Re_λ = 200 (needs JHTDB or BLASTNet from a local machine)", done: false, state: limit, note: "The public turbulence databases above Re_λ = 200 (JHTDB, BLASTNet) serve data only to registered accounts or large downloads that this project's cloud runs cannot reach" }
 ---
 **Phase 7 study of N Prime.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run, 7 December 2026.
