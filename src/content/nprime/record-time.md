@@ -34,7 +34,7 @@ parts:
   - { name: "Loschmidt's paradox: classical gas (L1) and quantum echo (L2)", done: true }
   - { name: "Draft paper v0.1", done: true }
   - { name: "General formula when the system's own motion also tells time", done: false }
-  - { name: "Experimental test (photonic or superconducting qubit)", done: false, state: limit, note: "Needs a photonic or superconducting qubit lab; the protocol is on the page" }
+  - { name: "Experimental test (photonic or superconducting qubit)", done: false, state: limit, note: "Needs a photonic or superconducting qubit lab; the protocol and the expected curves are on the page" }
 ---
 **Study T1c of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026, 3:50 PM ET. It builds on [Emergence of entropy-based time](/n-prime/entropic-time/), where the entropy of a universe's history grows in proportion to time, `$S = k_B\, n \ln x$`, and where records turned out to be what makes quantum ticks distinguishable.
 
@@ -114,6 +114,18 @@ Record time itself is an average over all the instants of a history, so ticks th
 **What is new, and what is not.** None of these contradicts established physics: P3 and P4 follow from quantum mechanics and Landauer's principle, and P1 and P2 follow from the Page–Wootters picture with a standard model of decoherence. What is new, as far as a literature search on 7 December 2026 found, is the **definition** of elapsed time as the number of distinguishable instants and the closed-form **record-probability law** `$e^{E} \simeq 1 + Np$` with its continuous form `$T \simeq 2\Gamma t$`. Together they turn "time needs records" and "decoherence makes moments distinct" into numbers. Closest related work: system–time entanglement (Boette, Rossignoli and colleagues, 2016), records in isolated quantum systems (Strasberg, Schindler, Wang and Winter, 2026), the quantum arrow-of-time argument of Maccone (2009) and its critique (Jennings and Rudolph, 2010), and the Loschmidt-echo literature (Peres 1984; Jalabert and Pastawski 2001).
 
 **Real data.** No public data set tests P1 or P2 directly. A photonic or superconducting-qubit version of the history state with a tunable weak measurement at each tick would.
+
+## Experimental protocol for P1
+
+**Set-up.** A Page–Wootters history state of N = 4 ticks (a photon's polarisation as the clock and its path as the system, as in Moreva and colleagues 2014, or a transmon pair). At each of M ticks, a weak measurement of strength ε writes a partial record into an ancilla (a second photon degree of freedom, or a readout resonator at reduced power).
+
+**Measure.** Tomography of clock and system after the M records, and from it the clock–system entanglement E.
+
+**Prediction.** `$E \simeq \ln[1 + N(1-(1-\varepsilon)^M)]$`: zero with no records, rising with every record, and saturating at ln(1 + N) = 1.61 nats for N = 4. Panel (b) shows the curves for ε = 0.02 to 0.2. A run that sweeps ε at fixed M, or M at fixed ε, tests the law directly; the null (records do not create time) is E flat in M.
+
+![Expected results of the proposed experiments](/n-prime/lab-protocols/lp_protocols.png)
+
+Code: [nprime/lab_protocols.py](https://github.com/nihalunfc/nprime/blob/main/nprime/lab_protocols.py).
 
 ## 6. Status and next steps
 

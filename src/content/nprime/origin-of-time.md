@@ -31,8 +31,8 @@ parts:
   - { name: "Theorem: entropic time has a finite past", done: true }
   - { name: "Local vs global time; relativity of entropy", done: true }
   - { name: "Big Bang proposals compared with the hypothesis", done: true }
-  - { name: "Lab test: global time with no local time (two photons)", done: false, state: limit, note: "Needs a quantum-optics lab with entangled photon pairs; the protocol is written on the page for any group that has one" }
-  - { name: "Lab test: entropy production rate vs height, like clocks", done: false, state: limit, note: "Needs two calibrated stochastic clocks at different heights in a lab; the protocol and the expected size of the effect are on the page" }
+  - { name: "Lab test: global time with no local time (two photons)", done: false, state: limit, note: "Needs a quantum-optics lab with entangled photon pairs; the protocol and the expected counts are on the page" }
+  - { name: "Lab test: entropy production rate vs height, like clocks", done: false, state: limit, note: "The predicted shift is 1.09×10⁻¹⁶ per metre. Atomic clocks resolve it in frequency, but entropy production can only be measured to about 10⁻³, so a direct test is about 13 orders of magnitude out of reach (worked out on the page)" }
 ---
 **Companion to the [flagship paper](/n-prime/quantity-of-time/).** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 8 December 2026, 12:25 AM ET. It builds on my 2021 model [Emergence of entropy-based time](/n-prime/entropic-time/) (`$S = k_B\, n \ln x$`) and on the count of distinguishable instants `$N_T = e^{I(t;X_t)}$` from the flagship paper.
 
@@ -128,6 +128,16 @@ Yes, in three precise ways:
 **What can be tested.** (1) A clock's precision costs entropy, as measured by Pearson et al. (2021). (2) Global time without local time, with two entangled photons. (3) The chance of misreading the arrow, `$1/(1+e^{\Sigma/k_B})$`, with colloids. (4) Entropy production rates shifting with height exactly like clocks. (5) Hawking points in the microwave sky, for the cyclic alternative.
 
 **What cannot be settled now.** Whether anything lies beyond the Big Bang; whether entropy is even defined for the whole universe including gravity; why the start had such low entropy.
+
+## Proposed lab tests
+
+**1. Global time with no local time (two photons).** Moreva and colleagues (2014) already showed the Page–Wootters effect with photon polarisations. The new measurement is the *count*. Prepare `$(|HH\rangle + e^{i\phi}|VV\rangle)/\sqrt2$` at `$\phi = 0$` and `$\pi$` (two "times"). Each photon on its own is in the same state at both times, so it tells 1 moment (0 nats); the pair tells exactly 2 (ln 2 = 0.693 nats), checked exactly in the code. Tomography of each photon and of the pair at both phases is all it takes. Adding a weak which-path record of strength ε at each tick turns this into prediction P1 of the [record-time study](/n-prime/record-time/), panel (b) below.
+
+**2. Entropy production rate against height.** The prediction is that an irreversible process makes entropy per second of a far-away clock at a rate shifted by the gravitational redshift, `$\Delta\dot S/\dot S = g\,\Delta h/c^2$`. That is **1.09 × 10⁻¹⁶ per metre**. Optical atomic clocks resolve frequency shifts over 1 mm (Bothwell and colleagues, 2022), but they measure frequency, not entropy production, and the best calorimetric or counting measurements of entropy production reach about 10⁻³. A direct test is therefore about **13 orders of magnitude** beyond present methods. The honest statement is that the prediction follows from the redshift of every local rate, which atomic clocks have already confirmed; a separate entropy test is not possible now.
+
+![Expected results of the proposed experiments](/n-prime/lab-protocols/lp_protocols.png)
+
+Code: [nprime/lab_protocols.py](https://github.com/nihalunfc/nprime/blob/main/nprime/lab_protocols.py); numbers: [results.json](/n-prime/lab-protocols/results.json).
 
 ## 11. Paper
 

@@ -30,8 +30,8 @@ parts:
   - { name: "Horizon entropy on a lattice (Bisognano–Wichmann)", done: true }
   - { name: "Accelerated quantum memory loses instants", done: true }
   - { name: "Local entropy to a global arrow in every foliation", done: true }
-  - { name: "Lab test of the free-energy price in a calibrated stochastic clock", done: false, state: limit, note: "Needs a calibrated stochastic clock in a lab (for example a colloid in an optical trap); the protocol and expected numbers are on the page" }
-  - { name: "Analogue-Unruh test: a detector counts only while it relaxes", done: false, state: limit, note: "Needs an analogue-gravity experiment (fluid or optical); the prediction is stated on the page for groups that run one" }
+  - { name: "Lab test of the free-energy price in a calibrated stochastic clock", done: false, state: limit, note: "Needs a colloid in an optical trap; the protocol, expected numbers and required run count are on the page" }
+  - { name: "Analogue-Unruh test: a detector counts only while it relaxes", done: false, state: limit, note: "Needs an analogue-gravity bath (for example a probe atom in a condensate); the prediction and expected numbers are on the page" }
 ---
 **Companion to [Does motion make time?](/n-prime/origin-of-time/) and the [flagship paper](/n-prime/quantity-of-time/).** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 8 December 2026, 2:15 AM ET.
 
@@ -113,6 +113,16 @@ I checked this on a lattice where everything is exact. Free fermions on a chain 
 ## 6. From local entropy to one arrow
 
 In relativity, "the total entropy now" needs a choice of "now", and observers choose differently. The covariant second law says that entropy is produced at every event (`$\nabla_\mu s^\mu \ge 0$`). By Gauss's theorem, every observer's slices then see the total rise, while the amount "now" differs between observers (panel c: 0.4610, 0.4554 and 0.4604 through the same event for three observers). Slices that cross are not ordered at all. **[Proven (Gauss); Established]** This is how local and global come together: production is local and the arrow is global, but "how much entropy is there now" has no observer-free answer.
+
+## Proposed lab tests
+
+**1. The free-energy price in a calibrated stochastic clock.** Use a colloidal bead in an optical trap, the standard set-up for Landauer-erasure experiments (Bérut and colleagues 2012). Release the bead from a displacement `$x_0$` (in units of its equilibrium width σ) and record its position over a window of length T, in units of the relaxation time τ, over many runs. From the positions, estimate how many moments can be told apart, `$\ln N_T = I(t; x)$`, and compare it with the free energy above equilibrium, `$\beta\langle F(\rho_t) - F_{\rm eq}\rangle = \langle x_0^2 e^{-2t/\tau}\rangle/2$`. The bound must hold in every run. In the simulation it is used to 2% for short windows and up to 51% for `$x_0 = 1σ$` over 4τ (panel c). Resolution matters: a plain plug-in estimate from 2,000 runs is biased upward by about 0.1 nat. Use `$x_0 \ge 3σ$` and `$T \ge 2τ$`, where `$\ln N_T$` is 0.2 to 0.46 nats, and a bias-corrected (nearest-neighbour) estimator.
+
+**2. An analogue-Unruh probe counts only while it relaxes.** In an analogue thermal bath (a probe atom in a Bose–Einstein condensate, as in the analogue-Unruh experiments of Hu and colleagues 2019), a two-level probe started in its ground state relaxes to the bath temperature. Over a window of 5 relaxation times it tells `$e^{0.025} = 1.025$` moments apart at `$\beta\omega = 0.5$`, down to 1.0009 at `$\beta\omega = 4$`, always below the free-energy bound (0.037 and 0.0013 nats). Started in equilibrium, it tells exactly 1. The effect is small, so it needs many repetitions of the probe's state readout at each time; the prediction is the ordering and the zero for a probe that starts in equilibrium.
+
+![Expected results of the proposed experiments](/n-prime/lab-protocols/lp_protocols.png)
+
+Code: [nprime/lab_protocols.py](https://github.com/nihalunfc/nprime/blob/main/nprime/lab_protocols.py); numbers: [results.json](/n-prime/lab-protocols/results.json).
 
 ## What this means for "entropy makes time"
 
