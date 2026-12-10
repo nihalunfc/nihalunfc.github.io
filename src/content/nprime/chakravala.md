@@ -5,7 +5,7 @@ status: Live
 order: 7.65
 theme: indian
 date: 2026-12-07T16:30:00-05:00
-updated: 2026-12-10T03:44:00-05:00
+updated: 2026-12-10T06:02:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Chakravala.lean" }
   - { label: "Paper draft v1.3 (PDF)", href: "/downloads/science/n-prime/Chakravala-Paper-v1.3.pdf" }
@@ -56,7 +56,7 @@ parts:
 ---
 **Phase 7E of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the push to find what Indian mathematicians left unexplained.
 
-**✓ Machine-checked in part (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the arithmetic steps of the first (v1.1) proof of the exact-middle stop are checked: the middle element has |k| = 1 or 2, there are no ties for p ≡ 3 (mod 4), and the odd-length case can only happen for p = 3 or 5. The check confirms why the law is stated for p > 7. At p = 3 the method stops at its first step (2² − 3 = 1), which is the one prime ≡ 3 (mod 4) the v1.1 argument did not cover. The current v1.3 proof goes through the continued-fraction palindrome and is not yet machine-checked.
+**✓ Machine-checked in part (Lean 4 + Mathlib).** As part of [machine-checked proofs](/n-prime/proofs/), the arithmetic steps of the first (v1.1) proof of the exact-middle stop are checked: the middle element has |k| = 1 or 2, there are no ties for p ≡ 3 (mod 4), and the odd-length case can only happen for p = 3 or 5. The check confirms why the law is stated for p > 7. At p = 3 the method stops at its first step (2² − 3 = 1), which is the one prime ≡ 3 (mod 4) the v1.1 argument did not cover. The current v1.3 proof goes through the continued-fraction palindrome; its counting core (removals split exactly in half around a middle quotient other than 1, so the cycle length is even) is machine-checked, and the palindrome itself and the singularisation rule are cited.
 
 ## The question
 

@@ -5,7 +5,7 @@ status: In progress
 order: 6.7
 theme: clay
 date: 2026-12-07T16:15:00-05:00
-updated: 2026-12-10T04:09:00-05:00
+updated: 2026-12-10T06:04:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Hodge.lean" }
   - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Hodge-Census-Paper-v1.3.pdf" }
@@ -23,7 +23,7 @@ parts:
   - { name: "CM fields with φ(m) = 18, 20", done: true }
   - { name: "Proof that the coset classes are all of them, for m a prime power", done: true }
   - { name: "The same for m with two or more prime factors", done: false, state: limit, note: "The prime-power proof shows any extra class must contain a full coset. With two prime factors the same support argument only bounds the class size by (p − 1)/r, short of the p + 1 it needs, and no other route was found. Equality holds in every case checked by computer, up to degree 295" }
-  - { name: "A(d) for every degree to 100", done: false, state: running, note: "Eight more degrees added (58, 62, 69, 74, 82, 86, 87, 93). Degrees with many divisors, such as 48, 60, 72, 84 and 96, take over 25 minutes each and are still being computed. Prime degrees have A(d) = 2." }
+  - { name: "A(d) for every degree to 100", done: false, state: limit, note: "Computed for every prime degree (A = 2) and 52 of the 74 composite degrees up to 100, the latest 58, 62, 69, 74, 82, 86, 87, 93, 94 and 95. The other 22 composite degrees (48, 50, 54, 56, 60, 63, 66, 68, 70, 72, 75, 76, 78, 80, 84, 88, 90, 92, 96, 98, 99, 100) have many small divisors and did not finish within 25 minutes each with our Hilbert-basis code; they need a dedicated solver such as Normaliz" }
 ---
 **Study H1 of N Prime (Clay problem track).** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version, 7 December 2026.
 
@@ -69,40 +69,41 @@ parts:
 <!-- atom-table -->
 | d | A(d) | atoms | d | A(d) | atoms |
 |---|---|---|---|---|---|
-| 3 | 2 | 1 | 37 | 2 | 18 |
-| 4 | 2 | 2 | 38 | 22 | 1351 |
-| 5 | 2 | 2 | 39 | 10 | 175 |
-| 6 | 6 | 7 | 40 | 34 | 24660 |
-| 7 | 2 | 3 | 41 | 2 | 20 |
-| 8 | 6 | 8 | 42 | 22 | 45655 |
-| 9 | 4 | 6 | 43 | 2 | 21 |
-| 10 | 6 | 17 | 44 | 34 | 20400 |
-| 11 | 2 | 5 | 45 | 22 | 3598 |
-| 12 | 10 | 56 | 46 | 22 | 2337 |
-| 13 | 2 | 6 | 47 | 2 | 23 |
-| 14 | 6 | 41 | 49 | 8 | 30 |
-| 15 | 6 | 25 | 51 | 18 | 667 |
-| 16 | 10 | 40 | 52 | 34 | 79748 |
-| 17 | 2 | 8 | 53 | 2 | 26 |
-| 18 | 14 | 353 | 55 | 26 | 1039 |
-| 19 | 2 | 9 | 57 | 18 | 1198 |
-| 20 | 10 | 248 | 58 | 30 | 5909 |
-| 21 | 6 | 40 | 62 | 10 | 1945 |
-| 22 | 14 | 211 | 64 | 34 | 19152 |
-| 23 | 2 | 11 | 65 | 30 | 3840 |
-| 24 | 18 | 1328 | 69 | 22 | 4352 |
-| 25 | 6 | 16 | 74 | 38 | 15265 |
-| 26 | 14 | 301 | 77 | 40 | 4128 |
-| 27 | 10 | 35 | 81 | 28 | 1564 |
-| 28 | 14 | 684 | 82 | 22 | 13441 |
-| 29 | 2 | 14 | 85 | 46 | 26418 |
-| 30 | 18 | 8559 | 86 | 18 | 11173 |
-| 31 | 2 | 15 | 87 | 30 | 33205 |
-| 32 | 18 | 420 | 91 | 50 | 13739 |
-| 33 | 10 | 122 | 93 | 30 | 66004 |
-| 34 | 10 | 433 | 121 | 12 | 70 |
-| 35 | 16 | 147 | 125 | 26 | 210 |
-| 36 | 26 | 27620 | 169 | 14 | 96 |
+| 3 | 2 | 1 | 38 | 22 | 1351 |
+| 4 | 2 | 2 | 39 | 10 | 175 |
+| 5 | 2 | 2 | 40 | 34 | 24660 |
+| 6 | 6 | 7 | 41 | 2 | 20 |
+| 7 | 2 | 3 | 42 | 22 | 45655 |
+| 8 | 6 | 8 | 43 | 2 | 21 |
+| 9 | 4 | 6 | 44 | 34 | 20400 |
+| 10 | 6 | 17 | 45 | 22 | 3598 |
+| 11 | 2 | 5 | 46 | 22 | 2337 |
+| 12 | 10 | 56 | 47 | 2 | 23 |
+| 13 | 2 | 6 | 49 | 8 | 30 |
+| 14 | 6 | 41 | 51 | 18 | 667 |
+| 15 | 6 | 25 | 52 | 34 | 79748 |
+| 16 | 10 | 40 | 53 | 2 | 26 |
+| 17 | 2 | 8 | 55 | 26 | 1039 |
+| 18 | 14 | 353 | 57 | 18 | 1198 |
+| 19 | 2 | 9 | 58 | 30 | 5909 |
+| 20 | 10 | 248 | 62 | 10 | 1945 |
+| 21 | 6 | 40 | 64 | 34 | 19152 |
+| 22 | 14 | 211 | 65 | 30 | 3840 |
+| 23 | 2 | 11 | 69 | 22 | 4352 |
+| 24 | 18 | 1328 | 74 | 38 | 15265 |
+| 25 | 6 | 16 | 77 | 40 | 4128 |
+| 26 | 14 | 301 | 81 | 28 | 1564 |
+| 27 | 10 | 35 | 82 | 22 | 13441 |
+| 28 | 14 | 684 | 85 | 46 | 26418 |
+| 29 | 2 | 14 | 86 | 18 | 11173 |
+| 30 | 18 | 8559 | 87 | 30 | 33205 |
+| 31 | 2 | 15 | 91 | 50 | 13739 |
+| 32 | 18 | 420 | 93 | 30 | 66004 |
+| 33 | 10 | 122 | 94 | 46 | 38001 |
+| 34 | 10 | 433 | 95 | 54 | 80973 |
+| 35 | 16 | 147 | 121 | 12 | 70 |
+| 36 | 26 | 27620 | 125 | 26 | 210 |
+| 37 | 2 | 18 | 169 | 14 | 96 |
 <!-- /atom-table -->
 
 **How rare are Hodge classes?** The share of the middle (k,k) cohomology that is Hodge at the Fermat point. It is 100% only for d = 3, 4, 6, and prime degrees are lowest.
