@@ -19,8 +19,8 @@ parts:
   - { name: "Where the arrow lives: single readouts, coupled modules, coupled cells", done: true }
   - { name: "Cycle bound checked on 20,000 random rings", done: true }
   - { name: "Data: kinesin, E. coli lineages, human heartbeats", done: true }
-  - { name: "Heart-cell clusters and denervated hearts (predicted, not yet tested)", done: false, state: running, note: "Taken up by the living-clocks study, which tests the predictions on open heart and circadian data" }
-  - { name: "Circadian clocks: single cells against tissue", done: false, state: running, note: "Taken up by the living-clocks study, which tests the predictions on open heart and circadian data" }
+  - { name: "Heart-cell clusters and denervated hearts (predicted, not yet tested)", done: false, note: "Open: no public recording of isolated heart-cell clusters was found" }
+  - { name: "Circadian clocks: single cells against tissue", done: false, note: "Tried in the living-clocks study (/n-prime/living-clocks/): the only public single-cell SCN recording found is dominated by camera artefacts, so it could not be decided" }
 ---
 **Study G5.** Nihal Vellaramkallingal Sulaiman, 8 December 2026. Paper draft v1.0 (9 pages).
 
