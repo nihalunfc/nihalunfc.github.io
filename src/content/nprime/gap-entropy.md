@@ -1,19 +1,31 @@
 ---
 title: "How much order is in a prime gap? The entropy deficit to 10³⁰"
-summary: "Gaps between primes carry less entropy than random gaps with the same average. The shortfall tends to a limit, D = 0.1004 bits per gap, first published by J. C. Kerr (his κ − ln 2). This study proves the limit for the Hardy–Littlewood model, gives a conditional result for the primes, explains why the limit is approached so slowly, counts every gap in windows up to 10³⁰, and fits them with a parameter-free three-point model. Paper v1.0 (PDF and LaTeX source)."
+summary: "Gaps between primes carry less entropy than random gaps with the same average. The shortfall tends to a limit, D = 0.1004 bits per gap, first published by J. C. Kerr (his κ − ln 2). This study proves the limit for the Hardy–Littlewood model, gives a conditional result for the primes, proves how fast the model approaches it (like ln L · ln ln L / 2L), counts every gap in windows up to 10³⁰, and fits them with a parameter-free three-point model. Paper v1.1 (PDF and LaTeX source)."
 status: In progress
 order: 6.805
 theme: primes
 date: 2026-12-07T14:10:00-05:00
-updated: 2026-12-07T14:10:00-05:00
+updated: 2026-12-10T02:55:00-05:00
 links:
-  - { label: "Paper v1.0 (PDF)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.1-source.tar.gz" }
+  - { label: "Rate check: nprime gaprate (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/T1c_gap_rate.json" }
+  - { label: "Lean proofs of the elementary steps", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/GapRate.lean" }
   - { label: "Code: nprime gapentropy (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/GAP_ENTROPY.md" }
   - { label: "All numbers and gap histograms (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/T1c_gap_entropy.json" }
   - { label: "Kerr (2026), The entropy deficit of prime gaps", href: "https://doi.org/10.5281/zenodo.24866488" }
   - { label: "Where it started: study T1, experiment E12", href: "/n-prime/time-entropy/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-10T02:55:00-05:00
+    pdf: /downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.1.pdf
+    changes:
+      - "New Theorem 4 (rate of approach): D − Δ₁(L) = [ℓ ln ℓ + c₁ℓ + ln(4π) ln ℓ + c₀ + O(1/ℓ)]/(2L), ℓ = ln(L/2), with c₁ = γ − 2 − ln 2 − D and c₀ in closed form. Leading term ln L · ln ln L/(2L)."
+      - "Closed form Z_L = 1 − (ln(2πL) − 2)/(2L) for the normalising constant of the model."
+      - "Corollary: in Kerr's normalisation the model returns to κ from below. Proposition: the same expansion holds for the primes up to the constant c₀, under a quantitative Hardy–Littlewood hypothesis."
+      - "Checked against the exact model to L = 2 × 10⁶; elementary steps machine-checked in Lean 4 + Mathlib."
+      - "PDF SHA-256 2bbf72089c3cbe3efe6be593d2fa2da85e0d411521cf10abc5922dbb5f76ed18"
+      - "Source bundle SHA-256 6842e2cd266d9b10a96fbf4954d9c41d7c415f98c86cd9c9d0e2c29e9531b012"
   - version: "1.0"
     time: 2026-12-07T14:10:00-05:00
     pdf: /downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.0.pdf
@@ -28,9 +40,12 @@ parts:
   - { name: "Conditional result for the primes", done: true }
   - { name: "Exact gap counts at 10¹⁸ … 10³⁰", done: true }
   - { name: "Three-point model, tested on predictions stored before counting", done: true }
+  - { name: "Rate of approach to D, with all constants (v1.1)", done: true }
+  - { name: "Rate for the primes up to the constant term (conditional, v1.1)", done: true }
+  - { name: "Compare with the registered windows at 10³⁵ … 10¹⁰⁰ (study F1)", done: false, state: running }
   - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
-**Study T1c of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. A follow-up to experiment E12 of [study T1](/n-prime/time-entropy/), where we measured the entropy of prime gaps up to 10¹⁸ and found a limiting value D.
+**Study T1c of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026; version 1.1 (the rate of approach) 10 December 2026. A follow-up to experiment E12 of [study T1](/n-prime/time-entropy/), where we measured the entropy of prime gaps up to 10¹⁸ and found a limiting value D.
 
 **Credit first.** The limit was published two days before our T1 note by **J. C. Kerr, ["The entropy deficit of prime gaps"](https://doi.org/10.5281/zenodo.24866488), Zenodo, 5 December 2026**. Kerr compares prime gaps with random gaps spread over all whole numbers and finds the limit κ = 0.762747 nats. We compare them with random *even* gaps. Our D is exactly κ − ln 2, and the paper proves that. Kerr deserves the credit for the quantity. This page and the paper report what our route adds.
 
@@ -65,7 +80,29 @@ D = 0.069600211921971544411784792564… nats = **0.10041188058464925568715031413
 
 **What you see.** Every prime gap in windows of a billion numbers starting at 10¹⁸, 10¹⁹, …, 10²⁴, 10²⁶, 10²⁸ and 10³⁰: 193 million new gaps, found by sieving with small primes and then testing each survivor with the strong Baillie–PSW test (exact below 2⁶⁴, no known failure above). At 10³⁰ the deficit is 0.0882 bits, still **12% short of D**.
 
-**Why so slow.** The model approaches D only like (ln *L*)/*L*. At 10³⁰ (*L* ≈ 69) the model is still 13% short, and it stays more than 1% short until about *x* = 10¹⁴⁰⁰. The limit has to be inferred; no computer will reach it.
+**Why so slow.** The model approaches D only like (ln *L* · ln ln *L*)/(2*L*), proved below. At 10³⁰ (*L* ≈ 69) the model is still 13% short, and it stays more than 1% short until about *x* = 10¹⁴⁰⁰. The limit has to be inferred; no computer will reach it.
+
+## How fast the limit is approached (new in v1.1)
+
+![Left: 2L times the distance of the model from D, against the scale L from 10 to 2 million on a log axis. Black dots (exact model) rise from about 0 to 13.5; three curves show the proved formula with 2, 4 and 6 terms; the 6-term curve runs through the dots from L ≈ 100 on. Right: the local slope that a straight-line fit in ln L would measure, rising from 0.50 at L = 1000 to 0.78 at L = 1 million; the theorem's curve runs through the dots; a dotted line marks the old fitted value 0.537.](/n-prime/gap-entropy/fig4_rate.png)
+
+**What you see.** How far the Hardy–Littlewood model still is from D, multiplied by 2*L* so that the slow part becomes visible. The black dots are computed exactly. The coloured curves are the formula proved in version 1.1.
+
+**The result.** Writing ℓ = ln(*L*/2),
+
+```math
+D-\Delta_1(L)=\frac{1}{2L}\Big[\ell\ln\ell+c_1\ell+\ln(4\pi)\ln\ell+c_0+O(1/\ell)\Big],\qquad c_1=\gamma-2-\ln 2-D=-2.18553\ldots,\quad c_0=0.57540\ldots
+```
+
+with γ Euler's constant. *(Proven: Theorem 4.)* So the distance shrinks like ln *L* · ln ln *L* / (2*L*). Version 1.0 had fitted (0.537 ln *L* − 2.03)/*L* and asked whether the 0.537 was really ½. It is not a constant at all: the slope a fit measures creeps up like ½ ln ln *L* (0.50 at *L* = 1000, 0.78 at a million), and 0.537 was its average over the fitted range. The exact ½ sits in front of ln *L* · ln ln *L*.
+
+**Why the double logarithm.** If a gap is known to be divisible by a prime *p*, what is left behaves like a gap at the smaller scale *L*/*p*. Each prime up to *L* therefore adds a small correction, and adding them up over all primes (Mertens' theorem) gives the extra ln ln *L*. In the proof this shows up as a factor ln ζ(1 + *z*) in a Dirichlet series. The constant −ln 2 that appears along the way is the parity of gaps: every odd prime's local factor equals exactly 1, and only the missing factor for 2 survives.
+
+**Also proved.** The model's normalising constant is *Z_L* = 1 − (ln(2π*L*) − 2)/(2*L*), the gap form of a known average of the singular series. In Kerr's normalisation the model must return to κ from below, which explains the overshoot found in the data (next section). *(Proven: Corollary.)*
+
+**For the real primes.** If the primes' gap law differs from the model only by relative corrections of size about (ln *g*)/*L*, which is what the three-point model below predicts, the same formula holds for the primes except for the constant *c*₀. *(Conditional: Proposition.)* The ln *g* correction itself moves the deficit by less than 0.05/*L*.
+
+**Checks.** The formula agrees with the exact model to 0.02% at *L* = 10⁶. The elementary steps of the proof (divisibility under the geometric law, the local identities behind −ln 2, the sign of every term of the constant *R*₁, and the second-order reduction) are machine-checked in Lean 4 with Mathlib. The contour integral at the heart of the proof is beyond what Mathlib formalises today. At the heights where primes can be counted (ℓ ≈ 3.5–4) the series is not yet accurate, so the data are compared with the exact model, as before. New windows at 10³⁵ … 10¹⁰⁰, with predictions registered before counting, are being counted in study F1 ([pre-registration](https://github.com/nihalunfc/nprime/blob/claude/project-thread-8kdmn7/docs/research/FORECASTS_BIG_PREREG.md)).
 
 ## A three-point model that fits
 
@@ -77,9 +114,9 @@ This **three-point model has no adjustable parameter**. We wrote its predictions
 
 ## Unexpected: Kerr's version of the deficit overshoots
 
-![Left: distance of the model from D against the scale L, on log axes, falling like (0.537 ln L − 2.03)/L. Right: the all-integer deficit minus κ against the mean gap: data from 10⁴ to 10¹⁷ fall toward zero from above, data from 10¹⁸ to 10³⁰ cross zero near 10²³ and go below; the model curve dips to a minimum near L ≈ 143 and returns to zero from below.](/n-prime/gap-entropy/fig2_approach.png)
+![Left: distance of the model from D against the scale L, on log axes, with the version 1.0 fit (0.537 ln L − 2.03)/L, now replaced by the proved formula above. Right: the all-integer deficit minus κ against the mean gap: data from 10⁴ to 10¹⁷ fall toward zero from above, data from 10¹⁸ to 10³⁰ cross zero near 10²³ and go below; the model curve dips to a minimum near L ≈ 143 and returns to zero from below.](/n-prime/gap-entropy/fig2_approach.png)
 
-Kerr's deficit falls steadily from 10⁶ to 10¹⁶, which suggests it approaches κ from above. Converted to his normalisation, our windows at 10⁶ and 10¹⁶ reproduce his two end values, 0.7888 and 0.7656 nats, which checks both computations. Further out, the deficit **crosses κ between 10²³ and 10²⁴** and is 12 standard errors below it at 10³⁰. The model predicts a minimum near 10⁶², after which it climbs back to κ from below. Our even-gap version does not overshoot. *(Numerical.)*
+Kerr's deficit falls steadily from 10⁶ to 10¹⁶, which suggests it approaches κ from above. Converted to his normalisation, our windows at 10⁶ and 10¹⁶ reproduce his two end values, 0.7888 and 0.7656 nats, which checks both computations. Further out, the deficit **crosses κ between 10²³ and 10²⁴** and is 12 standard errors below it at 10³⁰. The model predicts a minimum near 10⁶², after which it climbs back to κ from below; version 1.1 proves that it must come back from below. Our even-gap version does not overshoot. *(Numerical.)*
 
 ## Status
 
@@ -88,6 +125,8 @@ Kerr's deficit falls steadily from 10⁶ to 10¹⁶, which suggests it approache
 | D as a sum over primes, 30 digits, D = κ − ln 2 | Proven |
 | Hardy–Littlewood model → D | Proven |
 | Primes → D | Conditional / Conjecture |
-| Rate (ln *L*)/*L*; A(*g*) = *g* − ln *g* + O(1); three-point fit; overshoot in Kerr's normalisation | Numerical |
+| Rate ln *L* ln ln *L*/(2*L*) with all constants; *Z_L* formula; model returns to κ from below | Proven |
+| Same rate for the primes, up to the constant | Conditional |
+| A(*g*) = *g* − ln *g* + O(1); three-point fit; overshoot in the data | Numerical |
 
-**Next.** Prove the rate. Add the next term to the three-point model. Measure the extra order carried by *pairs* of consecutive gaps.
+**Next.** Find the constant *c*₀ for the primes. Compare with the windows at 10³⁵ … 10¹⁰⁰. Add the next term to the three-point model. Measure the extra order carried by *pairs* of consecutive gaps.
