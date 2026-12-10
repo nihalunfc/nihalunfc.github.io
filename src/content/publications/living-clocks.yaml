@@ -1,0 +1,33 @@
+title: "Do living clocks forget days? The quantity of time in fruit flies, people and a mouse SCN slice"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-10T03:00:00-05:00
+abstract: >-
+  The quantity of time of a clock, N_T = exp I(t; X_t), counts the instants its reading tells apart. A prediction of that framework is that a
+  circadian clock read from its phase alone forgets days, while the same clock with a cycle counter keeps gaining instants. Four pre-registered
+  tests on public recordings: single neurons of a mouse SCN slice before, during and after tetrodotoxin; 128 fruit flies; and five people with
+  wrist actigraphs for 12–21 days. In three fly populations free-running in darkness (86 rhythmic flies), the population's phase tells 2.1–3.0
+  instants from one day to seven, while the same phases with a cycle counter climb to 6.1–7.7 (model-free). Flies keep phase for a median
+  15–30 cycles, so the thermodynamic uncertainty relation sets a floor of only 420–1,180 k_B per cycle. The core prediction is partly supported:
+  it holds wherever it could be tested model-free with enough individuals and fails for five people (a power failure). The SCN coupling tests
+  fail and are not decidable (the slice signal is dominated by shared camera and baseline artefacts), and the entrained-versus-free-running test
+  used a bar that pure diffusion cannot reach in records this short. Each failure is reported with its cause.
+keywords: [quantity of time, circadian clock, phase diffusion, thermodynamic uncertainty relation, suprachiasmatic nucleus, Drosophila, actigraphy, pre-registration, negative results]
+subjects: [q-bio.QM, cond-mat.stat-mech, physics.bio-ph]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Living-Clocks-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Living-Clocks-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/living-clocks
+page: n-prime/living-clocks
+note: "Study LC1, pre-registered test of a prediction of How much time is there?"
+bibkey: sulaiman2026livingclocks
+order: 4.7
+pdfSha256: 29b11c4da7a3ab2f235fd1fefd24e2aab0a91acc4e3a37aaaca28065bc4df168
+theme: time
+negatives:
+  - "The five people fail the model-free test that a daily clock read from phase alone forgets days: with five records the population count has no power."
+  - "Coupling in the SCN slice (single-cell coherence before and after TTX, tissue against cells) could not be tested: the public recording is dominated by shared camera and baseline artefacts."
+  - "The pre-registered test that light-locked clocks keep a bounded error while free-running ones drift failed: in records of 1 to 3.5 cycles even pure drift cannot reach the pass mark."
