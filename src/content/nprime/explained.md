@@ -18,6 +18,8 @@ links:
 
 I started N Prime with a simple question: every few years someone announces a "formula for the primes", and every one of them turns out to fail somewhere. Where, exactly, and why? I wanted to draw those failures, measure them, and then see whether I could do better.
 
+*New (10 December 2026): the later work on time, entropy and emergence has its own plain-language guide, [How much time is there?](/n-prime/time-explained/).*
+
 This article is the short version of what I have found so far. It is written for anyone curious, and also for researchers who might read my papers. Each section links to the full page, where every number comes with its code, its figures and a label saying whether it is **proven**, **measured** or a **hypothesis**. Where someone else got there first, I say so.
 
 ## 1. Why the primes resist a formula
