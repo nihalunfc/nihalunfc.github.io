@@ -1,0 +1,32 @@
+title: "How much time does an ice sheet keep? The records law tested on independent annual-layer counts"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-10T02:50:00-05:00
+abstract: >-
+  The quantity of time held by a system can be counted as N_T = e^I(t;X_t), the number of instants its state tells apart. An archive whose
+  dating error grows as σ = c t^H holds N_T = e^H T^(1−H)/(√(2πe) c) instants over T years: linear for indexed records, the square-root
+  counter law for independent miscounts, and a ceiling 0.658/c for a rate error. Tested with registered predictions on two layer counts made
+  independently on two ice sheets (WD2014 and GICC05/GICC21) at bipolar volcanic ties: in the Holocene the age difference needs a
+  random-walk term beyond a constant drift (p = 6×10⁻¹¹), and 11,500 layers hold between 84 and 187 distinguishable instants. In the
+  glacial (11.7–30.5 ka) errors scale as Δt^1.97: drifting rates, and the count from counting stops growing. Published counting errors are
+  conservative (11 yr observed vs 35 yr reported), grow faster than linearly with age, and rise as annual layers thin (ρ = −0.66).
+keywords: [ice cores, annual layer counting, GICC05, WD2014, chronology uncertainty, quantity of time, records, random walk, volcanic synchronisation]
+subjects: [physics.geo-ph, cond-mat.stat-mech, physics.data-an]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Ice-Time-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Ice-Time-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/ice-time
+page: n-prime/ice-time
+note: "Ice cores as record clocks"
+bibkey: sulaiman2026icetime
+order: 99
+pdfSha256: 26048f4c644fffef755fc6b1ceb4eadb84a2568d1cdaa90c7837e7a71460bb23
+theme: time
+negatives:
+  - "The published Greenland counting error does not grow in proportion to age, as predicted; it grows faster (slope 2.2)."
+  - "The random-walk test cannot by itself tell independent miscounts from a slowly drifting rate error (passes 99 of 100 surrogate runs)."
+  - "In glacial ice the counting error is a drifting rate, not a counter: the time count from counting stops growing."
+  - "Varved lake sediments could not be tested: the data archive was out of reach."
