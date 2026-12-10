@@ -28,7 +28,7 @@ parts:
   - { name: "Granville-type sieved model, exact over full periods", done: true }
   - { name: "Extreme-value route", done: true }
   - { name: "Forecasts for the next records", done: true }
-  - { name: "Prove the k₂ = −½ g log g law (end effects)", done: false }
+  - { name: "Prove the k₂ = −½ g log g law (end effects)", done: false, state: limit, note: "Open. The bulk term follows from the Montgomery–Soundararajan theorem for sums of the singular series; the part conditioned on both prime ends of the gap is a four-point singular-series sum whose error we could not bound. Exact values to g = 2,400 fit −0.49 g log g − 0.84 g, so the end effects are O(g) numerically" }
   - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study M1 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.

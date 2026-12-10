@@ -5,7 +5,7 @@ status: In progress
 order: 6.45
 theme: conjectures
 date: 2026-12-07T16:29:00-05:00
-updated: 2026-12-07T18:43:00-05:00
+updated: 2026-12-10T03:29:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/OddPerfect.lean" }
   - { label: "Draft paper v0.2 (PDF)", href: "/downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf" }
@@ -37,7 +37,7 @@ parts:
   - { name: "Smooth-density argument tested", done: true }
   - { name: "Where near-misses come from (identity)", done: true }
   - { name: "Draft paper v0.1", done: true }
-  - { name: "Squares past 2.25 × 10^18 (128-bit arithmetic)", done: false }
+  - { name: "Squares past 2.25 × 10^18 (128-bit arithmetic)", done: true, note: "Every odd square to 9 × 10²⁰: only the two known spoofs" }
   - { name: "Spoofs with two fake primes", done: false }
 ---
 **A famous-problems study of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026.
@@ -83,6 +83,8 @@ Write the fake number as m·x, where m is factored honestly and x is the fake pr
 | 13167² = (3²·7·11·19)² | −127 | Voight, 2003 |
 
 Nothing else. Any other spoof of this kind must have m above 2.25 × 10<sup>18</sup>; the previous published bound was 10<sup>12</sup> (Tóth, arXiv:2101.09718). Spoofs with *several* fake primes are a different matter: they come in infinite families (BYU Computational Number Theory Group, 2022), and this search does not cover them.
+
+**Pushed to 9 × 10²⁰ (10 December 2026).** Past *s* ≈ 3 × 10⁹ the numbers *s*² and σ(*s*²) no longer fit in 64 bits. The new pass avoids big numbers in the sieve: it computes the abundancy σ(*s*²)/*s*² in floating point from the factorisation of *s*, and flags *s* whenever the would-be fake prime *x* = r/(2 − r) is within 10⁻⁴ of a whole number or the abundancy is within 10⁻⁴ of 2. Where the abundancy is further than that from 2, *x* is below 20,000 and the floating-point error in *x* is under 10⁻⁶, so no spoof can slip through. Each of the 12.6 million flagged *s* is then re-checked in exact whole-number arithmetic. Every odd square up to (3 × 10¹⁰)² = **9 × 10²⁰** (15 billion of them, 33 minutes on one core) gives the same answer: **only Descartes' and Voight's spoofs**. The closest odd squares to being perfect above 10¹⁸ are (3³·5·19·53·15349)², off by 5.9 × 10⁻⁹, (3·5²·17·29·199·479)², off by 2.0 × 10⁻⁹, and (3²·5²·19·67·37993)², off by 1.5 × 10⁻⁹. *(Exact computation.)* [Code](https://github.com/nihalunfc/nprime/blob/main/nprime/opn_big.py) · [numbers](https://github.com/nihalunfc/nprime/blob/main/docs/results/OP8_odd_squares_big.json).
 
 ![The closest odd square to being perfect in each decade, from 10 to 2.25 times 10 to the 18. The curve falls in steps. Descartes' square at about 9 million is marked in red. The lowest point, near 10 to the 15, is Descartes' number with 22027 in place of 22021](/n-prime/odd-perfect/o05_squares.png)
 

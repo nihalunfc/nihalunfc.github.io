@@ -1,11 +1,11 @@
 ---
 title: "Lehmer's totient problem: billions of prime factors, and why Carmichael numbers stop short"
-summary: "Could a composite n have φ(n) dividing n − 1? Lehmer asked in 1932 and nobody knows. New rigorous bounds: if the 'Lehmer index' is 3 or more, n needs at least 5,370 prime factors (was 1,991, Hagis 1988); if 3 divides n, at least 4.76 billion (was 40 million). Each bound is checked a second, independent way. All 8,241 Carmichael numbers up to 10¹² checked; the closest miss is 1729. Paper draft v1.0."
+summary: "Could a composite n have φ(n) dividing n − 1? Lehmer asked in 1932 and nobody knows. New rigorous bounds: if the 'Lehmer index' is 3 or more, n needs at least 14,547 prime factors (was 1,991, Hagis 1988); if 3 divides n, at least 4.76 billion (was 40 million). Each bound is checked a second, independent way. All 8,241 Carmichael numbers up to 10¹² checked; the closest miss is 1729. Paper draft v1.0."
 status: In progress
 order: 7.76
 theme: conjectures
 date: 2026-12-07T18:56:00-05:00
-updated: 2026-12-07T18:56:00-05:00
+updated: 2026-12-10T03:28:00-05:00
 links:
   - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/Lehmer-Totient-Paper-v1.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Lehmer-Totient-Paper-v1.2-source.tar.gz" }
@@ -27,16 +27,16 @@ parts:
   - { name: "All Carmichael numbers to 10¹² by an independent sieve", done: true }
   - { name: "Near-miss statistics and two heuristic models, pre-registered", done: true }
   - { name: "Paper draft v1.0", done: true }
-  - { name: "Branch-and-bound to push the index ≥ 3 bound toward 100,470", done: false }
-  - { name: "Index-2 exhaustive search with the two-adic filter", done: false }
+  - { name: "Branch-and-bound to push the index ≥ 3 bound toward 100,470", done: true, note: "Pushed from 5,370 to 14,547 (small primes to 557). The bound grows roughly in proportion to the cutoff, so 100,470 needs small primes into the thousands, beyond this method" }
+  - { name: "Index-2 exhaustive search with the two-adic filter", done: true, note: "None with 13 or fewer prime factors, matching Cohen and Hagis by a separate route" }
 ---
 **N Prime, phase 7.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. For a prime p, Euler's totient is φ(p) = p − 1, so φ(p) always divides p − 1. In 1932 D. H. Lehmer asked whether a **composite** number can do the same. Nobody has found one, and nobody has proved there are none. This study does not settle the question. It proves that any counterexample outside one narrow case must be astronomically large, reaches each conclusion by two independent routes, and measures how close real candidates come.
 
 ## What is new (short version)
 
-1. **Index 3 or more needs at least 5,370 prime factors.** The *Lehmer index* is k = (n − 1)/φ(n), a whole number for a counterexample. If k ≥ 3, then n has at least **5,370** different prime factors and is bigger than 10<sup>22,723</sup>. The previous bound for index 3 was 1,991 prime factors (Hagis, 1988); the same code returns exactly that number when the small primes are limited to 5–53. *(Proven; computer-assisted, checked a second way in exact arithmetic.)*
+1. **Index 3 or more needs at least 14,547 prime factors.** The *Lehmer index* is k = (n − 1)/φ(n), a whole number for a counterexample. If k ≥ 3, then n has at least **14,547** different prime factors and is bigger than 10<sup>68,607</sup> (5,370 by the first method, 14,547 by a branch-and-bound search over small primes up to 557). The previous bound for index 3 was 1,991 prime factors (Hagis, 1988); the same code returns exactly that number when the small primes are limited to 5–53. *(Proven; computer-assisted, checked a second way in exact arithmetic.)*
 2. **If 3 divides n, it needs at least 4,763,097,946 prime factors** and is bigger than 10<sup>50,433,243,899</sup>. The previous bound was 40,000,000 (Burcsi, Czirbusz and Farkas, 2011). *(Proven; computer-assisted.)*
-3. **So a "small" counterexample has a rigid shape.** Any counterexample with fewer than 5,370 prime factors must satisfy **n = 2φ(n) + 1** exactly, must not be divisible by 3, and its power of 2 in n − 1 is fixed by its primes. *(Proven.)*
+3. **So a "small" counterexample has a rigid shape.** Any counterexample with fewer than 14,547 prime factors must satisfy **n = 2φ(n) + 1** exactly, must not be divisible by 3, and its power of 2 in n − 1 is fixed by its primes. *(Proven.)*
 4. **No Carmichael number up to 10¹² comes close.** An independent sieve finds all 8,241 Carmichael numbers up to 10<sup>12</sup>, the same count as Pinch's published tables. None is a counterexample (as expected: one would have to exceed 10<sup>30</sup>). The closest miss is **1729**, the Hardy–Ramanujan taxicab number. *(Exact computation.)*
 5. **What stops them is size, not divisibility.** A divisibility-only model predicts 2.5 counterexamples below 10<sup>12</sup>; there are none. Adding the size condition n/φ(n) > 2 makes the model fit all 13 test events. *(Heuristic, pre-registered and tested.)*
 
@@ -72,9 +72,34 @@ The second ingredient is **cyclicity**. If 5 divides n, then no prime of the for
 | Case | Previous bound | This study |
 |---|---|---|
 | 3 ∤ n, index 2 | 15 (Renze; Pinch) | 11 (this method alone; not new) |
-| 3 ∤ n, index ≥ 3 | 1,991 for index 3 (Hagis 1988) | **5,370**, n > 10<sup>22,723</sup> |
+| 3 ∤ n, index ≥ 3 | 1,991 for index 3 (Hagis 1988) | **14,547**, n > 10<sup>68,607</sup> (branch-and-bound, small primes to 557; 5,370 with the cutoff at 101) |
 | 3 ∤ n, index ≥ 4 | 1,000 for index 4 (Pinch 2006) | **951,980**, n > 10<sup>6,378,106</sup> |
 | 3 ∣ n | 40,000,000 (Burcsi et al. 2011) | **4,763,097,946**, n > 10<sup>50,433,243,899</sup> |
+
+### Branch and bound: small primes up to 557
+
+Listing every cyclic choice stops working past a cutoff of about 101: the number of choices grows like 2 to the number of small primes. A depth-first search avoids listing them. It decides prime by prime, in increasing order, whether p is in T, and at each step computes a lower bound for every completion below that step: the primes already chosen, plus the fewest primes, taken from the smallest still allowed, that can lift n/φ(n) past 3. A branch whose bound is already above the best complete choice is cut. The bound only rounds in the safe direction, so the minimum it returns is rigorous.
+
+| Small primes up to | Search nodes | Bound on ω(n) for index ≥ 3 |
+|---|---|---|
+| 53 | 153 | 1,991 (Hagis 1988, reproduced) |
+| 101 | 1,107 | 5,370 (the listing above, reproduced) |
+| 313 | 8,448 | 10,294 |
+| **557** | 95,189 | **14,547**, so n > 10<sup>68,607</sup> |
+
+The run to 557 takes 19 seconds; at about 860 (150 small primes) it did not finish in an hour, because the best choices then contain about 40 primes and the cuts weaken. The bound keeps rising with the cutoff but slowly (roughly in proportion to it), so the published target of 100,470 would need small primes into the thousands, out of reach for this method. *(Proven; computer-assisted.)*
+
+### Index 2: exhaustive search
+
+For index exactly 2 the cyclic bound is only 11, because the product only has to pass 2. Here a direct search over all cyclic sets of odd primes p₁ < p₂ < … < pᵣ with ∏ p/(p − 1) just above 2 works instead. Each next prime is bounded above by the room left to reach 2, and the last two primes are fixed by an exact divisor identity, (Aq − B)(Ap − B) = B² − A(B + 1), so no search over them is needed. Every candidate is checked exactly for φ(n) | n − 1.
+
+| Prime factors r | Search nodes | Lehmer numbers of index 2 |
+|---|---|---|
+| up to 11 | ≤ 86 | none |
+| 12 | 212 | none |
+| 13 | 1,149 | none (54 s) |
+
+This reproduces the published result that a Lehmer number has at least 14 prime factors (Cohen and Hagis, 1980), by a separate route. The known bound for index 2 is 15; each further step costs about 15 times more, so r = 14 takes hours and later steps are out of reach for this method. *(Exact computation.)*
 
 ## 2. The case 3 | n
 

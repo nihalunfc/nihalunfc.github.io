@@ -5,7 +5,7 @@ status: In progress
 order: 6.7
 theme: clay
 date: 2026-12-07T16:15:00-05:00
-updated: 2026-12-07T18:43:00-05:00
+updated: 2026-12-10T03:29:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Hodge.lean" }
   - { label: "Paper draft (PDF)", href: "/downloads/science/n-prime/Hodge-Census-Paper-v1.3.pdf" }
@@ -22,7 +22,7 @@ parts:
   - { name: "Proof of the lower bound in the 144(m − 5) law and its extension to every prime p ≥ 5", done: true }
   - { name: "CM fields with φ(m) = 18, 20", done: true }
   - { name: "Proof that the coset classes are all of them, for m a prime power", done: true }
-  - { name: "The same for m with two or more prime factors", done: false }
+  - { name: "The same for m with two or more prime factors", done: false, state: limit, note: "The prime-power proof shows any extra class must contain a full coset. With two prime factors the same support argument only bounds the class size by (p − 1)/r, short of the p + 1 it needs, and no other route was found. Equality holds in every case checked by computer, up to degree 295" }
   - { name: "A(d) for every degree to 100", done: false }
 ---
 **Study H1 of N Prime (Clay problem track).** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version, 7 December 2026.
