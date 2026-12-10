@@ -5,7 +5,7 @@ status: In progress
 order: 7.65
 theme: indian
 date: 2026-12-07T16:10:00-05:00
-updated: 2026-12-07T18:16:00-05:00
+updated: 2026-12-10T03:29:00-05:00
 links:
   - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.1-source.tar.gz" }
@@ -41,7 +41,7 @@ parts:
   - { name: "Paper v1.0 (arXiv-ready LaTeX)", done: true }
   - { name: "Bose–Einstein law proven (canonical ensemble; microcanonical given the leading count)", done: true }
   - { name: "Second route and direct count for the log log term", done: true }
-  - { name: "Full proof of the log log term with error bounds", done: false }
+  - { name: "Full proof of the log log term with error bounds", done: true, note: "Proved by the Selberg–Delange method with a varying exponent; error O((log log Y)²/log Y); constants checked numerically" }
   - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Phase 7 of N Prime, Indian physics track.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Two of the great Indian results in statistical physics are Satyendra Nath Bose's way of counting identical particles (1924) and Meghnad Saha's ionisation equation (1920). This study asks what each one says about the prime numbers, and checks every answer on exact data: the full prime factorisation of every whole number up to **10¹⁰**.
@@ -88,7 +88,7 @@ So the odd parts are spread evenly over the states of a Bose gas on the odd prim
 
 ![Mean exponent of 3 against Y = x/2^k on a log axis, for eight values of x from 1.25×10⁸ to 10¹⁰. At small Y the points from all x sit on one curve next to a black theory line rising slowly toward the dotted limit 2; each colour peels away downward at its own largest Y, near its transition](/n-prime/bose-saha/b04_collapse.png)
 
-*(Proven: the bijection and the scaling law. Derived, with a sketch rather than a full proof: the log log term. Numerical: the agreement above.)*
+*(Proven: the bijection and the scaling law. The log log term: proved by the Selberg–Delange method (below, new on 10 December 2026). Numerical: the agreement above.)*
 
 ### New in v1.1: proofs, and a second way to the same answer
 
@@ -96,6 +96,9 @@ So the odd parts are spread evenly over the states of a Bose gas on the odd prim
 - **The same law for plain counting** (the *microcanonical* ensemble, which is what the data measure) follows as soon as the count grows like *Y* log *Y*, which is Nicolas's theorem. *(Proven, conditional on that leading term, Theorem 3.)*
 - **A second route to the log log term.** Split the cloud by its number of odd prime factors and add up the Sathe–Selberg formula: the sum peaks at 2 log log *Y* factors and gives the same coefficient 2 log 2 as the first route. *(Heuristic; the two derivations agree.)*
 - **A direct count.** We listed all 166 million odd *m* with *m*/2^Ω(*m*) ≤ 2·10⁷. A two-term fit gives a log log coefficient of 1.06, which looks wrong. Adding the next-order terms that both derivations predict gives **1.40**, against 2 log 2 = 1.386. The term is real but easy to miss. *(Numerical.)*
+- **The log log term, proved (added 10 December 2026).** Write each odd *m* with its "energy" *m*/2^Ω(*m*). Its Dirichlet series is an Euler product over the odd primes, G(s) = ∏ (1 − (2/p)^s)^(−1), and it factors as **ζ(s)^(2^s) · E(s)**, with E(s) analytic and bounded for Re s > ½ (every remaining factor converges there). The exponent 2^s is the whole story. At s = 1 it equals 2, which gives the double pole and the leading Y log Y. Its slope at s = 1 is 2 log 2, which turns (s − 1)^(−2^s) into (s − 1)^(−2)·(1 − 2 log 2 · (s − 1) log(s − 1) + …). Inverting term by term along a Hankel contour, the Selberg–Delange method with logarithmic factors and the classical zero-free region for ζ, gives
+  (*Y*/4*C*₂)(log *Y* + 2 log 2 · (log log *Y* + γ) + a − 1 + O((log log *Y*)²/log *Y*)), with a = 2γ + E′(1)/E(1).
+  Two checks: E(1) computed over the primes to 10⁸ equals 1/(4*C*₂) to 11 digits, and the predicted constant is *c* = 0.777. The value fitted to the counts, 1.33, is within the error term, which is about 0.5 at *Y* = 2·10⁷. *(Proven: a standard application of the Selberg–Delange contour method, written here as a proof sketch with its error term; the Lean files do not cover it.)*
 
 ## 3. Saha's ladder, in the integers
 

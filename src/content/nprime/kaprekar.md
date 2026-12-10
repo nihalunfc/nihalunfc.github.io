@@ -35,7 +35,7 @@ parts:
   - { name: "Self numbers: density as an exact carry series (rational guess refuted)", done: true }
   - { name: "Null results: self primes, Harshad, Demlo, Kaprekar numbers", done: true }
   - { name: "Proof of the even-base rule", done: false }
-  - { name: "Self-number density: is it irrational for every base?", done: false }
+  - { name: "Self-number density: is it irrational for every base?", done: false, state: limit, note: "Open in every base: no method is known to prove that a density given by a carry series is irrational. The exact series and its bounds are on the page; the best we can state is that the rational guess 22/225 is refuted" }
 ---
 **Phase 7.** Nihal Vellaramkallingal Sulaiman. 7 December 2026.
 

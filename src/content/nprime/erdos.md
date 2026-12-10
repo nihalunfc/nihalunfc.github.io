@@ -5,7 +5,7 @@ status: In progress
 order: 7.72
 theme: conjectures
 date: 2026-12-07T16:16:00-05:00
-updated: 2026-12-07T18:43:00-05:00
+updated: 2026-12-10T03:29:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Erdos458.lean" }
   - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.2.pdf" }
@@ -43,7 +43,7 @@ parts:
   - { name: "#677 stronger form: same prime factors, complete lists to 10⁸ for k = 3…6", done: true }
   - { name: "#850: pairs to 10¹⁰, triples to 10¹⁰ (replication)", done: true }
   - { name: "Paper draft v1.1", done: true }
-  - { name: "Grimm beyond 2.675×10¹²", done: false }
+  - { name: "Grimm beyond 2.675×10¹²", done: true, note: "Extended to 2.85×10¹², no failure (6.11 billion runs)" }
   - { name: "#458: squares part past 10¹² without assuming Legendre", done: true, note: "Done in the Legendre study: the squares condition holds because Legendre's conjecture is verified to 7.05×10¹³, so #458 to 10²⁴ no longer assumes it" }
 ---
 **N Prime, phase 7.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Paul Erdős left hundreds of open problems, now collected at [erdosproblems.com](https://www.erdosproblems.com). Some of them could be settled by a single counterexample, so a computer search can make honest progress: it can push the range where a statement is known to hold, find new examples, or rule out a counterexample below some size. This study picked four such problems about primes and consecutive integers, checked what was already known (many were attacked with computers in 2026, some with AI help), and then pushed each one as far as an afternoon on a 4-core machine allows.
@@ -56,11 +56,13 @@ parts:
 
 | Problem | Question | Before | This study |
 |---|---|---|---|
-| #375 Grimm | Can each number in a run of composites get its own prime divisor? | checked to 1.9×10¹⁰ (2006); 10¹² (2026, unrefereed) | replicated to 2.5×10¹⁰; **new: [10¹², 2.675×10¹²)**, 0 failures |
+| #375 Grimm | Can each number in a run of composites get its own prime divisor? | checked to 1.9×10¹⁰ (2006); 10¹² (2026, unrefereed) | replicated to 2.5×10¹⁰; **new: [10¹², 2.85×10¹²)**, 0 failures (extended 10 December 2026) |
 | #458 | Does the lcm of 1…n grow less across a prime gap than at the prime before it? | conditional claim to 10²⁰ (2026) | **proof** that a failure needs ≥ 3 prime powers in one gap; **verified to 4×10¹⁸**, and to 10²⁴ without assuming Legendre (the Legendre condition is covered by the published verification to 7.05×10¹³; BPSW above 2⁶⁴; [study L1](/n-prime/legendre/)) |
 | #677 | Can two separate blocks of consecutive numbers have the same lcm? | Erdős knew 210 and 420 | **all cases up to 10²¹**: two more, 1980 and 1,861,860; none with equal block lengths |
 | #850 Erdős–Woods | Can x, x+1, x+2 have the same prime factors as y, y+1, y+2? | triples to 4.6×10¹¹ (2026) | pairs to 10¹⁰ (only the known ones), triples to 10¹⁰ (replication) |
 
+
+**Grimm, pushed further (10 December 2026).** The same exact check (log sieve, then exact factoring and bipartite matching for every run whose members are all small-prime-smooth) was run on [2.675×10¹², 2.85×10¹²): 6.11 billion maximal runs of composites, the longest 545 numbers, 1.1 million smooth members, 3,185 runs that needed a matching, at most 3 smooth members in one run, and **no failure**. The run stopped there because each further 2.5×10¹⁰ takes about 10 minutes of a shared 4-core machine; the code resumes from where it stopped. [Numbers](https://github.com/nihalunfc/nprime/blob/main/docs/results/erdos_grimm_ext.json).
 ## #375 Grimm's conjecture
 
 Take a run of consecutive composite numbers, such as 24, 25, 26, 27, 28. Grimm (1969) conjectured that you can always give each one its own prime divisor, no prime used twice: 24 → 2, 25 → 5, 26 → 13, 27 → 3, 28 → 7. If true, it would prove more about gaps between primes than anyone can today.
