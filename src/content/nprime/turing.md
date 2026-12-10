@@ -5,7 +5,7 @@ status: In progress
 order: 7.56
 theme: emergence
 date: 2026-12-07T16:14:00-05:00
-updated: 2026-12-07T18:35:00-05:00
+updated: 2026-12-10T05:05:00-05:00
 links:
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TURING.md" }
   - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Turing-Onset-Paper-v1.1.pdf" }
@@ -19,8 +19,8 @@ parts:
   - { name: "R4 Cell-to-cell differences: how much spread can a pattern tolerate?", done: true }
   - { name: "R5 Networks: the onset becomes subcritical", done: true }
   - { name: "Paper draft", done: true }
-  - { name: "Real biological data (bacterial colonies, zebrafish, digits)", done: false }
-  - { name: "Two-dimensional sheets and growing tissues", done: false }
+  - { name: "Real biological data (bacterial colonies, zebrafish, digits)", done: false, state: limit, note: "The image and measurement archives for these systems cannot be reached from the analysis environment, and no copy of a dataset with a measured distance from threshold was found where it can." }
+  - { name: "Two-dimensional sheets and growing tissues", done: true, note: "Section 7: on a sheet the onset law is eps^-1.0 because hexagons appear at full strength; in a growing tissue a pattern stays once the tissue has M* ~ eps^-0.57 cells." }
 versions:
   - version: "1.1"
     time: 2026-12-07T18:35:00-05:00
@@ -138,6 +138,19 @@ where Φ is the bell-curve area to the left. **No simulation is needed.** It mat
 - This is why the twin test fails on the network (green dots in section 4): below the threshold, noise kicks the network into the patterned state.
 - **Hypothesis.** This could be part of the answer to the robustness problem in real tissues, which are networks of cells rather than smooth sheets: once a pattern has formed, it survives conditions that could not have started it.
 
+## 7. Sheets and growing tissues (10 December 2026)
+
+**A flat sheet.** We repeated the molecule-count test of section 4 on a 16 × 16 sheet (256 cells, the same count as the long ring), wrapped at the edges. *(Measured.)*
+
+| ε | 0.02 | 0.035 | 0.05 | 0.08 | 0.12 | 0.2 | 0.3 |
+|---|---|---|---|---|---|---|---|
+| Ω\*, simulation (4×) | 269 | 170 | 131 | 82 | 54 | 31 | 19 |
+| Ω\*, from the sheet's modes | 257 | 170 | 127 | 83 | 55 | 30 | 18 |
+
+On the sheet Ω\* grows only as **ε^−0.98**, much more gently than the ε^−1.55 of the ring. The reason is in the pattern's strength. On the ring the pattern starts weak and grows in proportion to ε (A² ∝ ε, the usual β = 1/2). On the sheet it starts strong: A² is already 0.36 at ε = 0.02, six times the ring's, and grows only as ε^0.50. That is the mark of hexagonal spots, which three waves at 120° build together, so the pattern arrives almost at full strength. Put β = 1/4 and the many-mode γ = 1/2 into the onset rule: 2β + γ = 1.0, as measured. The prediction from the sheet's modes and the measured strength matches the simulation within 5% at every ε, again with no fitted number. A deterministic search for a hidden pattern just below threshold (ε = −0.02 to −0.1, small and large starts) found none, so the bistable window, if there is one, is narrower than 2%.
+
+**A growing tissue.** A tissue that adds one cell at a time (a ring of M cells) can only hold whole waves, so a small tissue misses the best wavelength and needs a stronger push. At distance ε past the threshold of a very large tissue, a pattern first becomes possible at 7 to 9 cells, but it comes and goes as cells are added, and only from M\* cells on does every larger tissue hold it: M\* = 113, 68, 32 and 23 at ε = 0.001, 0.003, 0.01 and 0.03 (5 to 7 cells for ε ≥ 0.1). M\* grows as ε^−0.57, close to the expected ε^−1/2, because a tissue of M cells misses the best wavelength by at most half a step, which costs about 1/M² in ε. *(Exact, from the tissues' modes.)* So in growing tissue the size at which a stable pattern appears follows a square-root law in the distance from threshold, a different onset from the molecule count. *(Data: `docs/results/T2_sheet.json`, code `nprime/turing_sheet.py`.)*
+
 ## What survived
 
 | Result | Status |
@@ -148,11 +161,13 @@ where Φ is the bell-curve area to the left. **No simulation is needed.** It mat
 | Noise does not rescue random chemistry at small d | Negative |
 | Patterns on random networks are subcritical and survive 5% below threshold | Replicated + Measured (flag) |
 | Pattern shares for random 2- and 3-chemical systems | Replicated |
+| On a sheet the onset law is Ω\* ∝ ε^−1.0, because hexagons arrive strong (A² ∝ ε^0.5); predicted from the modes within 5% | Candidate-new |
+| Growing tissue holds a pattern for good from M\* ∝ ε^−1/2 cells | Measured (exact) |
 
 ## What was not done yet
 
 - **Real biological data.** Pattern contrast against distance from threshold in synthetic bacterial colonies (Karig and colleagues, 2018), zebrafish skin or digit spacing would test both scaling laws. The computer used here cannot reach most data archives; this is the first next step.
-- Two-dimensional sheets (the rule predicts the same ε^−3/2), growing tissues (Crampin, Gaffney and Maini, 1999), and how the network memory window depends on how uneven the links are.
+- How the network memory window depends on how uneven the links are. (Sheets and growing tissues are now in section 7.)
 
 ## Credits and prior work
 

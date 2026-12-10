@@ -5,7 +5,7 @@ status: In progress
 order: 0.65
 theme: emergence
 date: 2026-12-08T01:05:00-05:00
-updated: 2026-12-10T04:20:00-05:00
+updated: 2026-12-10T04:52:00-05:00
 links:
   - { label: "Paper v2.3 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.3.pdf" }
   - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.3-source.tar.gz" }
@@ -28,7 +28,7 @@ parts:
   - { name: "How many levels N parts can support: budget bounds, exact nested magnets", done: true }
   - { name: "Real multi-level data: neurons → brain areas → mouse brain", done: true }
   - { name: "Gravity under the test (tensor networks, SYK, causal sets, constants)", done: true }
-  - { name: "Frozen disorder (random-field Ising onset)", done: false, state: running, note: "Exact-moment computation under way. With no disorder N* eps^2 falls from 9.6 to 6.1 as eps goes from 0.4 to 0.1; with field spread 0.3 it is 10.4, 10.2, 9.6 so far, more slowly." }
+  - { name: "Frozen disorder (random-field Ising onset)", done: true, note: "Section 10: frozen differences between the parts add a disorder susceptibility; the onset law steepens from eps^-2 towards eps^-3 and beyond, predicted with no fitted constant." }
   - { name: "Cells → tissues data", done: false, state: limit, note: "A suitable open dataset exists (epithelial monolayers at graded density, Dryad doi:10.5061/dryad.sk512), but its host is not reachable from the computing environment used here. The brain data in section 8 is the nearest level that could be tested." }
 versions:
   - version: "2.3"
@@ -192,9 +192,29 @@ The nat ledger is a budget, and it answers the question in three steps.
 
 **Two verdicts that may surprise.** Temperature is often called emergent. Under this test it is an aggregate: an ideal gas is a crowd of independent particles, and its temperature becomes sharp only by averaging. The arrow of time, by contrast, is a clean case of emergence, with an exchange rate of one nat per k_B of entropy produced.
 
-## 10. Where this stops
+## 10. Frozen disorder: when the parts are not alike
 
-The parts must be known: for quantum gravity and the dimensionless constants they are not, so the test cannot run. The hierarchy theorem assumes that groups talk to each other through their totals; in the mouse brain that carries the pattern but only about half the size of what areas share. Out of equilibrium (oscillators) each case must be worked out, as in section 6. Systems with frozen disorder need their own treatment. One nat is a convention, like 95%; a different threshold changes the constants, not the laws.
+Everything above assumes that the parts are identical. Real parts differ, and the differences are frozen: each cell, magnet or neuron carries its own bias for the whole run. The simplest test case is the mean-field Ising magnet with a random field on each spin (spread σ). Its order parameter can be computed exactly for any number of spins N, so only the frozen fields need to be sampled (40 sets per size). We ran the twin test (the size N\* at which the ordered side is four times the disordered side) at distance ε from the tipping point, for σ = 0, 0.3 and 0.6.
+
+| ε | N\*, σ = 0 | N\*, σ = 0.3 | N\*, σ = 0.6 |
+|---|---|---|---|
+| 0.4 | 60 (predicted 60) | 65 (77) | 205 (325) |
+| 0.3 | 93 (94) | 114 (131) | 531 (793) |
+| 0.2 | 180 (184) | 239 (300) | 1,556 (2,798) |
+| 0.14 | 333 (344) | 506 (666) | 6,357 (8,401) |
+| 0.1 | 609 (633) | 1,189 (1,487) | beyond 19,000 |
+
+**What changes (derived, then measured).** Below the tipping point the frozen fields do not average out: their sum over N parts is of size σ√N, and the system amplifies it by its susceptibility, which grows as 1/ε. This adds a disorder term, of size σ²/(Nε²), to the thermal term 1/(Nε). The prediction, with no fitted constant, is
+
+> N\* ≈ 16 (χ_thermal + χ_disorder) / m₀²,
+
+with m₀ the ordered magnetisation. Without disorder this gives N\* ∝ ε^−2 and matches the simulation to 4%. With disorder the second term wins once ε is below about σ², and the law steepens towards N\* ∝ ε^−3. Measured: the local exponent between the two smallest ε is 1.8 for σ = 0, 2.5 for σ = 0.3 and 4.0 for σ = 0.6. The formula gets the shape and the ordering right but overestimates N\* by 20–30% at σ = 0.3 and by 30–80% at σ = 0.6, where the sizes are still small.
+
+**What this means.** Frozen differences between parts make emergence much more expensive near the tipping point: a system ten times closer to the edge needs about a thousand times more parts, not a hundred. This is the same effect as on the Turing page, where cell-to-cell differences give a steeper law than noise does. *(Data: `docs/results/EM_rfim_onset.json`, code `nprime/rfim_onset.py`.)*
+
+## 11. Where this stops
+
+The parts must be known: for quantum gravity and the dimensionless constants they are not, so the test cannot run. The hierarchy theorem assumes that groups talk to each other through their totals; in the mouse brain that carries the pattern but only about half the size of what areas share. Out of equilibrium (oscillators) each case must be worked out, as in section 6. Frozen disorder changes the exponent (section 10), so the onset rule must be applied with the disorder susceptibility included. One nat is a convention, like 95%; a different threshold changes the constants, not the laws.
 
 ## Data and code
 

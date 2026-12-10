@@ -18,8 +18,8 @@ parts:
   - { name: "36 NANOGrav 9-year millisecond pulsars + Vela + J0007+7303, published rms reproduced", done: true }
   - { name: "Verdicts: 2 pass, 4 fail; estimator controls and sensitivities", done: true }
   - { name: "Paper draft v1.0", done: true }
-  - { name: "NANOGrav 15-year set, Fermi LAT timing set and the Crab ephemeris", done: false, note: "Archive hosts not reachable from the analysis machine" }
-  - { name: "Measure an atomic clock's flicker floor over months (decides pulsar vs caesium)", done: false }
+  - { name: "NANOGrav 15-year set, Fermi LAT timing set and the Crab ephemeris", done: false, state: limit, note: "Archive hosts not reachable from the analysis machine" }
+  - { name: "Measure an atomic clock's flicker floor over months (decides pulsar vs caesium)", done: false, state: limit, note: "Needs months of continuous comparison of a caesium or maser clock against a better reference, a laboratory measurement; the public clock record used here is 6.4 days long and cannot see the floor." }
 ---
 **Study PSR1.** Nihal Vellaramkallingal Sulaiman, 10 December 2026.
 

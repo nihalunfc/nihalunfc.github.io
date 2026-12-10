@@ -5,7 +5,7 @@ status: In progress
 order: 0.66
 theme: emergence
 date: 2026-12-08T02:25:00-05:00
-updated: 2026-12-08T15:05:00-05:00
+updated: 2026-12-10T04:56:00-05:00
 links:
   - { label: "All numbers (JSON)", href: "/n-prime/emergent-gravity/results.json" }
   - { label: "Code (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/emergent_gravity.py" }
@@ -22,7 +22,7 @@ parts:
   - { name: "Dimensionless constants: output of the renormalisation flow or input?", done: true }
   - { name: "Section 13 of the emergence-theory paper (draft v2.0)", done: true }
   - { name: "Quenched threshold and hyperbolic (curved) bulk (study G2b, section 6)", done: true }
-  - { name: "Two-loop flow of the constants", done: false }
+  - { name: "Two-loop flow of the constants", done: true, note: "Section 5: at two loops every reading stands; nats forgotten change by at most 0.18, and lambda(M_Pl) = 0 now gives 129 GeV." }
 ---
 **Study G2, companion to the general theory of emergence.** Nihal Vellaramkallingal Sulaiman, 8 December 2026.
 
@@ -85,6 +85,8 @@ Jacobson (1995) derived Einstein's equation from the first law of thermodynamics
 | Hypercharge | 1.04 | Borderline output (bounded by its Landau pole) |
 | SU(2) | −0.51 | Input, mildly amplified |
 | Strong coupling | −1.76 | Amplified; the proton's mass scale magnifies its Planck-scale value 47-fold |
+
+**At two loops (10 December 2026).** We repeated the test with two-loop running: the three gauge couplings at full two loops, the top Yukawa at two loops, and the Higgs quartic at two loops with its λ, top and strong-coupling terms (its small electroweak two-loop terms are left out). Every reading stands. Nats forgotten, one loop against two: Higgs quartic 2.80 → 2.62, top Yukawa 1.93 → 1.81, hypercharge 1.04 → 1.07, SU(2) −0.51 → −0.49, strong −1.76 → −1.75. The checks move the right way: λ = 0 at the Planck scale now gives a Higgs mass of 129 GeV (134 at one loop; 126 in Shaposhnikov and Wetterich), and the quartic at the Planck scale is −0.016 (Buttazzo et al. 2013, with full NNLO matching, also find it slightly negative, about −0.01). The top's quasi-fixed point moves from 221 to 228 GeV. *(Measured; data `docs/results/G2_constants_twoloop.json`.)*
 
 So the fine-structure constant (a mix of hypercharge and SU(2)) is in between, and mass ratios such as proton to electron are magnifiers of whatever happened at the highest energies, not outputs. These readings assume the Standard Model holds up to the Planck scale and depend on the starting range.
 

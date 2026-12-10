@@ -5,7 +5,7 @@ status: Live
 order: 7.7
 theme: clay
 date: 2026-12-07T17:06:00-05:00
-updated: 2026-12-07T18:34:00-05:00
+updated: 2026-12-10T05:08:00-05:00
 links:
   - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Yang-Mills-Mass-Gap-Paper-v1.1-source.tar.gz" }
@@ -22,7 +22,7 @@ parts:
   - { name: "Deconfinement onset (twin test) and Tc", done: true }
   - { name: "Entropy view of the gap", done: true }
   - { name: "Paper v1.0 (arXiv-ready LaTeX)", done: true }
-  - { name: "SU(3) and larger lattices", done: false }
+  - { name: "SU(3) and larger lattices", done: true, note: "Section 5: SU(3) on 6⁴, 8⁴ and 8³×4: plaquette, string tension, deconfinement, T_c/√σ = 0.628(9). The SU(3) glueball mass needs far more statistics and is not measured here." }
 versions:
   - version: "1.1"
     time: 2026-12-07T18:34:00-05:00
@@ -107,6 +107,20 @@ At high temperature (here: time extent of 2 lattice spacings) SU(2) glue stops c
 ![Mutual information between time slices](/n-prime/yang-mills/y06_entropy.png)
 
 We asked whether information measures see something the usual correlation functions miss. They do not: the mutual information between time slices falls as e^(−2mt), exactly twice the gap, in both a Gaussian and a model-free estimate. We record this so nobody needs to repeat it.
+
+## 5. The real theory of the strong force: SU(3) (10 December 2026)
+
+Everything above uses SU(2), the simplest gauge group with a mass gap. The strong force uses SU(3). We wrote an SU(3) code (Cabibbo–Marinari heat bath with overrelaxation, the standard method) and checked it against published numbers. *(Measured.)*
+
+| Quantity | This work | Published |
+|---|---|---|
+| Plaquette at β = 6.0 (6⁴ lattice) | 0.5945(9) | 0.5937 (large lattices) |
+| Deconfinement, time extent 4: peak of the Polyakov-loop susceptibility | β between 5.70 and 5.72 on 8³ × 4 | β_c = 5.6925 (infinite box; small boxes peak higher) |
+| String tension σa² at β = 5.70 (8⁴, 200 configurations, smeared loops) | 0.158(5) | about 0.16–0.17 |
+| Coulomb term c in V(R) = V₀ − c/R + σR | 0.29 | π/12 = 0.26 (Lüscher string) |
+| T_c/√σ at time extent 4 | **0.628(9)** | about 0.63, continuum 0.646 (Lucini, Teper and Wenger 2004) |
+
+So the SU(3) theory confines (a linear potential, with the string's universal 1/R term) and deconfines at the temperature where it is known to. Its T_c/√σ, 0.628, is below SU(2)'s 0.66–0.69, as the published trend with the number of colours says it should be. A first try with unsmeared loops and 120 configurations gave σa² = 0.25; it was dominated by excited states and is replaced by the smeared measurement in the table. The SU(3) glueball, the actual mass gap, needs tens of thousands of configurations on larger lattices and is not measured here. *(Data: `docs/results/YM_su3.json`, code `nprime/su3.py`.)*
 
 ## What this says about the Clay problem
 

@@ -5,7 +5,7 @@ status: In progress
 order: 7
 theme: primes
 date: 2026-12-06T01:28:00-05:00
-updated: 2026-12-06T20:52:00-05:00
+updated: 2026-12-10T04:57:00-05:00
 links:
   - { label: "Code and write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CANDIDATES.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/equations/results.json" }
@@ -16,7 +16,7 @@ parts:
   - { name: "Fault catalogue complete", done: true }
   - { name: "First candidates designed and scored (N1–N4)", done: true }
   - { name: "Candidates drawn where they fail", done: true }
-  - { name: "Wider search: general quadratics, cubics, symbolic regression", done: false }
+  - { name: "Wider search: general quadratics, cubics, symbolic regression", done: true, note: "Section 'A wider search': every quadratic and cubic in a large box; the best is Fung and Ruby's 45-prime quadratic, nothing beats it there. Symbolic regression is on the bench page." }
   - { name: "Principal Investigator chooses which candidates to adopt (all four kept)", done: true }
   - { name: "Benchmark for machine-learning search (N Prime Bench)", done: true }
   - { name: "Released on GitHub", done: true }
@@ -65,6 +65,20 @@ parts:
 **Where it breaks.** Every curve still falls like 1/ln n, because a larger *C* only multiplies the curve, it cannot change its shape. Goldbach proved in 1752 that no polynomial can give only primes: f(n) always divides f(n + f(n)). And a long perfect start like Euler's is only possible for six values of A (2, 3, 5, 11, 17, 41).
 
 **Honest status.** 247,757 is already recorded as the A that gives the most primes for inputs 0 to 999 ([Prime Curios](https://t5k.org/curios/page.php/247757.html)), and [Jacobson and Williams (2003)](https://www.ams.org/mcom/2003-72-241/S0025-5718-02-01418-7/) found higher scores with A of up to 70 digits. N1 is a rediscovery. It proves the search works.
+
+### A wider search: every quadratic and cubic in a box (10 December 2026)
+
+We tried every quadratic an² + bn + c with 1 ≤ a ≤ 50, |b| ≤ 2,000 and |c| ≤ 20,000 (about 900 million with c prime), and every cubic with 1 ≤ a ≤ 3, |b| ≤ 30, |c| ≤ 300 and |d| ≤ 3,000. The score is the classic one: how many n = 0, 1, 2, … in a row give a prime |f(n)|, all different.
+
+| Polynomial | Primes in a row (all different) | Share prime, n < 1,000 |
+|---|---|---|
+| 36n² − 810n + 2753 | **45** | 0.525 |
+| 36n² − 738n + 1979 | 44 | 0.524 |
+| 47n² − 1701n + 10181 (Fung–Ruby) | 43 | 0.504 |
+| n² + n + 41 (Euler) | 40 | 0.581 |
+| best cubic: n³ − 26n² + 291n − 1699 | 27 | 0.448 |
+
+The winner is already known: 36n² − 810n + 2753 is Fung and Ruby's record of 45 distinct primes ([MathWorld](https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html), [OEIS A050268](https://oeis.org/A050268)). The search adds that nothing in this box beats it, and that no cubic in its box gets past 27. Two more things stand out. Most of the top quadratics are the same polynomial shifted (n → n − 1 turns one into the next, losing one prime at the start), so the list holds very few truly different shapes. And the long runs do not mean more primes later: Euler's polynomial, with the shortest run of the four, has the most primes below n = 1,000, because the run measures a lucky start while the share is set by the Hardy–Littlewood constant, as in N1. *(Data: `docs/results/EQ_poly_search.json`, code `nprime/poly_search.py`. Symbolic regression on the prime count is on the [benchmark page](/n-prime/bench/).)*
 
 ## N2. Counting the primes with the zeta zeros
 
@@ -136,7 +150,7 @@ N4: c = Σ<sub>n≥2</sub> h<sub>n</sub>/(M<sub>2</sub>⋯M<sub>n</sub>), h<sub>
 
 ## What comes next
 
-1. A wider search: general quadratics an² + bn + c and cubics, and much larger A.
+1. Done (10 December 2026): the wider search over general quadratics and cubics, in section N1.
 2. Symbolic regression on what N2 leaves over, to test whether anything beyond the zeta zeros is hiding there (expected: no).
 3. An exact n-th-prime routine (N3 plus a local count), timed against the best software.
 4. An interactive N4 decoder on this site, and a smaller proven radix from stronger gap theorems.

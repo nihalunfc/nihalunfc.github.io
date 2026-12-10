@@ -18,7 +18,7 @@ parts:
   - { name: "Sizes, degrees, prime graphs, per-layer wiring, ReLU, biases", done: true }
   - { name: "Six tasks, including single-input and XOR", done: true }
   - { name: "Literature check: what is known, what is new", done: true }
-  - { name: "MNIST and CIFAR-10 at full size", done: false }
+  - { name: "MNIST and CIFAR-10 at full size", done: false, state: limit, note: "The hosts that serve full-size MNIST and CIFAR-10 cannot be reached from the analysis environment, so the test runs on the 8×8 digits instead." }
   - { name: "Explain the one-layer XOR delay", done: true }
   - { name: "Paper draft (arXiv-ready, cs.LG)", done: true }
 ---

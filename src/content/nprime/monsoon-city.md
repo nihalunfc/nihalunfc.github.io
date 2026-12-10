@@ -19,7 +19,7 @@ parts:
   - { name: "43 monsoon seasons of satellite rain, 293 one-degree cells", done: true }
   - { name: "8 dry seasons of clear, moon-free VIIRS nights, 146 settlements", done: true }
   - { name: "Checks after the run: rank estimator, grid oversampling, regional sharing", done: true }
-  - { name: "Rerun on ISRO MOSDAC (INSAT-3D), Bhuvan land use and NASA GPM IMERG", done: false, note: "Needs logins and hosts this analysis could not reach" }
+  - { name: "Rerun on ISRO MOSDAC (INSAT-3D), Bhuvan land use and NASA GPM IMERG", done: false, state: limit, note: "Needs logins and hosts this analysis could not reach" }
   - { name: "Census town populations alongside lit area", done: false }
 ---
 **Study GE1.** Nihal Vellaramkallingal Sulaiman, 10 December 2026.
