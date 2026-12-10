@@ -1,0 +1,35 @@
+title: "How much time do physical clocks hold, and what does it cost? Pre-registered tests of the time count on a driven colloid and on satellite atomic clocks"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "0.1"
+date: 2026-12-10T02:52:00-05:00
+abstract: >-
+  The quantity of time held by a system, N_T = exp I(t; X_t), is the number of instants its state can tell apart. Its theory makes claims
+  that involve entropy production; seven were committed before any statistic was computed and tested on open data whose dissipation is
+  known: a colloidal particle in optical force fields (equilibrium traps, a double well, a rotational non-equilibrium field) and 197
+  satellite atomic clocks in two days of final multi-GNSS clock products. The counter claims hold with a wide margin: the particle's
+  winding angle uses 11-13% of the precision the thermodynamic uncertainty relation allows, stays below the count of an ideal counter at
+  that limit, and needs 252 nats for two instants, nine times the frontier; the margin survives a model-free lower bound on the entropy.
+  Four of five equilibrium records hold no time and show no arrow; the fifth, labelled as a fixed trap, is measurably irreversible.
+  Satellite clocks tell apart 2.6e13 (GLONASS caesium) to 1.9e14 (Galileo hydrogen maser) instants per day, 2 to 19 times the counter
+  ceiling at their full power draw and far below the resonator bound 2Q. The arrow-of-time threshold failed on the data (8.0 nats against
+  3.3); simulation of the fitted model recovers 3.96 nats, and a fluctuation-theorem check shows the failure comes from the linear model
+  missing the particle's memory. One pre-registered criterion was mis-specified and fails at a single point; all faults are listed.
+keywords: [quantity of time, thermodynamic uncertainty relation, entropy production, colloid, optical tweezers, arrow of time, atomic clocks, GNSS, hydrogen maser, pre-registration]
+subjects: [cond-mat.stat-mech, physics.data-an, physics.atom-ph]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Physical-Clocks-Paper-v0.1.pdf
+source: /downloads/science/n-prime/Physical-Clocks-Paper-v0.1-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/physical-clocks
+page: n-prime/physical-clocks
+note: "Study PC1, companion to How much time is there?"
+bibkey: sulaiman2026physicalclocks
+order: 4.6
+pdfSha256: 448bfe76c60a4034f75bb37a5ef43c1cfafcfec24dfda72bc7a1b446bed2b893
+theme: time
+negatives:
+  - "The arrow-of-time threshold (90% at 3.285 nats) was not confirmed on the colloid: 8.0 nats, because the fitted model fails the fluctuation-theorem check."
+  - "One pre-registered criterion (count over the counter ceiling once the entropy exceeds 4π) fails at one point, 1.10 at 15 nats."
+  - "One record published as a fixed trap is irreversible and cannot serve as an equilibrium null."
