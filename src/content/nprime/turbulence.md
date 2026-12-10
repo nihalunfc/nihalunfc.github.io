@@ -34,7 +34,7 @@ parts:
   - { name: "Onset of intermittency against Reynolds number", done: true }
   - { name: "Entropy, network and geometry views", done: true }
   - { name: "Own DNS at 256³ (higher Reynolds number)", done: false }
-  - { name: "Bridge test in DNS above Re_λ = 200 (needs JHTDB or BLASTNet from a local machine)", done: false }
+  - { name: "Bridge test in DNS above Re_λ = 200 (needs JHTDB or BLASTNet from a local machine)", done: false, state: limit, note: "The public turbulence databases above Re_λ = 200 (JHTDB, BLASTNet) serve data only to registered accounts or large downloads that this project's cloud runs cannot reach" }
 ---
 **Phase 7 study of N Prime.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run, 7 December 2026.
 

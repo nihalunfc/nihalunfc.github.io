@@ -28,7 +28,7 @@ parts:
   - { name: "Conditional result for the primes", done: true }
   - { name: "Exact gap counts at 10¹⁸ … 10³⁰", done: true }
   - { name: "Three-point model, tested on predictions stored before counting", done: true }
-  - { name: "arXiv submission (math.NT)", done: false }
+  - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study T1c of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. A follow-up to experiment E12 of [study T1](/n-prime/time-entropy/), where we measured the entropy of prime gaps up to 10¹⁸ and found a limiting value D.
 

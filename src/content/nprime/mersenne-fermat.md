@@ -46,7 +46,7 @@ parts:
   - { name: "Factor laws on complete censuses (M6, F1)", done: true }
   - { name: "Chance of a sixth Fermat prime (F2)", done: true }
   - { name: "Round 2: the mod-8 lead re-tested on Wagstaff and repunit primes (not replicated)", done: true }
-  - { name: "Re-test with each new Mersenne prime", done: false }
+  - { name: "Re-test with each new Mersenne prime", done: false, state: waiting, note: "Checked 10 December 2026: no Mersenne prime has been found since 2^136,279,841 − 1 (October 2024). The pre-registered re-test runs on the next one" }
 ---
 **Study U1 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of a push on famous open problems with data. **Nothing here is a proof**, and nothing claims to be one.
 

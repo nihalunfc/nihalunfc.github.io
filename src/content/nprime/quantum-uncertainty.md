@@ -20,7 +20,7 @@ parts:
   - { name: "Theorem: shared time stays in the light cone", done: true }
   - { name: "Entanglement and the second law (equilibration hides time)", done: true }
   - { name: "Section in the flagship paper (next PDF version)", done: true }
-  - { name: "Experiment: a two-qubit clock with and without its memory", done: false }
+  - { name: "Experiment: a two-qubit clock with and without its memory", done: false, state: limit, note: "Needs a two-qubit device; the protocol, the noisy simulation and the number of runs it needs are on the page" }
 ---
 **Section of the flagship paper.** Nihal Vellaramkallingal Sulaiman. 8 December 2026, 12:45 AM ET. It extends [How much time is there?](/n-prime/quantity-of-time/), where the quantity of time is the number of instants a system can tell apart, `$N_T = e^{I}$`, into the quantum world.
 
@@ -88,6 +88,22 @@ What entanglement *can* do: with a shared entangled pair, one sent qubit carries
 ## 7. A remark on one nat (speculative)
 
 The smallest possible phase-space (Wehrl) entropy of any quantum state is exactly 1 nat (Lieb 1978). One nat is also the threshold at which an emergent phase becomes distinguishable in the flagship paper. I note the coincidence of scale; I have no mechanism.
+
+## Experiment: a two-qubit clock with and without its memory (protocol)
+
+No lab has run this yet. This is the protocol and what it should show, simulated with realistic noise.
+
+**Set-up.** Two qubits (trapped ions, superconducting transmons or photon polarisations). Qubit A is the clock, with Hamiltonian `$\tfrac{\omega}{2}\sigma_z$`. Qubit B is the memory and does not evolve. Prepare `$(|00\rangle + |11\rangle)/\sqrt2$` with visibility `$v$`.
+
+**Measure.** (1) Two-qubit state tomography of AB at the start (9 Pauli settings). (2) From it, the count with memory `$\ln N_T^{A|B} = S(\Delta\rho_{AB}) - S(\rho_{AB})$`, where `$\Delta$` removes A's energy coherences (what a long run averages away). (3) The classical bound `$H(E|B)$`, the observer's leftover uncertainty about A's energy given B. (4) The clock alone, `$\ln N_T^{A}$`.
+
+**Prediction.** At `$v = 1$`: the clock alone tells 1 moment (0 nats), the observer knows the energy exactly (`$H(E|B) = 0$`), and yet the pair tells 2 moments apart (ln 2 = 0.693 nats). The count beats every classical observer exactly when `$S(A|B) < 0$`, which for this state needs **`$v > 0.748$`**. Pure dephasing of the clock by a factor `$1-p$` lowers the count smoothly to 0 at `$p = 1$`.
+
+**Runs needed.** Simulated tomography (200 repeats each) resolves the excess `$\ln N_T^{A|B} - H(E|B) > 0$` at 3σ with 100 shots per setting for `$v \ge 0.85$` and 300 shots per setting at `$v = 0.8$`. Current two-qubit fidelities (above 0.99) are far beyond that, so the test is cheap for any group with two coupled qubits. Linear-inversion tomography biases the excess low by up to a quarter; maximum-likelihood tomography removes most of that.
+
+![Expected results of the proposed experiments: (a) a two-qubit clock with and without its memory against Bell-state visibility, (b) clock–system entanglement in a photon history state with weak records, (c) the free-energy price of an instant for a colloid in a trap](/n-prime/lab-protocols/lp_protocols.png)
+
+Panel (a) is this experiment. Code: [nprime/lab_protocols.py](https://github.com/nihalunfc/nprime/blob/main/nprime/lab_protocols.py); all numbers: [results.json](/n-prime/lab-protocols/results.json).
 
 ## Code and numbers
 

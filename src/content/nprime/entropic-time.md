@@ -49,7 +49,7 @@ parts:
   - { name: "Interacting reversible gas: h_KS from the Lyapunov spectrum (G1)", done: true }
   - { name: "Quantum many-body clock with partial records (Q1)", done: true }
   - { name: "Paper v1.1, prepared for arXiv", done: true }
-  - { name: "arXiv submission", done: false }
+  - { name: "arXiv submission", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study T1b of N Prime.** Nihal Vellaramkallingal Sulaiman (Nihal Sulaiman, V. S. Nihal), Principal Investigator. The model was first formulated about 2021 under the title "Emergence of Entropy based Time"; this page develops and tests it (7 December 2026: development steps D1–D6 at 1:40 AM ET; next steps A1, A2, G1, Q1 and the paper at 1:00 PM ET). It follows [Time, entropy, structure and observation](/n-prime/time-entropy/).
 

@@ -32,7 +32,7 @@ parts:
   - { name: "Core laws machine-checked in Lean 4", done: true }
   - { name: "Prime clock at 10^12: hit (0.710205)", done: true }
   - { name: "Prime clock at 10^13: both forecasts hit (0.706598)", done: true }
-  - { name: "Prime clock at 10^14 to 10^18 (forecasts registered, open to anyone)", done: false }
+  - { name: "Prime clock at 10^14 to 10^18 (forecasts registered, open to anyone)", done: false, state: running, note: "Running in the open-forecasts study (10¹⁴ pass under way)" }
 ---
 
 **Companion to the [flagship paper](/n-prime/quantity-of-time/).** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 8 December 2026, 12:55 AM ET.

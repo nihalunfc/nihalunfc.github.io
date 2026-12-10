@@ -17,8 +17,8 @@ parts:
   - { name: "Pass 1: proofs re-derived, key numbers recomputed", done: true }
   - { name: "Pass 2: claims, prior work, statistics, labels", done: true }
   - { name: "Version 2.1 on the paper page and Publications", done: true }
-  - { name: "Version 2.1 as a new Zenodo version", done: false }
-  - { name: "Specialist checks of the items listed below", done: false }
+  - { name: "Version 2.1 as a new Zenodo version", done: false, state: waiting, note: "Version 2.3 is prepared; the new Zenodo version is made from the author's Zenodo account" }
+  - { name: "Specialist checks of the items listed below", done: false, state: waiting, note: "Needs outside specialists in each field to read the flagged items; requests go out with the paper" }
 ---
 **Verification pass, 8 December 2026.** "When is something emergent?" (v2.0, published on Zenodo as [10.5281/zenodo.24982327](https://doi.org/10.5281/zenodo.24982327)) was the one paper of the final set whose only check had been done inside its own study. It has now had the same independent two-pass review as the other 36. The first pass re-derived every proposition, theorem and corollary and recomputed the numbers with code written separately from the study code, often by a different route. The second pass read the paper the way a hostile referee would.
 

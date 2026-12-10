@@ -19,7 +19,7 @@ parts:
   - { name: "Six pre-registered predictions: 3 pass, 3 fail", done: true }
   - { name: "Controls: firing rate, unit count, running, window length, bin size", done: true }
   - { name: "Same test in natural sleep (wake → deep sleep): not supported, see /n-prime/sleep-time/", done: true }
-  - { name: "Pre-registered test of the surprise: areas order after the whole brain", done: false }
+  - { name: "Pre-registered test of the surprise: areas order after the whole brain", done: false, state: running, note: "Running in the brain-recordings study of time count and entropy production" }
 ---
 **Study G4.** Nihal Vellaramkallingal Sulaiman, 8 December 2026.
 

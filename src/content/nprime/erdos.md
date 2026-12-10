@@ -44,7 +44,7 @@ parts:
   - { name: "#850: pairs to 10¹⁰, triples to 10¹⁰ (replication)", done: true }
   - { name: "Paper draft v1.1", done: true }
   - { name: "Grimm beyond 2.675×10¹²", done: false }
-  - { name: "#458: squares part past 10¹² without assuming Legendre", done: false }
+  - { name: "#458: squares part past 10¹² without assuming Legendre", done: true, note: "Done in the Legendre study: the squares condition holds because Legendre's conjecture is verified to 7.05×10¹³, so #458 to 10²⁴ no longer assumes it" }
 ---
 **N Prime, phase 7.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Paul Erdős left hundreds of open problems, now collected at [erdosproblems.com](https://www.erdosproblems.com). Some of them could be settled by a single counterexample, so a computer search can make honest progress: it can push the range where a statement is known to hold, find new examples, or rule out a counterexample below some size. This study picked four such problems about primes and consecutive integers, checked what was already known (many were attacked with computers in 2026, some with AI help), and then pushed each one as far as an afternoon on a 4-core machine allows.
 

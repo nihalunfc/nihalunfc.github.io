@@ -332,3 +332,12 @@ section + section > .track-h { margin-top: 40px; }
 /* Key-takeaways box: <div class="tldr"> with a blank line inside so Markdown renders. */
 .prose .tldr { border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 10px; padding: .4em 1.2em 1em; }
 .prose .tldr > :first-child { margin-top: .8em; }
+/* Progress ticker: open parts by state (see src/components/Progress.astro). */
+.tick-bar span.st-running { background: repeating-linear-gradient(135deg, var(--ink-3) 0 2px, transparent 2px 4px); }
+.tick-bar span.st-waiting, .tick-bar span.st-limit { background: repeating-linear-gradient(90deg, var(--line-2) 0 1px, transparent 1px 3px); }
+.tick-open { margin-top: 8px; font-size: 13px; max-width: 720px; }
+.tick-open summary { cursor: pointer; color: var(--ink-3); }
+.tick-open ul { margin: 6px 0 0; padding-left: 18px; }
+.tick-open li { margin: 3px 0; line-height: 1.45; }
+.tick-st { font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-right: 4px; }
+.tick-st.st-closed { color: var(--ink-3); }

@@ -39,7 +39,7 @@ parts:
   - { name: "Natural systems: sieve or resonance", done: true }
   - { name: "Why primes resist a useful formula", done: true }
   - { name: "Constants, Ramanujan's open ends, side results", done: true }
-  - { name: "arXiv submission (needs an endorser)", done: false }
+  - { name: "arXiv submission (needs an endorser)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **The N Prime study in one paper.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. Version 1.1, 7 December 2026.
 

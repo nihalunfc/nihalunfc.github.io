@@ -16,7 +16,7 @@ parts:
   - { name: "First find: N5", done: true }
   - { name: "Kaggle-ready package", done: true }
   - { name: "Kaggle publishing dropped (Principal Investigator, 6 Dec 2026)", done: true }
-  - { name: "Bigger searches (GPU), more tasks", done: false }
+  - { name: "Bigger searches (GPU), more tasks", done: false, state: closed, note: "Not pursued: the CPU runs found no formula that beats the known ones (see the negative-results register), so a GPU scale-up of the same search was dropped in favour of the derivation-from-nature track" }
 ---
 **Phase 5 of N Prime.** Nihal Sulaiman, Principal Investigator. Version 1, 6 December 2026.
 

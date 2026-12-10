@@ -19,7 +19,7 @@ parts:
   - { name: "Calibrated permutation test for H3; Cramér vs Granville gap models for H4", done: true, added: 2026-12-06 }
   - { name: "Phase 2b: every prime to 10¹³, exact π to 10¹⁶, windows to 10¹⁸", done: true, added: 2026-12-06 }
   - { name: "Full-scale tests (10⁵ zeros, LOS second-order term)", done: false, added: 2026-12-06 }
-  - { name: "Paper", done: false }
+  - { name: "Paper", done: true, note: "Done: the phase 1 results are part of the synthesis paper (/n-prime/paper/)" }
 ---
 Every number on this page comes from one run of `nprime atlas`, the open tool in [github.com/nihalunfc/nprime](https://github.com/nihalunfc/nprime), on a 4-core cloud machine on 6 December 2026. The raw results are JSON files in the repository's [`docs/results`](https://github.com/nihalunfc/nprime/tree/main/docs/results) folder, and anyone can regenerate them with one command.
 

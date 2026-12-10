@@ -42,7 +42,7 @@ parts:
   - { name: "Bose–Einstein law proven (canonical ensemble; microcanonical given the leading count)", done: true }
   - { name: "Second route and direct count for the log log term", done: true }
   - { name: "Full proof of the log log term with error bounds", done: false }
-  - { name: "arXiv submission (math.NT)", done: false }
+  - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Phase 7 of N Prime, Indian physics track.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Two of the great Indian results in statistical physics are Satyendra Nath Bose's way of counting identical particles (1924) and Meghnad Saha's ionisation equation (1920). This study asks what each one says about the prime numbers, and checks every answer on exact data: the full prime factorisation of every whole number up to **10¹⁰**.
 

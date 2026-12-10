@@ -19,7 +19,7 @@ parts:
   - { name: "P vs NP: 3-SAT threshold, easy-hard-easy, solution entropy, factoring as SAT", done: true }
   - { name: "Yang-Mills: SU(2) glueball gap in 2+1D, U(1) gap vs no gap in 4D", done: true }
   - { name: "Hodge: exact counts on Fermat varieties (cross-check of the Hodge census)", done: true }
-  - { name: "Riemann and Navier-Stokes (separate studies)", done: false }
+  - { name: "Riemann and Navier-Stokes (separate studies)", done: true, note: "Done as their own studies: /n-prime/zero-entropy/, /n-prime/zero-clock/ and /n-prime/navier-stokes/" }
 versions:
   - version: "1.1"
     time: 2026-12-07T18:35:00-05:00

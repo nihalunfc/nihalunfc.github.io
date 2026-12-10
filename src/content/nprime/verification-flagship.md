@@ -16,7 +16,7 @@ parts:
   - { name: "Pass 1: proofs re-derived, key numbers recomputed", done: true }
   - { name: "Pass 2: assumptions, novelty, comparisons, citations", done: true }
   - { name: "Paper v1.1 and short version on the paper page and Publications", done: true }
-  - { name: "Specialist checks of the items listed below", done: false }
+  - { name: "Specialist checks of the items listed below", done: false, state: waiting, note: "Needs outside specialists in each field to read the flagged items; requests go out with the paper" }
 ---
 **Verification pass, 8 December 2026.** The flagship paper [How much time is there?](/n-prime/quantity-of-time/) was checked in the same two passes as the other N Prime papers. The first pass re-derived each proof and recomputed the main numbers with a script that does not import the study code. The second pass read the paper as a hostile referee would.
 
