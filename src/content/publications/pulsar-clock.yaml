@@ -1,0 +1,28 @@
+title: "How many instants does a pulsar tell apart? A pre-registered test of the quantity of time on 38 natural clocks"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-10T03:05:00-05:00
+abstract: >-
+  The quantity of time held by a clock is the number of instants it tells apart, N_T = exp I(t; X_t). Using open timing data for
+  36 millisecond pulsars (NANOGrav 9-year data set) and two young pulsars (Vela, J0007+7303), with six predictions registered before
+  any residual was computed: millisecond pulsars tell apart 8e11 to 2.3e14 instants over 1-9 years, young pulsars 2e7 to 1.3e8.
+  Spending energy does not buy instants: the count is unrelated to spin-down power across millisecond pulsars (Spearman +0.09), and
+  young pulsars spend 90-1,300 times more power while holding 1e5-1e6 times fewer instants. The thermodynamic counter ceiling is never
+  close to binding (break temperature at least 6.8e27 K); the count rises with the flywheel quality factor. Two predictions passed and
+  four failed. A clock with a flicker floor σ_y holds N_T = sqrt(e/2π)/σ_y instants at every record length, so whether pulsars
+  out-count caesium is set by the caesium floor. Faults of the method are reported in full.
+keywords: [quantity of time, pulsar timing, millisecond pulsars, NANOGrav, Vela, timing noise, glitches, thermodynamic uncertainty relation, flicker floor, atomic clocks, pre-registration]
+subjects: [astro-ph.HE, cond-mat.stat-mech, physics.data-an]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Pulsar-Clock-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Pulsar-Clock-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/pulsar-clock
+page: n-prime/pulsar-clock
+note: "Natural clocks with a known energy budget."
+bibkey: sulaiman2026pulsarclock
+order: 99
+pdfSha256: 259971ebd0031319e439e9d3679ec4b9a62035ab5d2bdb4881ebcf68ca1cf38e
+theme: time
