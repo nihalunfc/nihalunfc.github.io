@@ -66,6 +66,21 @@
       cost: 'Exponential: 2<sup><i>n</i></sup> terms, each with a factorial of up to 2<sup><i>n</i></sup> digits.', verdict: ['fail', 'Fails on cost: exact, but exponentially slow.'],
       visual: 'One row per <i>n</i>: every term of the outer sum, green when it adds 1 and grey when it adds 0. The green count plus one is <i>p</i><sub><i>n</i></sub>. The chart shows the time per prime exploding.'
     },
+    rowland: {
+      name: 'Rowland\'s recurrence (failing formula)', family: 'formula', view: 'formula', max: 2e6, firstOnly: true,
+      spiralN: (n) => 3 * n + 50,
+      eq: '<i>a</i>(1) = 7, <i>a</i>(<i>k</i>) = <i>a</i>(<i>k</i> − 1) + gcd(<i>k</i>, <i>a</i>(<i>k</i> − 1)). The differences <i>a</i>(<i>k</i>) − <i>a</i>(<i>k</i> − 1) are 1 or prime.',
+      why: 'Rowland proved (2008) that every difference is 1 or a prime, so the recurrence never outputs a composite. But most differences are 1, primes repeat, and a new prime <i>p</i> appears only after about <i>p</i> steps, so it is slower than trial division.',
+      cost: 'One gcd per step; roughly <i>p</i> steps for each new prime <i>p</i>.', verdict: ['fail', 'Fails on speed: never wrong, but new primes come slowly and out of order.'],
+      visual: 'Each new prime difference placed on the Ulam spiral at its own value. Gold dots fill in slowly and in no order; the chart shows how many distinct primes each number of steps has produced.'
+    },
+    mills: {
+      name: 'Mills\' constant (failing formula)', family: 'formula', view: 'mills', max: 7, firstOnly: true,
+      eq: '<i>p</i><sub><i>n</i></sub> = ⌊<i>A</i><sup>3<sup><i>n</i></sup></sup>⌋ with <i>A</i> ≈ 1.3063778838630806904686144926…',
+      why: 'Mills (1947) proved such an <i>A</i> exists. The only known way to get its digits is to build the primes first: <i>p</i><sub>1</sub> = 2 and <i>p</i><sub><i>n</i>+1</sub> = the least prime above <i>p</i><sub><i>n</i></sub>³ (Ingham\'s bound on prime gaps guarantees one below (<i>p</i><sub><i>n</i></sub> + 1)³). Then <i>A</i> = lim <i>p</i><sub><i>n</i></sub><sup>1/3<sup><i>n</i></sup></sup>. The page does exactly that, so the formula is circular.',
+      cost: 'The <i>n</i>-th prime has about 3<sup><i>n</i></sup>·0.116 digits (85 digits at <i>n</i> = 6, 254 at <i>n</i> = 7). Each step needs a search for a prime of that size.', verdict: ['fail', 'Fails: it gives primes only because the primes were used to make A.'],
+      visual: 'One row per <i>n</i>: the number of digits of <i>p</i><sub><i>n</i></sub>, its first digits, and the estimate <i>A</i><sub><i>n</i></sub> = <i>p</i><sub><i>n</i></sub><sup>1/3<sup><i>n</i></sup></sup>, which settles on Mills\' constant.'
+    },
   };
 
   const PCOL = ['#f2a600', '#257de0', '#00b894', '#ee7fac', '#6a4ce2', '#f47230', '#008a17', '#ec4647'];
@@ -117,13 +132,13 @@
   const parseN = (s) => { const v = Number(String(s).replace(/[,_\s]/g, '')); return Number.isFinite(v) ? Math.floor(v) : NaN; };
 
   function showMethod() {
-    const m = M[methodSel.value];
+    const key = methodSel.value, m = M[key];
     const formula = m.family === 'formula';
     modeSel.disabled = formula;
     if (formula) modeSel.value = 'first';
     $('#npg-range').hidden = modeSel.value !== 'range';
     $('#npg-first').hidden = modeSel.value !== 'first';
-    $('#npg-n-label').textContent = m.view === 'willans' ? 'How many primes (n ≤ 13)' : formula ? 'How many outputs (n)' : 'How many primes (n)';
+    $('#npg-n-label').textContent = m.view === 'willans' ? 'How many primes (n ≤ 13)' : m.view === 'mills' ? 'How many primes (n ≤ 7)' : key === 'rowland' ? 'How many steps' : formula ? 'How many outputs (n)' : 'How many primes (n)';
     fmtSel.querySelector('option[value=bin]').disabled = formula;
     if (formula && fmtSel.value === 'bin') fmtSel.value = 'csv';
     const [vk, vt] = m.verdict;
@@ -162,13 +177,13 @@
       for (let i = 0; i < 1440; i++) drawCell(i);
     } else if (m.view === 'spiral' || m.view === 'formula') {
       // spiral sized for the numbers to be shown
-      let N = m.view === 'formula' ? (run.n - 1) ** 2 + run.n + 41 : (run.mode === 'first' ? run.bound - 1 : b - a + 1);
+      let N = m.spiralN ? m.spiralN(run.n) : m.view === 'formula' ? (run.n - 1) ** 2 + run.n + 41 : (run.mode === 'first' ? run.bound - 1 : b - a + 1);
       N = Math.max(N, 50);
       V.side = Math.min(801, Math.ceil(Math.sqrt(N)) | 1);
       V.px = Math.min(W, H) / V.side;
       V.cx = W / 2; V.cy = H / 2;
       V.origin = m.view === 'formula' ? 1 : (run.mode === 'first' ? 2 : a);
-    } else if (m.view === 'willans') {
+    } else if (m.view === 'willans' || m.view === 'mills') {
       V.row = 0;
     }
   }
@@ -274,6 +289,14 @@
       const v = ev.v;
       for (let j = 0; j < v.length; j += 3) dot(v[j], v[j + 1] ? '#ec4647' : '#f2a600');
       if (v.length) V.label = `n = ${v[v.length - 1].toLocaleString()}: f(n) = ${v[v.length - 3].toLocaleString()}`;
+    } else if (ev.k === 'mills') {
+      const H = cv.clientHeight, rh = Math.min(34, (H - 20) / V.run.n), y = 12 + (ev.n - 1) * rh;
+      ctx.fillStyle = css('--npg-num'); ctx.font = '13px ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      const wide = cv.clientWidth > 560, hd = wide ? ev.head : ev.head.slice(0, 10);
+      ctx.fillText(`n=${ev.n} ${String(ev.digits).padStart(3)} digits ${hd}${ev.digits > hd.length ? '…' : ''}`, 8, y + rh / 2);
+      ctx.fillStyle = '#f2a600'; ctx.textAlign = 'right';
+      ctx.fillText(`A_${ev.n} = ${ev.A.toPrecision(wide ? 12 : 9)}`, cv.clientWidth - 8, y + rh / 2);
+      V.label = `p_${ev.n} has ${ev.digits} digits (${ev.ms.toFixed(0)} ms); A_${ev.n} = ${ev.A.toPrecision(12)}`;
     } else if (ev.k === 'willans') {
       const W = cv.clientWidth, H = cv.clientHeight;
       const rows = V.run.n, rh = Math.min(26, (H - 20) / rows);
@@ -318,6 +341,13 @@
     if (m.view === 'willans') {
       xlab = 'n'; ylab = 'ms per prime (log)';
       series.push({ col: '#f47230', pts: pts.map(([n, ms]) => [n, Math.log10(Math.max(ms, 1e-3))]) , label: 'Willans time' });
+    } else if (m.view === 'mills') {
+      xlab = 'n'; ylab = 'ms per prime (log)';
+      series.push({ col: '#f47230', pts: pts.map(([n, ms]) => [n, Math.log10(Math.max(ms, 1e-3))]), label: 'Mills time' });
+    } else if (m === M.rowland) {
+      xlab = 'steps'; ylab = 'distinct primes';
+      series.push({ col: '#f2a600', pts: pts.map(([k, c]) => [k, c]), label: 'distinct primes from Rowland' });
+      series.push({ col: css('--npg-num'), dash: [5, 4], pts: pts.map(([k]) => [k, xlnx(Math.max(k, 3))]), label: 'primes below the step count (x / ln x)' });
     } else if (m === M.euler) {
       xlab = 'n'; ylab = 'purity';
       series.push({ col: '#f2a600', pts: pts.map(([n, g]) => [n, g / n]), label: 'share of outputs prime' });
@@ -344,7 +374,7 @@
     cx.setLineDash([]);
     cx.fillStyle = ink; cx.font = '11px system-ui, sans-serif';
     cx.textAlign = 'right'; cx.textBaseline = 'middle';
-    const fmt = (v) => (m.view === 'willans' ? `10^${v.toFixed(1)}` : Math.abs(v) >= 1e4 ? v.toExponential(1) : (Math.round(v * 100) / 100).toLocaleString());
+    const fmt = (v) => (m.view === 'willans' || m.view === 'mills' ? `10^${v.toFixed(1)}` : Math.abs(v) >= 1e4 ? v.toExponential(1) : (Math.round(v * 100) / 100).toLocaleString());
     cx.fillText(fmt(ymax), pad.l - 4, Y(ymax)); cx.fillText(fmt(ymin), pad.l - 4, Y(ymin));
     cx.textAlign = 'center'; cx.textBaseline = 'top';
     cx.fillText(Number(xmin).toLocaleString(), X(xmin) + 14, H - pad.b + 6);

@@ -5,7 +5,7 @@ status: In progress
 order: 6.45
 theme: conjectures
 date: 2026-12-07T16:29:00-05:00
-updated: 2026-12-10T03:29:00-05:00
+updated: 2026-12-10T03:42:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/OddPerfect.lean" }
   - { label: "Draft paper v0.2 (PDF)", href: "/downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf" }
@@ -38,7 +38,7 @@ parts:
   - { name: "Where near-misses come from (identity)", done: true }
   - { name: "Draft paper v0.1", done: true }
   - { name: "Squares past 2.25 × 10^18 (128-bit arithmetic)", done: true, note: "Every odd square to 9 × 10²⁰: only the two known spoofs" }
-  - { name: "Spoofs with two fake primes", done: false }
+  - { name: "Spoofs with two fake primes", done: true }
 ---
 **A famous-problems study of N Prime.** Nihal Vellaramkallingal Sulaiman, Principal Investigator. 7 December 2026.
 
@@ -89,6 +89,23 @@ Nothing else. Any other spoof of this kind must have m above 2.25 × 10<sup>18</
 ![The closest odd square to being perfect in each decade, from 10 to 2.25 times 10 to the 18. The curve falls in steps. Descartes' square at about 9 million is marked in red. The lowest point, near 10 to the 15, is Descartes' number with 22027 in place of 22021](/n-prime/odd-perfect/o05_squares.png)
 
 **What you see.** For each size range, the odd square whose σ(n)/n comes closest to 2, and how far off it is (lower is closer). **How to read it.** Each step down is a new "best attempt". **What to notice.** The best attempt below 2.25 × 10<sup>18</sup> is **(3 · 7 · 11 · 13 · 22027)²**, off by only 2.1e-08. That is Descartes' 3·7·11·13 again, now with 22027, the first real prime above Descartes' fake 22021. **Why it matters.** The closest odd squares are not random: they are Descartes' construction with a real prime squeezed in.
+
+### Two fake primes (10 December 2026)
+
+**A second parity lemma (proven).** In an odd spoof, σ(n) = 2n has exactly one factor 2. A factor 1 + x + … + x<sup>e</sup> with x odd is even exactly when e is odd, so exactly one component carries an odd exponent. Two fake primes both to the first power would give (x + 1)(y + 1), which is divisible by 4: impossible. The first case with two fakes is therefore **m·x·y²** with m an odd square:
+
+σ(m)·(x + 1)·(y² + y + 1) = 2·m·x·y², with x ≡ 1 (mod 4).
+
+For each m the equation fixes x as a function of y, and x tends to σ(m)/(2m − σ(m)) as y grows. An integer x other than the nearest one needs y below an explicit bound; the nearest integer x is solved exactly as a quadratic in y. Every odd s up to 3 × 10⁵ (m = s² up to 9 × 10¹⁰) was searched this way, with every float candidate re-checked in exact arithmetic (57 seconds).
+
+| m | x | y | Kind |
+|---|---|---|---|
+| (3·7·11·13)², 231², 273², 429² | 22021 | 3, 13, 11, 7 | Descartes' spoof, with one real prime moved into y |
+| (3²·7·11·19)², 693², 1197², 1881² | −127 | 3, 19, 11, 7 | Voight's spoof, the same way |
+| **3003² = (3·7·11·13)²** | **−484,946,463 = −3·161,648,821** | **22021 = 19²·61** | two fake primes |
+| **13167² = (3²·7·11·19)²** | **−16,003 = −13·1231** | **−127** | two fake primes |
+
+Only two spoofs with two genuinely fake primes exist in this range, and both are built on top of the Descartes and Voight spoofs: one fake prime is the old one (22021 or −127), and the other absorbs the rest. Spoofs with negative fake primes and several bases were catalogued by the BYU group (2022), so these two are not claimed as new; what this search adds is completeness in this range. For 41 values of m the y bound exceeded 2 × 10⁷ and the search stopped there; those are listed in the results file. *(Exact computation; [results](https://github.com/nihalunfc/nprime/blob/main/docs/results/OP9_two_fake_spoofs.json).)*
 
 ## 2. The spoof set S, and a growth law that fails
 

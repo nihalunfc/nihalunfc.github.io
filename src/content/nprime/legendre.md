@@ -5,7 +5,7 @@ status: In progress
 order: 7.74
 theme: primes
 date: 2026-12-07T18:40:00-05:00
-updated: 2026-12-07T18:40:00-05:00
+updated: 2026-12-10T04:05:00-05:00
 links:
   - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/Legendre-Margin-Paper-v1.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Legendre-Margin-Paper-v1.2-source.tar.gz" }
@@ -28,7 +28,7 @@ parts:
   - { name: "Route 2: square-aware sieve model and worst-case bands", done: true }
   - { name: "Route 3: theorems made explicit", done: true }
   - { name: "Erdős #458 tie-in", done: true }
-  - { name: "Higher-order model to remove the small M2 residual", done: false }
+  - { name: "Higher-order model to remove the small M2 residual", done: true }
   - { name: "arXiv submission (math.NT)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study L1 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.
@@ -80,6 +80,16 @@ How often n² + k is prime depends strongly on k: n² + 58 is prime almost 3 tim
 ![Andrica differences and normalised interval counts](/n-prime/legendre/l1_andrica.png)
 
 Below 10¹⁰ the largest Andrica difference ever is still √11 − √7 = 0.671, set at the very start; the largest value per decade falls like log² p / (2√p). The number of primes between consecutive squares, divided by its expected value, has mean 1.000 and spread 0.007 near n = 10⁵.
+
+**A higher-order model (10 December 2026).** The square-aware model crosses out numbers with a prime factor below 100 and treats the rest as prime with the right probability. Its mean first-prime offset ran about 1% of log n² too high in every block. Raising the sieve limit from 100 to 1,000 removes it. With the model's exact expected offset for each n, paired against the true offset on 40,000 random n per block:
+
+| Block of n | Sieve to 100 | Sieve to 1,000 | Sieve to 3,000 |
+|---|---|---|---|
+| 10⁴ to 10⁵ | +0.015 ± 0.004 | +0.004 ± 0.004 | −0.003 ± 0.004 |
+| 10⁶ to 10⁷ | +0.014 ± 0.004 | +0.005 ± 0.004 | +0.004 ± 0.004 |
+| 10⁸ to 10⁹ | +0.009 ± 0.005 | −0.001 ± 0.004 | −0.002 ± 0.004 |
+
+(model minus data, in units of log n²). The reason is the same square pattern as above: a prime p between 100 and 1,000 can divide n² + j only when −j is a square mod p, so after a square these primes cross out a different set of offsets than they would after a random start, and treating them as random leaves the 1% bias. With the deeper sieve no residual is left at the 0.5% level. *(Measured; [results](https://github.com/nihalunfc/nprime/blob/main/docs/results/L2_legendre_deeper_sieve.json).)*
 
 ## Worst case against the model
 

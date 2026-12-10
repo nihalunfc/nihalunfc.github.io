@@ -5,7 +5,7 @@ status: In progress
 order: 6.83
 theme: physics
 date: 2026-12-07T16:20:00-05:00
-updated: 2026-12-07T18:34:00-05:00
+updated: 2026-12-10T04:00:00-05:00
 links:
   - { label: "Paper v2.1 (PDF, draft)", href: "/downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v2.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Einstein-Boltzmann-Horizon-Paper-v2.1-source.tar.gz" }
@@ -23,7 +23,8 @@ parts:
   - { name: "Boltzmann's ledger, second law, futures, Boltzmann brains", done: true }
   - { name: "Negative results recorded", done: true }
   - { name: "Paper v1.0 (arXiv-ready LaTeX)", done: true }
-  - { name: "Full Planck likelihood and growth data (next)", done: false }
+  - { name: "Growth-of-structure data (fσ8)", done: true }
+  - { name: "Full Planck likelihood", done: false, state: limit, note: "The likelihood code and its data come from the Planck Legacy Archive, which the computing environment used for this study cannot reach. The fits use Planck's compressed distance priors, which carry most of the information for expansion-history models" }
   - { name: "arXiv submission (astro-ph.CO)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 versions:
   - version: "1.1"
@@ -136,6 +137,21 @@ In [entropy-based time](/n-prime/entropic-time/), time is the count of irreversi
 - **DESI's w0wa:** the clock never saturates; entropic time runs forever.
 - **Phantom futures (holographic):** the clock would run backwards before the rip, which this view treats as a further argument against phantom energy.
 
+## Result 8. Growth of structure does not separate the models (Measured, 10 December 2026)
+
+The expansion fits above say nothing about how fast matter clumps. The six SDSS-family measurements of the growth rate fσ8 (MGS, two BOSS bins, eBOSS LRG, ELG and quasars, as quoted in the SDSS final cosmology paper, redshifts 0.15 to 1.48) were compared with each model's linear growth, with the expansion fixed at its BAO + CMB + SN best fit and σ8 as the only free number.
+
+| Model | σ8 from growth | χ² (5 degrees of freedom) |
+|---|---|---|
+| ΛCDM | 0.835 ± 0.037 | 6.9 |
+| w0waCDM | 0.836 ± 0.037 | 6.8 |
+| wCDM | 0.838 ± 0.037 | 6.9 |
+| Tsallis HDE | 0.836 ± 0.037 | 6.9 |
+| Λ sign switch | 0.834 ± 0.037 | 6.9 |
+| Li HDE | 0.840 ± 0.037 | 7.2 |
+
+All six fit equally well (Δχ² below 0.5), so today's growth data cannot tell evolving dark energy from Einstein's constant. For ΛCDM the growth value of σ8 agrees with Planck's 0.811 ± 0.006 to 0.7 standard deviations, so these six points show no S8 tension of their own. The two BOSS bins overlap and their correlation is ignored, which makes the errors slightly optimistic. *(Measured; [results](https://github.com/nihalunfc/nprime/blob/main/docs/results/C1_growth.json); data from the public growth_review compilation.)*
+
 ## What gave nothing (recorded on purpose)
 
 1. **Padmanabhan's "emergence of cosmic space"** gives exactly Einstein's equations for the expansion, so distance data cannot test it. (Proven.)
@@ -146,7 +162,7 @@ In [entropy-based time](/n-prime/entropic-time/), time is the count of irreversi
 
 ## Limits
 
-We use Planck's compressed summary rather than its full likelihood, a fitting formula for the BAO ruler, flat universes only, and no growth-of-structure data. The holographic models are tested on the expansion history only. The next step is the full Planck likelihood and growth data (S8).
+We use Planck's compressed summary rather than its full likelihood, a fitting formula for the BAO ruler, and flat universes only. Growth data enter only through Result 8. The full Planck likelihood needs the Planck Legacy Archive, which the computing environment used here cannot reach.
 
 ## Paper
 

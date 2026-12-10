@@ -5,7 +5,7 @@ status: Live
 order: 1.65
 theme: verification
 date: 2026-12-07T18:43:00-05:00
-updated: 2026-12-10T02:55:00-05:00
+updated: 2026-12-10T03:42:00-05:00
 links:
   - { label: "Lean source (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/lean" }
   - { label: "What is and is not verified (PROOFS.md)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PROOFS.md" }
@@ -24,7 +24,7 @@ parts:
   - { name: "Kaprekar orbit count φ(d)/(2λ(d)) for composite B + 1", done: false }
   - { name: "Quantity of time: N_T definition, memory bound, cavity N_T − 1 = S/(k ln x), prime-clock identity", done: true }
   - { name: "Quantity of time: classical record law N_T/(N+1) → e^(−h(p)/p)", done: true }
-  - { name: "Quantity of time: quantum record law 1 + Np and Holevo's bound", done: false }
+  - { name: "Quantity of time: quantum record law 1 + Np and Holevo's bound", done: false, state: limit, note: "Mathlib has no quantum information theory yet (no density matrices with von Neumann entropy, no quantum channels), so Holevo's bound cannot be stated in it, and the 1 + Np law rests on a Szegő-type asymptotic that is also missing. Both stay as pen-and-paper proofs on the Quantity of Time page" }
 ---
 **N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026.
 

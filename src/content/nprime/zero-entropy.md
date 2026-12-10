@@ -49,8 +49,8 @@ parts:
   - { name: "Predictions stored before analysing 10⁸–10¹², and the fit tested on a new window at 10¹³", done: true }
   - { name: "Entropy deficit, close pairs, gap ratio, neighbour information", done: true }
   - { name: "Stress tests: 3 new heights predicted first, independent Arb zeros, leave-one-out, error bars", done: true }
-  - { name: "Test at 10²³ on Odlyzko's zeros (needs his data set)", done: false }
-  - { name: "Derive the 1/N³ coefficient from theory", done: false }
+  - { name: "Test at 10²³ on Odlyzko's zeros (needs his data set)", done: false, state: limit, note: "Odlyzko's tables are not reachable from the computing environment used here, and computing zeros at 10²³ directly needs about 1.3·10¹¹ terms of the Riemann–Siegel sum per point, beyond this budget (his own run used the Odlyzko–Schönhage algorithm on a supercomputer). The prediction stays registered: ΔH = −0.00289" }
+  - { name: "Derive the 1/N³ coefficient from theory", done: false, state: limit, note: "Not derived. The same missing next order of the Bogomolny–Keating expansion as on the zero-clock page; the fitted c₃ = 0.469 ± 0.017 predicted the three later windows within 1 standard error" }
   - { name: "arXiv submission (math.NT, cross-list math-ph)", done: false, state: waiting, note: "The paper is ready; arXiv needs a first-time author in this category to be endorsed by an established author, and the submission is made from the author's own arXiv account" }
 ---
 **Study Z2 of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of the work on famous open problems with data. Subject: the zeros of the Riemann zeta function, the objects behind the Riemann Hypothesis. **This study does not claim anything about the truth of the Riemann Hypothesis.** It measures a new statistic of the zeros and tests a theory of how they behave.

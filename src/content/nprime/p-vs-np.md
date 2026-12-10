@@ -5,7 +5,7 @@ status: In progress
 order: 6.76
 theme: clay
 date: 2026-12-07T17:15:00-05:00
-updated: 2026-12-07T18:40:00-05:00
+updated: 2026-12-10T04:09:00-05:00
 links:
   - { label: "Paper draft (PDF, v1.1)", href: "/downloads/science/n-prime/P-vs-NP-Phase-Transitions-Paper-v1.1.pdf" }
   - { label: "Code and technical write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/SATPHASE.md" }
@@ -21,7 +21,7 @@ parts:
   - { name: "Easy-hard-easy: solver cost peaks at the threshold, grows exponentially", done: true }
   - { name: "A problem in P where the natural heuristic still fails (3-XORSAT)", done: true }
   - { name: "Factoring as a puzzle: no shortcut past the square root", done: true }
-  - { name: "A finite-size twin-onset test linking the SAT window to the emergence exponents", done: false }
+  - { name: "A finite-size twin-onset test linking the SAT window to the emergence exponents", done: true, note: "Section 7: onset size N* grows as eps^-2.6 to eps^-2.9, approaching the predicted eps^-3 as eps shrinks." }
 ---
 **Clay problem track of N Prime, study C1.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version, 7 December 2026. This page goes deeper than the P-vs-NP section of the [Clay problems](/n-prime/clay/) page, which is its starting point.
 
@@ -98,7 +98,25 @@ Online security rests on the hardness of **factoring** a large number into its t
 
 (Trial division tries the primes up to √N, about √N/ln√N of them, so its own effort grows a touch slower than exactly √N over this range — close to N^0.45.) The two are almost indistinguishable, not only in the exponent but in the raw count: at 40 bits the solver needed about 56,000 steps and trial division tries about 58,000 primes. A general-purpose solver on this encoding gets **no real speedup over the method a child could use** (**empirical**). That is exactly how a problem believed to sit *between* easy and hardest should behave: factoring's yes/no form is in both NP and co-NP (a factor proves "yes"; the full list of prime factors, each with a certificate that it is prime, proves "no"), so it is not expected to be NP-complete at all.
 
-## 7. What was learned, and the honest caveat
+## 7. The same window, read as an onset
+
+The [emergence study](/n-prime/emergence/) asks how many parts a system needs before a collective behaviour switches on. For a system at distance ε from its tipping point, the rule there is N\* ∝ ε^−(2β+γ). For the giant cluster of random graphs (mean-field percolation) the exponents give 2β + γ = 3. Random 2-SAT is built on the same random graph, and its window closes as N^(−1/3), which is the same statement read the other way: to see the switch at distance ε you need about ε^−3 variables.
+
+We tested this directly. For each ε from 0.4 down to 0.1 we generated 2,000 random 2-SAT puzzles at density 1 + ε, at sizes from 25 to 51,200 variables, and read off N\*, the size at which half of them (or 80%) are impossible. Each puzzle was solved exactly through its implication graph.
+
+| ε | N\* (50% impossible) | N\* (80% impossible) |
+|---|---|---|
+| 0.4 | 74 | 206 |
+| 0.3 | 150 | 446 |
+| 0.2 | 430 | 1,286 |
+| 0.15 | 885 | 2,809 |
+| 0.1 | 2,716 | 9,237 |
+
+Fitted over the whole range, N\* grows as ε^−2.6 (50% level) and ε^−2.7 (80% level). Between the two smallest ε the exponent is 2.8 and 2.9. The exponent rises towards 3 as ε shrinks, which is what a law of the form ε^−3 with corrections at larger ε looks like. The SAT window and the emergence onset rule are the same law in this family (**empirical**, with the exponent 3 itself proven for 2-SAT by Bollobás, Borgs, Chayes, Kim and Wilson, 2001).
+
+A first reading, the size where impossible puzzles above the threshold outnumber those below it by four to one, turned out to be useless: below the threshold almost no puzzle is impossible even at 25 variables, so that ratio passes four before the smallest size tested. The 50% and 80% readings above replace it. Data: `docs/results/PNP_twin_2sat.json`, code `nprime/sat_twin.py`.
+
+## 8. What was learned, and the honest caveat
 
 **Data-backed positives:** the 2-SAT window closes as the proven N^(−1/3) and the 3-XORSAT window as the proven N^(−1/2) (both on fine grids); solutions freeze, cluster and run out below the threshold (three agreeing measurements, exact at size 18 and read as trends); solver cost peaks at the threshold and grows exponentially; factoring-as-a-puzzle tracks trial division's √N count to within about 15% at 40 bits.
 

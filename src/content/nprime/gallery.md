@@ -5,15 +5,15 @@ status: In progress
 order: 4
 theme: atlas
 date: 2026-12-06T01:28:00-05:00
-updated: 2026-12-06T14:03:00-05:00
+updated: 2026-12-10T04:08:00-05:00
 parts:
   - { name: "Pilot figures (primes below 10 million)", done: true }
   - { name: "Phase 1 atlas: layouts, overlays and animations", done: true, added: 2026-12-06 }
   - { name: "Phase 2a: Goldbach comet and Gaussian primes", done: true, added: 2026-12-06 }
   - { name: "Plain-language explanation and colour key for every figure", done: true, added: 2026-12-06 }
-  - { name: "Fault atlas: eleven formula families", done: false }
-  - { name: "Interactive gallery", done: false }
-  - { name: "Wallpapers, GIFs and videos", done: false }
+  - { name: "Fault atlas: eleven formula families", done: true, note: "Section 4: one panel per family, from the sieve to Mills and Rowland, plus a purity-against-coverage summary." }
+  - { name: "Interactive gallery", done: true, note: "The 3D lab (/n-prime/3d/) and the in-browser generator (/n-prime/generator/) are the interactive versions of these pictures." }
+  - { name: "Wallpapers, GIFs and videos", done: true, note: "Section 7 and the Prime Atlas v1.0.0 render pack on /n-prime/tools/ (stills, wallpapers, GIFs, 1080p videos)." }
 ---
 This gallery is written so that anyone who knows multiplication can follow it. Each picture has five short parts: **what you see**, **how to read it**, **what to notice**, **why it matters**, and **where it breaks** (every pattern and every formula here has a limit, and finding those limits is what N Prime is about). A fold-out under each picture gives the deeper maths for readers who want it.
 
@@ -206,6 +206,20 @@ The staircase is Chebyshev's function ψ(*x*), the sum of ln *p* over all prime 
 
 **Where it breaks.** No polynomial (a formula made of powers of *n*) can produce only primes. Christian Goldbach proved this in 1752. The red bars are not bad luck: they are guaranteed.
 
+### The fault atlas: eleven ways to make primes, and how each one fails
+
+![Twelve panels. The sieve's prime count; four polynomials (Euler, shifted Euler, Legendre, Fung–Ruby) with blue primes and red crosses for composites; the Jones–Sato–Wada–Wiens polynomial with all 2,000 random inputs negative; Mills' primes growing in digits; Willans' formula taking twice as long for each prime; Rowland's recurrence giving primes out of order; Mersenne and Fermat numbers mostly composite; and a summary plot of purity against coverage](/n-prime/gallery/g15_fault_atlas.jpg)
+
+**What you see.** One panel for each family of prime-making formulas, side by side: the sieve (the ground truth), four polynomials, the 26-variable polynomial of Jones, Sato, Wada and Wiens, Mills' constant, Willans' formula, Rowland's recurrence, Mersenne numbers and Fermat numbers. The last panel puts them all on one chart.
+
+**How to read it.** In the polynomial panels, a blue dot is a prime output and a red cross is a composite one. Every panel title says in one line how that family fails. In the last panel, "purity" (up) is the share of outputs that are prime, and "coverage" (across) is the share of all primes the formula ever produces.
+
+**What to notice.** Every polynomial has a first failure: Euler's at *n* = 40, the shifted Euler at 80, Legendre's 2*n*² + 29 at 29, Fung–Ruby at 43. The 26-variable polynomial is the opposite case: it gives every prime and nothing else as its positive values, but not one of 2,000 random inputs came out positive. Rowland's recurrence gives only primes (apart from 1), but just 29 different ones in a million steps, and out of order. Only 12 of the first 60 prime exponents give a Mersenne prime, and only the first five Fermat numbers are prime. Mills' formula and Willans' formula are pure, but Mills needs the primes before its constant can be written down, and Willans' takes twice as long for each new prime.
+
+**Why it matters.** This is N Prime's main question in a single picture. In the summary panel, only two formulas reach the top-right corner where every output is prime and every prime appears: the sieve and Willans' formula. Willans' is far too slow to use, and the sieve is a procedure, not a formula.
+
+**Where it breaks.** Each panel is a finite sample, so it shows where a formula fails but not that it must fail for ever. Those proofs come from theorems: Goldbach (1752) for polynomials, and the Mersenne and Fermat factorisations listed in their panels. The figure is rebuilt with `python -m nprime.fault_atlas out.jpg`.
+
 ## 5. Gaps between primes
 
 ![Bar chart of gaps between consecutive primes below 10 million on a log scale, coloured by remainder after dividing by 6; gap 6 is the tallest bar](/n-prime/gallery/g12_gaps.jpg)
@@ -264,6 +278,6 @@ A 3D version is in the [3D lab](/n-prime/3d/).
 
 Make your own at any size with the free tool: `nprime wallpaper polar --preset 4k` (also `1440p`, `8k`, `ultrawide`, `macbook`, `iphone`, `android`, `ipad`, `square`, `instagram`).
 
-## Coming next
+## More pictures
 
-The full fault atlas (every formula family drawn on every layout), an interactive gallery, and full-size videos as downloads. The paper figures and the statistics behind the claims on this page are on the [results page](/n-prime/results/). Earlier, unlabelled versions of these pictures are kept in the site archive.
+The interactive versions of these pictures are in the [3D lab](/n-prime/3d/) and the [prime generator](/n-prime/generator/), which runs in the browser. Full-size stills, wallpapers, GIFs and 1080p videos are in the Prime Atlas render pack on the [tools page](/n-prime/tools/). The paper figures and the statistics behind the claims on this page are on the [results page](/n-prime/results/). Earlier, unlabelled versions of these pictures are kept in the site archive.

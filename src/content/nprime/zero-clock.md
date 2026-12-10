@@ -15,7 +15,7 @@ links:
 parts:
   - { name: "Exact clock rate of Poisson, GOE, GUE, GSE and finite CUE(N)", done: true }
   - { name: "Pre-registered test on Odlyzko's tables and own zeros to 10¹³", done: true }
-  - { name: "First-principles value of the c₃ correction", done: false }
+  - { name: "First-principles value of the c₃ correction", done: false, state: limit, note: "No published theory gives the 1/N³ term. Bogomolny and Keating's effective-matrix method fixes the 1/N² term; the next order needs the arithmetic corrections to the triple correlation, which this pass did not derive. The fitted c₃ = 0.103 still predicts all 7 test windows" }
 ---
 
 ## The question

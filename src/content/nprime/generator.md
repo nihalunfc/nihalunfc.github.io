@@ -1,10 +1,11 @@
 ---
 title: "Prime generator"
-summary: "Generate primes in your browser with the method of your choice: four sieves, two primality tests, or two famous failing formulas. Watch the algorithm work in a live, mathematically exact visual, then download the result as CSV, TXT or compact binary."
+summary: "Generate primes in your browser with the method of your choice: four sieves, two primality tests, or four famous failing formulas. Watch the algorithm work in a live, mathematically exact visual, then download the result as CSV, TXT or compact binary."
 status: Live
 order: 5.5
 theme: atlas
 date: 2026-12-06T02:35:00-05:00
+updated: 2026-12-10T03:37:00-05:00
 links:
   - { label: "Command-line tool for bigger runs", href: "/n-prime/tools/" }
   - { label: "Source of this page (GitHub)", href: "https://github.com/nihalunfc/nihalunfc.github.io/tree/main/public/n-prime/generator" }
@@ -14,7 +15,8 @@ parts:
   - { name: "Failing formulas: Euler, Willans", done: true }
   - { name: "Live algorithm visual and π(x) chart", done: true }
   - { name: "CSV, TXT and binary download", done: true }
-  - { name: "More formulas (Mills, Rowland) and WebAssembly speed-up", done: false }
+  - { name: "More formulas: Mills' constant and Rowland's recurrence", done: true }
+  - { name: "WebAssembly speed-up", done: false, state: closed, note: "Measured instead: the segmented sieve finds all 50,847,534 primes below 10⁹ in about 7 seconds in a browser worker, within a small factor of a plain C sieve. The page limits are set by memory, the 10-million download cap and the live visual, so a WebAssembly port would not raise them" }
 ---
 <link rel="stylesheet" href="/n-prime/generator/gen.css">
 
@@ -53,6 +55,8 @@ Everything on this page runs on your own device: nothing is sent to a server and
 | Miller–Rabin | 9 × 10<sup>15</sup> | 2 × 10<sup>6</sup> numbers | 200,000 |
 | Euler's polynomial | — | — | 1,000,000 outputs |
 | Willans' formula | — | — | 13 primes |
+| Rowland's recurrence | — | — | 2,000,000 steps |
+| Mills' constant | — | — | 7 primes (254 digits) |
 
 Downloads hold up to 10 million primes. For anything bigger, such as every prime below 10<sup>12</sup>, use the [command-line tool](/n-prime/tools/).
 
