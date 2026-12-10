@@ -5,21 +5,27 @@ status: Live
 order: 2.2
 theme: start
 date: 2026-12-06T02:37:00-05:00
-updated: 2026-12-06T14:24:00-05:00
+updated: 2026-12-10T04:29:00-05:00
 links:
   - { label: "Survey of prime research", href: "/n-prime/survey/" }
   - { label: "Phase 1 results", href: "/n-prime/results/" }
   - { label: "All roadmap versions", href: "/n-prime/roadmap/#versions" }
 parts:
-  - { name: "Track A: mathematics (8 approaches)", done: false }
-  - { name: "Track B: physics (6)", done: false }
-  - { name: "Track C: statistics and null models (5)", done: false }
-  - { name: "Track D: machine learning and AI (6)", done: false }
-  - { name: "Track E: 3D, surfaces and manifolds (8)", done: false }
-  - { name: "Track F: computation (4)", done: false }
-  - { name: "Track G: formal proof and the 2026 RH claim (3)", done: false }
-  - { name: "Track K: constants and primes (7), phase 6", done: false, added: 2026-12-06 }
+  - { name: "Track A: mathematics (8 approaches)", done: true, note: "All eight done. See the status table." }
+  - { name: "Track B: physics (6)", done: true, note: "B1–B3, B5, B6 done; B4 (sonification) closed, not pursued. See the status table." }
+  - { name: "Track C: statistics and null models (5)", done: true, note: "All five done. See the status table." }
+  - { name: "Track D: machine learning and AI (6)", done: true, note: "All six done. See the status table." }
+  - { name: "Track E: 3D, surfaces and manifolds (8)", done: true, note: "E1–E7 done in the 3D lab; E8 at its limit (WebGL level of detail done; 10⁸ live points need more memory than a browser tab gets)." }
+  - { name: "Track F: computation (4)", done: true, note: "All four done. See the status table." }
+  - { name: "Track G: formal proof and the 2026 RH claim (3)", done: true, note: "All three done. See the status table." }
+  - { name: "Track K: constants and primes (7), phase 6", done: true, note: "All seven done. See the status table.", added: 2026-12-06 }
 versions:
+  - version: "1.2"
+    time: 2026-12-10T04:29:00-05:00
+    pdf: /downloads/science/n-prime/N-Prime-Roadmap-v1.2.pdf
+    changes:
+      - "Status table for all 47 approaches: 45 done, B4 closed, E8 at a limit, each with a link to where the result is."
+      - "PDF SHA-256 50251b2cdcd580a0387234230be903c184694919e3580e5f74ca7fd29757e5a9"
   - version: "1.1"
     time: 2026-12-06T14:24:00-05:00
     pdf: /downloads/science/n-prime/N-Prime-Roadmap-v1.1.pdf
@@ -34,9 +40,58 @@ versions:
       - "First version: 40 approaches in seven tracks, each with goal, method, pros, cons, limitations, compute cost, expected outcome and priority. Builds on the phase 1 results and survey v1.0."
       - "PDF SHA-256 93002d340d5691c1b85d7112f8a1990666c4f280f4a8091fb73e090020bb2e14"
 ---
-**N Prime roadmap v1.1.** Nihal Sulaiman, Principal Investigator. 6 December 2026 (v1.1 adds Track K, constants and primes).
+**N Prime roadmap v1.2.** Nihal Sulaiman, Principal Investigator. 6 December 2026, status added 10 December 2026 (v1.1 added Track K, constants and primes).
 
 This page lists every approach N Prime will take after phase 1. It is built on the [survey](/n-prime/survey/), which says what is already known, and the [phase 1 results](/n-prime/results/), which say what this project has already measured (primes verified to 10<sup>12</sup>, the fault table, first tests of H1 to H6). It is a living document: approaches are added, re-ranked or dropped in new versions, and nothing is deleted from the record.
+
+## Status on 10 December 2026 (v1.2)
+
+What happened to each approach. "Done" links to where the result is. "Closed" means it was not pursued, with the reason. "Limit" means it cannot be done with the tools available, with the reason.
+
+| ID | Status | Where |
+|---|---|---|
+| A1 | Done, smaller | Fault atlas of eleven families on the [gallery](/n-prime/gallery/); the fault table on [results](/n-prime/results/) |
+| A2 | Done | H2 on 1,005 quadratic diagonals ([results](/n-prime/results/)); exact Bateman–Horn constants for n² + k ([Legendre](/n-prime/legendre/)) |
+| A3 | Done | Explicit formula with zeros in the [gallery](/n-prime/gallery/) and the `explicit` animation; 1.7 million zeros computed for the [zero entropy](/n-prime/zero-entropy/) study |
+| A4 | Done | Chebyshev races in phase 2a ([results](/n-prime/results/)) and the race scene in the [3D lab](/n-prime/3d/) |
+| A5 | Done | Hardy–Littlewood tuples tested to fourth order up to 3 × 10¹⁸ ([anomaly search](/n-prime/anomaly/)) |
+| A6 | Done | [Goldbach](/n-prime/goldbach/) study: comet, predicted envelope and partition structure |
+| A7 | Done | [Legendre](/n-prime/legendre/) study: every n to 10⁸, blocks to 10¹⁶, three routes |
+| A8 | Done | Every quadratic and cubic in a large box searched; nothing beats Fung and Ruby's 45-prime quadratic ([equations](/n-prime/equations/)) |
+| B1 | Done | Structure factor and its Bragg-like peaks ([results](/n-prime/results/)) |
+| B2 | Done | GUE statistics on 1.7 million zeros ([zero entropy](/n-prime/zero-entropy/), [zero clock](/n-prime/zero-clock/), [zeta and nuclei](/n-prime/zeta-nuclear/)); the height-10²² tables are on a host that cannot be reached here |
+| B3 | Done | Primon gas checked on real integers ([Bose–Saha](/n-prime/bose-saha/)) |
+| B4 | Closed | Not pursued: the study moved to time, entropy and emergence, where sonification adds nothing testable |
+| B5 | Done | Gap sequences as information ([gap entropy](/n-prime/gap-entropy/), [time and entropy](/n-prime/time-entropy/)) |
+| B6 | Done | Zeros against real nuclear spectra ([zeta and nuclei](/n-prime/zeta-nuclear/)); class numbers and Selberg ([Harish-Chandra](/n-prime/harish-chandra/)) |
+| C1 | Done | Every 3D scene and every constants claim has its own null ([3D lab](/n-prime/3d/), [constants](/n-prime/constants/)) |
+| C2 | Done | H4 and last-digit transitions ([results](/n-prime/results/)) |
+| C3 | Done | Cramér against Granville and Hardy–Littlewood gap models ([results](/n-prime/results/), [maximal gaps](/n-prime/maxgaps/)) |
+| C4 | Done | H1–H6 with calibrated permutation tests ([results](/n-prime/results/)); Holm correction in the constants and zeros studies |
+| C5 | Done | Pre-registered [anomaly search](/n-prime/anomaly/) to 3 × 10¹⁸ (negative) |
+| D1 | Done | [Benchmark](/n-prime/bench/), including the timing of exact formulas; the public competition was dropped after the benchmark results |
+| D2 | Done | Symbolic regression on π(x) in the [benchmark](/n-prime/bench/) (0.99978 li(x) plus small terms) |
+| D3 | Done | [Equations](/n-prime/equations/) N1–N4 and the search for a prime function from natural occurrences ([nature](/n-prime/nature/)) |
+| D4 | Done | CRT embedding scene and its residue explanation ([3D lab](/n-prime/3d/)) |
+| D5 | Done | Persistent homology of density fields against random-prime nulls ([3D lab](/n-prime/3d/)) |
+| D6 | Done | Two-pass verification of every paper ([verification](/n-prime/verification/)) |
+| E1–E7 | Done | All seven scenes in the [3D lab](/n-prime/3d/): Ulam cube, torus, helix, zeta landscape, Gaussian and quaternion primes, covering sheets, CRT torus |
+| E8 | Limit | Level of detail done in WebGL, with scenes covering up to 10⁸ numbers; 10⁸ live points need about 1.2 GB of vertex memory, more than most devices give a browser tab ([3D lab](/n-prime/3d/)) |
+| F1 | Done | Every prime to 10¹³, exact π to 10¹⁶ and windows to 10¹⁸ (phase 2b, [results](/n-prime/results/)) |
+| F2 | Done | Zeros computed and certified here against Arb ([zero entropy](/n-prime/zero-entropy/)); the Odlyzko tables are on a host that cannot be reached |
+| F3 | Done | One command per figure, result files with hashes, checks on every change ([tools](/n-prime/tools/)) |
+| F4 | Done | [Prime generator](/n-prime/generator/) in the browser (sieve to 10⁹ in about 7 s) |
+| G1 | Done | Status labels kept current on the [survey](/n-prime/survey/) |
+| G2 | Done | Machine-checked proofs in Lean ([proofs](/n-prime/proofs/)) |
+| G3 | Done | [N Prime explained](/n-prime/explained/) says what is and is not claimed about the Riemann hypothesis |
+| K1, K2 | Done | [Constants](/n-prime/constants/) |
+| K3 | Done | Sums and nested formulas over 161 million candidates ([constants](/n-prime/constants/)) |
+| K4 | Done | Running couplings and other conditions ([constants](/n-prime/constants/)); two-loop running is an open part of [emergent gravity](/n-prime/emergent-gravity/) |
+| K5 | Done | [Zeta in physics](/n-prime/zeta-physics/) |
+| K6 | Done | [Constants map](/n-prime/constants-map/), 51 constants and 63 links |
+| K7 | Done | Primes in the digits and continued fractions of the constants ([constants](/n-prime/constants/)) |
+
+Of 47 approaches, 45 are done, one was closed (B4) and one is at a limit (E8). Later work went beyond this roadmap, into time, entropy and emergence; it is listed on the [N Prime overview](/n-prime/).
 
 ## How each approach is judged
 

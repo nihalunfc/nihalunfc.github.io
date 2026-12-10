@@ -5,7 +5,7 @@ status: Live
 order: 7.6
 theme: indian
 date: 2026-12-07T00:10:00-05:00
-updated: 2026-12-07T15:50:00-05:00
+updated: 2026-12-10T04:42:00-05:00
 links:
   - { label: "Code: nprime ramanujan (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/RAMANUJAN.md" }
   - { label: "All entries and check results (JSON)", href: "/n-prime/ramanujan/catalogue.json" }
@@ -33,7 +33,7 @@ parts:
   - { name: "Unexpected finds, incl. a measured onset of emergence", done: true }
   - { name: "The six open problems pushed by computer, with a paper draft", done: true }
   - { name: "Page-by-page audit of entries Berndt marks unproven", done: false }
-  - { name: "Same emergence-onset test on prime data (gaps, Sato–Tate)", done: false }
+  - { name: "Same emergence-onset test on prime data (gaps, Sato–Tate)", done: true, note: "Section 6: Sato–Tate reaches 5% at 168 primes, as random draws do; the gap law has no onset at any fixed height." }
 ---
 **Phase 7.** Nihal Sulaiman, Principal Investigator. Compiled 7 December 2026.
 
@@ -150,6 +150,16 @@ nihal asked us to keep anything new and unexpected, even if it has nothing to do
 **Why it matters.** This is an emergent law (Vershik, 1996), like temperature or a crystal shape: it does not exist for one partition, only for huge ones. Here the onset has a formula: to make the shape twice as sharp, you need 16 times more parts. That gives one concrete answer to "at what scale does a new phenomenon appear": it depends on how sharp you need it, through a power law you can measure.
 
 **Where it breaks.** The 5% threshold is our choice; another threshold moves the onset by the same power law. We used a fast sampler whose size wanders slightly around n; the scaling is unaffected.
+
+### The same test on two laws of the primes (10 December 2026)
+
+The partition shape has an onset: a size beyond which the limit law is within 5%. We asked the same of two limit laws of the primes, with the same yardstick (the largest gap between the measured and the limiting distribution, the Kolmogorov distance) and the same 5% line.
+
+**Sato–Tate (proven, 2011).** For the elliptic curve y² + y = x³ − x, counting its points modulo each prime p gives an angle θ_p, and these angles follow the law (2/π) sin²θ. Over the 25,995 primes from 3 to 300,000 (leaving out 37, where the curve is singular) the distance falls as N^−0.55 and stays below 5% from N = 168 primes on. Random angles drawn from the same law do the same: the distance falls as N^−0.57, and over 200 random runs the onset has median 307 and 5% quantile 168. So the primes sit at the early edge of chance, but not outside it. The final distance, 0.0044 at 25,995 primes, is inside the random band (median 0.0050). *(Measured.)* Here the emergent law behaves like a law of large numbers, and its onset is set by sample size alone.
+
+**Prime gaps (conjectured: Gallagher, under Hardy–Littlewood).** Gaps divided by log p should follow the exponential law. They do not reach it. For two million consecutive primes from 10⁹ the distance stays at 0.124 however many gaps are used (slope −0.004 against N), while exponential random numbers fall as N^−0.50 and cross 5% at 584. The distance is set by the height, not the sample: 0.142, 0.144, 0.124, 0.107 and 0.093 at 10⁵, 10⁷, 10⁹, 10¹¹ and 10¹³ (200,000 gaps each). Two things hold it up: gaps are even, so the measured law is a staircase with steps of 2/log p, and the Hardy–Littlewood corrections that favour multiples of 6 shrink only like 1/log p. Extrapolating the last three heights, the 5% line would be crossed only near 10²⁹. *(Measured; the extrapolation is a guess.)*
+
+**What this adds.** The two laws are emergent in different ways. Sato–Tate appears once enough primes are counted, and the count needed (about 170 to 300) does not depend on where the primes are. The gap law has no onset in the number of primes at all; it appears only as the primes themselves grow, and very slowly. For the partition shape the onset was at about a million parts. *(Data: `docs/results/RA_prime_onset.json`, code `nprime/prime_onset.py`.)*
 
 ## 7. "Useless" maths and the wait for a use
 

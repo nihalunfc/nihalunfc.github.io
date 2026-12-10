@@ -21,7 +21,7 @@ parts:
   - { name: "People: 5 wrist actigraphy records, 12-21 days", done: true }
   - { name: "SCN brain slice before, during and after TTX", done: true, note: "Run, but the recording is dominated by camera artefacts: coupling tests not decidable" }
   - { name: "Estimator checked on synthetic clocks", done: true }
-  - { name: "Cyanobacteria (KaiABC) single cells, the clock with known ATP use", done: false, note: "Open: the public data could not be downloaded from the analysis environment" }
+  - { name: "Cyanobacteria (KaiABC) single cells, the clock with known ATP use", done: false, state: limit, note: "Open: the public data could not be downloaded from the analysis environment" }
 ---
 **Study LC1.** Nihal Vellaramkallingal Sulaiman, 10 December 2026. Paper draft v1.0 (6 pages). Pre-registered at 2:33 AM ET, before any phase was measured.
 

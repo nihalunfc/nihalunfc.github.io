@@ -5,7 +5,7 @@ status: In progress
 order: 0.657
 theme: emergence
 date: 2026-12-08T16:25:00-05:00
-updated: 2026-12-08T16:25:00-05:00
+updated: 2026-12-10T05:10:00-05:00
 links:
   - { label: "Paper draft v0.1 (PDF)", href: "/downloads/science/n-prime/Altermagnet-Clocks-Paper-v0.1.pdf" }
   - { label: "Code and write-up: nprime altermagnet", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ALTERMAGNET.md" }
@@ -20,7 +20,8 @@ parts:
   - { name: "Magnon clocks: how many instants one snapshot can tell", done: true }
   - { name: "Comparison with MnTe neutron data and prior work", done: true }
   - { name: "Paper draft v0.1", done: true }
-  - { name: "Freely decaying magnons, many-wavevector packets, a 3D MnTe model", done: false }
+  - { name: "Freely decaying magnons", done: true, note: "Section 4: a magnon excited once and left to decay; two hands give 4 to 12 times the instants of one." }
+  - { name: "Many-wavevector packets and a 3D MnTe model", done: false }
 ---
 **Study AM1.** Nihal Vellaramkallingal Sulaiman, 8 December 2026.
 
@@ -75,13 +76,25 @@ Left: the best count against Q. Grey (antiferromagnet) follows √(2Q) to within
 
 **What it means for time.** The second hand does not raise the ceilings of the [flagship paper](/n-prime/quantity-of-time/): if you could record the whole history, two hands add at most a factor √2. What it changes is how much a **single look** can tell, because the slow relative phase stores how many turns have passed. It is the flagship's lesson again, "direction before duration": a clock needs a memory of the count, and the altermagnet's crystal symmetry supplies one.
 
+**A spin wave that is left alone (10 December 2026).** The count above assumes the spin waves are kept going. A spin wave excited once by a short pulse and then left alone instead dies away, and a fixed amount of read-out noise σ (relative to its starting size) hides the phase more and more as it fades. We repeated the exact count for this case, with lifetimes of 3, 10 and 30 turns. *(Measured.)*
+
+| read-out noise σ | lifetime (turns) | one hand (antiferromagnet) | two hands (altermagnet, best split) | gain |
+|---|---|---|---|---|
+| 0.1 | 3 | 15.6 | 59.7 | 3.8× |
+| 0.1 | 10 | 19.6 | 133 | 6.8× |
+| 0.1 | 30 | 20.2 | 242 | 12× |
+| 0.03 | 3 | 59.3 | 225 | 3.8× |
+| 0.03 | 10 | 63.7 | 640 | 10× |
+
+One hand can only tell where it is within one turn, so its count is set by the read-out noise alone (about 2π/σ divided by a constant) and hardly grows with the lifetime. Two hands keep counting turns for as long as the signal lasts, so the gain grows roughly as the square root of the lifetime. The best split here is 10–20% of the frequency, larger than for a driven spin wave, because a fading signal leaves less time for a slow hand. For MnTe's measured split of about 6% the advantage needs spin waves that last tens of turns. *(Data: `docs/results/AM_decay.json`, code `nprime/altermagnet_decay.py`.)*
+
 ## Prior work and credit
 
 Altermagnetism: Šmejkal, Sinova, Jungwirth, *Phys. Rev. X* 12, 031042 and 040501 (2022). Chiral magnons: Šmejkal *et al.*, *Phys. Rev. Lett.* 131, 256703 (2023, RuO₂). MnTe: band splitting, Krempaský *et al.*, *Nature* 626, 517 (2024); chiral split magnons by neutrons, Liu *et al.*, arXiv:2408.16490; switchable chirality, Liu *et al.*, arXiv:2605.14124; chiral altermagnon by RIXS, Jost *et al.*, arXiv:2501.17380. FeF₂ splitting about 35 μeV: Sears *et al.*, arXiv:2601.04303. RuO₂ is contested (no order seen by muons and neutrons: Hiraishi *et al.* 2024; Kessler *et al.* 2024). Magnon interactions: Gohlke *et al.*, *Phys. Rev. Lett.* 131, 186702 (2023). Magnon pseudospin precession in altermagnets: Denisov and Žutić, arXiv:2610.09035. Oscillator linewidth model: Kim, Tiberkevich, Slavin, *Phys. Rev. Lett.* 100, 017207 (2008). New here: the one-nat comparison, the band-level information budget, and the snapshot time count with its Q^(2/3) vernier law.
 
 ## Limits
 
-Classical spins and linear spin waves; a 2D grid with an easy axis stands in for the real 3D crystals; spin waves are assumed driven at constant size; the simulation's information values carry about 10 % noise; the vernier rule is a heuristic, not a proof. Next: freely decaying spin waves, packets of many wavelengths (many hands), and a 3D MnTe model with the published couplings.
+Classical spins and linear spin waves; a 2D grid with an easy axis stands in for the real 3D crystals; spin waves are driven at constant size or, in the last part of section 4, left to decay; the simulation's information values carry about 10 % noise; the vernier rule is a heuristic, not a proof. Next: packets of many wavelengths (many hands) and a 3D MnTe model with the published couplings.
 
 ## Try it
 

@@ -5,7 +5,7 @@ status: In progress
 order: 7.74
 theme: clay
 date: 2026-12-07T16:50:00-05:00
-updated: 2026-12-07T18:34:00-05:00
+updated: 2026-12-10T04:49:00-05:00
 links:
   - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Navier-Stokes-Viscosity-Paper-v1.2-source.tar.gz" }
@@ -42,8 +42,8 @@ parts:
   - { name: "Where the switch happens, checked under grid refinement", done: true }
   - { name: "3D Taylor–Green vortex at Reynolds numbers 100–1600", done: true }
   - { name: "Entropy view of the singularity question", done: true }
-  - { name: "Wall-resolving 2D Boussinesq / 3D axisymmetric solver", done: false }
-  - { name: "Explain the |a|^−2 law near the switch", done: false }
+  - { name: "Wall-resolving 2D Boussinesq / 3D axisymmetric solver", done: false, state: limit, note: "The Hou–Luo blow-up needs adaptive meshes reaching widths near 10⁻¹⁰ of the domain (Luo and Hou 2014 reached an effective resolution of about (3 × 10¹²)²); a uniform grid on this machine resolves widths only down to about 10⁻⁴, far short of the scales where the question is decided." }
+  - { name: "Explain the |a|^−2 law near the switch", done: true, note: "Finding 3b: near the switch the peak depends on one combination, a²ν (peak ≈ 0.006/(a²ν) on 16 runs); the mechanism is stated as hypothesis H-NS2." }
 ---
 **Side study of N Prime.** Nihal Vellaramkallingal Sulaiman, 7 December 2026. Part of a push on famous unsolved problems tested with data.
 
@@ -87,6 +87,12 @@ The code reproduces exact answers where they are known (the CLM blow-up time T =
 ![Left: highest spin reached with friction, plotted against the distance of the dial a from 0 on log axes, for two viscosities; both sets of points lie on straight lines with slopes about −2. Right: the measured exponent q against a, rising from 0.36 to 1.02, with the rule's prediction below it by about 30 percent.](/n-prime/navier-stokes/ns06_gclm_onset.jpg)
 
 **3. The switch follows a clean power law.** *(Measured; the law is our empirical observation, hypothesis H-NS1.)* The switch from "stopped" to "blows up anyway" lies between *a* = −0.05 and *a* = 0. Approaching it from below, the highest spin reached grows like **|a|^−2** (exponents 2.13 and 1.92 at two viscosities, fit quality R² ≥ 0.9998). So the transition is sharp but continuous, and it sits where γ is close to **1** (1.12 at *a* = −0.05, 1.04 at *a* = 0, each ±0.1), not near the 1/2 of the rule of thumb. Where friction does stop the growth, the peak follows ν^−q with q tracking the rule's 1/(2γ − 1) but about 30% higher.
+
+**3b. One combination controls the switch.** *(Measured 10 December 2026; the mechanism is hypothesis H-NS2.)* We ran 16 more cases, a = −0.4, −0.2, −0.1, −0.05 against viscosity 10⁻², 3 × 10⁻³, 10⁻³ and 3 × 10⁻⁴. Fitted over all of them, the highest spin grows as |a|^−1.98 ν^−0.86. Closer to the switch both exponents move to whole numbers: the ν exponent is 0.63, 0.82, 0.96 and 1.03 as a goes from −0.4 to −0.05, and the |a| exponent is 1.61, 1.91, 2.11 and 2.30 as ν falls from 10⁻² to 3 × 10⁻⁴. Near the switch the peak is
+
+> **highest spin ≈ 0.006 / (a² ν)**
+
+(the product of the peak, a² and ν lies between 0.005 and 0.007 for the eight runs with |a| ≤ 0.1). So the |a|^−2 law and the ν^−1 law are one law: the growth is stopped by friction, but friction acts only in proportion to a². Our reading (H-NS2): at a = 0 the singular profile is an exact solution that carries the friction along (Schochet's viscous solution), so friction has no grip; moving the dial to a < 0 spoils that structure by an amount whose effect on the friction balance is of second order, a², giving an effective friction a²ν and a peak 1/(a²ν). Why the a > 0 side keeps the blow-up while the a < 0 side loses it is not explained by this argument. *(Data: `docs/results/NS_onset_grid.json`.)*
 
 ![Left: enstrophy of the Taylor–Green vortex against time for Reynolds numbers 100 to 1600, each rising to a peak and falling. Middle: the analyticity width δ against time on a log scale, staying above a floor. Right: spectral entropy against time, rising with Reynolds number.](/n-prime/navier-stokes/ns04_taylor_green.jpg)
 

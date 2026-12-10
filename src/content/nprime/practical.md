@@ -5,7 +5,7 @@ status: In progress
 order: 7.55
 theme: primes
 date: 2026-12-07T13:40:00-05:00
-updated: 2026-12-07T18:35:00-05:00
+updated: 2026-12-10T04:49:00-05:00
 links:
   - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/N6-Practical-Paper-v1.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/N6-Practical-Paper-v1.1-source.tar.gz" }
@@ -34,7 +34,7 @@ parts:
   - { name: "N6's output as radar pulse times", done: true }
   - { name: "N6's sieve half as multi-PRF radar ranging", done: true }
   - { name: "N6's resonance half as a sonar waveform", done: true }
-  - { name: "Faster N6 (fewer zeros per call) for embedded use", done: false }
+  - { name: "Faster N6 (fewer zeros per call) for embedded use", done: true, note: "Section 'A lighter N6': below Q² the sieve half alone is exact, so Q ≥ √n needs no zeros at all." }
 ---
 **Phase 7D of N Prime.** Nihal Vellaramkallingal Sulaiman, Independent Researcher. First version, 7 December 2026.
 
@@ -136,8 +136,25 @@ parts:
 3. **At these heights the zeta zeros are slightly more evenly spread than random-matrix theory predicts.** 0.98% of their gaps are below a quarter of the average, against 1.7% for random matrices. This matches a known correction at finite height (Bogomolny, Bohigas, Leboeuf & Monastra 2006) and is not a new effect.
 4. **The most common gaps in a long run of primes are the primorials** 30, 210 and 2,310. This is a direct, visible trace of the Hardy–Littlewood prime-pair constants.
 
+## A lighter N6: how few zeros does a decision need?
+
+*(Measured 10 December 2026.)* N6's sieve half crosses out every number with a prime factor up to Q. A number below Q² that survives has no factor up to its own square root, so it is prime. Below Q² the sieve half is therefore exact on its own and the zeros add nothing. The zeros are needed only for numbers that survive the sieve but are composite, and the smallest of those is the square of the first prime above Q.
+
+For every n from 2 to 3,300 (all 4G/5G sizes) we asked, for each Q, how many zeros make N6 error-free:
+
+| Q | first composite the sieve misses | errors with the sieve alone | fewest zeros for no error (of 1,500 tried) |
+|---|---|---|---|
+| 7 | 121 | 294 | more than 1,500 |
+| 31 | 1,369 | 39 | more than 1,500 |
+| 47 | 2,809 | 3 | more than 1,500 |
+| 53 | 3,481 | 0 | 0 |
+
+With 1,500 zeros (up to height 1,981) the resonance half blurs neighbouring numbers above roughly n ≈ 500, so it cannot remove the last few composites such as 2,809 = 53² on its own. The lightest correct N6 for this range is the sieve half with Q = 53 and no zeros at all. It takes **0.39 microseconds** a decision in plain Python, against 0.86 for Miller–Rabin and 364 for N6 with Q = 31 and 1,000 zeros: about 900 times faster than the original N6 and twice as fast as Miller–Rabin at these sizes.
+
+The honest reading: the lightest N6 is trial division up to √n, the oldest prime test there is. The resonance half does not get cheaper; it is simply not needed once the sieve reaches √n. For sizes far above the standards (n of 10¹² or more) Miller–Rabin wins again, because trial division needs about √n / ln √n divisions. *(Data: `docs/results/N6_light.json`, code `nprime/n6_light.py`.)*
+
 ## Where this leaves N6
 
-N6 is a correct and safe size-picker for every prime size in today's standards, but it is the slow way to do a job Miller–Rabin already does. Its two halves match two known engineering ideas: remainder ranging and hyperbolic chirps. Neither half beats the standard design when used directly. The next step is a lighter N6 that needs fewer zeros per decision, which is the only route to an embedded use.
+N6 is a correct and safe size-picker for every prime size in today's standards, but it is the slow way to do a job Miller–Rabin already does. Its two halves match two known engineering ideas: remainder ranging and hyperbolic chirps. Neither half beats the standard design when used directly. For embedded use the lighter N6 above is enough: its sieve half alone, taken to √n, is exact and fast.
 
 **Sources.** 3GPP TS 36.211 and TS 38.211 (reference and random-access sequences). Chu 1972; Popović 1992 (Zadoff–Chu). Schroeder 1975 (diffusers). Gottesman & Fenimore 1989 (MURA). Welch and Costas 1984. Erdős & Turán 1941. Lubotzky, Phillips & Sarnak 1988. Reed & Solomon 1960. Wang & Xia 2010 (robust CRT). Kroszczynski 1969 (hyperbolic FM). Bogomolny et al. 2006. Hardy & Littlewood 1923. Full list in the [technical write-up](https://github.com/nihalunfc/nprime/blob/main/docs/research/PRACTICAL.md).
