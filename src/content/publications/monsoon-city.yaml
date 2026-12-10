@@ -1,0 +1,41 @@
+title: "Is the monsoon emergent, and when does a town become a city? Pre-registered one-nat tests on open satellite rainfall and night lights over India"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-10T03:20:00-05:00
+abstract: >-
+  A recent operational theory calls a whole emergent when its macro variable carries at least one nat of information beyond what its
+  shuffled parts give, and counts the quantity of time of a system as the number of instants N_T its state can tell apart. We test both on
+  two geophysical systems with open satellite data and a pre-registration committed before any value was analysed. Monsoon: 43 seasons
+  (1983–2025) of NOAA PERSIANN-CDR daily rain on 293 one-degree land cells of India. Rain anomalies exceed one nat in every season, but the
+  pre-monsoon field is more collective than the monsoon (rank-based grade 27.9 vs 15.9 nats; higher in 88 % of years), because active–break
+  spells set regions against each other; rain becomes collective at about six one-degree cells in both seasons. A gridded Kerala onset is a
+  one-nat step in only 52 % of years (random dates 14 %) and fires 5–22 days before the India Meteorological Department's dates where those
+  could be checked. Neither time-irreversibility nor a latent-heat entropy proxy predicts the onset. One day's rain map distinguishes
+  N_T ≈ 1.55 of twelve ten-day instants, and N_T does not follow entropy production (ρ = −0.12), the second open-data domain after the brain
+  where that prediction fails. Settlements: every clear, moon-free VIIRS night of January–April 2013–2020 over Kerala and its neighbours.
+  Night-to-night coherence of a settlement's lights grows with size (ρ = 0.75, 146 settlements) and its mean pixel correlation decays as
+  N^−0.15, so a one-nat size exists; corrected for grid oversampling it is 20–39 km² of lit area, and about half of the shared signal is
+  regional. Light grows with area by one smooth law L ∝ A^1.13: there is no special town-to-city size. Four of 14 predictions pass, eight
+  fail and two could not be tested; every fault is listed. Code and numbers are open.
+keywords: [emergence, Indian summer monsoon, monsoon onset, entropy production, time count, night lights, VIIRS, urban scaling, percolation, GIS, pre-registration]
+subjects: [physics.ao-ph, physics.soc-ph, nlin.AO]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Monsoon-City-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Monsoon-City-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/monsoon-city
+page: n-prime/monsoon-city
+note: "Study GE1, open-data test of When is something emergent? and How much time is there?"
+bibkey: sulaiman2026monsooncity
+order: 4.9
+pdfSha256: 74483f99689163c783e1d36f0d3fa1e03a9f250f5ca9fb0e13d75cc44a49c5f8
+theme: emergence
+negatives:
+  - "The monsoon rain field is not more collective than the pre-monsoon field (pre-monsoon higher in most years)."
+  - "The Kerala onset is a one-nat new phase in only 52 % of years, and abrupt in only a third."
+  - "Entropy production before or during the season does not predict how close the onset is to its usual date."
+  - "The season's time count N_T does not follow entropy production (ρ = −0.12)."
+  - "Settlement coherence is not fully internal: a spliced control of distant pixels beats the real settlement in 29 % of 2019 cases."
+  - "No abrupt town-to-city transition: total light follows one power law of lit area."
