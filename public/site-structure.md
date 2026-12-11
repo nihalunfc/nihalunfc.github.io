@@ -35,6 +35,8 @@ Everything is one site, one repo, one header. Every page is a folder with an `in
 
 Shared files: `/assets/` (site CSS and JS; `/assets/hospitality/` for the hotel apps), `/data/<field>/` (JSON the apps read), `/downloads/<field>/` (Excel files).
 
+**Storage budget:** GitHub Pages allows 1 GB published and recommends a repo under 1 GB, and every committed binary stays in git history even after deletion. The "Storage budget" workflow (`scripts/check-size.py`) runs on every PR: it warns on files over 1 MB and when `public/` passes 500 MB, and fails on a file over 10 MB or `public/` over 850 MB. Compress figures before the first commit (re-compressing later adds a second copy to history).
+
 **Rules for new URLs:** lower-case words joined by hyphens. Name tools after the job, not the sector (`/tools/shift-scheduler/`), and put the sector in the edition (`/tools/shift-scheduler/hotels/`). Never add a second home page, a separate header, a `.html` address or a `#/` route. Use absolute links (`/tools/...`) inside apps so deep pages work.
 
 **fibub.com (sister site):** no tool lives on both sites. Since 2026-11-22 (nihal) every tool, course and guide lives on fibub; this site keeps only Swarm, nihal's own research and projects, and two full apps (the Operations and Workforce suites at `/tools/`). The business calculators were rebuilt on fibub (money shelf, small business, #T1064 to #T1074) and the old copies moved to `archive/` (no redirects). The expense calendar moved to fibub as the bill calendar earlier: `/tools/expense-calendar/` redirects there, and `/tools/expense-calendar/personal/` stays as the "moved" page that saves people's bills as a backup file fibub can restore (`v3/` stays, unlisted, only so passcode-locked data can be unlocked).
