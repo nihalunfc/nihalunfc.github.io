@@ -1,4 +1,5 @@
 ---
+field: manufacturing
 kind: bi
 title: Meat Plant Floor Toolkit
 summary: One browser page for a meat processing plant's floor data. Production yield and giveaway, waste, downtime, HACCP-style QA checks, QC measurements with control charts and Cpk, warehouse lots with FIFO and expiry, and floor calculators, with an append-ready Power BI export.
