@@ -53,6 +53,12 @@ const projects = defineCollection({
   }),
 });
 
+// Kaggle competitions: same fields as projects, shown only on /kaggle/ (moved out of projects 2026-12-11).
+const kaggle = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/kaggle' }),
+  schema: projects.schema,
+});
+
 // Tools: one file per tool, written to read as general, with sector editions.
 // The #UpdateLog rules (public/update-log-rules.md) say when to add or change one.
 const tools = defineCollection({
@@ -261,4 +267,4 @@ const publications = defineCollection({
   }),
 });
 
-export const collections = { blog, projects, tools, courses, lessons, swarm, nprime, primeapps, publications, log };
+export const collections = { blog, projects, kaggle, tools, courses, lessons, swarm, nprime, primeapps, publications, log };

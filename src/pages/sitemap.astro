@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { getCollection } from 'astro:content';
-import { getPosts, getProjects, getTools, getCourses, slugify } from '../lib';
+import { getPosts, getProjects, getKaggle, getTools, getCourses, slugify } from '../lib';
 import { FIELDS } from '../data/fields';
 const posts = await getPosts();
 const projects = await getProjects();
+const kaggle = await getKaggle();
 const tools = await getTools();
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 const swarm = (await getCollection('swarm')).sort((a, b) => a.data.order - b.data.order);
@@ -19,6 +20,7 @@ const groups: { title: string; links: [string, string, string?][] }[] = [
   { title: 'N Prime', links: [['/n-prime/', 'N Prime', 'Research on prime formulas'], ...nprime.map((p) => [`/n-prime/${p.id}/`, p.data.title] as [string, string]), ['/n-prime/proposal/full/', 'Research proposal: full text'], ['/downloads/science/n-prime/N-Prime-Research-Proposal-v1.0.pdf', 'Research proposal (PDF)']] },
   { title: 'Publications', links: [['/publications/', 'Publications', 'Papers, preprints, DOIs and citations'], ...pubs.filter((x) => x.data.page).map((x) => [`/${x.data.page}/`, x.data.title] as [string, string])] },
   { title: 'Projects', links: [['/projects/', 'All projects'], ...projects.map((p) => [`/projects/${p.id}/`, p.data.title] as [string, string]), ['/projects/hospitality-bi/overview/', 'Hospitality edition: overview'], ['/projects/hospitality-bi/proposals/', 'Hospitality edition: proposals'], ['/projects/kaggle/', 'Kaggle ranks']] },
+  { title: 'Kaggle', links: [['/kaggle/', 'Kaggle competitions', 'Ranks and what part is my own work'], ...kaggle.map((p) => [`/kaggle/${p.id}/`, p.data.title] as [string, string])] },
   { title: 'Tools', links: [['/tools/', 'All tools'], ...tools.map((t) => [`/tools/${t.id}/`, t.data.title] as [string, string])] },
   { title: 'Tool editions (open and use)', links: editions },
   { title: 'Learn', links: [['/learn/', 'All courses'], ...courses.map((c) => [c.data.href, c.data.title] as [string, string])] },

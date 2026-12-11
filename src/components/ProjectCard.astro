@@ -3,10 +3,10 @@ import type { CollectionEntry } from 'astro:content';
 import { fieldName, kindName } from '../data/fields';
 import Progress from './Progress.astro';
 import { partsFor } from '../lib';
-interface Props { p: CollectionEntry<'projects'> }
-const { p } = Astro.props;
+interface Props { p: CollectionEntry<'projects'> | CollectionEntry<'kaggle'>; base?: string }
+const { p, base = '/projects/' } = Astro.props;
 ---
-<a class="pcard" href={`/projects/${p.id}/`} data-cat={p.data.field ?? 'any'}>
+<a class="pcard" href={`${base}${p.id}/`} data-cat={p.data.field ?? 'any'}>
   <div class="top"><p class="eyebrow" style="margin:0">{p.data.field ? fieldName(p.data.field) : 'Any sector'} · {kindName(p.data.kind)}</p><span class={`status ${p.data.status}`}>{p.data.status}</span></div>
   <h3>{p.data.title}</h3>
   <p>{p.data.summary}</p>

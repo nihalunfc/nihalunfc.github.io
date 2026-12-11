@@ -68,6 +68,7 @@
         { label: 'N Prime', sub: 'Research on prime formulas', href: '/n-prime/', match: ['/n-prime/'] },
         { label: 'Publications', sub: 'Papers, preprints and DOIs', href: '/publications/', match: ['/publications/'] },
         { label: 'Projects', sub: 'Write-ups and results', href: '/projects/', match: ['/projects/'] },
+        { label: 'Kaggle', sub: 'Competitions, ranks and write-ups', href: '/kaggle/', match: ['/kaggle/'] },
         { label: 'Courses', sub: 'Free courses I built, on fibub', href: '/learn/', match: ['/learn/'] },
         { label: 'Blog', sub: 'Notes from the work', href: '/blog/', match: ['/blog/'] },
         { label: 'About', sub: 'Background and CV', href: '/about/', match: ['/about/', '/disclaimer/', '/contact/', '/search/', '/sitemap/', '/log/'] }
@@ -263,7 +264,7 @@
     var col = function (title, links) { return '<div><h2>' + title + '</h2>' + links.map(function (l) { return '<a href="' + esc(l[0]) + '">' + esc(l[1]) + '</a>'; }).join('') + '</div>'; };
     return '<div class="sf-in"><div><a class="sh-brand" href="/">' + MARK + 'Nihal <small>Portfolio</small></a>' +
       '<p>Data, business intelligence and applied AI. Projects and free tools with live results you can explore.</p></div>' +
-      col('Work', [['/swarm/', 'Swarm Intelligence'], ['/n-prime/', 'N Prime research'], ['/publications/', 'Publications'], ['/projects/', 'Projects'], ['/projects/kaggle/', 'Kaggle'], ['/blog/', 'Blog'], ['/log/', 'Activity log'], ['/rss.xml', 'RSS feed']]) +
+      col('Work', [['/swarm/', 'Swarm Intelligence'], ['/n-prime/', 'N Prime research'], ['/publications/', 'Publications'], ['/projects/', 'Projects'], ['/kaggle/', 'Kaggle'], ['/blog/', 'Blog'], ['/log/', 'Activity log'], ['/rss.xml', 'RSS feed']]) +
       col('Free on fibub', [['https://fibub.com/', 'fibub.com: free tools'], ['/learn/', 'Courses I built'], ['https://fibub.com/learn/courses/', 'All fibub courses'], ['https://fibub.com/blog/', 'fibub blog']]) +
       col('Site', [['/about/', 'About'], ['/about/cv/', 'CV'], ['/nihal-sulaiman-cv.pdf', 'CV (PDF)'], ['/contact/', 'Contact'], ['/search/', 'Search'], ['/sitemap/', 'Site map'], ['/disclaimer/', 'Disclaimer and privacy']]) +
       '<div class="sf-legal"><span>© 2026 Nihal.' + (hotel ? ' All hotels, guests, staff and figures on this site are fictional samples.' : '') + '</span>' +

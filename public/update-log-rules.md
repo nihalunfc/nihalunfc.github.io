@@ -37,7 +37,7 @@ time: 2026-11-03T15:45:00-05:00
 title: What was done, in one plain line
 project: Human-readable project or tool name
 status: done            # started | progress | done | blocked | idea
-ref: tools/shift-scheduler   # optional: the page this updates: projects/<id>, tools/<id>, swarm/<id> or courses/<id>
+ref: tools/shift-scheduler   # optional: the page this updates: projects/<id>, kaggle/<id>, tools/<id>, swarm/<id> or courses/<id>
 link: /tools/shift-scheduler/                 # optional: page or demo to look at
 repo: https://github.com/nihalunfc/some-repo  # optional: the code
 commit: https://github.com/nihalunfc/some-repo/commit/<sha>   # optional: the work itself
@@ -57,6 +57,7 @@ Decide what the activity touched:
 
 | The activity is about... | Do this |
 |---|---|
+| A Kaggle competition | Update `src/content/kaggle/<id>.md` and its row in the table in `src/pages/kaggle/index.astro` (only nihal's own scores). A new competition gets both. Set `ref: kaggle/<id>`. Never put Kaggle work in projects. |
 | An existing project in `src/content/projects/` | Update that file: `updated` date, `status`, `stats`, `links`, `roadmap`, `limitations`, and the body if something real changed. Set `ref: projects/<id>` on the log entry. |
 | An existing tool in `src/content/tools/` | Update that file: `updated`, `status`, `editions`, `howto`, `limitations`, `roadmap`, `selfhost`. A new sector version is a new entry in `editions`, not a new tool. Set `ref: tools/<id>`. |
 | A new tool | First check for a similar tool (see section 4). If none, create `src/content/tools/<slug>.md` with every field filled, including `field`, `kind` and `parts`. The app goes in `public/tools/<slug>/<edition>/`. |
