@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { FIELD_IDS, KIND_IDS } from './data/fields';
 
-const field = z.enum(FIELD_IDS);   // one of the eight fields, see src/data/fields.ts
+const field = z.enum(FIELD_IDS);   // one of the nine fields, see src/data/fields.ts
 const kind = z.enum(KIND_IDS);     // bi | optimisation | tools | pipelines | ml
 // Progress ticker parts. `added` marks a part added after the original plan.
 // `state` says why an open part is open: running (in another study now), waiting (an outside step such as an
