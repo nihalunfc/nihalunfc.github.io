@@ -22,7 +22,12 @@ export default defineConfig({
   // Old addresses on this site that moved to the one URL scheme (see public/site-structure.md).
   // Old /hotel-business/ addresses are redirected from the hotel-business repo.
   redirects: {
-    '/kaggle': '/projects/kaggle/',
+    // Kaggle competitions moved out of Projects to their own section (2026-12-11).
+    '/projects/kaggle': '/kaggle/',
+    '/projects/name-that-llm': '/kaggle/name-that-llm/',
+    '/projects/squares-in-squares': '/kaggle/squares-in-squares/',
+    '/projects/casmi-2026': '/kaggle/casmi-2026/',
+    '/projects/smart-buildings': '/kaggle/smart-buildings/',
     '/cv': '/about/cv/',
     '/sectors': '/projects/',
     '/projects/swarm-intelligence': '/swarm/',

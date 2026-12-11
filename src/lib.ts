@@ -17,6 +17,11 @@ export async function getProjects() {
   return all.sort((a, b) => a.data.order - b.data.order);
 }
 
+export async function getKaggle() {
+  const all = await getCollection('kaggle');
+  return all.sort((a, b) => a.data.order - b.data.order);
+}
+
 export async function getTools() {
   const all = await getCollection('tools');
   return all.sort((a, b) => a.data.order - b.data.order);
