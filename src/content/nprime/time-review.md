@@ -5,16 +5,23 @@ status: Live
 order: 0.601
 theme: time
 date: 2026-12-14T15:19:00-05:00
-updated: 2026-12-14T17:31:00-05:00
+updated: 2026-12-14T17:36:00-05:00
 links:
-  - { label: "Review draft v1.0 (PDF)", href: "/downloads/science/n-prime/Time-Review-Paper-v1.0.pdf" }
-  - { label: "Review source (.tar.gz)", href: "/downloads/science/n-prime/Time-Review-Paper-v1.0-source.tar.gz" }
+  - { label: "Review draft v1.1 (PDF)", href: "/downloads/science/n-prime/Time-Review-Paper-v1.1.pdf" }
+  - { label: "Review source (.tar.gz)", href: "/downloads/science/n-prime/Time-Review-Paper-v1.1-source.tar.gz" }
   - { label: "The counting ceiling: proofs and counterexamples", href: "/n-prime/counting-ceiling/" }
   - { label: "The theory ledger", href: "/n-prime/time-theory/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
   - { label: "Thirteen tests", href: "/n-prime/time-tests/" }
   - { label: "Negative and null results", href: "/n-prime/negative-results/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-14T17:36:00-05:00
+    pdf: /downloads/science/n-prime/Time-Review-Paper-v1.1.pdf
+    changes:
+      - "Better-clock paragraph now gives the design as tested (16-site coherent ring, 6 nats per tick, 34.9 instants for 1161 nats; 13 times below the classical making price)."
+      - "PDF SHA-256 2257f5af4539907deb970f47a2a0d608acdb17984d4a50d3acb72005cd1233de"
+      - "Source bundle SHA-256 5a44947984907e7a4fc1dbf914fc9b22af1c77f2df3449b734cd80c5c030f100"
   - version: "1.0"
     time: 2026-12-14T17:31:00-05:00
     pdf: /downloads/science/n-prime/Time-Review-Paper-v1.0.pdf
@@ -55,4 +62,4 @@ parts:
 
 ## Status
 
-Draft v1.0 (14 December 2026, 5:31 PM ET). It folds in every study run on 14 December. Earlier version: v0.1 (3:19 PM ET).
+Draft v1.1 (14 December 2026). v1.0 was issued at 5:31 PM ET. It folds in every study run on 14 December. Earlier version: v0.1 (3:19 PM ET).
