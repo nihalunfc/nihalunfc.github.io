@@ -5,8 +5,10 @@ status: Live
 order: 0.605
 theme: time
 date: 2026-12-14T00:25:00-05:00
-updated: 2026-12-14T00:25:00-05:00
+updated: 2026-12-14T02:03:00-05:00
 links:
+  - { label: "Short paper v1.0, draft (PDF)", href: "/downloads/science/n-prime/Which-Entropy-Pays-For-Time-Paper-v1.0.pdf" }
+  - { label: "Brain test: registration and results (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_CURRENCIES.md" }
   - { label: "Full ledger (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_THEORY.md" }
   - { label: "Lean proofs: EntropyTime.lean", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/EntropyTime.lean" }
   - { label: "Stress tests (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/TS_time_stress.json" }
@@ -20,8 +22,9 @@ parts:
   - { name: "Relaxation price and arrow floor machine-checked (Lean 4)", done: true }
   - { name: "Stress tests S1–S5 (exact, random and adversarial)", done: true }
   - { name: "Independent reruns of the headline numbers", done: true }
-  - { name: "Pre-registered within-session brain test of the two currencies", done: false, state: running, note: "next batch" }
-  - { name: "Paper version with the new theorems", done: false, state: running, note: "next batch" }
+  - { name: "Pre-registered brain test of the two currencies (49 fresh sessions, two designs)", done: true }
+  - { name: "Flagship paper v1.6 with the new section", done: true }
+  - { name: "Short paper: Which entropy pays for time?", done: true }
 ---
 **Study TS.** Nihal Vellaramkallingal Sulaiman, 14 December 2026.
 
@@ -54,9 +57,21 @@ the non-adiabatic (excess) entropy the system still has to produce as it relaxes
 
 which is 1.758 nats at 90%. The bound is due to Roldán, Neri, Dörpinghaus, Meyr and Jülicher (Phys. Rev. Lett. 115, 250602, 2015). The familiar 3.29 nats is the value for weakly driven systems, not a floor. The colloid data needed 8.0 nats, above both.
 
-## What this says about the brain result
+## The brain test
 
-In the [brain study](/n-prime/time-dissipation/), states with more irreversible activity held fewer instants. The relaxation price predicts this. Fast irreversible rhythms are housekeeping: they buy no instants and they speed up forgetting. What raises the count is slow change that does not repeat. The next step is a registered test inside single recording sessions: the count should rise with the slow, non-stationary part of the entropy production and not with the steady part.
+In the [brain study](/n-prime/time-dissipation/), states with more irreversible activity held fewer instants. The relaxation price predicts this. Fast irreversible rhythms are housekeeping: they buy no instants and they speed up forgetting. What raises the count is slow change that does not repeat.
+
+This was then tested in two public data sets never analysed before: mouse postsubiculum (31 sessions) and mouse visual cortex (18 sessions). The test was registered before any data were fetched. It used two designs: between sleep states, and between 5-minute windows inside one state.
+
+| | Postsubiculum | Visual cortex |
+|---|---|---|
+| Steady irreversibility vs the count, between states | moves against it, 48 of 59 pairs | no clear direction, 27 of 46 |
+| Slow drift vs the count, between states | moves with it, 26 of 27 | moves with it, 16 of 16 |
+| Steady irreversibility, within one state (coefficient, 95% range) | −0.078 (−0.230 to +0.023): **passes** | −0.074 (−0.212 to +0.102): misses the bar by 0.002 |
+| Slow drift, within one state | +0.173 (−0.093 to +0.394) | +0.183 (+0.042 to +0.327) |
+| Firing rate vs the count, between states | moves with it, 54 of 59 | moves with it, 42 of 46 |
+
+**Verdict: inconclusive, with no contradiction.** Steady irreversibility never bought instants: every estimate is negative and none of the ranges lies above zero. But the bar set in advance was met in only one of the two data sets. The between-state design could not separate the two currencies, because wake differs from deep sleep in both at once. Inside a state, the count follows firing rate (the brain's energy use) most closely.
 
 ## Status of every claim
 
