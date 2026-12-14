@@ -3,11 +3,11 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.0"
+version: "1.1"
 date: 2026-12-14T17:30:00-05:00
 abstract: >-
   The quantity of time of a history, N_T = exp I(t; X_t) with t uniform, counts the instants a system's own state can tell apart. For
-  overdamped (classical jump) clocks it obeys a sharp counting ceiling N_T <= F0 + sqrt(Sigma/4 pi), which no classical case has broken.
+  overdamped (classical jump) counters it obeys the counting price N_T <~ F0 + sqrt(Sigma/4 pi); the sharp constant fails only slightly near equilibrium.
   Eleven predictions about a clock designed from the theory were committed before any computation. The design rule (pay entropy only
   at the tick, keep the motion between ticks lossless) leads to a ring of quantum sites with coherent hopping and one dissipative tick
   link, the clock type of Meier et al. (Nature Physics 2025). With couplings tuned for tick precision, a 16-site ring holds N_T = 34.9 for
@@ -19,14 +19,14 @@ abstract: >-
 keywords: [quantity of time, clock thermodynamics, quantum clocks, thermodynamic uncertainty relation, entropy production, coherent transport, atomic clocks, GPS, pre-registration, negative results]
 subjects: [cond-mat.stat-mech, quant-ph, physics.data-an]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Better-Clock-Paper-v1.0.pdf
-source: /downloads/science/n-prime/Better-Clock-Paper-v1.0-source.tar.gz
+pdf: /downloads/science/n-prime/Better-Clock-Paper-v1.1.pdf
+source: /downloads/science/n-prime/Better-Clock-Paper-v1.1-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/better-clock
 page: n-prime/better-clock
 note: "Study BC1, companion to How much time is there?"
 bibkey: sulaiman2026betterclock
 order: 4.57
-pdfSha256: fbeaba73922e2720064ce29b8ead6a7a2b9e81642e22d40846ac5b2892f72cd6
+pdfSha256: d0993d217ec847afea047efefea3c5b7e9a917d61567e47599dd689949d260e8
 theme: time
 negatives:
   - "The two coupling families registered in advance (perfect state transfer, uniform) make clocks with precision below one; only numerically tuned couplings beat the ceiling."
