@@ -1,0 +1,36 @@
+title: "Designing a better clock with the quantity of time: a pre-registered test of coherent escapement clocks against the classical counting ceiling, and of steering on real clock noise"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T17:30:00-05:00
+abstract: >-
+  The quantity of time of a history, N_T = exp I(t; X_t) with t uniform, counts the instants a system's own state can tell apart. For
+  overdamped (classical jump) clocks it obeys a sharp counting ceiling N_T <= F0 + sqrt(Sigma/4 pi), which no classical case has broken.
+  Eleven predictions about a clock designed from the theory were committed before any computation. The design rule (pay entropy only
+  at the tick, keep the motion between ticks lossless) leads to a ring of quantum sites with coherent hopping and one dissipative tick
+  link, the clock type of Meier et al. (Nature Physics 2025). With couplings tuned for tick precision, a 16-site ring holds N_T = 34.9 for
+  1161 nats where the ceiling allows 10.75, 12.3 times the ceiling's share; the best classical ring of the same size uses 0.83. At a
+  fixed budget the best spend is 8-11 nats per tick; dephasing at 3% of the hopping rate removes the advantage. Seven of eleven
+  predictions failed as registered: the coupling families fixed in advance make clocks with precision below one (dark states and
+  reflection), reading the full state doubled rather than tripled the early count, and steering a quartz oscillator with a caesium
+  record gave no gain. Steering it with GPS held 1.75 times more instants than either part.
+keywords: [quantity of time, clock thermodynamics, quantum clocks, thermodynamic uncertainty relation, entropy production, coherent transport, atomic clocks, GPS, pre-registration, negative results]
+subjects: [cond-mat.stat-mech, quant-ph, physics.data-an]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Better-Clock-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Better-Clock-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/better-clock
+page: n-prime/better-clock
+note: "Study BC1, companion to How much time is there?"
+bibkey: sulaiman2026betterclock
+order: 4.57
+pdfSha256: fbeaba73922e2720064ce29b8ead6a7a2b9e81642e22d40846ac5b2892f72cd6
+theme: time
+negatives:
+  - "The two coupling families registered in advance (perfect state transfer, uniform) make clocks with precision below one; only numerically tuned couplings beat the ceiling."
+  - "Reading the full state doubled the early count; three times was registered."
+  - "The early growth exponent was 0.79 against a registered 0.8."
+  - "Steering quartz with a caesium record gave no gain, and the noise-model forecast missed by 41%; steering did not raise instants per nat."
+  - "The square-root law could not be tested on the real clock records (no white-frequency window)."
