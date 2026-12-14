@@ -46,8 +46,8 @@ versions:
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.7.pdf
     changes:
       - "49 pages, revised after a referee pass (reports on /n-prime/verification-referee/). The every-length counting ceiling 1.142 + √(Σ/4π), a conjecture in v1.6, is withdrawn: an equilibrium four-state network (Σ = 0) holds 1.1497 instants read with state and current and 1.1468 read from the current alone. The square-root law and its uncertainty-relation bound hold asymptotically. New: a uniqueness theorem (five axioms leave only N_T = exp I), and an event ceiling at every length, N_T ≤ N_Poi(ΓT), from which the clock accuracy–resolution trade-off of Meier et al. (2023) follows. P10 is relabelled an identity, so nine predictions remain. The Born-rule reading, Loschmidt's paradox and the caesium comparison are qualified. New citations: Faddeev (1956), Hardy–Littlewood–Pólya, Aczél–Daróczy, Csiszár, Sumaya-Martínez (2026), Su et al. (2025)."
-      - "PDF SHA-256 37912deffe0f8e2c0a8ffaa4840b5d1206fd63735c55b0c008526c8b5a445a33"
-      - "Source bundle SHA-256 a42d55a5429da77db10770e0f17be9c1cd2e155505aab0b9ec77312073008857"
+      - "PDF SHA-256 97acb8d0a2fa79de7b5e6901fdf24c46ece208b5126344d3f2d5715a814c5801"
+      - "Source bundle SHA-256 dcfd272811d3554d2236dd2e9a315f3c658fdfdbb80d8f67c1b8a8c80be6c6c1"
       - "Short version v1.7 PDF SHA-256 9ddcf9a783e98a5572defea1ad35dfb46a68f57708250af73f3903fe2247a90b"
   - version: "1.6"
     time: 2026-12-14T00:39:00-05:00
