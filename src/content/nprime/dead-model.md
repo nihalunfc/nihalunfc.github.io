@@ -5,10 +5,11 @@ status: Live
 order: 0.66
 theme: emergence
 date: 2026-12-14T15:40:00-05:00
-updated: 2026-12-14T16:05:00-05:00
+updated: 2026-12-14T16:10:00-05:00
 links:
-  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/DEAD-Model-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/DEAD-Model-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/DEAD-Model-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/DEAD-Model-Paper-v1.2-source.tar.gz" }
+  - { label: "Referee reports and fix log", href: "/n-prime/verification-referee/" }
   - { label: "Pre-registration (committed before any run)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/DEAD_MODEL_PREREG.md" }
   - { label: "Code and write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/DEAD_MODEL.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/dead-model/results.json" }
@@ -20,7 +21,7 @@ links:
 parts:
   - { name: "Definition, controls, variables and boundaries", done: true }
   - { name: "Literature review (self-organisation to causal sets)", done: true }
-  - { name: "Model A: hub vs local rules vs polycentric, equal entropy budget", done: true }
+  - { name: "Model A: hub vs local rules vs polycentric, equal measurement information", done: true }
   - { name: "Model B: all 256 local rules, exact retrodiction, open vs closed", done: true }
   - { name: "Model C: universe of patches, replicator and Price identity", done: true }
   - { name: "Model D: when emergent macros govern the future", done: true }
@@ -28,6 +29,13 @@ parts:
   - { name: "Independent rerun with a second seed", done: true }
   - { name: "Robust (median) local mixing; causal-set growth retrodiction (next)", done: false }
 versions:
+  - version: "1.2"
+    time: 2026-12-14T16:10:00-05:00
+    pdf: /downloads/science/n-prime/DEAD-Model-Paper-v1.2.pdf
+    changes:
+      - "Revised after a referee pass (reports on /n-prime/verification-referee/). The comparison is of equal measurement information (communication is not charged), with one tree hop per world tick. Fifteen predictions were registered, not eight. Curie–Weiss is marked as a non-decentralised reference. Closure is measured by a linear-prediction proxy and holds near the transition on the disordered side. Rosas' Ψ is a sufficient criterion, so its miss agrees with its authors. Green and Wald (2011) and DESI DR2 cited. Open-boundary loss is within one light-crossing time, and the information moves to the bath. 14 pages."
+      - "PDF SHA-256 c8778ef46a4cd2acdd49c65afb4615137c5721cf25cf55ffd9f3683125362cb1"
+      - "Source bundle SHA-256 0f19462020e494dc9391fa6982d49dce7a73ca844042fc8966916eaed741779f"
   - version: "1.1"
     time: 2026-12-14T16:05:00-05:00
     pdf: /downloads/science/n-prime/DEAD-Model-Paper-v1.1.pdf
@@ -52,7 +60,7 @@ Labels: **Proven** (identity or theorem, also checked numerically), **Exact** (c
 
 Physical laws are local. Each part of the world changes according to what reaches it through its own past light cone, and nothing reads the whole. Living, social and technical systems use both central control and local rules. The DEAD model asks three questions about a system with no controller:
 
-1. Can it adapt as fast and as robustly as a centrally controlled one with the **same entropy budget**?
+1. Can it adapt as fast and as robustly as a centrally controlled one with the **same measurement information**?
 2. How much of its **past** can be recovered from its present?
 3. When do its **emergent macro variables**, rather than its parts, govern what happens next?
 
@@ -87,7 +95,7 @@ The paper's Section 2 reviews each field, saying what the model takes from it an
 - **Emergence measures:** Hoel, Rosas, Bertschinger.
 - **Records and the direction of time:** the past hypothesis.
 
-## Model A: a hub against local rules, same budget (Measured)
+## Model A: a hub against local rules, same measurement information (Measured)
 
 Each of N sites on a ring tracks a value with a global part and a local part. Every site is measured with the same noise, carrying b nats per tick, so all three architectures spend exactly N·b nats per tick:
 
@@ -97,7 +105,7 @@ Each of N sites on a ring tracks a value with a global part and a local part. Ev
 
 ![Tracking error of hub, local rules and polycentric mix](/n-prime/dead-model/dm1_agents.png)
 
-- **Speed beats completeness.** Local rules had lower error in **all 72 settings**, by factors of 1.06 to 57. A hub with instant messages would win, so the hub loses through latency (log₂N hops), not through lack of information.
+- **Speed beats completeness.** With one tree hop per world tick, local rules had lower error in **all 72 settings**, by factors of 1.06 to 57. A hub with instant messages would win, so the hub loses through latency (log₂N hops), not through lack of information.
 - **When the hub wins.** It wins only when the world is mostly global and changes about 1,000 times slower than a hop. At τ = 1280 its error was 0.021 against 0.026.
 - **Polycentric is the safe choice.** It came within 0.01 of the better architecture in 68 of 72 settings.
 - **Adaptation.** After a local shock, local rules recover in about 2 ticks, against 4–8 for the hub.
@@ -114,8 +122,8 @@ All 256 elementary cellular automata on a closed ring of 16 cells, every one of 
 - **Rules that keep the whole past.** Eight rules keep all of it forever (15, 51, 85, 105, 150, 170, 204, 240).
 - **Chaos keeps the past.** Rules 30 and 45 keep 95% and 99% after 12 steps. The universal rule 110 keeps 73%, and traffic rule 184 keeps 56%.
 - **Rules that forget.** Rules 60 and 102 lose exactly one bit per step. Rule 90 forgets everything by step 8.
-- **The light cone of the past.** In the reversible versions of rules 150 and 90, recovering one cell's initial value needs a window of radius **exactly t − 1** at every t up to 24. The past of a point is held only by its whole light cone.
-- **Open against closed.** On a closed ring a reversible rule keeps every bit, but its coarse entropy rises and then falls back, a recurrence. Swap even one edge cell per tick with a random bath and an inside observer loses the past within half a light-crossing time, whatever the size of the flux. The arrow then never reverses.
+- **The light cone of the past.** In the reversible versions of rules 150 and 90, recovering one cell's initial value needs a window of radius **exactly t − 1** at every t up to 24. In these two linear rules the past of a point is held only by its whole light cone.
+- **Open against closed.** On a closed ring a reversible rule keeps every bit, but its coarse entropy rises and then partly falls back. Swap even one edge cell per tick with a random bath and an inside observer is near chance within one light-crossing time (the information moves to the bath), almost whatever the size of the flux. The arrow then never reverses.
 
 ![All 256 rules, and open vs closed](/n-prime/dead-model/dm3_local_rules.png)
 
@@ -128,7 +136,7 @@ On large scales each region evolves as its own Friedmann universe, and no region
 
 Ensembles of 600 exact dust patches gave these results:
 
-- Gaussian scatter in curvature never made the average accelerate.
+- In the four ensembles tested, Gaussian scatter in curvature never made the average accelerate. Whether such backreaction matters in our universe is disputed (Green and Wald 2011 argue that small-scale structure cannot mimic dark energy).
 - A void beside a collapsing region did accelerate, as Räsänen showed, which validates the code.
 - Collapse erases information about the initial conditions, but less than the collapsed fraction: 33% lost when 45% collapsed. The fact of collapse is itself a record. *Failed prediction (predicted equal).*
 
@@ -136,9 +144,10 @@ Ensembles of 600 exact dust patches gave these results:
 
 ## Model D: when emergent macros govern the future (Measured + Exact)
 
-- **The macro closes at the transition.** In the 2D Ising model, knowing every spin improves the one-step prediction of the magnetisation by 0.15–0.19 (R²) deep in the disordered phase. Just below the critical coupling the gain is only 0.003–0.015: there the macro's own past sets its future.
+- **The macro nearly closes as the transition is approached.** (Measured with a linear-prediction proxy for closure.) In the 2D Ising model, knowing every spin improves the one-step prediction of the magnetisation by 0.15–0.19 (R²) deep in the disordered phase. Just below the critical coupling the gain is only 0.003–0.015: there the macro's own past sets its future.
+- **Curie–Weiss is a reference, not a DEAD system** (every spin reads the total).
 - **One nat comes first.** The one-nat onset sits just below the same transition (Curie–Weiss: β = 0.85 at N = 128).
-- **Two published synergy measures miss it.** Rosas' Ψ is **negative at every coupling**. Hoel's macro effective information beats the micro only at N = 4.
+- **Two published synergy measures miss it.** Rosas' Ψ is **negative at every coupling**; its authors present Ψ > 0 as sufficient, not necessary, so this limits it as an onset detector rather than contradicting it. Hoel's macro effective information beats the micro only at N = 4.
 
 In these models, the measurable sense in which emergent properties govern the future is **informational closure**.
 
@@ -149,14 +158,14 @@ In these models, the measurable sense in which emergent properties govern the fu
 Three tests can decide whether the universe is open or closed, and they need not agree:
 
 - **Geometry (Ω_k)** does not decide. Planck with BAO gives 0.0007 ± 0.0019, and DESI DR2 with the CMB gives about 0.0023 ± 0.0011: flat within about 2σ.
-- **Thermodynamics.** With a cosmological constant every observer has a horizon, so every observable region is open. *Speculative as a statement about our universe.*
+- **Thermodynamics.** If dark energy stays a cosmological constant, every observer has a horizon, so every observable region is open. *Speculative as a statement about our universe.*
 - **Information** decides retrodiction. A region is closed only if nothing crosses its edge.
 
 | | Closed | Open |
 |---|---|---|
-| Arrow | transient, recurs | permanent |
+| Arrow | transient, partly recurs | permanent |
 | Past | recoverable in principle, each point from its full light cone | lost from the edge inward at light speed |
-| Time count | bounded by the recurrence time | grows only while records are kept |
+| Time count | at most the number of states | grows only while records are kept |
 
 ## Scorecard (registered before any run)
 
@@ -200,6 +209,8 @@ The only change: the hub held more instants after a shock in 11 of 12 settings i
 
 - The hub pays one tick per hop; the crossover figure gives the answer for other hop times.
 - Robust (median) neighbour mixing was not tested.
+- Communication is not charged in Model A's budget.
+- Curie–Weiss is all-to-all, so it is a reference, not a DEAD system.
 - The patches have no shear, pressure or Λ.
 - The Ising closure test is linear and excludes the ordered phase.
 - Nothing here is evidence about the real universe beyond the cited curvature data.
