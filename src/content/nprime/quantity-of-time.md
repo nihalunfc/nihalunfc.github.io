@@ -5,9 +5,12 @@ status: Live
 order: 0.6
 theme: time
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-08T02:40:00-05:00
+updated: 2026-12-14T00:39:00-05:00
 links:
-  - { label: "Paper v1.5 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.5.pdf" }
+  - { label: "Paper v1.6, draft (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.6.pdf" }
+  - { label: "Paper v1.6 source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.6-source.tar.gz" }
+  - { label: "Paper v1.5 (PDF, Zenodo)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.5.pdf" }
+  - { label: "The theory in one place: axioms, theorems, falsifiers", href: "/n-prime/time-theory/" }
   - { label: "Short journal version v1.5 (PDF, 4 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.5.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.5-source.tar.gz" }
   - { label: "Verification record v1.5 (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-08-quantity-of-time-v15.md" }
@@ -34,6 +37,13 @@ links:
   - { label: "Prime-gap entropy limit D", href: "/n-prime/gap-entropy/" }
   - { label: "Companion: does motion make time?", href: "/n-prime/origin-of-time/" }
 versions:
+  - version: "1.6"
+    time: 2026-12-14T00:39:00-05:00
+    pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.6.pdf
+    changes:
+      - "Draft, 47 pages. New section 'Two currencies: what entropy buys'. The relaxation price ln N_T ≤ D(p₀‖π) shows that a system with bounded memory is paid for its instants only in relaxation (non-adiabatic) entropy, never in steady housekeeping dissipation (machine-checked). The arrow floor shows that a 90% arrow test needs at least 1.758 nats for any process (machine-checked); 3.29 nats is the weak-drive value. Also: the sharp counting ceiling 1.142 + √(Σ/4π) as a conjecture that survived an exact adversarial search; records need time stamps, not permanence; the fixed-window second law fails for partly hidden systems."
+      - "PDF SHA-256 faded74e48cbe0fb075660ff7e1bbfe65b6ec3ce32af2c04f4753b2d42b9f0b6"
+      - "Source bundle SHA-256 50995eff2e47d276cd545bb5044215a30bb7f758d1274f8531ea0b5c313f6f31"
   - version: "1.5"
     time: 2026-12-08T02:40:00-05:00
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.5.pdf
