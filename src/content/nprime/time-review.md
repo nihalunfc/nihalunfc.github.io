@@ -5,16 +5,23 @@ status: Live
 order: 0.601
 theme: time
 date: 2026-12-14T15:19:00-05:00
-updated: 2026-12-14T17:36:00-05:00
+updated: 2026-12-14T17:40:00-05:00
 links:
-  - { label: "Review draft v1.1 (PDF)", href: "/downloads/science/n-prime/Time-Review-Paper-v1.1.pdf" }
-  - { label: "Review source (.tar.gz)", href: "/downloads/science/n-prime/Time-Review-Paper-v1.1-source.tar.gz" }
+  - { label: "Review draft v1.2 (PDF)", href: "/downloads/science/n-prime/Time-Review-Paper-v1.2.pdf" }
+  - { label: "Review source (.tar.gz)", href: "/downloads/science/n-prime/Time-Review-Paper-v1.2-source.tar.gz" }
   - { label: "The counting ceiling: proofs and counterexamples", href: "/n-prime/counting-ceiling/" }
   - { label: "The theory ledger", href: "/n-prime/time-theory/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
   - { label: "Thirteen tests", href: "/n-prime/time-tests/" }
   - { label: "Negative and null results", href: "/n-prime/negative-results/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-14T17:40:00-05:00
+    pdf: /downloads/science/n-prime/Time-Review-Paper-v1.2.pdf
+    changes:
+      - "Classical ring share in the better-clock paragraph stated with its caveat (not comparable with the stress-test shares; the expression fails near equilibrium)."
+      - "PDF SHA-256 1e4bc3f9c263ab4053373ba5c53f4d3cb355367656b094990cb88af51bee0824"
+      - "Source bundle SHA-256 f30152ba5de456334f5c6dc249020b7042a38eb752bd5012f96839a4597ae6bc"
   - version: "1.1"
     time: 2026-12-14T17:36:00-05:00
     pdf: /downloads/science/n-prime/Time-Review-Paper-v1.1.pdf
@@ -62,4 +69,4 @@ parts:
 
 ## Status
 
-Draft v1.1 (14 December 2026). v1.0 was issued at 5:31 PM ET. It folds in every study run on 14 December. Earlier version: v0.1 (3:19 PM ET).
+Draft v1.2 (14 December 2026). v1.0 was issued at 5:31 PM ET. It folds in every study run on 14 December. Earlier version: v0.1 (3:19 PM ET).
