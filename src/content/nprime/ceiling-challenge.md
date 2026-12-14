@@ -5,7 +5,7 @@ status: Live
 order: 0.607
 theme: time
 date: 2026-12-14T15:18:00-05:00
-updated: 2026-12-14T15:45:00-05:00
+updated: 2026-12-14T16:59:00-05:00
 links:
   - { label: "Submit through GitHub (issue form)", href: "https://github.com/nihalunfc/nprime/issues/new?template=ceiling-challenge.yml" }
   - { label: "Checker script: ceiling_check.py (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/ceiling_check.py" }
@@ -58,12 +58,14 @@ The browser checker handles up to 8 states and (largest exit rate × *T*) ≤ 80
 
 **How to take part.**
 
-- **Raise the record.** The checkers report *E* for every case. A submission that beats the record for its readout by more than 10<sup>−4</sup>, by every route and resolution, is a new record. Records: **1.14706** for the counter readout *K*, and **1.15375** for (state, *K*).
+- **Raise the record.** The checkers report *E* for every case. A submission that beats the record for its readout by more than 10<sup>−4</sup>, by every route and resolution, is a new record. Records: **1.14706** for the counter readout *K*, and **1.15981** for (state, *K*).
 - **Settle it.** A family of processes whose excess grows without bound would show that no universal F* exists, and that the ceiling needs a term that depends on the network, such as its size or the spread of its rates. A proof of a bound *E* ≤ F* would settle it the other way.
 
 ### Hints
 
 - The excess found so far needs rates on very different scales, a complete graph, and a short run (*T* of the order of the slowest relaxation). Rings with comparable rates stay below F0. The random search above samples such equilibrium networks.
+- The excess is rare and small for the counter alone. In fresh adversarial searches, 5 of 24 beat F0 when the state is read too, and none of 24 did with the counter alone (best 1.1410).
+- Why it might stay bounded: a counter whose speed is random but frozen provably never beats F0, and fast switching averages out to a Gaussian, so the excess needs switching on the scale of *T*. Because the moment *t* is uniform on a linear scale, stacking many time scales dilutes the effect. This suggests a finite F*, but it is not proven. The proof work is on [the counting ceiling page](/n-prime/counting-ceiling/).
 - Smooth drift–diffusion stays far inside. At Péclet number 8 it gives *N*<sub>T</sub> = 1.42 against F0 + √(Pe/4π) = 1.94, and at large Péclet number *N*<sub>T</sub> − √(Pe/4π) tends to about 0.41.
 - *N*<sub>T</sub> depends on the rates only through rate × *T*, so time can be rescaled freely.
 
@@ -91,8 +93,8 @@ Numbers from the Python checker at its finest resolution (800 time points). Each
 | Record | Process | Readout | Σ (nats) | *N*<sub>T</sub> | Excess *E* |
 |---|---|---|---|---|---|
 | Largest excess | 4-state complete graph at equilibrium, rates 0.0016–148, *T* = 2.6 | *K* | 0 | 1.14706 | 1.14706 |
-| Largest excess | the same network, *T* = 1.7 | (state, *K*) | 0 | 1.15375 | 1.15375 |
-| First counterexamples | the same network, *T* = 2 and *T* = 1 | *K*; (state, *K*) | 0 | 1.14683; 1.14967 | the same |
+| Largest excess | a second 4-state equilibrium network from the proof study's searches, *T* = 1.5 | (state, *K*) | 0 | 1.15981 | 1.15981 |
+| First counterexamples | the first network, *T* = 2 and *T* = 1 | *K*; (state, *K*) | 0 | 1.14683; 1.14967 | the same |
 | Reference | unbiased 4-state ring counter, all rates 10, *T* = 10 | *K* | 0 | 1.14159 | 1.14159 |
 | Driven ring | 3-state ring, forward rates 10, backward 3, *T* = 10 | *K* | 84.28 | 2.8728 | 0.283 |
 | Driven graph | 3-state graph from an adversarial search, *T* ≈ 32 | (state, *K*) | 491.3 | 5.9916 | −0.261 |
