@@ -1,0 +1,211 @@
+{
+ "record-margin-equilibrium": {
+  "kind": "counter",
+  "name": "Closest approach: an unbiased (equilibrium) 4-state counter, Sigma = 0",
+  "author": "N Prime study TT (TT1)",
+  "rates": [
+   [
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    10,
+    0,
+    10,
+    0
+   ],
+   [
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    10,
+    0,
+    10,
+    0
+   ]
+  ],
+  "currents": [
+   [
+    0,
+    1,
+    0,
+    -1
+   ],
+   [
+    -1,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    -1,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    -1,
+    0
+   ]
+  ],
+  "T": 10,
+  "readout": "K"
+ },
+ "record-share-climb": {
+  "kind": "counter",
+  "name": "Largest share of the ceiling found so far (adversarial climb, seed 123)",
+  "author": "N Prime study TT (TT1)",
+  "rates": [
+   [
+    0.0,
+    2.01089,
+    13.61389
+   ],
+   [
+    11.298,
+    0.0,
+    2.09282
+   ],
+   [
+    3.7039,
+    11.92422,
+    0.0
+   ]
+  ],
+  "currents": [
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    -1,
+    0,
+    1
+   ],
+   [
+    -1,
+    -1,
+    0
+   ]
+  ],
+  "T": 31.993613,
+  "readout": "xK"
+ },
+ "record-share-grid": {
+  "kind": "counter",
+  "name": "Largest share in the registered grid: 3-state ring, forward 10, backward 3",
+  "author": "N Prime study TT (TT1)",
+  "rates": [
+   [
+    0,
+    10,
+    3
+   ],
+   [
+    3,
+    0,
+    10
+   ],
+   [
+    10,
+    3,
+    0
+   ]
+  ],
+  "currents": [
+   [
+    0,
+    1,
+    -1
+   ],
+   [
+    -1,
+    0,
+    1
+   ],
+   [
+    1,
+    -1,
+    0
+   ]
+  ],
+  "T": 10,
+  "readout": "K"
+ },
+ "relaxation-cycle": {
+  "kind": "relaxation",
+  "name": "Deterministic 4-cycle: meets the relaxation price with equality",
+  "author": "N Prime",
+  "transition": [
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    0
+   ]
+  ],
+  "p0": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "steps": 4,
+  "start": 0
+ },
+ "relaxation-lazy": {
+  "kind": "relaxation",
+  "name": "Lazy 3-state chain relaxing from one corner",
+  "author": "N Prime",
+  "transition": [
+   [
+    0.8,
+    0.1,
+    0.1
+   ],
+   [
+    0.1,
+    0.8,
+    0.1
+   ],
+   [
+    0.1,
+    0.1,
+    0.8
+   ]
+  ],
+  "p0": [
+   1,
+   0,
+   0
+  ],
+  "steps": 20,
+  "start": 0
+ }
+}
