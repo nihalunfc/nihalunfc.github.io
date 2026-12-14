@@ -1,0 +1,26 @@
+title: "Why coherence buys time: the quantum ceiling of the time count, the optimal phase reading, and a test on 3,675 calibrated qubits"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T16:05:00-05:00
+abstract: >-
+  The quantity of time of a history is the number of instants its state can tell apart, N_T = exp I(t; X_t). A pre-registered test found that open quantum systems reach up to seven times more instants per nat of excess entropy than any classical chain of the same size. For dynamics covariant under the clock's own time translation, the Holevo count splits exactly, chi_T <= C_r(rho_0) + I_pop: coherence in the energy basis can be turned into instants without being spent, populations only by relaxing. Jumps disperse: the best d-state classical chain reaches ln N_T ≈ (1/2) ln d, a d-level quantum clock ln d − c*, so coherence doubles the logarithm. The Laplacian of the energy ladder with weights 1/|k−j| has eigenvalues 2H_n for every d, which proves that the canonical phase reading is a strict local optimum of the accessible information for every d; global optimality stays open. The best-state loss is c* = 0.605819, the minimum spectral entropy of a time-limited pulse; no closed form was found. All 3,675 IBM qubits read from public calibration data sit above the classical ceiling per nat, by a median factor 4.9.
+keywords: [quantity of time, quantum clocks, coherence, accessible information, phase measurement, harmonic numbers, entropic uncertainty, Holevo quantity, negative results]
+subjects: [quant-ph, cond-mat.stat-mech, math-ph]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Quantum-Coherence-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Quantum-Coherence-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/quantum-coherence
+page: n-prime/quantum-coherence
+note: "Study QC, follows test TT2 of the thirteen tests"
+bibkey: sulaiman2026coherence
+order: 4.56
+pdfSha256: 9b11c6adf1f9b8b525329dd9d6f9df875a46cb408ca42dd1b2fadd8f24edd6ef
+theme: time
+negatives:
+  - "No closed form for the best-state loss c* = 0.605819; nine candidate constants excluded."
+  - "Global optimality of the phase reading not proven (local optimality proven for every d)."
+  - "The classical ceiling (1/2) ln d + O(1) is a conjecture, proven only for equal-rate ladders."
+  - "A free measurement search beat the phase reading by 2e-4 nats on a coarse time grid; a grid artefact, gone at 96 and 192 points."
