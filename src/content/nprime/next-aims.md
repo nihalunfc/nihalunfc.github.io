@@ -5,7 +5,7 @@ status: Live
 order: 2.25
 theme: start
 date: 2026-12-14T15:47:00-05:00
-updated: 2026-12-14T15:56:00-05:00
+updated: 2026-12-14T16:45:00-05:00
 links:
   - { label: "Older roadmap of approaches (47, finished)", href: "/n-prime/roadmap/" }
   - { label: "The entropy–time theory ledger", href: "/n-prime/time-theory/" }
@@ -19,10 +19,10 @@ parts:
   - { name: "4. A second law for partial readouts", state: running }
   - { name: "5. A quantum ceiling", state: running }
   - { name: "6. The cost of reading a quantum-dot clock", state: running }
-  - { name: "7. One ceiling for inertial clocks" }
-  - { name: "8. Why one nat: derivation and benchmarks" }
+  - { name: "7. One ceiling for inertial clocks", done: true, note: "Study IC: inertia alone lifts the counting ratio to at most 1.18; a single ceiling needs a resonance factor." }
+  - { name: "8. Why one nat: derivation and benchmarks", done: true, note: "Study W1: the threshold sets only the prefactor; Psi never switches on in Curie–Weiss." }
   - { name: "9. Brain test across anaesthesia depth", done: true, note: "Study TG: registered verdict inconclusive, no contradiction. Steady irreversibility passed in 151 sleep recordings and failed for width in 11 pigs. A re-registration with the fast-scale estimator as primary is the follow-up." }
-  - { name: "10. The arrow floor with model-free estimators" }
+  - { name: "10. The arrow floor with model-free estimators", done: true, note: "Study AF: no false arrow in the nulls; the floor is verified without a model in 8 of 12 windows." }
   - { name: "11. Emergence with frozen disorder" }
   - { name: "12. The prime clock at the next order, and at 10^15" }
   - { name: "13. The Gafni–Tao constant" }
@@ -52,9 +52,9 @@ The first roadmap (47 approaches, 6 December) is finished. This list sets the ne
 | 5 | The quantum ceiling | Coherence buys up to six times more instants per nat | Medium | Lindblad grids, maser and correlated-tick models | In progress |
 | 6 | Reading costs time: the quantum-dot clock | A first test against a published quantum clock | Low | Stochastic model with the published parameters, predicted before comparing | In progress |
 | 7 | One ceiling for inertial clocks | Resonators beat the overdamped ceiling by 2Q; one law should cover both | Medium | Underdamped bounds (Dechant), pendulum models, clock data | Medium |
-| 8 | Why one nat | The main open question for the emergence rule | Medium | Hypothesis-testing argument; the same systems scored with three measures | Medium–high |
+| 8 | Why one nat | The main open question for the emergence rule | Medium | Hypothesis-testing argument; the same systems scored with three measures | Done (study W1) |
 | 9 | Brain test across anaesthesia depth | Settles the inconclusive registered brain test | Low | DANDI recordings with graded depth, registered design | Done: inconclusive, no contradiction (study TG) |
-| 10 | The arrow floor on real data | The 1.758-nat floor has been tested only through a fitted model | Low | Model-free estimators on colloid, atomic-clock and neural data | High |
+| 10 | The arrow floor on real data | The 1.758-nat floor has been tested only through a fitted model | Low | Model-free estimators on colloid, atomic-clock and neural data | Done (study AF) |
 | 11 | Emergence with frozen disorder | Real systems are disordered | Low | Random-field and dilute magnets, exact and Monte Carlo | High |
 | 12 | The prime clock at the next order, and at 10^15 | Pins the prime clock beyond leading order | Low | Singular-series sums at order 1/L; chunked sieve (~160 core-hours) | Theory medium, compute heavy |
 | 13 | The Gafni–Tao constant | An unknown constant in a fresh result | Low–medium | Evaluate under Hardy–Littlewood; count to 10^12 | High |
@@ -83,6 +83,24 @@ the count of a plain event counter. For a ticking clock, N_T grows as √(N R T/
 Every Markov jump process is such a clockwork when run at its fastest escape rate, so the ceiling covers all of them. It held in 117 random networks and 24 ladder clocks. A sharper form, with the mean jump rate in place of the fastest, also held in every case, using at most 98.3% of the ceiling. It remains a conjecture.
 
 Instants are therefore limited twice: by entropy, 1.142 + √(Σ/4π), and by events, N_Poi(AT). On a uniform ring, entropy is the binding limit below an affinity of 2.399 nats per step, and events above it.
+
+## Results for aims 7, 8 and 10
+
+**Aim 8. Why one nat?** Take the twin criterion on the exactly solvable Curie–Weiss magnet. Every fixed threshold from 0.1 to 4 nats gives the same onset law, N* ∝ ε^−2. Only the constant in front changes, from 0.11 to 2.5. So the emergence laws do not depend on choosing one nat.
+
+The onset curve itself has no special point at one nat. What one nat means is practical: a single snapshot tells the two sides of the transition apart 73% of the time.
+
+For comparison, the integrated-information measure Ψ of Rosas and co-workers is negative for every size up to 256 spins and every coupling. It never switches on, because its many parts count their shared information many times over. Its redundancy-corrected form is positive everywhere. Of the three, only the twin criterion places the critical point.
+
+**Aim 10. The arrow floor without a model.** The floor says no test can tell a film from its reversal with 90% accuracy for less than 1.758 nats. On the rotating colloidal trap it was tested with two model-free tests: the sign of the particle's net winding, and a sector-transition score trained on held-out data.
+
+- Two equilibrium traces show no arrow at any window length.
+- The floor never exceeds the entropy production measured with a model.
+- In 8 of 12 window lengths, entropy bounds that use no model at all already lie above the floor.
+- Read backwards, the floor gives the tightest model-free entropy bound for windows of up to 4 steps.
+- Reaching 90% accuracy takes 512 steps, which cost at least 9.9 nats, far above the minimum.
+
+**Aim 7. Inertial clocks.** The test clock is a Brownian particle with mass, running down a tilted washboard (100 combinations of mass and tilt). Mass lifts the counting ratio J²/(Dσ) above the overdamped limit of 1 by at most 18%, so the clock holds at most about 9% more instants. A good resonator gains 2Q. Mass alone does not give that gain; a sharp resonance does. A single ceiling for every clock therefore needs a resonance factor.
 
 ## Ways to make the results harder to dismiss
 
