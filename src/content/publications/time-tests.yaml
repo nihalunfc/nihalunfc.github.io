@@ -1,0 +1,28 @@
+title: "Thirteen ways to test a theory of time and entropy: pre-registered checks of the quantity of time, with what worked and what did not"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T03:35:00-05:00
+abstract: >-
+  The quantity of time held by a system, N_T = exp I(t; X_t) with t uniform over its history, counts the instants its state can tell apart (the same quantity was used for biochemical clocks by Monti, Lubensky and ten Wolde). Its theory says what instants cost in entropy. Thirteen tests were committed to a public repository before any computation: exhaustive and adversarial search, open quantum systems, hidden and heavy-tailed memory, relativistic clocks, atomic and optical clocks, molecular motors, chemical oscillators, tree rings, computers and erasure, black holes, equilibrium nulls and the prime clock. Six worked as registered, five in part, one failed and one ran in a companion study. No case among 304,964 small networks and 200 adversarial searches broke the conjectured counting ceiling. Coherence buys up to seven times more instants per nat of excess entropy than any classical chain of the same size, although the quantum relaxation price holds in all 1,108 cases. Laws stated with the entropy of visible transitions fail; with the full state they hold. Chemical oscillators lose their shared time by phase diffusion within a few periods, not as their fuel runs out. Quartz and chip-scale clocks sit below the counter ceiling at wall power. One cosmological remark is an identity and is withdrawn. The prime clock from the complete gap histogram below 4e18 is 0.693158 pi(N), inside both forecasts fixed before it was computed.
+keywords: [quantity of time, entropy production, thermodynamic uncertainty relation, relaxation price, open quantum systems, atomic clocks, molecular motors, tree rings, Landauer erasure, prime numbers, pre-registration, negative results]
+subjects: [cond-mat.stat-mech, quant-ph, physics.data-an]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Time-Tests-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Time-Tests-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/time-tests
+page: n-prime/time-tests
+note: "Study TT, companion to How much time is there?"
+bibkey: sulaiman2026timetests
+order: 4.55
+pdfSha256: 45079ac7c95e4df6b798806f293501ba9f220bd223c28aa5d3da84b902706cf9
+theme: time
+negatives:
+  - "Coherence buys up to seven times more instants per nat of excess entropy than any classical chain of the same size (registered: no quantum advantage beyond a classical current)."
+  - "Chemical oscillators lose their shared time by phase diffusion within a few periods, not as the fuel runs out (registered monotone decline failed)."
+  - "Quartz, oven-quartz and chip-scale atomic clocks sit below the counter ceiling at wall power (registered: every clock with Q > 10^4 above it)."
+  - "The cosmological remark that Planck times per Hubble time equal sqrt(S_dS/pi) is an identity, not a prediction; withdrawn."
+  - "Tree-ring dating thresholds and one double-well equilibrium record missed their registered limits; the Hawking-counter test is inconclusive."
+  - "The prime clock at 10^15, 10^16 and 10^18 could not be computed (published tables not reachable)."
