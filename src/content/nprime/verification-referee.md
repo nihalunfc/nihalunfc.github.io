@@ -28,13 +28,13 @@ parts:
 
 ## How much time is there? (v1.6 → v1.7)
 
-**The strongest objection was correct.** Earlier versions conjectured that a counting clock never holds more than `$F_0+\sqrt{\Sigma/4\pi}$` instants at any length, with `$F_0=1.14218$`, the value an unbiased counter tends to. A four-state network in detailed balance, with no entropy production at all (`$\Sigma=0$`) and rates from 0.0016 to 148, holds **1.1497** instants at T = 1 read with its state and current, and **1.1468** at T = 2 read from the current alone. Both are above `$F_0$`. The values were recomputed for this pass with separate code (dense matrix exponential of the joint generator, three time resolutions): 1.149681 and 1.146847, detailed balance to `$10^{-14}$`. The cause is intermittency at short times; a Gaussian counter with the same variance gives 1.1393. The conjecture is withdrawn.
+**The strongest objection was correct.** Earlier versions conjectured that a counting clock never holds more than `$F_0+\sqrt{\Sigma/4\pi}$` instants at any length, with `$F_0=1.14218$`, the value an unbiased counter tends to. A four-state network in detailed balance, with no entropy production at all (`$\Sigma=0$`) and rates from 0.0016 to 148, holds **1.1497** instants at T = 1 read with its state and current, and **1.1468** at T = 2 read from the current alone. Both are above `$F_0$`. The values were recomputed for this pass with separate code (dense matrix exponential of the joint generator, three time resolutions): 1.149681 and 1.146847, detailed balance to `$10^{-14}$`. The cause is intermittency at short times; a Gaussian counter with the same variance gives 1.1398. The conjecture is withdrawn.
 
 **What holds instead.**
 - *The square-root law* `$N_T\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi}$` as the history grows (unchanged, proven).
 - *An event ceiling at every length* (new Theorem 5): `$N_T\le N_{\rm Poi}(\Gamma T)$`, the count of a Poisson counter at the clock's event rate, by data processing. It covers every Markov jump process. From it the accuracy–resolution trade-off of clocks, `$NR\le\Gamma$` (Meier, Schwarzhans, Erker and Huber, 2023), follows as a corollary.
 - *Why `$\exp I$`* (new Proposition 1): five axioms for a count of instants (exact blocks, Faddeev grouping, multiplication for independent clocks, data processing, a stage rule) leave only `$N_T=e^{I(t;X_t)}$`. Without the stage rule a one-parameter family survives; the scaling laws do not depend on it, the constants do.
-- *Open:* whether some larger constant `$F^*$` makes the every-length form true. `$F^*\ge1.1538$`.
+- *Open:* whether some larger constant `$F^*$` makes the every-length form true. `$F^*\ge1.1572$` (state and current; a second network found by fresh searches), `$F^*\ge1.1470$` for the current alone.
 
 | Referee point | Verdict | Change |
 |---|---|---|
