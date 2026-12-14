@@ -5,16 +5,24 @@ status: Live
 order: 0.6065
 theme: time
 date: 2026-12-14T16:05:00-05:00
-updated: 2026-12-14T16:05:00-05:00
+updated: 2026-12-14T16:21:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Quantum-Coherence-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Quantum-Coherence-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Quantum-Coherence-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Quantum-Coherence-Paper-v1.1-source.tar.gz" }
   - { label: "Results and faults (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/QUANTUM_COHERENCE.md" }
   - { label: "Code: nprime/qcoherence.py (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/qcoherence.py" }
   - { label: "Every number (JSON)", href: "/n-prime/quantum-coherence/results.json" }
   - { label: "Thirteen tests of the theory", href: "/n-prime/time-tests/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-14T16:21:00-05:00
+    pdf: /downloads/science/n-prime/Quantum-Coherence-Paper-v1.1.pdf
+    changes:
+      - "Full rerun from scratch reproduces every number. Independent code paths agree: Gram polynomials for the spectrum, ODE integration for the split theorem, explicit precession for the qubits, two ladder methods, and continuum quadrature for c* (0.6059)."
+      - "Real qubits: the best window is the shortest one, where the share equals coherence over excess entropy."
+      - "PDF SHA-256 8b1aa587446cb431be70265599412ee00374e1d78e7a73f1ca898eeeacea1a59"
+      - "Source bundle SHA-256 125fa7f9098c2f3ba11a4c411b784b11115e8832b48cd62e302e263bd72d0150"
   - version: "1.0"
     time: 2026-12-14T16:05:00-05:00
     pdf: /downloads/science/n-prime/Quantum-Coherence-Paper-v1.0.pdf
@@ -65,7 +73,9 @@ This is the time-count form of the result of Woods, Silva, Pütz, Stupar and Ren
 - **No closed form for c*.** It looks like the entropic cousin of Slepian's prolate functions, which have no elementary formula either.
 - **Global optimality of the phase reading is not proven.** It is the edge case of the Hardy–Littlewood majorant problem, which holds for even powers and fails in general for all others.
 - **One flag turned out to be an artefact.** A free search over all measurements beat the phase reading by 0.0002 nats for the best 5-level state on a coarse 48-point time grid. On 96 and 192 points the excess vanishes: the search was exploiting the coarse grid.
-- **The hardware test uses calibrated T1 and T2 in a model.** No raw quantum-hardware time series could be reached from the cloud.
+- **The hardware test uses calibrated T1 and T2 in a model.** No raw quantum-hardware time series could be reached from the cloud. The best window is always the shortest one, where the qubit is still pure, so the verdict depends on the data only through the thermal population and the fact that coherence lasts hundreds of oscillations.
+
+**Double-checked.** A full rerun from scratch reproduced every number. Independent code paths agree: Gram polynomials for the spectrum, direct integration of the dynamics, explicit precession for the qubits, two methods for the classical ladders, and direct quadrature of the pulse spectrum for c* (0.6059).
 
 ## Words used on this page
 
