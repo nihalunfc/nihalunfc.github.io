@@ -34,7 +34,7 @@ parts:
 - *The square-root law* `$N_T\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi}$` as the history grows (unchanged, proven).
 - *An event ceiling at every length* (new Theorem 5): `$N_T\le N_{\rm Poi}(\Gamma T)$`, the count of a Poisson counter at the clock's event rate, by data processing. It covers every Markov jump process. From it the accuracy–resolution trade-off of clocks, `$NR\le\Gamma$` (Meier, Schwarzhans, Erker and Huber, 2023), follows as a corollary.
 - *Why `$\exp I$`* (new Proposition 1): five axioms for a count of instants (exact blocks, Faddeev grouping, multiplication for independent clocks, data processing, a stage rule) leave only `$N_T=e^{I(t;X_t)}$`. Without the stage rule a one-parameter family survives; the scaling laws do not depend on it, the constants do.
-- *Open:* whether some larger constant `$F^*$` makes the every-length form true. `$F^*\ge1.1572$` (state and current; a second network found by fresh searches), `$F^*\ge1.1470$` for the current alone.
+- *Open:* whether some larger constant `$F^*$` makes the every-length form true. With rates spread up to about 3,000 an equilibrium network reaches 1.1996 (state and current) and 1.1815 (current alone). The excess grows as the time scales spread, so whether any finite `$F^*$` exists is open.
 
 | Referee point | Verdict | Change |
 |---|---|---|
