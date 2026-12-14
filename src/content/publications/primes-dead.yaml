@@ -1,0 +1,33 @@
+title: "The primes as a decentralised system: local sieving, global order, the one-nat test and what the gaps remember"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T16:15:00-05:00
+abstract: >-
+  The sieve of Eratosthenes is a society of local agents: each prime holds one fixed phase and strikes its own multiples without
+  reading any other agent. Following a window of 2 × 10^8 integers above 10^12 through every sieve depth, with fifteen predictions
+  registered first, the pair correlations equal the product of independent local factors within 0.08% and are settled by depth 100;
+  the entropy deficit of the gap law peaks at depth 3 and falls to 0.0576 nats; the clock ratio falls monotonically to 0.7090, towards
+  e^(γ−1). The one global effect no agent makes is the density correction e^γ/2, which follows Buchstab's function within 0.01% and
+  comes from the finite range of the integers. Coded mod 6 the gaps pass the one-nat emergence test at five gaps, but a single agent
+  with independent phases read through differences gives exactly (k/2 − 1 + 2^−k) ln 2 nats, and the genuine excess is 0.23 nats.
+  Every real window is a legal output of the sieve while 99.9% of shuffled ones are not, agent phases are read faster than a coupon
+  collector, and 512 gaps name the prime that struck 91% of composites. Granville's fixed-phase model reproduces the order; Cramér's
+  coins and Hawkins' random sieve do not. Ten of fifteen predictions passed.
+keywords: [primes, sieve of Eratosthenes, decentralisation, emergence, collective information, Buchstab function, Hardy-Littlewood, retrodiction, pre-registration]
+subjects: [math.NT, nlin.AO, cs.IT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Primes-DEAD-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Primes-DEAD-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/primes-dead
+page: n-prime/primes-dead
+note: "Pre-registered; independent double-check; failures reported."
+bibkey: sulaiman2026primesdead
+order: 0.521
+pdfSha256: 74c651460d3943a722274ab484d1ccf2c34f04e27aad8285db69b73644b8faa1
+theme: emergence
+negatives:
+  - "The primes' gaps passed the one-nat test (registered: fail), but the pass is one independent agent read through differences, not a collective."
+  - "The registered Buchstab formula carried a spurious derivative term and missed by 3.7%; the closed-form law for recovered history undercounted by up to 0.12."
