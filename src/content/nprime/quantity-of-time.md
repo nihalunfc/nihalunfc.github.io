@@ -5,8 +5,12 @@ status: Live
 order: 0.6
 theme: time
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-14T00:39:00-05:00
+updated: 2026-12-14T16:10:00-05:00
 links:
+  - { label: "Paper v1.7 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.7.pdf" }
+  - { label: "Short journal version v1.7 (PDF, 4 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.7.pdf" }
+  - { label: "Paper v1.7 source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.7-source.tar.gz" }
+  - { label: "Referee reports and fix log (v1.7)", href: "/n-prime/verification-referee/" }
   - { label: "Paper v1.6 (PDF, Zenodo)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.6.pdf" }
   - { label: "Paper v1.6 source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.6-source.tar.gz" }
   - { label: "Paper v1.5 (PDF, Zenodo)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.5.pdf" }
@@ -37,6 +41,14 @@ links:
   - { label: "Prime-gap entropy limit D", href: "/n-prime/gap-entropy/" }
   - { label: "Companion: does motion make time?", href: "/n-prime/origin-of-time/" }
 versions:
+  - version: "1.7"
+    time: 2026-12-14T16:10:00-05:00
+    pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.7.pdf
+    changes:
+      - "49 pages, revised after a referee pass (reports on /n-prime/verification-referee/). The every-length counting ceiling 1.142 + √(Σ/4π), a conjecture in v1.6, is withdrawn: an equilibrium four-state network (Σ = 0) holds 1.1497 instants read with state and current and 1.1468 read from the current alone. The square-root law and its uncertainty-relation bound hold asymptotically. New: a uniqueness theorem (five axioms leave only N_T = exp I), and an event ceiling at every length, N_T ≤ N_Poi(ΓT), from which the clock accuracy–resolution trade-off of Meier et al. (2023) follows. P10 is relabelled an identity, so nine predictions remain. The Born-rule reading, Loschmidt's paradox and the caesium comparison are qualified. New citations: Faddeev (1956), Hardy–Littlewood–Pólya, Aczél–Daróczy, Csiszár, Sumaya-Martínez (2026), Su et al. (2025)."
+      - "PDF SHA-256 37912deffe0f8e2c0a8ffaa4840b5d1206fd63735c55b0c008526c8b5a445a33"
+      - "Source bundle SHA-256 a42d55a5429da77db10770e0f17be9c1cd2e155505aab0b9ec77312073008857"
+      - "Short version v1.7 PDF SHA-256 9ddcf9a783e98a5572defea1ad35dfb46a68f57708250af73f3903fe2247a90b"
   - version: "1.6"
     time: 2026-12-14T00:39:00-05:00
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.6.pdf

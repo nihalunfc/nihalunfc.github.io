@@ -41,7 +41,7 @@ parts:
 
 | # | Test | Verdict | What happened |
 |---|---|---|---|
-| 1 | Sharp counting ceiling | **Worked** | No violation of N_T ≤ F0 + √(Σ/4π) in all 304,964 small networks of the registered grid, 200 adversarial searches and 400 non-steady starts. The largest share of the ceiling used was 0.60; it is tight only as Σ → 0. |
+| 1 | Sharp counting ceiling | **Worked on its grid; conjecture later refuted** | No violation of N_T ≤ F0 + √(Σ/4π) in all 304,964 small networks of the registered grid, 200 adversarial searches and 400 non-steady starts. A later search outside the grid found an equilibrium network with N_T = 1.1497 at Σ = 0, so the conjecture is false (see /n-prime/verification-referee/). The largest share of the ceiling used was 0.60; it is tight only as Σ → 0. |
 | 2 | Quantum relaxation price | **Partly** | The price held in all 1,108 open quantum systems. The registered claim that coherence has no edge beyond a classical current failed: a qubit or qutrit gets up to 7× more moments per nat of excess entropy than any classical system of the same size. |
 | 3 | Hidden and long memory | **Worked** | With the entropy of the full state every law held (600/600, 90/90). With the entropy seen in visible jumps it broke, as predicted (9/600, 15/90). Heavy-tailed waiting times gave growth exponents within 0.04 of prediction; with infinite mean waiting, the count saturates. |
 | 4 | Relativity of the count | **Worked** | Low-risk consistency checks. Constant-velocity observers count the same; orbit clocks differ by at most 4 × 10⁻⁸; a clock falling into a black hole holds 2.76 moments in its own time, but a distant observer sees its count fade to 1. |
@@ -69,7 +69,7 @@ parts:
 
 - **N_T, the time count:** how many separate moments a system's state can tell apart.
 - **Entropy produced, Σ (nats):** how far the system's activity is from reversible; for a device on a wall plug, the heat it dumps divided by k_B T.
-- **Counter ceiling F0 + √(Σ/4π):** the most moments a counter can tell apart for a given entropy; F0 = 1.142 is what an unbiased counter holds for free.
+- **Counter ceiling F0 + √(Σ/4π):** the conjectured most moments a counter can tell apart for a given entropy, with F0 = 1.142 what an unbiased counter holds for free; refuted at short times on 14 December 2026, valid only in the long run.
 - **Relaxation price:** a system with finite memory gets its moments only from settling towards its steady state; the excess entropy it still has to produce caps the count.
 - **Records law:** time-stamped records give a count that grows with their number; an unstamped tally grows only as its square root.
 
