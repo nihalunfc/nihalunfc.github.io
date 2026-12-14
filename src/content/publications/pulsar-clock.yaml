@@ -1,10 +1,11 @@
 title: "How many instants does a pulsar tell apart? A pre-registered test of the quantity of time on 38 natural clocks"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.0"
 date: 2026-12-10T03:05:00-05:00
+published: 2026-12-14T00:50:00-05:00
 abstract: >-
   The quantity of time held by a clock is the number of instants it tells apart, N_T = exp I(t; X_t). Using open timing data for
   36 millisecond pulsars (NANOGrav 9-year data set) and two young pulsars (Vela, J0007+7303), with six predictions registered before
@@ -26,3 +27,6 @@ bibkey: sulaiman2026pulsarclock
 order: 99
 pdfSha256: 259971ebd0031319e439e9d3679ec4b9a62035ab5d2bdb4881ebcf68ca1cf38e
 theme: time
+doi: "10.5281/zenodo.25178148"
+conceptDoi: "10.5281/zenodo.25178147"
+zenodo: https://zenodo.org/records/25178148

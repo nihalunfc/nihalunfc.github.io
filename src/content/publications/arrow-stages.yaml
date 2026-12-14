@@ -1,10 +1,11 @@
 title: "Does the arrow of time emerge in stages? One entropy budget from molecules to organisms"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.0"
 date: 2026-12-08T16:13:00-05:00
+published: 2026-12-14T00:50:00-05:00
 abstract: >-
   The arrow of a level is the relative entropy between the forward and time-reversed path of that level's observable; its onset is where this
   reaches one nat or 3.285 nats (a 90 % correct verdict on direction). (i) Ledger (proven): for nested coarse-grainings the arrow splits exactly
@@ -29,3 +30,6 @@ bibkey: sulaiman2026arrowstages
 order: 4.5
 pdfSha256: 7d50fb8f03e6e6d0860b0cbc65b269b7c0f4ff1afc3dc0c4431e1173837bdf55
 theme: emergence
+doi: "10.5281/zenodo.25178119"
+conceptDoi: "10.5281/zenodo.25178118"
+zenodo: https://zenodo.org/records/25178119

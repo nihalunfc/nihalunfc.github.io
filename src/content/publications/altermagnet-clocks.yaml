@@ -1,10 +1,11 @@
 title: "Altermagnets as emergent clocks: the one-nat test for d-wave spin order, split bands as a lossless readout, and chiral magnons as a vernier"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "0.1"
 date: 2026-12-08T16:25:00-05:00
+published: 2026-12-14T00:50:00-05:00
 abstract: >-
   In a minimal square-lattice d-wave altermagnet (classical Heisenberg spins, easy axis, Monte Carlo to 16×16, linear spin waves checked
   against a real-space linearisation to 1e-13), the Néel order passes the one-nat emergence test exactly as the parent antiferromagnet
@@ -25,3 +26,6 @@ bibkey: sulaiman2026altermagnet
 order: 99
 pdfSha256: c2eee24e184d61c643ce78a3298032fcff14211b6422541b685a9ccd785cbd1e
 theme: emergence
+doi: "10.5281/zenodo.25178177"
+conceptDoi: "10.5281/zenodo.25178176"
+zenodo: https://zenodo.org/records/25178177

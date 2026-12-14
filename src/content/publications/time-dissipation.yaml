@@ -1,10 +1,11 @@
 title: "Irreversible but poor in instants: the brain's count of distinguishable moments follows its energy use, not the arrow visible in its activity"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.0"
 date: 2026-12-10T04:15:00-05:00
+published: 2026-12-14T00:50:00-05:00
 abstract: >-
   A pre-registered re-test of the finding that the brain's count of distinguishable instants N_T = exp I(t; X_t) falls as its activity
   becomes more irreversible. The entropy estimate used earlier was about 90% finite-sample bias (0.031 nats per bin on time-shuffled data
@@ -32,3 +33,6 @@ negatives:
   - "Fast (50 ms) irreversibility falls with the count only in rat neocortex, not in the earlier data, awake mice or EEG."
   - "Firing rate moves with the count in only 63% of awake-mouse state pairs, below the 75% threshold; EEG power cannot stand in for energy."
   - "The registered rule 'contradiction robust' gives a mixed verdict: the earlier data and 1 of 3 fresh sets."
+doi: "10.5281/zenodo.25178133"
+conceptDoi: "10.5281/zenodo.25178132"
+zenodo: https://zenodo.org/records/25178133

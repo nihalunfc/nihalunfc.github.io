@@ -35,11 +35,11 @@ code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/emergence-theory
 page: n-prime/emergence-theory
 bibkey: sulaiman2026emergencetheory
 order: 0.5
-note: "Companion to the flagship paper. v2.1 (8 Dec 2026) follows an independent two-pass verification; v2.2 (8 Dec 2026, 3:37 PM ET) adds the pre-registered anaesthesia test of the brain prediction; v2.3 (4:55 PM ET) adds natural sleep and the brain's time count. The Zenodo record holds v2.0 until a new Zenodo version is published."
+note: "Companion to the flagship paper. v2.1 (8 Dec 2026) follows an independent two-pass verification; v2.2 (8 Dec 2026, 3:37 PM ET) adds the pre-registered anaesthesia test of the brain prediction; v2.3 (4:55 PM ET) adds natural sleep and the brain's time count. v2.3 is on Zenodo (14 Dec 2026); v2.0 stays there as the earlier version."
 pdfSha256: 6607967cb2e7a626602ec59e27c7d9324490654c97a659ee6f79ddb131ff4fba
-doi: "10.5281/zenodo.24982327"
+doi: "10.5281/zenodo.25178189"
 conceptDoi: "10.5281/zenodo.24982326"
-zenodo: https://zenodo.org/records/24982327
+zenodo: https://zenodo.org/records/25178189
 theme: emergence
 negatives:
   - "Brain-wide test under anaesthesia (pre-registered, 17 mice): 3 of 6 predictions failed. The brain reaches one nat in only 3 of 17 mice, areas do not switch together, and the brain total is not cleanly two-state."
