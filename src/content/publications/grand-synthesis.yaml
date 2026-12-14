@@ -3,7 +3,7 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
+version: "1.2"
 date: 2026-12-14T16:45:00-05:00
 abstract: >-
   Three lines of work ask how much time a system holds, when a collection of parts becomes a whole, and whether a system with no
@@ -16,21 +16,21 @@ abstract: >-
   agents. Measured or computed: a central hub loses to local rules on latency in 72 of 72 settings but recovers faster after global
   shocks, in models and in 55 years of exchange rates; infall timing leaves a model black hole one emission after the Page time; the
   universe's photon thermometer has counted about 1.7 × 10^44 instants, 76 % of its total; in origin-of-life chemistry the nat sits in
-  the ignition switch; a coherent ring clock holds 12.3 times the classical counting ceiling's share, so that ceiling binds only classical clocks. Failed: the sharp counting ceiling, emergence in sleep and tissue, felt duration as the count, AI abilities switching on at one nat, never-phantom dark
+  the ignition switch; a coherent ring clock exceeds the counting-ceiling expression by 24 instants (34.9 against 10.75). Failed: the sharp counting ceiling, emergence in sleep and tissue, felt duration as the count, AI abilities switching on at one nat, never-phantom dark
   energy (strained), a CMB without cold dark matter; 42 of 94 registered predictions passed. Speculative: that the universe is a DEAD
   system. Five lessons recur across the themes; the strongest is that one nat is a convention, and passing it does not by itself show a
   collective.
 keywords: [quantity of time, emergence, decentralisation, collective information, time count, Page curve, origin of life, markets, prime sieve, cosmology, pre-registration, negative results, synthesis]
 subjects: [cond-mat.stat-mech, nlin.AO, quant-ph]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Grand-Synthesis-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Grand-Synthesis-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Grand-Synthesis-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Grand-Synthesis-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/grand-synthesis
 page: n-prime/grand-synthesis
 note: "Cross-theme synthesis; every claim labelled proven, measured, failed or speculative."
 bibkey: sulaiman2026synthesisdead
 order: 0.005
-pdfSha256: 536e22289e19bb6535d036923a876ae60d289a43ed2a17a5c5bfeaa694e1f06e
+pdfSha256: c04eabc7c57bfa991f171b100db55468e17b71b59077c70de0c46f14b1c6bfbd
 theme: time
 negatives:
   - "The sharp counting ceiling F0 + sqrt(Sigma/4 pi) is refuted by an equilibrium four-state chain."

@@ -7,4 +7,4 @@ ref: n-prime/grand-synthesis
 link: /n-prime/grand-synthesis/
 tags: [Research, Physics, Emergence]
 ---
-Synthesis draft v1.1 adds the last two studies of the day. A coherent ring clock holds 12.3 times the classical counting ceiling's share of instants, so that ceiling binds classical clocks only. Abilities in AI models do not switch on at one nat: the parts of an answer stay independent, and language-model answers cross one nat only by copying one listed choice. 42 of 94 registered predictions passed.
+Synthesis draft v1.1 adds the last two studies of the day. A coherent ring clock holds 34.9 instants where the counting-ceiling expression allows 10.75. Abilities in AI models do not switch on at one nat: the parts of an answer stay independent, and language-model answers cross one nat only by copying one listed choice. 42 of 94 registered predictions passed.

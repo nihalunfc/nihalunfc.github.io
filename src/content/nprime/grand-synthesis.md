@@ -5,15 +5,22 @@ status: Live
 order: 0.5995
 theme: start
 date: 2026-12-14T16:45:00-05:00
-updated: 2026-12-14T17:38:00-05:00
+updated: 2026-12-14T17:41:00-05:00
 links:
-  - { label: "Synthesis draft v1.1 (PDF)", href: "/downloads/science/n-prime/Grand-Synthesis-Paper-v1.1.pdf" }
-  - { label: "Synthesis source (.tar.gz)", href: "/downloads/science/n-prime/Grand-Synthesis-Paper-v1.1-source.tar.gz" }
+  - { label: "Synthesis draft v1.2 (PDF)", href: "/downloads/science/n-prime/Grand-Synthesis-Paper-v1.2.pdf" }
+  - { label: "Synthesis source (.tar.gz)", href: "/downloads/science/n-prime/Grand-Synthesis-Paper-v1.2-source.tar.gz" }
   - { label: "Time review", href: "/n-prime/time-review/" }
   - { label: "The DEAD model", href: "/n-prime/dead-model/" }
   - { label: "Referee pass", href: "/n-prime/verification-referee/" }
   - { label: "Negative and null results", href: "/n-prime/negative-results/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-14T17:41:00-05:00
+    pdf: /downloads/science/n-prime/Grand-Synthesis-Paper-v1.2.pdf
+    changes:
+      - "Better-clock reading stated precisely: the coherent ring exceeds the counting-ceiling expression by 24 instants; the classical ring's position below it is not evidence that the expression holds for classical clocks, which already fails near equilibrium."
+      - "PDF SHA-256 c04eabc7c57bfa991f171b100db55468e17b71b59077c70de0c46f14b1c6bfbd"
+      - "Source bundle SHA-256 120852f8bf56210a5ee34068af0155002c5dd1b136177c409b6cfe44f82104a7"
   - version: "1.1"
     time: 2026-12-14T17:38:00-05:00
     pdf: /downloads/science/n-prime/Grand-Synthesis-Paper-v1.1.pdf
@@ -58,7 +65,7 @@ parts:
 - In origin-of-life chemistry the nat sits **in the ignition switch** (1.08 nats before ignition, 0.13 after), not in the living state.
 - In model black holes, information about *when* something fell in escapes **one emission after the Page time**.
 - The universe's photon thermometer has counted about **1.7 × 10^44 instants**, about 76 % of all it will count.
-- A coherent ring clock with tuned couplings holds **34.9 instants for 1,161 nats**, where the classical counting ceiling allows 10.75: the ceiling binds classical clocks only.
+- A coherent ring clock with tuned couplings holds **34.9 instants for 1,161 nats**, where the counting-ceiling expression allows 10.75: coherence escapes it by 24 instants.
 
 ## What failed
 
