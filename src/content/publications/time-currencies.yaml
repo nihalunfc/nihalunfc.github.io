@@ -1,0 +1,33 @@
+title: "Which entropy pays for time? The relaxation price of distinguishable instants, stress tests, and a pre-registered test in 49 brain recordings"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T02:03:00-05:00
+abstract: >-
+  The quantity of time of a history, N_T = exp I(t; X_t), is unchanged when the history is played backwards, so it measures duration,
+  not direction, and cannot simply follow entropy production. For a Markov system with bounded memory, ln N_T ≤ D(p₀‖π), the
+  non-adiabatic entropy still to be produced: a short corollary of known results whose reading is that steady (housekeeping)
+  dissipation buys no instants. Steady dissipation buys instants only when a counter integrates it, at the square-root rate; the
+  sharp form N_T ≤ 1.142 + √(Σ/4π) survived an exact adversarial search. The relaxation bound and the arrow-of-time bound of Roldán
+  et al. are machine-checked in Lean 4. In 49 recordings from two public data sets never analysed before (mouse postsubiculum and
+  visual cortex), under two pre-registered designs, steady irreversibility never moved with the count (every coefficient negative,
+  no interval above zero), while slow drift moved with it in 42 of 43 state pairs. The registered verdict is inconclusive: the
+  primary bar was met in one data set and missed by 0.002 in the other. The strongest correlate of the count is firing rate.
+keywords: [quantity of time, entropy production, non-adiabatic entropy, housekeeping entropy, relaxation, arrow of time, pre-registration, neural recordings, Lean 4]
+subjects: [cond-mat.stat-mech, q-bio.NC]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Which-Entropy-Pays-For-Time-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Which-Entropy-Pays-For-Time-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/time-currencies
+page: n-prime/time-theory
+note: "Pre-registered; two fresh data sets; machine-checked bounds."
+bibkey: sulaiman2026timecurrencies
+order: 0.125
+pdfSha256: f66dec2403c0c35bff10b1cd808d9a420ecf6665af1bbc81f342af956340e6e4
+theme: time
+negatives:
+  - "Registered verdict inconclusive in both designs: the within-state primary bar passed in postsubiculum and missed by 0.002 in visual cortex."
+  - "The between-state design could not separate drift from steady irreversibility (every usable pair was wake vs NREM)."
+  - "Steady irreversibility moved against the count in postsubiculum (48/59 pairs) but not in visual cortex (27/46)."
