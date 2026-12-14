@@ -5,7 +5,9 @@
 (function (root) {
   'use strict';
   const F0 = 1.14218, TOL = 1e-4;
-  const LIMITS = { states: 8, jumps: 600 };
+  // Largest excess E = N_T - sqrt(Sigma/4pi) found so far (same values as RECORDS in ceiling_check.py).
+  const RECORDS = { K: 1.14706, xK: 1.15375 };
+  const LIMITS = { states: 8, jumps: 800 };
 
   function xlogx(p) { return p > 0 ? p * Math.log(p) : 0; }
 
@@ -139,14 +141,16 @@
       const NT = Math.exp(miRows(counterRows(s.rates, s.currents, s.T, m, s.readout, pad)));
       return { M: m, pad, NT, margin: ceiling - NT };
     });
-    const NT = runs[1].NT, margin = ceiling - NT;
+    const NT = runs[1].NT, margin = ceiling - NT, root = Math.sqrt(Math.max(Sigma, 0) / (4 * Math.PI)), excess = NT - root;
     const share = NT > F0 && Sigma > 1e-12 ? 4 * Math.PI * (NT - F0) ** 2 / Sigma : 0;
-    const all = runs.every((r) => r.margin < -TOL), some = runs.some((r) => r.margin < -TOL);
-    const xk = s.readout === 'xK';
+    const rec = RECORDS[s.readout], tag = s.readout === 'K' ? 'counter readout K' : 'readout (state, K)';
+    const all = runs.every((r) => r.NT - root > rec + TOL), some = runs.some((r) => r.NT - root > rec + TOL);
+    const beatsF0 = runs.every((r) => r.margin < -TOL);
     return { valid: true, kind: 'counter', d: s.rates.length, T: s.T, readout: s.readout, stationary: pi, Sigma, NT, ceiling, margin,
-      share, runs, violation: all && !xk, candidate: some && !all && !xk, beatsCeiling: all,
-      verdict: xk ? 'Readout (state, K) is outside the open challenge: the ceiling is false for it (equilibrium counterexample, 14 Dec 2026). ' + (all ? 'This case beats the ceiling.' : 'This case stays below it.') : all ? 'VIOLATION in the browser check. Confirm with the Python checker and submit it.'
-        : some ? 'CANDIDATE: some runs fall below the ceiling. Run the Python checker.' : 'No violation: N_T is below the ceiling.' };
+      excess, record: rec, share, runs, newRecord: all, violation: all, candidate: some && !all, beatsF0,
+      verdict: all ? `NEW RECORD for the ${tag}: excess ${excess.toFixed(6)} beats ${rec}. Confirm with the Python checker and submit it.`
+        : some ? `CANDIDATE record for the ${tag}: some runs beat ${rec}. Run the Python checker.`
+        : `Excess ${excess.toFixed(6)}, below the record ${rec} for the ${tag}` + (beatsF0 ? '; it does beat the refuted F0 ceiling.' : '.') };
   }
 
   function checkRelaxation(s) {
@@ -184,6 +188,6 @@
     return { valid: false, problems: ['"kind" must be "counter" or "relaxation"'] };
   }
 
-  const api = { F0, LIMITS, check, checkCounter, checkRelaxation, miRows, stationaryCT, epr };
+  const api = { F0, RECORDS, LIMITS, check, checkCounter, checkRelaxation, miRows, stationaryCT, epr };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CeilingCheck = api;
 })(typeof self !== 'undefined' ? self : this);

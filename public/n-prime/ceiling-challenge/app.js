@@ -9,10 +9,13 @@
   const ta = $('#ccx-json'), out = $('#ccx-out'), status = $('#ccx-status'), sel = $('#ccx-example');
   let examples = {}, last = null;
   const LABELS = {
-    'counterexample-xK': '(state, K) readout: the equilibrium counterexample (beats the ceiling)',
-    'record-share-climb': '(state, K) readout, refuted: largest share before the refutation (0.60)',
-    'record-share-grid': 'Record: largest share of the ceiling (0.45)',
-    'record-margin-equilibrium': 'Record: closest approach (equilibrium counter)',
+    'record-equilibrium-K': 'Record excess, counter readout K (1.14706)',
+    'record-equilibrium-xK': 'Record excess, readout (state, K) (1.15375)',
+    'counterexample-K': 'First counterexample to the F0 ceiling, readout K',
+    'counterexample-xK': 'First counterexample to the F0 ceiling, readout (state, K)',
+    'record-margin-equilibrium': 'Reference: unbiased ring counter (approaches F0)',
+    'record-share-grid': 'Driven 3-state ring (largest share of the old ceiling, K)',
+    'record-share-climb': 'Driven 3-state graph (largest share of the old ceiling, state + K)',
     'relaxation-cycle': 'Relaxation price: deterministic cycle (equality)',
     'relaxation-lazy': 'Relaxation price: lazy 3-state chain',
   };
@@ -23,7 +26,7 @@
   fetch('/n-prime/ceiling-challenge/examples.json').then((r) => r.json()).then((ex) => {
     examples = ex;
     for (const k of Object.keys(ex)) { const o = document.createElement('option'); o.value = k; o.textContent = LABELS[k] || k; sel.appendChild(o); }
-    sel.value = 'record-share-grid'; ta.value = compact(ex[sel.value]);
+    sel.value = 'record-equilibrium-K'; ta.value = compact(ex[sel.value]);
   }).catch(() => { status.textContent = 'Could not load the examples; paste a submission instead.'; });
   sel.addEventListener('change', () => { if (examples[sel.value]) { ta.value = compact(examples[sel.value]); out.innerHTML = ''; } });
 
@@ -37,8 +40,8 @@
     if (r.kind === 'counter') {
       rows = [['States, length T, readout', `${r.d}, ${r.T}, ${r.readout}`],
         ['Σ, full-state entropy production (nats)', fmt(r.Sigma, 4)],
-        ['N_T, the time count', fmt(r.NT)], ['Ceiling F0 + √(Σ/4π)', fmt(r.ceiling)],
-        ['Margin (ceiling − N_T)', fmt(r.margin)], ['Share of the ceiling 4π(N_T − F0)²/Σ', fmt(r.share, 4)],
+        ['N_T, the time count', fmt(r.NT)], ['Excess E = N_T − √(Σ/4π)', fmt(r.excess)], ['Record for this readout', fmt(r.record, 5)],
+        ['Refuted ceiling F0 + √(Σ/4π)', fmt(r.ceiling)],
         ['Runs (M time points, K window)', r.runs.map((x) => `M=${x.M}${x.pad > 1 ? ', 2× window' : ''}: ${fmt(x.NT)}`).join('; ')]];
     } else {
       rows = [['States, steps, start', `${r.d}, ${r.steps}, ${r.start}`], ['ln N_T', fmt(r.lnNT)],
@@ -61,26 +64,26 @@
   });
 
   $('#ccx-random').addEventListener('click', () => {
-    status.textContent = 'Searching 40 random networks…';
+    status.textContent = 'Searching 40 random equilibrium networks…';
     setTimeout(() => {
-      let best = null; const t = performance.now();
+      let best = null; const t0 = performance.now();
       for (let n = 0; n < 40; n++) {
-        const d = 3 + (Math.random() < 0.4 ? 1 : 0), W = [], C = [];
+        const d = 4, E = [0, 0, 0, 0].map((_, i) => (i ? 4 * (Math.random() - 0.5) : 0)), W = [], C = [];
         for (let i = 0; i < d; i++) { W.push(new Array(d).fill(0)); C.push(new Array(d).fill(0)); }
         for (let i = 0; i < d; i++) for (let j = i + 1; j < d; j++) {
-          if (j !== i + 1 && !(i === 0 && j === d - 1) && Math.random() < 0.5) continue;
-          W[i][j] = +Math.exp(3 * Math.random()).toFixed(3);
-          W[j][i] = +Math.exp(3 * Math.random() - 2).toFixed(3);
-          const c = (j === i + 1) ? 1 : (i === 0 && j === d - 1 ? -1 : 0); C[i][j] = c; C[j][i] = -c;
+          const B = 6 * (Math.random() - 0.5);
+          W[i][j] = +Math.exp(E[i] - B).toPrecision(6); W[j][i] = +(W[i][j] * Math.exp(E[j] - E[i])).toPrecision(6);
+          const c = Math.floor(3 * Math.random()) - 1; C[i][j] = c; C[j][i] = -c;
         }
+        if (!C.some((r) => r.some((x) => x !== 0))) { C[0][1] = 1; C[1][0] = -1; }
         const rmax = Math.max(...W.map((r) => r.reduce((a, b) => a + b, 0)));
-        const T = +(Math.min([2, 8, 20, 40][Math.floor(Math.random() * 4)], 120 / rmax)).toFixed(3);
-        const sub = { kind: 'counter', name: 'random search (browser)', rates: W, currents: C, T, readout: 'K' };
+        const T = +(Math.min(4 / Math.max(1e-3, Math.min(...W.flat().filter((x) => x > 0))), 200 / rmax, [0.5, 1, 2, 4][Math.floor(Math.random() * 4)])).toPrecision(4);
+        const sub = { kind: 'counter', name: 'random equilibrium search (browser)', rates: W, currents: C, T, readout: 'K' };
         const r = CC.check(sub, 100);
-        if (r.valid && (!best || r.share > best.r.share)) best = { sub, r };
+        if (r.valid && (!best || r.excess > best.r.excess)) best = { sub, r };
       }
       if (best) { ta.value = compact(best.sub); render(best.sub, best.r); }
-      status.textContent = `Best of 40 by share of the ceiling, in ${((performance.now() - t) / 1000).toFixed(1)} s. The record is 0.45.`;
+      status.textContent = `Best of 40 by excess, in ${((performance.now() - t0) / 1000).toFixed(1)} s. The record for K is ${CC.RECORDS.K}; F0 is 1.14218.`;
     }, 30);
   });
 
@@ -96,7 +99,7 @@
     const { sub, r } = last;
     const q = new URLSearchParams({
       template: 'ceiling-challenge.yml',
-      title: '[ceiling challenge] ' + (sub.name || (r.kind === 'counter' ? `share ${fmt(r.share, 3)}` : 'relaxation')),
+      title: '[ceiling challenge] ' + (sub.name || (r.kind === 'counter' ? `excess ${fmt(r.excess, 5)} (${sub.readout})` : 'relaxation')),
       submission: JSON.stringify(sub, null, 1),
       output: JSON.stringify(Object.assign({ checked_with: 'browser checker on nihalsulaiman.com' }, r, { stationary: undefined }), null, 1),
     });
