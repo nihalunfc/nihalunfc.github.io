@@ -3,21 +3,21 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.1"
+version: "1.2"
 date: 2026-12-14T17:31:00-05:00
 abstract: >-
   A review of one line of work, set out across twenty-two papers and notes and a public ledger of claims, on a single question: how much time does a physical system hold? The quantity of time of a history is N_T = exp I(t; X_t), the number of its instants that the system's own state can tell apart (the same quantity was used earlier to rate biochemical clocks by Monti and ten Wolde); five natural requirements, including data processing and a stage rule, leave exactly this measure. The review sets out the structure of the count and what instants cost: a relaxation price for bounded memory, proved and machine-checked; a square-root counting law, proven in the long run, whose sharp every-length form F0 + sqrt(Sigma/4 pi) survived 304,964 registered cases before small equilibrium counterexamples refuted it; an event ceiling that recovers the accuracy-resolution trade-off of Meier et al.; a linear law for time-stamped records; a resonator exception of 2Q; and two currencies of excess entropy, under which coherence becomes time without being spent. Duration and direction separate (the arrow floor of Roldán et al., machine-checked here). The primes read as a clock approach e^(γ−1) π(N) and hit every forecast registered before computing it, from 10^10 to 4 × 10^18. Every registered test on data is listed with its verdict (colloids, satellite and quantum-dot clocks, 38 pulsars, ice cores, tree rings, flies and people, felt duration, brain recordings across anaesthesia and sleep, motors, and cosmological data), the failures are gathered in one place, and the open problems are ranked.
 keywords: [quantity of time, entropy production, arrow of time, thermodynamic uncertainty relation, relaxation price, records, quantum clocks, prime numbers, Riemann zeros, pre-registration, negative results, review]
 subjects: [cond-mat.stat-mech, quant-ph, math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Time-Review-Paper-v1.1.pdf
-source: /downloads/science/n-prime/Time-Review-Paper-v1.1-source.tar.gz
+pdf: /downloads/science/n-prime/Time-Review-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Time-Review-Paper-v1.2-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/time-review
 page: n-prime/time-review
 note: "Review of the time and entropy papers"
 bibkey: sulaiman2026timereview
 order: 0.01
-pdfSha256: 2257f5af4539907deb970f47a2a0d608acdb17984d4a50d3acb72005cd1233de
+pdfSha256: 1e4bc3f9c263ab4053373ba5c53f4d3cb355367656b094990cb88af51bee0824
 theme: time
 negatives:
   - "The sharp every-length counting ceiling F0 + sqrt(Sigma/4 pi) is false: equilibrium 4-state counters reach 1.18-1.20 against 1.142."
