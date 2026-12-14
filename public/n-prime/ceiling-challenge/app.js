@@ -9,8 +9,8 @@
   const ta = $('#ccx-json'), out = $('#ccx-out'), status = $('#ccx-status'), sel = $('#ccx-example');
   let examples = {}, last = null;
   const LABELS = {
-    'record-equilibrium-K': 'Record excess, counter readout K (1.14706)',
-    'record-equilibrium-xK': 'Record excess, readout (state, K) (1.15981)',
+    'record-equilibrium-K': 'Earlier record, counter readout K (1.14706, rates ≤ 148)',
+    'record-equilibrium-xK': 'Earlier record, readout (state, K) (1.15981, rates ≤ 148)',
     'counterexample-K': 'First counterexample to the F0 ceiling, readout K',
     'counterexample-xK': 'First counterexample to the F0 ceiling, readout (state, K)',
     'record-margin-equilibrium': 'Reference: unbiased ring counter (approaches F0)',

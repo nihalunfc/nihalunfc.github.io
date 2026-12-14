@@ -1,11 +1,11 @@
 ---
 title: "Challenge: the time-count ceiling"
-summary: "An open challenge on how many moments a clock can tell apart for the entropy it produces. The sharp ceiling N_T ≤ 1.142 + √(Σ/4π) survived more than 300,000 exact cases and 200 adversarial searches, then fell on the day this challenge opened: equilibrium networks with very uneven rates beat it for both readouts. Open now: is there any universal constant F* with N_T ≤ F* + √(Σ/4π)? Raise the record, find an unbounded family, or prove a bound. Check candidates in your browser or with a short open-source script, and submit through GitHub."
+summary: "An open challenge on how many moments a clock can tell apart for the entropy it produces. The sharp ceiling N_T ≤ 1.142 + √(Σ/4π) survived more than 300,000 exact cases and 200 adversarial searches, then fell on the day this challenge opened: equilibrium networks with very uneven rates beat it for both readouts, and the excess grows as the rates spread further. Open now: does any universal constant F* exist with N_T ≤ F* + √(Σ/4π)? Raise the record, find an unbounded family, or prove a bound. Check candidates in your browser or with a short open-source script, and submit through GitHub."
 status: Live
 order: 0.607
 theme: time
 date: 2026-12-14T15:18:00-05:00
-updated: 2026-12-14T16:59:00-05:00
+updated: 2026-12-14T17:08:00-05:00
 links:
   - { label: "Submit through GitHub (issue form)", href: "https://github.com/nihalunfc/nprime/issues/new?template=ceiling-challenge.yml" }
   - { label: "Checker script: ceiling_check.py (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/ceiling_check.py" }
@@ -20,7 +20,7 @@ parts:
   - { name: "Browser checker and random search", done: true }
   - { name: "Record cases and GitHub submission form", done: true }
   - { name: "Sharp ceiling with F0 settled: false for both readouts (equilibrium counterexamples)", done: true }
-  - { name: "Is there a universal constant F*? A bound or an unbounded family", done: false, state: running, note: "Open. The proof study is measuring how far above F0 equilibrium counts can go." }
+  - { name: "Does any universal constant F* exist? A bound or an unbounded family", done: false, state: running, note: "Open. The excess grows with the spread of time scales (1.160 at rates up to 148, 1.200 at rates up to 2981)." }
 ---
 <link rel="stylesheet" href="/n-prime/ceiling-challenge/ccx.css">
 
@@ -37,7 +37,7 @@ parts:
 <script src="/n-prime/ceiling-challenge/core.js" defer></script>
 <script src="/n-prime/ceiling-challenge/app.js" defer></script>
 
-The browser checker handles up to 8 states and (largest exit rate × *T*) ≤ 800, at up to 400 time points. The [Python checker](https://github.com/nihalunfc/nprime/blob/main/nprime/ceiling_check.py) handles up to 12 states and 3000, and it is the one used to confirm submissions. Both compute the same exact quantities and agree to six decimals at the same resolution. The count rises slightly with resolution, so records are quoted from the Python checker at 800 points.
+The browser checker handles up to 8 states and (largest exit rate × *T*) ≤ 800, at up to 400 time points, so the current records (rates up to 2981) need the Python checker; the box above offers the earlier records. The [Python checker](https://github.com/nihalunfc/nprime/blob/main/nprime/ceiling_check.py) handles up to 12 states and 8000, and it is the one used to confirm submissions. Both compute the same exact quantities and agree to six decimals at the same resolution. The count rises slightly with resolution, so records are quoted from the Python checker at 800 points.
 
 ## Challenge A (open): how many moments for no entropy?
 
@@ -54,18 +54,19 @@ The browser checker handles up to 8 states and (largest exit rate × *T*) ≤ 80
 
 **What is now known: it is false.** On 14 December 2026 the proof study found equilibrium counterexamples (Σ = 0) for both readouts. The network has 4 states, every pair connected, detailed balance, and rates between 0.0016 and 148. Read through (state, *K*) at *T* = 1, it holds *N*<sub>T</sub> = 1.14967 moments. Read through *K* alone at *T* = 2, it holds 1.14683. Both are above F0. Both checkers on this page confirm them by every exact route and resolution (pick them in the box above). The excess comes from rates on very different scales, which make the counter's spread grow unevenly in time. For long runs the leading term √(Σ/4π) still follows from the thermodynamic and kinetic uncertainty relations. What failed is the constant.
 
-**The open question.** Is there a universal constant F* such that **N<sub>T</sub> ≤ F* + √(Σ/4π)** for every such process and every length *T*? Equivalently: is the **excess** *E* = *N*<sub>T</sub> − √(Σ/4π) bounded?
+**The open question.** Does any universal constant F* exist such that **N<sub>T</sub> ≤ F* + √(Σ/4π)** for every such process and every length *T*? Equivalently: is the **excess** *E* = *N*<sub>T</sub> − √(Σ/4π) bounded?
 
 **How to take part.**
 
-- **Raise the record.** The checkers report *E* for every case. A submission that beats the record for its readout by more than 10<sup>−4</sup>, by every route and resolution, is a new record. Records: **1.14706** for the counter readout *K*, and **1.15981** for (state, *K*).
+- **Raise the record.** The checkers report *E* for every case. A submission that beats the record for its readout by more than 10<sup>−4</sup>, by every route and resolution, is a new record. Records: **1.18315** for the counter readout *K*, and **1.20000** for (state, *K*).
 - **Settle it.** A family of processes whose excess grows without bound would show that no universal F* exists, and that the ceiling needs a term that depends on the network, such as its size or the spread of its rates. A proof of a bound *E* ≤ F* would settle it the other way.
 
 ### Hints
 
 - The excess found so far needs rates on very different scales, a complete graph, and a short run (*T* of the order of the slowest relaxation). Rings with comparable rates stay below F0. The random search above samples such equilibrium networks.
-- The excess is rare and small for the counter alone. In fresh adversarial searches, 5 of 24 beat F0 when the state is read too, and none of 24 did with the counter alone (best 1.1410).
-- Why it might stay bounded: a counter whose speed is random but frozen provably never beats F0, and fast switching averages out to a Gaussian, so the excess needs switching on the scale of *T*. Because the moment *t* is uniform on a linear scale, stacking many time scales dilutes the effect. This suggests a finite F*, but it is not proven. The proof work is on [the counting ceiling page](/n-prime/counting-ceiling/).
+- **The excess grows with the spread of time scales.** With rates capped at e<sup>5</sup> ≈ 148 the best counts were 1.147 for the counter and 1.160 with the state. With the cap raised to e<sup>8</sup> ≈ 2981 they are 1.183 and 1.200. Whether this keeps growing without bound is exactly the open question. A family whose excess grows like the logarithm of the rate spread would show that no universal F* exists.
+- What is known to limit it: a counter whose speed is random but frozen provably never beats F0, and fast switching averages out to a Gaussian. So the excess needs switching on the scale of *T*, and because *t* is uniform on a linear scale, very different time scales dilute each other. The proof work is on [the counting ceiling page](/n-prime/counting-ceiling/).
+- At a fixed rate cap the excess is rare. In fresh adversarial searches with rates up to 148, 5 of 24 beat F0 when the state is read too, and none of 24 did with the counter alone (best 1.1410).
 - Smooth drift–diffusion stays far inside. At Péclet number 8 it gives *N*<sub>T</sub> = 1.42 against F0 + √(Pe/4π) = 1.94, and at large Péclet number *N*<sub>T</sub> − √(Pe/4π) tends to about 0.41.
 - *N*<sub>T</sub> depends on the rates only through rate × *T*, so time can be rescaled freely.
 
@@ -92,9 +93,10 @@ Numbers from the Python checker at its finest resolution (800 time points). Each
 
 | Record | Process | Readout | Σ (nats) | *N*<sub>T</sub> | Excess *E* |
 |---|---|---|---|---|---|
-| Largest excess | 4-state complete graph at equilibrium, rates 0.0016–148, *T* = 2.6 | *K* | 0 | 1.14706 | 1.14706 |
-| Largest excess | a second 4-state equilibrium network from the proof study's searches, *T* = 1.5 | (state, *K*) | 0 | 1.15981 | 1.15981 |
-| First counterexamples | the first network, *T* = 2 and *T* = 1 | *K*; (state, *K*) | 0 | 1.14683; 1.14967 | the same |
+| Largest excess | 4-state equilibrium network with rates from 0.05 to 2981, *T* = 1.3 | *K* | 0 | 1.18315 | 1.18315 |
+| Largest excess | the same network, *T* = 1.1 | (state, *K*) | 0 | 1.20000 | 1.20000 |
+| Earlier records, rates ≤ 148 | first network at *T* = 2.6; a second network at *T* = 1.5 | *K*; (state, *K*) | 0 | 1.14706; 1.15981 | the same |
+| First counterexamples | first network (rates 0.0016–148), *T* = 2 and *T* = 1 | *K*; (state, *K*) | 0 | 1.14683; 1.14967 | the same |
 | Reference | unbiased 4-state ring counter, all rates 10, *T* = 10 | *K* | 0 | 1.14159 | 1.14159 |
 | Driven ring | 3-state ring, forward rates 10, backward 3, *T* = 10 | *K* | 84.28 | 2.8728 | 0.283 |
 | Driven graph | 3-state graph from an adversarial search, *T* ≈ 32 | (state, *K*) | 491.3 | 5.9916 | −0.261 |
