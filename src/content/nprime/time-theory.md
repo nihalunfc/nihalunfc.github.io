@@ -5,7 +5,7 @@ status: Live
 order: 0.605
 theme: time
 date: 2026-12-14T00:25:00-05:00
-updated: 2026-12-14T02:03:00-05:00
+updated: 2026-12-14T03:37:00-05:00
 links:
   - { label: "Short paper v1.0, draft (PDF)", href: "/downloads/science/n-prime/Which-Entropy-Pays-For-Time-Paper-v1.0.pdf" }
   - { label: "Brain test: registration and results (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_CURRENCIES.md" }
@@ -13,6 +13,7 @@ links:
   - { label: "Lean proofs: EntropyTime.lean", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/EntropyTime.lean" }
   - { label: "Stress tests (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/TS_time_stress.json" }
   - { label: "Independent reruns (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/TR_time_rerun.json" }
+  - { label: "Thirteen further tests (study TT)", href: "/n-prime/time-tests/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
   - { label: "Brain: time count vs entropy production", href: "/n-prime/time-dissipation/" }
   - { label: "Physical clocks", href: "/n-prime/physical-clocks/" }
@@ -25,6 +26,7 @@ parts:
   - { name: "Pre-registered brain test of the two currencies (49 fresh sessions, two designs)", done: true }
   - { name: "Flagship paper v1.6 with the new section", done: true }
   - { name: "Short paper: Which entropy pays for time?", done: true }
+  - { name: "Results of the thirteen further tests folded in", done: true }
 ---
 **Study TS.** Nihal Vellaramkallingal Sulaiman, 14 December 2026.
 
@@ -82,7 +84,10 @@ This was then tested in two public data sets never analysed before: mouse postsu
 | Relaxation price ln N_T ≤ D(p₀‖π) | machine-checked (corollary of known results; new reading) |
 | Arrow floor (2a − 1) ln(a/(1 − a)) | known (Roldán et al. 2015); machine-checked |
 | Counting law √(J²T/4πD) ≤ √(Σ/4π) | proven (asymptotic) |
-| Sharp counting ceiling 1.142 + √(Σ/4π) | conjecture, survived stress tests |
+| Sharp counting ceiling 1.142 + √(Σ/4π) | conjecture; no violation in 304,964 registered Markov cases, 200 adversarial climbs, 400 non-steady starts and 1,108 quantum cases |
+| The laws need the full-state entropy production | measured: using only the visible part, a hidden counter breaks the ceiling in 15 of 90 cases (0 of 90 with the true value) |
+| Quantum coherence buys more instants per nat | new: 0.39–0.53 of the ceiling per nat, against at most 0.08 classically |
+| More entropy production, more instants, in chemical oscillators | **fails** (Spearman −0.09 and −0.71), as the relaxation price expects |
 | Second law: accumulated time information never falls | proven |
 | A fixed-length stretch only loses instants | proven for Markov systems; **fails** for partly hidden ones (largest rise 0.0044) |
 | Primes: N_T ≤ π(N); N_T/π(N) → e^{γ−1} | proven; limit conditional on Hardy–Littlewood |
@@ -98,11 +103,11 @@ This was then tested in two public data sets never analysed before: mouse postsu
 | P3 | Direction about 4 times cheaper than time | order holds; measured ratio 10.6 |
 | P4 | Kinesin below its ceiling | consistent (7–70 times below) |
 | P5 | A clock read from its phase forgets days | partly supported (flies); no power in people |
-| P6 | Resonators beat the ceiling by 2Q | pass |
+| P6 | Resonators beat the ceiling by 2Q | pass for good resonators; cheap clocks (quartz watch, OCXO, chip-scale atomic) fall below the counter ceiling |
 | P7 | Quantum records 1 + Np | proven |
 | P8 | One-nat exponent 2β + γ | proven for Curie–Weiss; partly supported in the brain |
-| P9 | Registered prime-clock forecasts | 5 of 5 hits (10¹⁰ to 10¹⁴) |
-| P10 | Planck times per Hubble time | not testable yet |
+| P9 | Registered prime-clock forecasts | all hits (10¹⁰ to 10¹⁴, and 0.693158 at 4 × 10¹⁸) |
+| P10 | Planck times per Hubble time | withdrawn: it is an identity, not a prediction (checked to 2 × 10⁻¹⁶) |
 
 ## Independent reruns
 
