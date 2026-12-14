@@ -5,6 +5,7 @@ status: Live
 order: 2.25
 theme: start
 date: 2026-12-14T15:47:00-05:00
+updated: 2026-12-14T15:56:00-05:00
 links:
   - { label: "Older roadmap of approaches (47, finished)", href: "/n-prime/roadmap/" }
   - { label: "The entropy–time theory ledger", href: "/n-prime/time-theory/" }
@@ -20,7 +21,7 @@ parts:
   - { name: "6. The cost of reading a quantum-dot clock", state: running }
   - { name: "7. One ceiling for inertial clocks" }
   - { name: "8. Why one nat: derivation and benchmarks" }
-  - { name: "9. Brain test across anaesthesia depth", state: running }
+  - { name: "9. Brain test across anaesthesia depth", done: true, note: "Study TG: registered verdict inconclusive, no contradiction. Steady irreversibility passed in 151 sleep recordings and failed for width in 11 pigs. A re-registration with the fast-scale estimator as primary is the follow-up." }
   - { name: "10. The arrow floor with model-free estimators" }
   - { name: "11. Emergence with frozen disorder" }
   - { name: "12. The prime clock at the next order, and at 10^15" }
@@ -52,7 +53,7 @@ The first roadmap (47 approaches, 6 December) is finished. This list sets the ne
 | 6 | Reading costs time: the quantum-dot clock | A first test against a published quantum clock | Low | Stochastic model with the published parameters, predicted before comparing | In progress |
 | 7 | One ceiling for inertial clocks | Resonators beat the overdamped ceiling by 2Q; one law should cover both | Medium | Underdamped bounds (Dechant), pendulum models, clock data | Medium |
 | 8 | Why one nat | The main open question for the emergence rule | Medium | Hypothesis-testing argument; the same systems scored with three measures | Medium–high |
-| 9 | Brain test across anaesthesia depth | Settles the inconclusive registered brain test | Low | DANDI recordings with graded depth, registered design | In progress |
+| 9 | Brain test across anaesthesia depth | Settles the inconclusive registered brain test | Low | DANDI recordings with graded depth, registered design | Done: inconclusive, no contradiction (study TG) |
 | 10 | The arrow floor on real data | The 1.758-nat floor has been tested only through a fitted model | Low | Model-free estimators on colloid, atomic-clock and neural data | High |
 | 11 | Emergence with frozen disorder | Real systems are disordered | Low | Random-field and dilute magnets, exact and Monte Carlo | High |
 | 12 | The prime clock at the next order, and at 10^15 | Pins the prime clock beyond leading order | Low | Singular-series sums at order 1/L; chunked sieve (~160 core-hours) | Theory medium, compute heavy |
