@@ -1,0 +1,24 @@
+title: "The sharp counting ceiling fails at equilibrium: intermittent counters beat F0, rigorous two-sided bounds, and what survives of N_T <= F0 + sqrt(Sigma/4pi)"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T16:57:00-05:00
+abstract: >-
+  The time count N_T = exp I(t; X_t) is the number of instants a readout can tell apart when t is read uniformly over a history of length T. For a current of a Markov jump process started in its steady state, the sharp ceiling N_T <= F0 + sqrt(Sigma/4pi), with F0 = 1.14218, had been conjectured at every length; it survived 304,964 exact grid cases and 1,108 quantum cases. It is false. Two-sided bounds on N_T that are rigorous up to a bounded floating-point error (a cell-index lower bound and a uniformisation upper bound) and an adversarial search over detailed-balance networks give a four-state counter with zero entropy production and N_T >= 1.1497 with readout (state, K) at T = 1 and N_T >= 1.1469 with K alone at T = 2, confirmed by three independent routes; a fresh search reaches 1.1572. The excess comes from intermittency: the counter's law changes shape (kurtosis 43 to 3), while a Gaussian with the same variance profile holds 1.1398. What survives: the Gaussian class obeys the ceiling at every length; a counter with a random frozen speed never beats F0; long histories obey N_T ~ sqrt(J^2 T / 4 pi D) <= sqrt(Sigma/4pi) and tend to F0 at equilibrium; 8,750 two-state two-channel networks show no violation; the relaxation price holds in 35,046 ball-arithmetic cases; the uncertainty-relation edge inequality and the reduction lemmas are machine-checked in Lean 4. Open: a universal constant F*.
+keywords: [quantity of time, thermodynamic uncertainty relation, counterexample, Markov jump process, intermittency, rigorous numerics, Lean 4, negative results]
+subjects: [cond-mat.stat-mech, math.PR]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Counting-Ceiling-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Counting-Ceiling-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/counting-ceiling
+page: n-prime/counting-ceiling
+note: "Study CP, companion to How much time is there?"
+bibkey: sulaiman2026countingceiling
+order: 4.56
+pdfSha256: 1dc593172b34c3ce139c8f1d77925d4ccd6636174a5d0875ae914ad8a9af7541
+theme: time
+negatives:
+  - "The sharp counting ceiling N_T <= 1.14218 + sqrt(Sigma/4pi) is false at equilibrium for both readouts: (state, K) up to 1.1572, K alone 1.1469 (registered grid had found no violation)."
+  - "The intended full proof is replaced by proofs in limits and special classes; a universal constant F* remains open."
