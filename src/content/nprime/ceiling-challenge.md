@@ -1,6 +1,6 @@
 ---
 title: "Challenge: beat the time-count ceiling"
-summary: "An open challenge. Find a Markov process, a model clock, whose readout tells apart more moments than its entropy production allows: N_T > 1.142 + √(Σ/4π). The bound is a conjecture. It has survived more than 300,000 exact cases and 200 adversarial searches, but it has no proof. Check a candidate in your browser or with a short open-source script, then submit it through GitHub. Near misses and record shares are listed too."
+summary: "An open challenge. Find a Markov process, a model clock, whose counter tells apart more moments than its entropy production allows: N_T > 1.142 + √(Σ/4π). The bound is a conjecture. It has survived more than 300,000 exact cases and 200 adversarial searches, but it has no proof, and a version that also reads the state was refuted on the day the challenge opened. Check a candidate in your browser or with a short open-source script, then submit it through GitHub. Near misses and record shares are listed too."
 status: Live
 order: 0.607
 theme: time
@@ -19,6 +19,7 @@ parts:
   - { name: "Open-source checker with two exact routes", done: true }
   - { name: "Browser checker and random search", done: true }
   - { name: "Record cases and GitHub submission form", done: true }
+  - { name: "(state, K) version settled: false (equilibrium counterexample)", done: true }
   - { name: "A proof or a counterexample", done: false, state: running, note: "Open. Proofs in limits and special classes are in progress." }
 ---
 <link rel="stylesheet" href="/n-prime/ceiling-challenge/ccx.css">
@@ -45,21 +46,23 @@ The browser checker handles up to 8 states and (largest exit rate × *T*) ≤ 60
 - **Local detailed balance:** *W*<sub>ij</sub> > 0 exactly when *W*<sub>ji</sub> > 0.
 - **Steady start:** the process starts in its stationary law π.
 - **Counter:** an integer current *K*<sub>t</sub> starts at *K*<sub>0</sub> = 0 and adds *C*<sub>ij</sub> on every jump *i* → *j*, with *C*<sub>ji</sub> = −*C*<sub>ij</sub>.
-- **Readout:** *K*<sub>t</sub> alone (`"K"`), or the pair (state, *K*<sub>t</sub>) (`"xK"`).
+- **Readout:** the counter *K*<sub>t</sub> alone (`"K"`).
 - **Moments:** *t* is uniform on [0, *T*].
 - **Σ** is the full-state (Schnakenberg) entropy production over [0, *T*], in nats: Σ = *T* · ½ Σ<sub>ij</sub> (π<sub>i</sub>*W*<sub>ij</sub> − π<sub>j</sub>*W*<sub>ji</sub>) ln(π<sub>i</sub>*W*<sub>ij</sub> / π<sub>j</sub>*W*<sub>ji</sub>).
 
-**Conjecture C2′.** For every such process and every length *T*,
+**Conjecture C2′ (counter readout).** For every such process and every length *T*,
 
 **N<sub>T</sub> ≤ F0 + √(Σ / 4π),  F0 = 1.14218,**
 
 where F0 is the time count of an unbiased counter (a symmetric random walk) as *T* → ∞.
 
-**Status: open.** Proofs in limits and special classes are in progress. For long runs, the leading term √(Σ/4π) follows from the thermodynamic and kinetic uncertainty relations. The sharp form, at every length *T*, is tested but not proven.
+**Status: open for the counter readout.** Proofs in limits and special classes are in progress. For long runs, the leading term √(Σ/4π) follows from the thermodynamic and kinetic uncertainty relations. The sharp form, at every length *T*, is tested but not proven.
+
+**The (state, *K*) version is false.** The conjecture was first stated for two readouts: the counter alone, and the pair (state, *K*<sub>t</sub>). On 14 December 2026 the proof study found an equilibrium counterexample for the pair: a 4-state network with every rate in detailed balance (Σ = 0), rates between 0.0016 and 148, a steady start and *T* = 1. It holds *N*<sub>T</sub> = 1.14968 moments against the ceiling F0 = 1.14218. Read through *K* alone, the same network gives 1.13968, below F0. The state carries information about time that the counter does not, even with no dissipation at all. The checkers still compute `"xK"` cases, but they no longer count for the challenge.
 
 **What counts as a break.** A valid submission that the checker reports as a **violation**: every numerical route and every resolution must put *N*<sub>T</sub> above the ceiling by more than 10<sup>−4</sup>. A confirmed break would refute the conjecture. It would be recorded here, in the [theory ledger](/n-prime/time-theory/) and in every paper that uses the ceiling, with credit to the finder.
 
-**The record share.** Without a break, the next best thing is the largest share of the ceiling, 4π(*N*<sub>T</sub> − F0)²/Σ. A share of 1 would touch the ceiling. The best found so far is **0.60**.
+**The record share.** Without a break, the next best thing is the largest share of the ceiling, 4π(*N*<sub>T</sub> − F0)²/Σ. A share of 1 would touch the ceiling. The best found so far for the counter readout is **0.45**.
 
 ## Challenge B (proven): the relaxation price
 
@@ -82,19 +85,27 @@ This bound cannot be beaten under its conditions, and a deterministic cycle meet
 
 Numbers from the Python checker at its finest resolution (800 time points). Each case is a file in [docs/challenge/examples](https://github.com/nihalunfc/nprime/tree/main/docs/challenge/examples).
 
+Counter readout *K* (the open challenge):
+
 | Record | Process | Σ (nats) | *N*<sub>T</sub> | Ceiling | Margin | Share |
 |---|---|---|---|---|---|---|
-| Closest approach | Unbiased 4-state counter, all rates 10, *T* = 10, readout K | 0 | 1.14159 | 1.14218 | 0.00059 | – |
-| Largest share | 3-state driven network from an adversarial search, *T* ≈ 32, readout (state, K) | 491.3 | 5.9916 | 7.3950 | 1.403 | 0.60 |
-| Largest share, registered grid | 3-state ring, forward rates 10, backward 3, *T* = 10, readout K | 84.28 | 2.8728 | 3.7319 | 0.859 | 0.45 |
+| Closest approach | Unbiased 4-state counter, all rates 10, *T* = 10 | 0 | 1.14159 | 1.14218 | 0.00059 | – |
+| Largest share | 3-state ring, forward rates 10, backward 3, *T* = 10 | 84.28 | 2.8728 | 3.7319 | 0.859 | 0.45 |
 
-**Searched so far, with no violation:** the full registered grid of 304,964 ring cases (3 and 4 states, seven lengths, two readouts), 200 adversarial searches on random 3–5-state networks, 400 non-steady starts, and an earlier stress test of 24 rings, 160 random networks and 12 searches.
+Readout (state, *K*) (refuted):
+
+| Case | Process | Σ (nats) | *N*<sub>T</sub> | Ceiling | Margin | Share |
+|---|---|---|---|---|---|---|
+| Counterexample, 14 Dec 2026 | 4-state complete graph at equilibrium, rates 0.0016–148, *T* = 1 | 0 | 1.14968 | 1.14218 | −0.0075 | – |
+| Largest share before the refutation | 3-state driven network from an adversarial search, *T* ≈ 32 | 491.3 | 5.9916 | 7.3950 | 1.403 | 0.60 |
+
+**Searched before the counterexample, with no violation for either readout:** the full registered grid of 304,964 ring cases (3 and 4 states, seven lengths, two readouts), 200 adversarial searches on random 3–5-state networks, 400 non-steady starts, and an earlier stress test of 24 rings, 160 random networks and 12 searches.
 
 **Submissions:** none yet (the challenge opened on 14 December 2026). Every valid submission will be listed here with credit, including near misses.
 
 ## Hints
 
-- The ceiling is tight only as Σ → 0, where an unbiased counter approaches F0 from below. Away from equilibrium the margins grow: no case with Σ ≥ 1, 5 or 20 came closer than 0.29, 0.59 or 0.71.
+- For the counter, the ceiling is tight only as Σ → 0, where an unbiased counter approaches F0 from below. The (state, *K*) counterexample came from a region the registered search did not cover: a complete graph at equilibrium, short *T*, and rates spread over five orders of magnitude. Whether the counter alone can be pushed past F0 there is the open question. Away from equilibrium the margins grow: no case with Σ ≥ 1, 5 or 20 came closer than 0.29, 0.59 or 0.71.
 - Smooth drift–diffusion stays far inside the ceiling. At Péclet number 8 it gives *N*<sub>T</sub> = 1.42 against a ceiling of 1.94, and at large Péclet number *N*<sub>T</sub> − √(Pe/4π) tends to about 0.41. A break, if one exists, is more likely to come from lattice or multi-state effects near equilibrium at intermediate *T*.
 - *N*<sub>T</sub> depends on the rates only through rate × *T*, so time can be rescaled freely.
 

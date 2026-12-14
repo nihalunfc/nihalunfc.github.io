@@ -9,8 +9,8 @@
   const ta = $('#ccx-json'), out = $('#ccx-out'), status = $('#ccx-status'), sel = $('#ccx-example');
   let examples = {}, last = null;
   const LABELS = {
-    'record-share-climb': 'Record: largest share of the ceiling (0.60)',
-    'record-share-grid': 'Record: largest share in the registered grid (0.45)',
+    'record-share-climb': '(state, K) readout, refuted: largest share before the refutation (0.60)',
+    'record-share-grid': 'Record: largest share of the ceiling (0.45)',
     'record-margin-equilibrium': 'Record: closest approach (equilibrium counter)',
     'relaxation-cycle': 'Relaxation price: deterministic cycle (equality)',
     'relaxation-lazy': 'Relaxation price: lazy 3-state chain',
@@ -22,7 +22,7 @@
   fetch('/n-prime/ceiling-challenge/examples.json').then((r) => r.json()).then((ex) => {
     examples = ex;
     for (const k of Object.keys(ex)) { const o = document.createElement('option'); o.value = k; o.textContent = LABELS[k] || k; sel.appendChild(o); }
-    sel.value = 'record-share-climb'; ta.value = compact(ex[sel.value]);
+    sel.value = 'record-share-grid'; ta.value = compact(ex[sel.value]);
   }).catch(() => { status.textContent = 'Could not load the examples; paste a submission instead.'; });
   sel.addEventListener('change', () => { if (examples[sel.value]) { ta.value = compact(examples[sel.value]); out.innerHTML = ''; } });
 
@@ -74,12 +74,12 @@
         }
         const rmax = Math.max(...W.map((r) => r.reduce((a, b) => a + b, 0)));
         const T = +(Math.min([2, 8, 20, 40][Math.floor(Math.random() * 4)], 120 / rmax)).toFixed(3);
-        const sub = { kind: 'counter', name: 'random search (browser)', rates: W, currents: C, T, readout: Math.random() < 0.5 ? 'K' : 'xK' };
+        const sub = { kind: 'counter', name: 'random search (browser)', rates: W, currents: C, T, readout: 'K' };
         const r = CC.check(sub, 100);
         if (r.valid && (!best || r.share > best.r.share)) best = { sub, r };
       }
       if (best) { ta.value = compact(best.sub); render(best.sub, best.r); }
-      status.textContent = `Best of 40 by share of the ceiling, in ${((performance.now() - t) / 1000).toFixed(1)} s. The record is 0.60.`;
+      status.textContent = `Best of 40 by share of the ceiling, in ${((performance.now() - t) / 1000).toFixed(1)} s. The record is 0.45.`;
     }, 30);
   });
 

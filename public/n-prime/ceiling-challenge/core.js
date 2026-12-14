@@ -142,9 +142,10 @@
     const NT = runs[1].NT, margin = ceiling - NT;
     const share = NT > F0 && Sigma > 1e-12 ? 4 * Math.PI * (NT - F0) ** 2 / Sigma : 0;
     const all = runs.every((r) => r.margin < -TOL), some = runs.some((r) => r.margin < -TOL);
+    const xk = s.readout === 'xK';
     return { valid: true, kind: 'counter', d: s.rates.length, T: s.T, readout: s.readout, stationary: pi, Sigma, NT, ceiling, margin,
-      share, runs, violation: all, candidate: some && !all,
-      verdict: all ? 'VIOLATION in the browser check. Confirm with the Python checker and submit it.'
+      share, runs, violation: all && !xk, candidate: some && !all && !xk, beatsCeiling: all,
+      verdict: xk ? 'Readout (state, K) is outside the open challenge: the ceiling is false for it (equilibrium counterexample, 14 Dec 2026). ' + (all ? 'This case beats the ceiling.' : 'This case stays below it.') : all ? 'VIOLATION in the browser check. Confirm with the Python checker and submit it.'
         : some ? 'CANDIDATE: some runs fall below the ceiling. Run the Python checker.' : 'No violation: N_T is below the ceiling.' };
   }
 
