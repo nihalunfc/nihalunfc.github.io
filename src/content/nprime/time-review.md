@@ -5,15 +5,23 @@ status: Live
 order: 0.601
 theme: time
 date: 2026-12-14T15:19:00-05:00
-updated: 2026-12-14T15:19:00-05:00
+updated: 2026-12-14T17:31:00-05:00
 links:
-  - { label: "Review draft v0.1 (PDF)", href: "/downloads/science/n-prime/Time-Review-Paper-v0.1.pdf" }
-  - { label: "Review source (.tar.gz)", href: "/downloads/science/n-prime/Time-Review-Paper-v0.1-source.tar.gz" }
+  - { label: "Review draft v1.0 (PDF)", href: "/downloads/science/n-prime/Time-Review-Paper-v1.0.pdf" }
+  - { label: "Review source (.tar.gz)", href: "/downloads/science/n-prime/Time-Review-Paper-v1.0-source.tar.gz" }
+  - { label: "The counting ceiling: proofs and counterexamples", href: "/n-prime/counting-ceiling/" }
   - { label: "The theory ledger", href: "/n-prime/time-theory/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
   - { label: "Thirteen tests", href: "/n-prime/time-tests/" }
   - { label: "Negative and null results", href: "/n-prime/negative-results/" }
 versions:
+  - version: "1.0"
+    time: 2026-12-14T17:31:00-05:00
+    pdf: /downloads/science/n-prime/Time-Review-Paper-v1.0.pdf
+    changes:
+      - "Review v1.0, 18 pages: adds the results of the studies run on 14 December (uniqueness of the measure, event ceiling, refutation of the sharp counting ceiling, two currencies of excess entropy, partial readouts, laws of physics in count form, graded brain states, felt duration, the Big Bang tests, a coherent ring clock, why one nat)."
+      - "PDF SHA-256 2f8e6667f06d9c745cdb0898c71746edede96a2bbbefe505784629c0fcc5c895"
+      - "Source bundle SHA-256 1845e7a7b4596d7cee07135cfc737e9263ff5759ea5aeb38337a4598b70eaee8"
   - version: "0.1"
     time: 2026-12-14T15:19:00-05:00
     pdf: /downloads/science/n-prime/Time-Review-Paper-v0.1.pdf
@@ -27,7 +35,7 @@ parts:
   - { name: "Primes and Riemann zeros as clocks", done: true }
   - { name: "Every registered test on data, with verdicts", done: true }
   - { name: "Failures and open problems", done: true }
-  - { name: "Results of the studies running on 14 December", done: false }
+  - { name: "Results of the studies run on 14 December", done: true }
 ---
 **Review.** Nihal Vellaramkallingal Sulaiman, 14 December 2026.
 
@@ -37,14 +45,14 @@ parts:
 
 ## What the review covers
 
-1. **Framework.** Four axioms, where the definition came from (the cavity model, where `$N_T - 1 = S/(k\ln x)$` exactly) and the prior work it builds on (Monti and ten Wolde for the count of time points; Roldán et al. for the arrow floor; Esposito and Van den Broeck for the non-adiabatic entropy).
-2. **Structure of the count.** Bounds, coarse-graining, mean novelty, reversal invariance (the count measures duration, not direction) and a second law for accumulated time.
-3. **What instants cost.** Bounded memories get time only while relaxing (proved, machine-checked); counters as a square root of entropy production in the long run (the sharper every-length ceiling `$F_0+\sqrt{\Sigma/4\pi}$` survived 304,964 registered cases, then fell to small equilibrium counterexamples found on 14 December; the next version of the review reports this); time-stamped records linearly; resonators beat the counter ceiling by `$2Q$`; quantum clocks have their own ceiling and an exact ideal value.
+1. **Framework.** Axioms, where the definition came from (the cavity model, where `$N_T - 1 = S/(k\ln x)$` exactly), the prior work it builds on (Monti and ten Wolde for the count of time points; Roldán et al. for the arrow floor; Esposito and Van den Broeck for the non-adiabatic entropy), and a uniqueness theorem: five natural requirements leave exactly `$e^{I(t;X_t)}$`.
+2. **Structure of the count.** Bounds, coarse-graining, mean novelty, reversal invariance (the count measures duration, not direction), and a second law for accumulated time, with its repair for observers who see only part of the state.
+3. **What instants cost.** Bounded memories get time only while relaxing (proved, machine-checked). Counters grow as a square root of entropy production in the long run and no faster than their event rate allows (which recovers Meier et al.'s accuracy–resolution trade-off). The sharper every-length ceiling `$F_0+\sqrt{\Sigma/4\pi}$` survived 304,964 registered cases, then fell to small equilibrium counterexamples. Time-stamped records give time linearly; resonators beat the counter ceiling by `$2Q$`; coherence turns into time without being spent, so coherent clocks behave as records and classical ones as counters.
 4. **Duration and direction.** Direction is cheaper than duration: 1.758 nats fix the direction at 90%, while two instants cost about 29 nats.
 5. **The primes and the zeros as clocks.** The primes hold a fraction approaching `$e^{\gamma-1}$` of their ticks; six forecasts registered before computing, from `$10^{10}$` to `$4\times10^{18}$`, all hit. The Riemann zeros tick far more regularly (0.9126).
-6. **Every test on data,** in one table: colloids, satellite clocks, pulsars, ice cores, living clocks, the brain, motors, tree rings, oscillators, erasure.
+6. **Every test on data,** in one table: colloids, satellite clocks, a quantum-dot clock, pulsars, ice cores, tree rings, living clocks, felt duration, the brain under anaesthesia and in sleep, motors, oscillators, erasure, and cosmological data on the Big Bang, dark energy and dark matter.
 7. **What failed and what it taught,** and the **open problems** in order of importance.
 
 ## Status
 
-Draft v0.1. Several studies started on 14 December (a proof attempt for the counting ceiling, the quantum coherence result, a brain test with anaesthesia depth, a better clock, a uniqueness theorem, the universe's origin, physics laws in count form) are marked **in progress** in the PDF and will be folded into the next version as they finish.
+Draft v1.0 (14 December 2026, 5:31 PM ET). It folds in every study run on 14 December. Earlier version: v0.1 (3:19 PM ET).
