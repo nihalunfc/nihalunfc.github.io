@@ -15,6 +15,8 @@ links:
 ---
 **By Nihal Vellaramkallingal Sulaiman**, Independent Researcher · ORCID [0009-0006-6065-5369](https://orcid.org/0009-0006-6065-5369) · 10 December 2026
 
+*Short version (14 December 2026): [three ideas in brief](/n-prime/in-brief/), with the newest results on what pays for time.*
+
 This page tells one story from my research in ordinary language: how the prime numbers, entropy, emergence and time turn out to be connected. It has almost no equations. Every number below comes from a paper with its own code and data, and each section links to the full version. Where an idea is someone else's, I say so, and the last sections list what did not work.
 
 ## 1. The question
