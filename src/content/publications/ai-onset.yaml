@@ -1,0 +1,35 @@
+title: "Do abilities in AI models switch on at one nat? A pre-registered test of emergent abilities against shuffled answer parts"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T17:02:00-05:00
+abstract: >-
+  A macro is emergent when its law carries at least one nat of information beyond the same macro built from independently shuffled parts.
+  The test is applied, with pass/fail rules committed before any model was trained, to abilities of neural networks: the parts are the
+  sub-decisions of one answer, the macro is the number of correct parts, and the shuffle null is exactly the metric-artefact reading of
+  Schaeffer et al. For L binary parts the collective information is at most (L-1) ln 2, reached only by all-or-none answers at 50%, so one nat
+  needs L >= 3 and appears only during a switch. Pre-registered verdict: not supported. Small transformers trained on multi-digit addition,
+  modular addition with bit heads and induction copying switch sharply with nearly independent parts (largest C 0.007, 0.22, 0.001 nats).
+  In the BIG-bench logs of the BIG-G models, C passes one nat at 244m parameters (up to 3.89 nats), but the answers are copies of listed
+  choices, and only 5 of 12 sub-tasks meet the rule. A positive control carries 1.57 nats when its own answers are fed back and none under
+  teacher forcing. Pythia LAMBADA accuracy is one smooth function of per-token loss (R^2 = 0.9985). One nat in an answer marks a shared
+  choice behind its parts, not the arrival of a skill.
+keywords: [emergent abilities, large language models, BIG-bench, Pythia, grokking, induction heads, emergence, collective information, metric artefact, pre-registration, negative results]
+subjects: [cs.LG, cs.CL, stat.ML]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/AI-Onset-Paper-v1.0.pdf
+source: /downloads/science/n-prime/AI-Onset-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/ai-onset
+page: n-prime/ai-onset
+note: "Study AI1, companion to When is something emergent?"
+bibkey: sulaiman2026aionset
+order: 4.62
+pdfSha256: 3e51dce0b3c6b68e8172dcfe34bb47ddaf9f371ef39d41c17558aadb3c986ece
+theme: emergence
+result: negative
+negatives:
+  - "No own model reached one nat: addition 0 of 8 runs, modular addition with bit heads 0 of 3, induction copying 0 of 3 (test H1 failed in all three)."
+  - "In BIG-bench only 5 of 12 sub-tasks had one nat next to their 50% crossing (test H6 failed); where one nat appears, the answers are copies of listed choices."
+  - "A single smooth curve in training compute fitted only 4 of 9 Pythia tasks (test H7b failed)."
