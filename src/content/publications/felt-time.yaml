@@ -1,0 +1,26 @@
+title: "Does felt time count instants? A pre-registered test of the time count against human duration judgements"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T15:45:00-05:00
+abstract: >-
+  The quantity of time held by a history, N_T = exp I(t; X_t) with t uniform over it, counts the instants the history lets one tell apart. If felt duration were a reading of this count, a stream with more distinguishable content should feel longer at the same clock time, as storage-size and salient-change models of time perception propose. Five hypotheses were registered before the outcomes were opened and tested on open data from 23 people who judged yoked blocks (identical clock time) of a single picture, a watched picture stream and a self-scrolled picture stream, with eye tracking and recognition memory. The count of the picture stream is exact and parameter-free. The hypothesis failed in the opposite direction: about twelve distinguishable pictures felt 22% shorter than one picture over the same clock time (22 of 23 people), scrolling felt shorter still, recognition was better when scrolling, and people whose fixations increased most while scrolling compressed time most. Across 799 blocks felt duration follows E ∝ T^0.96 N^-0.11 (post hoc). For prospective judgements felt duration is not the time count of the experienced stream; it behaves as if instants spent on content are taken from instants spent on time. A post-diction on working-memory timing data has the signs this budget reading expects. Retrospective judgements remain untested.
+keywords: [time perception, subjective duration, quantity of time, information, attentional gate, storage-size model, pre-registration, negative results]
+subjects: [q-bio.NC, physics.data-an]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Felt-Time-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Felt-Time-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/felt-time
+page: n-prime/felt-time
+note: "Study FT, consciousness and the time count"
+bibkey: sulaiman2026felttime
+order: 4.57
+pdfSha256: 53eee6a6dc1936d34e54e552dbd3a5e7a6e8708c708da9b0498503e1174035c2
+theme: time
+negatives:
+  - "A picture stream felt 22% shorter than one picture over the same clock time (registered: longer)."
+  - "Scrolling, with the same pictures and timing as watching, felt 7% shorter (registered: no difference)."
+  - "Recognition was better, not worse, after scrolling, and more fixations went with more compression (registered: retained instants explain the compression)."
+  - "The count exponent is negative, beta = -0.10 (registered: between 0 and 1)."
