@@ -27,7 +27,7 @@ page: n-prime/big-bang
 note: "Study BB1, six pre-registered tests on DESI DR2, Planck, Pantheon+, DES-Y5, SPARC and FIRAS."
 bibkey: sulaiman2026bigbang
 order: 8.1
-pdfSha256: 08dc65b6004bf3a817630fe9fd6bc19bf35d5559541d544fe42b1a646a404f1c
+pdfSha256: 5846d9b26f875f221ede4ec93bd0de50ddc4ee52ddc7b9a9341deb1a95f0e2a5
 theme: physics
 negatives:
   - "Dark matter as entropic (horizon) gravity fails at recombination: without cold dark matter the Planck TT peaks miss by Δχ² = 42,380."

@@ -5,7 +5,7 @@ status: Live
 order: 6.87
 theme: physics
 date: 2026-12-14T15:50:00-05:00
-updated: 2026-12-14T15:50:00-05:00
+updated: 2026-12-14T16:26:00-05:00
 links:
   - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Big-Bang-Zero-Of-The-Count-Paper-v1.0.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Big-Bang-Zero-Of-The-Count-Paper-v1.0-source.tar.gz" }
@@ -23,8 +23,8 @@ versions:
     pdf: /downloads/science/n-prime/Big-Bang-Zero-Of-The-Count-Paper-v1.0.pdf
     changes:
       - "Paper draft v1.0 (Nihal Vellaramkallingal Sulaiman): the account, the time count of the universe, six pre-registered tests, forecasts."
-      - "PDF SHA-256 08dc65b6004bf3a817630fe9fd6bc19bf35d5559541d544fe42b1a646a404f1c"
-      - "Source bundle SHA-256 8dac710ec8c673e140b003dcbcec9497e983af5dd29b8a51325c9d39e465b6ef"
+      - "PDF SHA-256 5846d9b26f875f221ede4ec93bd0de50ddc4ee52ddc7b9a9341deb1a95f0e2a5"
+      - "Source bundle SHA-256 ba5c7df44fbff8e665a9918e370be641fc7d1476fbeb34f2afea3dd995bdb0c9"
 parts:
   - { name: "Six tests registered before any fit (3:10 PM ET)", done: true }
   - { name: "Origin: the time count of the universe, finite both ways", done: true }
@@ -32,7 +32,7 @@ parts:
   - { name: "Dark energy: never-phantom rule and entropic relaxation model", done: true }
   - { name: "Dark matter: galaxy acceleration scale and CMB peaks without dark matter", done: true }
   - { name: "CMB: is the first record kept? (FIRAS)", done: true }
-  - { name: "Rerun from scratch and double-check", done: false, state: running, note: "Second full run in progress" }
+  - { name: "Rerun from scratch and double-check: every fit, χ² and verdict reproduced", done: true }
   - { name: "Origin test on CMB maps (no records from before the Big Bang)", done: false, state: limit, note: "Needs the full Planck maps (gigabytes, host not reachable from the sandbox); published Hawking-point analyses are cited instead" }
   - { name: "Forecasts: DESI DR3 / Euclid phantom test, a0 at high redshift", done: false, state: waiting, note: "Waits on data not yet released" }
 ---
@@ -64,7 +64,7 @@ This is a model built on one thermometer: stars, structure and horizons are othe
 
 ## Six pre-registered tests
 
-The tests and their pass bars were [committed before any fit was run](https://github.com/nihalunfc/nprime/blob/main/docs/research/BIGBANG_PREREG.md).
+The tests and their pass bars were [committed before any fit was run](https://github.com/nihalunfc/nprime/blob/main/docs/research/BIGBANG_PREREG.md). A second full run of the whole pipeline reproduced every best fit, every χ² and all six verdicts exactly ([check](https://github.com/nihalunfc/nprime/blob/main/docs/results/BB1_rerun_check.json)).
 
 | Test | What it asks | Data | Result | Verdict |
 |---|---|---|---|---|
@@ -109,4 +109,4 @@ The CMB settles it. With only ordinary matter, neutrinos and Λ, no choice of pa
 
 ## Credits and prior work
 
-Expansion as the drive toward holographic equipartition: Padmanabhan (2012). Thermodynamics of spacetime: Jacobson (1995). Entropic and emergent gravity: Verlinde (2011, 2016). Horizon generalised second law: Davies (1987). Janus point: Barbour, Koslowski & Mercati (2014); Carroll & Chen (2004). Conformal cyclic cosmology: Penrose. Holographic dark energy: Li (2004), which the [cosmology study](/n-prime/cosmology/) found excluded. Running vacuum: Solà. The galaxy scale a₀ ≈ cH₀/2π: Milgrom (1983). What is new here: the time count of the universe and its finiteness in both directions, the Big Bang as the zero of the count, the entropic relaxation bound, and the six tests run together on one pipeline.
+Expansion as the drive toward holographic equipartition: Padmanabhan (2012). Thermodynamics of spacetime: Jacobson (1995). Entropic and emergent gravity: Verlinde (2011, 2016). Horizon generalised second law: Davies (1987). Janus point: Barbour, Koslowski & Mercati (2014); Carroll & Chen (2004). Conformal cyclic cosmology: Penrose. Holographic dark energy: Li (2004), which the [cosmology study](/n-prime/cosmology/) found excluded. Running vacuum: Solà. The galaxy scale a₀ ≈ cH₀/2π: Milgrom (1983). The sibling [DEAD model](/n-prime/dead-model/) reads expansion as selection among places (a Price equation for local expansion rates). What is new here: the time count of the universe and its finiteness in both directions, the Big Bang as the zero of the count, the entropic relaxation bound, and the six tests run together on one pipeline.
