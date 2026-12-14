@@ -5,16 +5,18 @@ status: Live
 order: 0.66
 theme: emergence
 date: 2026-12-14T15:40:00-05:00
-updated: 2026-12-14T15:40:00-05:00
+updated: 2026-12-14T16:05:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/DEAD-Model-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/DEAD-Model-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/DEAD-Model-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/DEAD-Model-Paper-v1.1-source.tar.gz" }
   - { label: "Pre-registration (committed before any run)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/DEAD_MODEL_PREREG.md" }
   - { label: "Code and write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/DEAD_MODEL.md" }
   - { label: "All numbers (JSON)", href: "/n-prime/dead-model/results.json" }
   - { label: "When is something emergent? (one-nat rule, hierarchy theorem)", href: "/n-prime/emergence-theory/" }
   - { label: "The universe as an entropy optimisation", href: "/n-prime/entropy-optimisation/" }
   - { label: "Which entropy pays for time? (relaxation price)", href: "/n-prime/time-theory/" }
+  - { label: "The universe's origin in entropy and time", href: "/n-prime/big-bang/" }
+  - { label: "Origin of life as a one-nat onset", href: "/n-prime/life-onset/" }
 parts:
   - { name: "Definition, controls, variables and boundaries", done: true }
   - { name: "Literature review (self-organisation to causal sets)", done: true }
@@ -23,8 +25,17 @@ parts:
   - { name: "Model C: universe of patches, replicator and Price identity", done: true }
   - { name: "Model D: when emergent macros govern the future", done: true }
   - { name: "Paper draft v1.0", done: true }
+  - { name: "Independent rerun with a second seed", done: true }
   - { name: "Robust (median) local mixing; causal-set growth retrodiction (next)", done: false }
 versions:
+  - version: "1.1"
+    time: 2026-12-14T16:05:00-05:00
+    pdf: /downloads/science/n-prime/DEAD-Model-Paper-v1.1.pdf
+    changes:
+      - "Independent rerun of all four models with a second seed: every headline result reproduced (hub held more instants in 11 of 12 settings instead of 12 of 12)."
+      - "Companion results from the origin-of-life and Big Bang studies cited. 14 pages."
+      - "PDF SHA-256 a23e33b462ff74e91a02c15fd2fbe2c68bba448b57d2de58c4aa3bcf85fdb8e3"
+      - "Source bundle SHA-256 800aa6d80adb748bc36a54746b7be4047024be7ce45fb0fefa896fce03a328e5"
   - version: "1.0"
     time: 2026-12-14T15:40:00-05:00
     pdf: /downloads/science/n-prime/DEAD-Model-Paper-v1.0.pdf
@@ -169,6 +180,21 @@ Three tests can decide whether the universe is open or closed, and they need not
 - **B3:** off by one; the exact light cone is t − 1.
 - **B4:** loss of the past is set by light speed, not by flux.
 - **C3:** collapse loses less information than predicted.
+
+## Double-check
+
+All four models were rerun from scratch with a second random seed. Every headline result reproduced:
+
+- local rules beat the hub in 72 of 72 settings;
+- the hub won only in the slowest, mostly global world;
+- polycentric stayed within 0.01 of the better architecture in 69 of 72;
+- stuck sensors hurt local rules more in 12 of 12;
+- the retrodiction horizons were again 8 against 10;
+- the 2D Ising macro closed near the transition.
+
+The only change: the hub held more instants after a shock in 11 of 12 settings instead of 12 of 12. Models B and the Curie–Weiss part of D are exact and do not depend on the seed.
+
+**Related.** A companion study of [self-sustaining chemistry](/n-prime/life-onset/) found the same pattern for random loss. A decentralised autocatalytic set survives losing a random molecule 98.8% of the time, against 90.5% when all its catalysis sits on one hub. The [origin-of-the-universe study](/n-prime/big-bang/) covers the background expansion; the patches here add only the averaging.
 
 ## Limits
 
