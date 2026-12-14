@@ -1,0 +1,34 @@
+title: "Does sleep switch on emergent brain-wide order, and do tissues build order from the inside out? Two pre-registered tests of the one-nat emergence criterion on open recordings"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T15:40:00-05:00
+abstract: >-
+  A level of a system is emergent when the law of its summed activity carries at least one nat beyond the same parts shuffled. Two open
+  predictions of this criterion are tested, pre-registered, on open data. In 36 sleep sessions with thalamus, post-subiculum, prefrontal
+  cortex and frontal neocortex, NREM sleep is more collective than waking in all 36. None reaches one nat (largest 0.36), only 12 of 55
+  eligible wake-to-NREM onsets are abrupt, and the brain total is never two-state: not supported. A new, sampling-independent test passes:
+  NREM collective information grows linearly with the number of neurons used (33 of 36), and in neocortex one nat is projected at a median
+  of 590 neurons. In 7 developing cortical cultures recorded daily (110 recordings), the whole tissue is emergent on the last day in none:
+  not supported. Yet no recording has an emergent tissue without emergent patches, patches cross first wherever anything crosses, and
+  the coupling between patches grows with the order inside them (rho = 0.50, p = 4e-8). Order builds from the inside out, but in these
+  cultures emergent patches did not make an emergent tissue.
+keywords: [emergence, collective information, sleep, thalamus, neocortex, neuronal cultures, hierarchy, pre-registration, negative result]
+subjects: [q-bio.NC, cond-mat.stat-mech]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Sleep-Emergence-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Sleep-Emergence-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/sleep-emergence
+page: n-prime/sleep-emergence
+note: "Pre-registered; three open data sets; both headline predictions fail."
+bibkey: sulaiman2026sleepemergence
+order: 4.6
+pdfSha256: e9b69d57fd56b2dfbe235f715342da37af412e83f5db02d927d82497f7150274
+theme: emergence
+result: negative
+negatives:
+  - "Natural sleep never reached one nat of brain-wide order in 36 sessions with thalamus and neocortex (largest 0.36 nats)."
+  - "Only 12 of 55 eligible falling-asleep transitions were abrupt; the brain total was never two-state."
+  - "The whole tissue of developing cultures was emergent on its last day in 0 of 7 cultures."

@@ -12,6 +12,7 @@ links:
   - { label: "Every number (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/G5_sleep_time.json" }
   - { label: "Summary per session (JSON)", href: "/n-prime/sleep-time/summary.json" }
   - { label: "Re-test of the entropy result (study TD)", href: "/n-prime/time-dissipation/" }
+  - { label: "Sleep with thalamus and neocortex, cells to tissue (study SE1)", href: "/n-prime/sleep-emergence/" }
   - { label: "Anaesthesia test (study G4)", href: "/n-prime/brain-onset/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
   - { label: "When is something emergent?", href: "/n-prime/emergence-theory/" }
