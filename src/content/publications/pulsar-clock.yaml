@@ -30,3 +30,8 @@ theme: time
 doi: "10.5281/zenodo.25178148"
 conceptDoi: "10.5281/zenodo.25178147"
 zenodo: https://zenodo.org/records/25178148
+negatives:
+  - "Pre-registered P1 failed: 72% of millisecond pulsars, not the predicted 80%, grow almost linearly in instants (b ≥ 0.85)."
+  - "Pre-registered P2 failed: young pulsars were predicted to grow slower (b < 0.7), and Vela missed the line (b = 0.735; J0007+7303 met it at 0.693); the growth exponent is biased upwards by about 0.1 for red noise, as a registered control showed."
+  - "Pre-registered P5 failed: millisecond pulsars keep 36% of their precision out of sample, not the predicted 50% or more."
+  - "Pre-registered P6 failed: no pulsar beats a white-noise caesium clock over nine years."

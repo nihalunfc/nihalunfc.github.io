@@ -29,3 +29,6 @@ theme: emergence
 doi: "10.5281/zenodo.25178177"
 conceptDoi: "10.5281/zenodo.25178176"
 zenodo: https://zenodo.org/records/25178177
+negatives:
+  - "Altermagnetic order does not emerge differently from its parent antiferromagnet: the one-nat onset ratio is 0.91–1.18 with no trend."
+  - "The spin-split bands form no second emergent level: they carry the order's nats one to one."

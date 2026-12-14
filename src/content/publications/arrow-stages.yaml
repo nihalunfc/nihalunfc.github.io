@@ -33,3 +33,5 @@ theme: emergence
 doi: "10.5281/zenodo.25178119"
 conceptDoi: "10.5281/zenodo.25178118"
 zenodo: https://zenodo.org/records/25178119
+negatives:
+  - "The arrow of time is not created level by level: going up a level never adds arrow (the ledger theorem), and the data obey one budget at every level, so staged emergence of the arrow itself is not supported; the arrow is only re-expressed in new collective variables."
