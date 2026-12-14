@@ -32,7 +32,7 @@ parts:
   - { name: "Dark energy: never-phantom rule and entropic relaxation model", done: true }
   - { name: "Dark matter: galaxy acceleration scale and CMB peaks without dark matter", done: true }
   - { name: "CMB: is the first record kept? (FIRAS)", done: true }
-  - { name: "Rerun from scratch and double-check", done: true }
+  - { name: "Rerun from scratch and double-check", done: false, state: running, note: "Second full run in progress" }
   - { name: "Origin test on CMB maps (no records from before the Big Bang)", done: false, state: limit, note: "Needs the full Planck maps (gigabytes, host not reachable from the sandbox); published Hawking-point analyses are cited instead" }
   - { name: "Forecasts: DESI DR3 / Euclid phantom test, a0 at high redshift", done: false, state: waiting, note: "Waits on data not yet released" }
 ---
