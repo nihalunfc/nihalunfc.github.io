@@ -1,0 +1,36 @@
+title: "Entropy, onsets and spectra in public collider data: twelve pre-registered tests on CERN open data and HEPData"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T00:50:00-05:00
+abstract: >-
+  Twelve questions linking entropy, time, emergence and spectral statistics to particle collisions were registered before any number
+  was computed and answered with CERN Open Data (CMS dimuon and four-lepton candidates) and HEPData tables (CMS, ALICE, NA49). The
+  entropy of the charged-hadron count grows as 0.923 ln<n> and sits at 98.0-99.9% of the maximum for its mean. The whole event carries
+  0.55, 0.65 and 0.74 nats beyond independent rapidity slices at 0.9, 2.36 and 7 TeV: rising, but below one nat. At the CERN SPS the
+  kink in pion production (F = 1.59) comes before nucleus-nucleus collisions first out-produce proton-proton ones (F = 2.42). Tsallis
+  q-1 does not fall as 1/N. The hadron spectrum has spacing ratio 0.512 +- 0.041: GOE-like, not GUE and not Poisson. Fireball lifetimes
+  scale as (dN/deta)^0.284 across energies, pp source sizes only as (dN/deta)^0.17. CMS four-lepton candidates give m_H = 123.7
+  [122.6, 124.8] GeV and exclude the two-loop estimate of 129 GeV at 3.2 sigma. Nine decisions pass, six fail or partly fail, two
+  cannot be made with open data.
+keywords: [CERN open data, HEPData, multiplicity distributions, entanglement entropy, HBT, onset of deconfinement, emergence, spacing ratio, GOE, glueball, Higgs mass, Benford, pre-registration]
+subjects: [hep-ph, nucl-th, physics.data-an]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/CERN-Open-Data-Paper-v1.0.pdf
+source: /downloads/science/n-prime/CERN-Open-Data-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/cern-more
+page: n-prime/cern-more
+note: "Collider data against the project's entropy, emergence and spectrum results."
+bibkey: sulaiman2026cernopendata
+order: 99
+pdfSha256: 3f84872b62647a24232251928646c5a91b89ca2449b0f4a96fd14ce8b694e569
+theme: physics
+negatives:
+  - "The whole collision carries 0.55-0.74 nats beyond its rapidity slices, short of the one nat the emergence rule asks for."
+  - "The onset of deconfinement (F = 1.59) comes before nuclei out-produce independent nucleons (F = 2.42)."
+  - "Tsallis q-1 does not fall as 1/N, so it is not a heat-bath thermalisation clock."
+  - "pp source sizes grow as (dN/deta)^0.17, not the one-third volume law."
+  - "The CMS four-lepton events exclude the two-loop Higgs estimate of 129 GeV at 3.2 sigma."
+  - "Energy and longitudinal momentum of CMS muons do not follow Benford's law."
