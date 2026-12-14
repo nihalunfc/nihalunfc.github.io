@@ -1,14 +1,14 @@
 ---
 title: "The sharp counting ceiling fails at equilibrium"
-summary: "The conjectured ceiling N_T ≤ 1.142 + √(Σ/4π) on how many moments a counter can tell apart is false. A four-state counter at equilibrium, which produces no entropy, holds up to 1.157 moments. The excess comes from intermittency. What survives: Gaussian counters, frozen-speed counters, long histories, a certified sweep of 8,750 small networks, and a machine-checked uncertainty-relation step."
+summary: "The conjectured ceiling N_T ≤ 1.142 + √(Σ/4π) on how many moments a counter can tell apart is false. A four-state counter at equilibrium, which produces no entropy, holds up to 1.20 moments. The excess comes from intermittency. What survives: Gaussian counters, frozen-speed counters, long histories, a certified sweep of 8,750 small networks, and a machine-checked uncertainty-relation step."
 status: Live
 order: 0.607
 theme: time
 date: 2026-12-14T16:57:00-05:00
-updated: 2026-12-14T16:57:00-05:00
+updated: 2026-12-14T17:03:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Counting-Ceiling-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Counting-Ceiling-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Counting-Ceiling-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Counting-Ceiling-Paper-v1.1-source.tar.gz" }
   - { label: "Study note and verdicts (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CEILING_PROOF.md" }
   - { label: "The counterexample network (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/CP_counterexample_net.json" }
   - { label: "Code: nprime/cp_*.py (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/nprime" }
@@ -16,6 +16,13 @@ links:
   - { label: "Thirteen tests of the theory", href: "/n-prime/time-tests/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
 versions:
+  - version: "1.1"
+    time: 2026-12-14T17:03:00-05:00
+    pdf: /downloads/science/n-prime/Counting-Ceiling-Paper-v1.1.pdf
+    changes:
+      - "Rate-spread record: with rates up to about 3,000, an equilibrium counter holds 1.1996 (state and count) and 1.1815 (count alone); the excess grows with the spread of time scales."
+      - "PDF SHA-256 702575607ddb57dadd0c4e08ce532a20bea9097e6d213735bd12a1ec7889555a"
+      - "Source bundle SHA-256 9025f45a08e4566c99a2e84ab3bbfe37fc494ab38bc68d9ab51e4ba36351eef4"
   - version: "1.0"
     time: 2026-12-14T16:57:00-05:00
     pdf: /downloads/science/n-prime/Counting-Ceiling-Paper-v1.0.pdf
@@ -28,13 +35,14 @@ parts:
   - { name: "Counterexample at equilibrium, both readouts, three independent routes", done: true }
   - { name: "Surviving results: Gaussian class, frozen speed, long histories, certified sweep", done: true }
   - { name: "Machine-checked steps (Lean 4)", done: true }
+  - { name: "Rate-spread record: 1.1996 (state and count), 1.1815 (count alone)", done: true }
   - { name: "A universal constant F* (open)", done: false }
 ---
 **Study CP.** Nihal Vellaramkallingal Sulaiman, 14 December 2026.
 
 **The question.** A counter (a motor stepping along a track, a clock hand, a running tally) tells moments apart by how far it has moved. The [quantity-of-time theory](/n-prime/quantity-of-time/) counts those moments as N_T and says what they cost. Over long histories a counter gains moments as the square root of the entropy it produces, Σ. The sharp form conjectured on top of that was **N_T ≤ 1.142 + √(Σ/4π)** at every length, where 1.142 (F0) is what an unbiased, freely diffusing counter holds at no cost. It had survived 304,964 exact cases and 1,108 quantum cases in the [thirteen tests](/n-prime/time-tests/). This study tried to prove it.
 
-**The answer: it is false.** A counter on four states at equilibrium, with every transition balanced so that it produces no entropy, holds more than 1.142 moments. It holds 1.1497 when the readout is the state together with the count (history length T = 1), and 1.1469 when only the count is read (T = 2). Adversarial searches push the first to 1.1572 on another four-state network, and the second to 1.1470 (T = 2.6).
+**The answer: it is false.** A counter on four states at equilibrium, with every transition balanced so that it produces no entropy, holds more than 1.142 moments. It holds 1.1497 when the readout is the state together with the count (history length T = 1), and 1.1469 when only the count is read (T = 2). Adversarial searches push both higher. With rates spread over five decades, the state with the count reaches 1.1572. Allowing rates up to about 3,000 gives a four-state counter at equilibrium that holds 1.1996 moments with the state and 1.1815 with the count alone. The wider the spread of time scales, the larger the excess.
 
 ![An equilibrium counter beats the ceiling](/n-prime/counting-ceiling/cp1_counterexample.png)
 
@@ -61,7 +69,7 @@ The counter spends 81% of its time in a state where it barely moves, then moves 
 
 ![Gaussian counters stay inside](/n-prime/counting-ceiling/cp3_gaussian.png)
 
-**The open question.** Is there a universal constant F* with N_T ≤ F* + √(Σ/4π) for every counter? The excess needs switching on the same time scale as the history. A frozen speed or fast switching each gives back 1.142. Moments are read evenly in time, so stacking many time scales dilutes their effect. Both points suggest F* is finite, but no proof exists yet. The largest values found so far are 1.1572 (state and count) and 1.1470 (count alone).
+**The open question.** Is there a universal constant F* with N_T ≤ F* + √(Σ/4π) for every counter? The excess needs switching on the same time scale as the history. A frozen speed or fast switching each gives back 1.142. Moments are read evenly in time, so stacking many time scales dilutes their effect. Against this, the excess keeps growing as the time scales spread further apart (1.157 with rates up to 148, 1.200 with rates up to 3,000). Whether any universal F* exists is open.
 
 ## Words used on this page
 
