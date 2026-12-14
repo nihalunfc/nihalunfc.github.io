@@ -41,9 +41,9 @@ versions:
     time: 2026-12-14T00:39:00-05:00
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.6.pdf
     changes:
-      - "Draft, 47 pages. New section 'Two currencies: what entropy buys'. The relaxation price ln N_T ≤ D(p₀‖π) shows that a system with bounded memory is paid for its instants only in relaxation (non-adiabatic) entropy, never in steady housekeeping dissipation (machine-checked). The arrow floor shows that a 90% arrow test needs at least 1.758 nats for any process (machine-checked); 3.29 nats is the weak-drive value. Also: the sharp counting ceiling 1.142 + √(Σ/4π) as a conjecture that survived an exact adversarial search; records need time stamps, not permanence; the fixed-window second law fails for partly hidden systems."
-      - "PDF SHA-256 2d25f115c56d5c7f88268af9536e4bf2a786c9998f1c2aed399578e567190339"
-      - "Source bundle SHA-256 80784a5d32571f7e69ef2f22a33c2a9a30a8d1fdf5c10a305de10f40529584f8"
+      - "Draft, 47 pages. New section 'Two currencies: what entropy buys'. The relaxation price ln N_T ≤ D(p₀‖π), a corollary of known results, shows that a system with bounded memory is paid for its instants only in relaxation (non-adiabatic) entropy, never in steady housekeeping dissipation (machine-checked). The arrow floor of Roldán et al. (2015) gives at least 1.758 nats for a 90% arrow test for any process (machine-checked here), so 3.29 nats is only the weak-drive value. New citations: Monti and ten Wolde (2016) and Monti, Lubensky and ten Wolde (2018) for earlier use of the same mutual information as a count of time points, Nicholson et al. (2020), and Esposito and Van den Broeck (2010). Also: the sharp counting ceiling 1.142 + √(Σ/4π) as a conjecture that survived an exact adversarial search; records need time stamps, not permanence; the fixed-window second law fails for partly hidden systems."
+      - "PDF SHA-256 d17929459ba0636f402f47c79782cfc404c879d544ac833e93be4ce615b105b1"
+      - "Source bundle SHA-256 5b7f542d9c10aa0bed00a6c363afe101d5af6f92f164372eb0634b8d736a0b05"
   - version: "1.5"
     time: 2026-12-08T02:40:00-05:00
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.5.pdf
