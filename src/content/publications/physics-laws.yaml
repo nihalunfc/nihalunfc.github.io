@@ -1,0 +1,40 @@
+title: "Physics in the currency of instants: thermodynamics, Newton, relativity, gravity, light and the forces restated with the time count, and whether entropy can replace t"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T15:25:00-05:00
+abstract: >-
+  The quantity of time of a history is the number of its instants that the system's own state can tell apart, N_T = exp I(t; X_t).
+  The main laws of physics are restated in terms of this count and its prices, separating for each law an exact restatement, a new
+  corollary or bound, and a predicted deviation. No law receives a measurable deviation: the count adds bounds on how much time a
+  system can hold and what each instant costs. New corollaries: in the long run the heat counted across a contact holds no more
+  than 1.142 instants exactly when both sides share a temperature; conserved quantities hold no time; a closed quantum system holds
+  at most exp H(p_E) instants, so a clock cooled towards absolute zero holds none; a frictionless body launched with thermal speed
+  uncertainty holds sqrt(e/2pi) v0/sigma_v instants however long it flies, ranking coasting, forced and dragged clocks at 1.16, 8.54
+  and 12.6 N_T^2 k_B T; time dilation acts on the count as gamma, sqrt(gamma) or not at all by clock class; a laser holds
+  nu sqrt(T/dnu) instants; seeing the weak force's arrow at 90% needs at least 2e4 kaon decays. Entropy as the independent variable
+  removes the rate constants from the laws of precision (spread 13.1x at fixed t, 1.38x at fixed entropy across 80 random clocks), but
+  it stalls in equilibrium and reversible dynamics and runs backwards along one history in 23% of ticks at one nat per tick: t, entropy
+  production and N_T are three variables with three jobs. In reversible dynamics time is paid for by energy spread, and an observer's
+  coarse-graining restores the arrow at the price of instants. The synthesis "equilibrium is the optimum, entropy the distance, time
+  the distinguishable steps" holds as an inequality for Markov systems and fails for reversible and driven steady systems. The
+  mean-energy quantum speed-limit form of the count fails (factor 7.9); the spread form survives as a conjecture.
+keywords: [quantity of time, laws of thermodynamics, Newton's laws, special relativity, general relativity, entropic time, thermal time, quantum speed limit, reversibility, coarse-graining, arrow of time, negative results]
+subjects: [cond-mat.stat-mech, physics.gen-ph, quant-ph]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Physics-In-Instants-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Physics-In-Instants-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/physics-laws
+page: n-prime/physics-laws
+note: "Study PL; no measurable deviation from any law, new bounds for each."
+bibkey: sulaiman2026physicslaws
+order: 4.56
+pdfSha256: 57580b5f96b87cba14e2a861c4112ac24e790703261cf7f43b9aa61abd186683
+theme: time
+negatives:
+  - "No law of physics receives a measurable deviation; the only candidates (horizon entropy as time count) act at the Planck scale."
+  - "Entropy cannot replace t: it stalls in equilibrium and reversible dynamics and runs backwards along one history in 23% of ticks at one nat per tick."
+  - "The mean-energy (Margolus-Levitin) form of the quantum count bound fails, by 2.2 in random cases and 7.9 under search."
+  - "The optimisation synthesis fails for reversible and driven steady systems, and the bound is loose (median 2.5% used)."
