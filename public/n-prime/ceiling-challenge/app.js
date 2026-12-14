@@ -9,6 +9,7 @@
   const ta = $('#ccx-json'), out = $('#ccx-out'), status = $('#ccx-status'), sel = $('#ccx-example');
   let examples = {}, last = null;
   const LABELS = {
+    'counterexample-xK': '(state, K) readout: the equilibrium counterexample (beats the ceiling)',
     'record-share-climb': '(state, K) readout, refuted: largest share before the refutation (0.60)',
     'record-share-grid': 'Record: largest share of the ceiling (0.45)',
     'record-margin-equilibrium': 'Record: closest approach (equilibrium counter)',

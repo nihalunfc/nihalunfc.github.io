@@ -58,7 +58,7 @@ where F0 is the time count of an unbiased counter (a symmetric random walk) as *
 
 **Status: open for the counter readout.** Proofs in limits and special classes are in progress. For long runs, the leading term √(Σ/4π) follows from the thermodynamic and kinetic uncertainty relations. The sharp form, at every length *T*, is tested but not proven.
 
-**The (state, *K*) version is false.** The conjecture was first stated for two readouts: the counter alone, and the pair (state, *K*<sub>t</sub>). On 14 December 2026 the proof study found an equilibrium counterexample for the pair: a 4-state network with every rate in detailed balance (Σ = 0), rates between 0.0016 and 148, a steady start and *T* = 1. It holds *N*<sub>T</sub> = 1.14968 moments against the ceiling F0 = 1.14218. Read through *K* alone, the same network gives 1.13968, below F0. The state carries information about time that the counter does not, even with no dissipation at all. The checkers still compute `"xK"` cases, but they no longer count for the challenge.
+**The (state, *K*) version is false.** The conjecture was first stated for two readouts: the counter alone, and the pair (state, *K*<sub>t</sub>). On 14 December 2026 the proof study found an equilibrium counterexample for the pair: a 4-state network with every rate in detailed balance (Σ = 0), rates between 0.0016 and 148, a steady start and *T* = 1. It holds *N*<sub>T</sub> = 1.14968 moments against the ceiling F0 = 1.14218. Both checkers on this page confirm it by every exact route and resolution (choose it in the box above). Read through *K* alone, the same network gives 1.13968, below F0. The state carries information about time that the counter does not, even with no dissipation at all. The checkers still compute `"xK"` cases, but they no longer count for the challenge.
 
 **What counts as a break.** A valid submission that the checker reports as a **violation**: every numerical route and every resolution must put *N*<sub>T</sub> above the ceiling by more than 10<sup>−4</sup>. A confirmed break would refute the conjecture. It would be recorded here, in the [theory ledger](/n-prime/time-theory/) and in every paper that uses the ceiling, with credit to the finder.
 
@@ -96,7 +96,7 @@ Readout (state, *K*) (refuted):
 
 | Case | Process | Σ (nats) | *N*<sub>T</sub> | Ceiling | Margin | Share |
 |---|---|---|---|---|---|---|
-| Counterexample, 14 Dec 2026 | 4-state complete graph at equilibrium, rates 0.0016–148, *T* = 1 | 0 | 1.14968 | 1.14218 | −0.0075 | – |
+| Counterexample, 14 Dec 2026 | 4-state complete graph at equilibrium, rates 0.0016–148, *T* = 1 | 0 | 1.14967 | 1.14218 | −0.0075 | – |
 | Largest share before the refutation | 3-state driven network from an adversarial search, *T* ≈ 32 | 491.3 | 5.9916 | 7.3950 | 1.403 | 0.60 |
 
 **Searched before the counterexample, with no violation for either readout:** the full registered grid of 304,964 ring cases (3 and 4 states, seven lengths, two readouts), 200 adversarial searches on random 3–5-state networks, 400 non-steady starts, and an earlier stress test of 24 rings, 160 random networks and 12 searches.
