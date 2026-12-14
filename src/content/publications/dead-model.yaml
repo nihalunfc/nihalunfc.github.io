@@ -1,0 +1,38 @@
+title: "The DEAD model: decentralised, evolving, adaptive, self-determining dynamics. Local rules against central control in agents, cellular automata and an inhomogeneous universe"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T15:40:00-05:00
+abstract: >-
+  A system is DEAD (Decentralised, Evolving, Adaptive, self-Determining) when every part updates only from its own causal
+  neighbourhood and no variable reads the whole. Four models test it against predictions registered before any run.
+  Agents tracking a changing world with the same measurement information beat a central hub in all 72 settings, because the hub's
+  messages take log2 N hops; the hub wins only when the world is mostly global and changes about 1,000 times slower than a hop, and
+  a polycentric mix stays within 0.01 of the better of the two in 68 of 72 settings. Local rules are not more robust in every way:
+  stuck sensors hurt them about twice as much. In all 256 elementary cellular automata, retrodiction is computed exactly. Recovering a
+  cell's past in a reversible rule needs a window of radius exactly t − 1, and opening the boundary to a bath erases interior
+  retrodiction within half a light-crossing time while making the arrow permanent. In a universe of patches with their own Friedmann
+  laws the volume fractions follow the replicator equation, and the Buchert–Ehlers commutation rule is the Price equation: expansion
+  is selection among regions. Gaussian curvature never makes the average accelerate. Near the 2D Ising transition the magnetisation
+  becomes informationally closed, while Rosas' Ψ stays negative. Seven of fifteen registered predictions passed.
+keywords: [decentralisation, self-organisation, adaptation, retrodiction, cellular automata, Buchert averaging, Price equation, replicator dynamics, emergence, informational closure, pre-registration]
+subjects: [nlin.AO, cond-mat.stat-mech, gr-qc]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/DEAD-Model-Paper-v1.0.pdf
+source: /downloads/science/n-prime/DEAD-Model-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/dead-model
+page: n-prime/dead-model
+note: "Pre-registered; exact cellular-automaton results; failures reported."
+bibkey: sulaiman2026deadmodel
+order: 0.52
+pdfSha256: 87801cc09c10e00b2755c629877b3cc85aafee6a8a297aed5605e09c4c1f343d
+theme: emergence
+negatives:
+  - "A central hub did not beat local rules for small, mostly global systems at ordinary world speeds; it wins only when the world changes about 1,000 times slower than a message hop."
+  - "Stuck sensors hurt local-rule agents about twice as much as the hub; a hub outage cost less than losing 10% of local agents."
+  - "The retrodiction advantage of local rules was 1.25x, not the registered 2x, and recovery time did not rank the time count across settings (Spearman 0.03)."
+  - "Loss of the past through an open boundary is set by light speed, not by the size of the flux; the light-cone window is t − 1, one less than registered."
+  - "Collapse erased less information about initial conditions than the collapsed fraction (registered: equal)."
+  - "Rosas' Ψ was negative at every coupling and size, so it does not detect emergence in Curie–Weiss or 2D Ising models; Hoel's macro effective information beat the micro only for N = 4."
