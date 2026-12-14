@@ -125,10 +125,10 @@ None of this proves the Riemann hypothesis, gives a fast formula for the primes,
 
 All are preprints on Zenodo, with LaTeX source and the code that regenerates every figure.
 
-1. **How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes** (v1.5, the flagship paper). [doi:10.5281/zenodo.24982418](https://doi.org/10.5281/zenodo.24982418) · [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.5.pdf) · [page](/n-prime/quantity-of-time/)
+1. **How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes** (v1.6, the flagship paper). [doi:10.5281/zenodo.25179639](https://doi.org/10.5281/zenodo.25179639) · [PDF](/downloads/science/n-prime/Quantity-of-Time-Paper-v1.6.pdf) · [page](/n-prime/quantity-of-time/)
 2. **When is something emergent? One nat beyond the parts.** [doi:10.5281/zenodo.25178189](https://doi.org/10.5281/zenodo.25178189) · [PDF of the latest version](/downloads/science/n-prime/Emergence-Theory-Paper-v2.3.pdf) · [page](/n-prime/emergence-theory/)
 3. **Entropy-based time in a minimal cavity universe.** [doi:10.5281/zenodo.24951172](https://doi.org/10.5281/zenodo.24951172) · [page](/n-prime/entropic-time/)
-4. **The entropy deficit of prime gaps**, a companion to Kerr (2026). [doi:10.5281/zenodo.24951176](https://doi.org/10.5281/zenodo.24951176) · [page](/n-prime/gap-entropy/)
+4. **The entropy deficit of prime gaps**, a companion to Kerr (2026). [doi:10.5281/zenodo.25178432](https://doi.org/10.5281/zenodo.25178432) · [page](/n-prime/gap-entropy/)
 5. **How large must a crowd be? A twin test for the onset of emergence.** [doi:10.5281/zenodo.24982325](https://doi.org/10.5281/zenodo.24982325) · [page](/n-prime/emergence/)
 6. **Does motion make time, or does time make motion?** [doi:10.5281/zenodo.24982400](https://doi.org/10.5281/zenodo.24982400) · [page](/n-prime/origin-of-time/)
 
