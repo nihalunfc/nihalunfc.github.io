@@ -42,8 +42,8 @@ versions:
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.6.pdf
     changes:
       - "Draft, 47 pages. New section 'Two currencies: what entropy buys'. The relaxation price ln N_T ≤ D(p₀‖π) shows that a system with bounded memory is paid for its instants only in relaxation (non-adiabatic) entropy, never in steady housekeeping dissipation (machine-checked). The arrow floor shows that a 90% arrow test needs at least 1.758 nats for any process (machine-checked); 3.29 nats is the weak-drive value. Also: the sharp counting ceiling 1.142 + √(Σ/4π) as a conjecture that survived an exact adversarial search; records need time stamps, not permanence; the fixed-window second law fails for partly hidden systems."
-      - "PDF SHA-256 faded74e48cbe0fb075660ff7e1bbfe65b6ec3ce32af2c04f4753b2d42b9f0b6"
-      - "Source bundle SHA-256 50995eff2e47d276cd545bb5044215a30bb7f758d1274f8531ea0b5c313f6f31"
+      - "PDF SHA-256 2d25f115c56d5c7f88268af9536e4bf2a786c9998f1c2aed399578e567190339"
+      - "Source bundle SHA-256 80784a5d32571f7e69ef2f22a33c2a9a30a8d1fdf5c10a305de10f40529584f8"
   - version: "1.5"
     time: 2026-12-08T02:40:00-05:00
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.5.pdf
