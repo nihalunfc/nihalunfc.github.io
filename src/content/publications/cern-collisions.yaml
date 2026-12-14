@@ -1,0 +1,36 @@
+title: "Does collectivity switch on at one nat? Emergence, time and entropy tested in open CERN collision data"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T01:31:00-05:00
+abstract: >-
+  A collective property is called emergent when the parts carry at least one nat of information beyond their shuffled
+  version. In heavy-ion collisions the shuffle null is event mixing. With predictions registered before any statistic was
+  computed, using open ALICE Pb-Pb data at 5.02 TeV from CERN Open Data (25,345 events), published flow, strangeness, HBT and
+  multiplicity tables, the LHCb B -> hhh open data and the PDG table: the collective information of N particles with flow v_n
+  depends only on N v_n^2 and reaches one nat at N v_n^2 = 2.05. Published flow crosses one nat at 211 (Pb-Pb) and 238 (Xe-Xe)
+  charged particles in the ALICE barrel; pp and p-Pb never reach it (at most 0.04 and 0.11 nats). A certified lower bound on
+  the open events crosses one nat at 207 tracks. A Pb-Pb collision lasts only 4-9 Planckian instants, growing as S^0.38 with
+  entropy, neither the record nor the counter law. The entropy per participant pair grows as s^0.154. The arrow of time per
+  event is 8.7e-5 nats for kaons (CPLEAR) and 0.38 nats per perfectly tagged B pair (BaBar); an own LHCb B -> KKK analysis gives
+  A_CP = -0.043 +- 0.010. Any exponentially decaying particle read as a clock tells apart at most 1.197 instants. Event
+  multiplicities show no number-theoretic pattern. 15 of 16 bars came out as predicted; the Lambda lifetime check failed.
+keywords: [emergence, collective flow, heavy-ion collisions, event mixing, one nat, strangeness enhancement, quantity of time, arrow of time, CP violation, T violation, particle lifetimes, CERN Open Data, ALICE, LHCb, pre-registration]
+subjects: [nucl-ex, hep-ph, cond-mat.stat-mech]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/CERN-Collisions-Paper-v1.0.pdf
+source: /downloads/science/n-prime/CERN-Collisions-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/cern-collisions
+page: n-prime/cern-collisions
+note: "Study CE1: the one-nat emergence rule on collider data."
+bibkey: sulaiman2026cerncollisions
+order: 4.7
+pdfSha256: a416ab118f1e5c0512e606a36f4cf66848d16853fe56f641d45a3bd3ca753792
+theme: emergence
+negatives:
+  - "The Λ lifetime from the open data came out 17% long (feed-down from Ξ and a radius-dependent efficiency), outside the registered 10%."
+  - "Ξ and Ω did not reconstruct with the simplified vertexer, so the strangeness onset rests on published pp yields and an extrapolation."
+  - "The agreement between the one-nat onset and the sign change of c2{4} is fragile: it failed with three fewer files."
+  - "The time count of a collision follows neither the record law nor the counter law (slope 0.38, as expected beforehand)."
