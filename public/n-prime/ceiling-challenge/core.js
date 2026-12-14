@@ -6,7 +6,7 @@
   'use strict';
   const F0 = 1.14218, TOL = 1e-4;
   // Largest excess E = N_T - sqrt(Sigma/4pi) found so far (same values as RECORDS in ceiling_check.py).
-  const RECORDS = { K: 1.14706, xK: 1.15375 };
+  const RECORDS = { K: 1.18315, xK: 1.20000 };
   const LIMITS = { states: 8, jumps: 800 };
 
   function xlogx(p) { return p > 0 ? p * Math.log(p) : 0; }
