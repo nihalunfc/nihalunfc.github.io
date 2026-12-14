@@ -84,7 +84,7 @@ The Pythia files on GitHub hold only total scores, so collective information can
 
 ## 5. Double-check
 
-A second, independent program (law of the count by listing every pattern of right and wrong pieces, its own parser and its own shuffles) reproduces all 240 BIG-bench cells within 0.022 nat, and every exact match and copy share exactly.
+A second, independent program (law of the count by listing every pattern of right and wrong pieces, its own parser and its own shuffles) reproduces all 240 BIG-bench cells within 0.022 nat, and every exact match and copy share exactly. Three own-model runs trained again from scratch reproduce every number at all 353 evaluations exactly.
 
 ## Prior work
 
