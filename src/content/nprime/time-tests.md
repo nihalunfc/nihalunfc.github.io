@@ -21,14 +21,14 @@ versions:
     pdf: /downloads/science/n-prime/Time-Tests-Paper-v1.0.pdf
     changes:
       - "Paper draft v1.0 (Nihal Vellaramkallingal Sulaiman): thirteen pre-registered tests with verdicts."
-      - "PDF SHA-256 45079ac7c95e4df6b798806f293501ba9f220bd223c28aa5d3da84b902706cf9"
-      - "Source bundle SHA-256 010641f06aab2579f0d95b4440df657e1b7d4ed25531e7407d887cedeb0312ae"
+      - "PDF SHA-256 b124da493510a3556103e52b4eb17b15ae9b6eb2ba363c5c444709ada15632f1"
+      - "Source bundle SHA-256 4e31108aeb41104f27e8dbcb31f8394c277e0c1002affa9d1ad25145fdb4f1c9"
 parts:
   - { name: "Thirteen tests registered before any computation (1:13 AM ET)", done: true }
   - { name: "Theory checks: ceiling search, quantum price, hidden memory, relativity", done: true }
   - { name: "Clocks, motors, chemical oscillators, tree rings, computers", done: true }
   - { name: "Black holes, equilibrium nulls, prime clock at 4 × 10^18", done: true }
-  - { name: "Brain within-session test (companion study)", done: false }
+  - { name: "Brain within-session test (companion study, inconclusive)", done: true }
   - { name: "Prime clock at 10^15, 10^16, 10^18 (published tables not reachable)", done: false }
 ---
 **Study TT.** Nihal Vellaramkallingal Sulaiman, 14 December 2026.
@@ -48,7 +48,7 @@ parts:
 | 5 | Atomic and optical clocks | **Partly** | Every clock sits far inside the resonator bound, and the gain over the counter ceiling rises with quality factor (Spearman 0.93). But a watch crystal, an oven quartz and a chip-scale atomic clock fall below the counter ceiling at wall power. |
 | 6 | Molecular motors | **Worked** | Kinesin, myosin V, dynein, F1-ATPase and RNA polymerase use 10–23% of the ceiling and need 3–10 ATP for two moments (published values, not raw traces). |
 | 7 | Chemical oscillators running down | **Failed** | The count falls, but within the first five periods, because noise puts the runs out of step, not as the fuel runs out. The entropy checks are empty for irreversible chemistry, and no lab traces were reachable. |
-| 8 | Brain, within-session test | **Elsewhere** | Run in the companion study on the [theory ledger](/n-prime/time-theory/). |
+| 8 | Brain, within-session test | **Inconclusive (companion study)** | Run in the companion study on the [theory ledger](/n-prime/time-theory/): in 49 fresh brain recordings, steady dissipation never moved with the count while slow drift did; the registered verdict is inconclusive, with nothing against the theory. |
 | 9 | Tree rings as records | **Partly** | Ring segments are dated 83% right at 50 rings and 100% by 100 rings at all seven sites: stamped records give a count that grows with their number. Two registered thresholds were too strict. A plain ring tally gives the square-root law, as predicted. |
 | 10 | Computers and erasure | **Worked** | No device below its floor. Erasure experiments come within 1.05–1.46× of k_BT ln 2; a quartz watch pays about 10¹⁴ k_BT per moment. |
 | 11 | Black holes and cosmology | **Partly** | The remark about Planck times per Hubble time is an identity, so it is withdrawn as a prediction. Ringdowns sit 76 orders of magnitude inside the horizon-area ceiling, which says nothing. A Hawking-radiation counter is inconclusive (0.67–1.33 of the ceiling). |

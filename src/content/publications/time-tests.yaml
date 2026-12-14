@@ -17,7 +17,7 @@ page: n-prime/time-tests
 note: "Study TT, companion to How much time is there?"
 bibkey: sulaiman2026timetests
 order: 4.55
-pdfSha256: 45079ac7c95e4df6b798806f293501ba9f220bd223c28aa5d3da84b902706cf9
+pdfSha256: b124da493510a3556103e52b4eb17b15ae9b6eb2ba363c5c444709ada15632f1
 theme: time
 negatives:
   - "Coherence buys up to seven times more instants per nat of excess entropy than any classical chain of the same size (registered: no quantum advantage beyond a classical current)."
