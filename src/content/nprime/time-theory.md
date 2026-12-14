@@ -71,7 +71,7 @@ This was then tested in two public data sets never analysed before: mouse postsu
 | Slow drift, within one state | +0.173 (−0.093 to +0.394) | +0.183 (+0.042 to +0.327) |
 | Firing rate vs the count, between states | moves with it, 54 of 59 | moves with it, 42 of 46 |
 
-**Verdict: inconclusive, with no contradiction.** Steady irreversibility never bought instants: every estimate is negative and none of the ranges lies above zero. But the bar set in advance was met in only one of the two data sets. The between-state design could not separate the two currencies, because wake differs from deep sleep in both at once. Inside a state, the count follows firing rate (the brain's energy use) most closely.
+**Verdict: inconclusive, with no contradiction.** Steady irreversibility never bought instants: every estimate is negative and none of the ranges lies above zero. But the bar set in advance was met in only one of the two data sets. In visual cortex the result sits exactly on the bar: rerunning the random resampling with other seeds moves it to either side. The between-state design could not separate the two currencies, because wake differs from deep sleep in both at once. Inside a state, the count follows firing rate (the brain's energy use) most closely.
 
 ## Status of every claim
 
