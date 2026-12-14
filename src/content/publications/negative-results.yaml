@@ -1,10 +1,11 @@
 title: "Negative and null results from the N Prime study: a register of failed predictions, empty searches and unsupported hypotheses"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.1"
 date: 2026-12-09T00:45:00-05:00
+published: 2026-12-14T00:50:00-05:00
 abstract: >-
   Positive results are easy to publish and negative ones are easy to lose. This register collects, in one citable place, every negative and
   null result of the N Prime study: 33 failed predictions, empty searches and unsupported hypotheses from 25 papers and 3 study pages, grouped
@@ -27,3 +28,6 @@ pdfSha256: d47bed06d50bc84fbf25b980a140ca8c5b81f12b1c4c7069fc5e049266a1f1c6
 theme: negative
 result: negative
 note: "Generated from the same list that labels failed tests on every paper on this page, so the two cannot disagree. A new version is issued whenever a study adds a negative result."
+doi: "10.5281/zenodo.25178186"
+conceptDoi: "10.5281/zenodo.25178185"
+zenodo: https://zenodo.org/records/25178186

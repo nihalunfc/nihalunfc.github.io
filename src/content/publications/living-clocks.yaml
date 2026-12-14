@@ -1,10 +1,11 @@
 title: "Do living clocks forget days? The quantity of time in fruit flies, people and a mouse SCN slice"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.0"
 date: 2026-12-10T03:00:00-05:00
+published: 2026-12-14T00:50:00-05:00
 abstract: >-
   The quantity of time of a clock, N_T = exp I(t; X_t), counts the instants its reading tells apart. A prediction of that framework is that a
   circadian clock read from its phase alone forgets days, while the same clock with a cycle counter keeps gaining instants. Four pre-registered
@@ -31,3 +32,6 @@ negatives:
   - "The five people fail the model-free test that a daily clock read from phase alone forgets days: with five records the population count has no power."
   - "Coupling in the SCN slice (single-cell coherence before and after TTX, tissue against cells) could not be tested: the public recording is dominated by shared camera and baseline artefacts."
   - "The pre-registered test that light-locked clocks keep a bounded error while free-running ones drift failed: in records of 1 to 3.5 cycles even pure drift cannot reach the pass mark."
+doi: "10.5281/zenodo.25178154"
+conceptDoi: "10.5281/zenodo.25178153"
+zenodo: https://zenodo.org/records/25178154

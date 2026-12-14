@@ -1,10 +1,11 @@
 title: "How much time do physical clocks hold, and what does it cost? Pre-registered tests of the time count on a driven colloid and on satellite atomic clocks"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "0.1"
 date: 2026-12-10T02:52:00-05:00
+published: 2026-12-14T00:50:00-05:00
 abstract: >-
   The quantity of time held by a system, N_T = exp I(t; X_t), is the number of instants its state can tell apart. Its theory makes claims
   that involve entropy production; seven were committed before any statistic was computed and tested on open data whose dissipation is
@@ -33,3 +34,6 @@ negatives:
   - "The arrow-of-time threshold (90% at 3.285 nats) was not confirmed on the colloid: 8.0 nats, because the fitted model fails the fluctuation-theorem check."
   - "One pre-registered criterion (count over the counter ceiling once the entropy exceeds 4π) fails at one point, 1.10 at 15 nats."
   - "One record published as a fixed trap is irreversible and cannot serve as an equilibrium null."
+doi: "10.5281/zenodo.25178139"
+conceptDoi: "10.5281/zenodo.25178138"
+zenodo: https://zenodo.org/records/25178139

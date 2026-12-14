@@ -1,10 +1,11 @@
 title: "Is the monsoon emergent, and when does a town become a city? Pre-registered one-nat tests on open satellite rainfall and night lights over India"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.0"
 date: 2026-12-10T03:20:00-05:00
+published: 2026-12-14T00:50:00-05:00
 abstract: >-
   A recent operational theory calls a whole emergent when its macro variable carries at least one nat of information beyond what its
   shuffled parts give, and counts the quantity of time of a system as the number of instants N_T its state can tell apart. We test both on
@@ -39,3 +40,6 @@ negatives:
   - "The season's time count N_T does not follow entropy production (ρ = −0.12)."
   - "Settlement coherence is not fully internal: a spliced control of distant pixels beats the real settlement in 29 % of 2019 cases."
   - "No abrupt town-to-city transition: total light follows one power law of lit area."
+doi: "10.5281/zenodo.25178166"
+conceptDoi: "10.5281/zenodo.25178165"
+zenodo: https://zenodo.org/records/25178166

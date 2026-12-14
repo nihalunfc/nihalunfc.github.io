@@ -1,10 +1,11 @@
 title: "How much time does an ice sheet keep? The records law tested on independent annual-layer counts"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
-status: Draft
+status: Preprint
 type: Preprint
 version: "1.0"
 date: 2026-12-10T02:50:00-05:00
+published: 2026-12-14T00:50:00-05:00
 abstract: >-
   The quantity of time held by a system can be counted as N_T = e^I(t;X_t), the number of instants its state tells apart. An archive whose
   dating error grows as σ = c t^H holds N_T = e^H T^(1−H)/(√(2πe) c) instants over T years: linear for indexed records, the square-root
@@ -30,3 +31,6 @@ negatives:
   - "The random-walk test cannot by itself tell independent miscounts from a slowly drifting rate error (passes 99 of 100 surrogate runs)."
   - "In glacial ice the counting error is a drifting rate, not a counter: the time count from counting stops growing."
   - "Varved lake sediments could not be tested: the data archive was out of reach."
+doi: "10.5281/zenodo.25178162"
+conceptDoi: "10.5281/zenodo.25178161"
+zenodo: https://zenodo.org/records/25178162
