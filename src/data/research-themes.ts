@@ -39,9 +39,9 @@ export const THEMES: Theme[] = [
   },
   {
     id: 'clay', part: 'V', research: true,
-    title: 'The Millennium Prize problems, with data',
-    short: 'Birch–Swinnerton-Dyer, Hodge, P versus NP, Yang–Mills, Navier–Stokes',
-    intro: 'Five of the seven Clay problems probed with reproducible computation. None is solved here; each paper says exactly what the data show, what they cannot show, and where the usual heuristics and approximations break.',
+    title: 'Computations around five hard problems',
+    short: 'Elliptic-curve statistics, Hodge classes on Fermat varieties, satisfiability thresholds, lattice gauge theory, model blow-ups',
+    intro: 'Reproducible computations in the neighbourhood of five famous open problems. They are not attempts at the problems. Each paper reproduces known numerics, says what the data show and cannot show, and records where the usual heuristics break.',
   },
   {
     id: 'conjectures', part: 'VI', research: true,
@@ -76,8 +76,8 @@ export const THEMES: Theme[] = [
   {
     id: 'verification', part: '', research: false,
     title: 'Verification and machine-checked proofs',
-    short: 'Two-pass reviews of every paper and Lean 4 proofs',
-    intro: 'Every paper was checked twice, independently, before it was archived. Key theorems are machine-checked in Lean 4 with Mathlib.',
+    short: 'Internal checks of every paper and Lean 4 proofs',
+    intro: 'Every paper went through internal checks before it was archived: a second reading of its assumptions and proofs, and reruns of its numbers with separate code. These are not peer review. Some finite statements are machine-checked in Lean 4 with Mathlib.',
   },
   {
     id: 'atlas', part: '', research: false,

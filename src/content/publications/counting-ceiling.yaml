@@ -22,3 +22,4 @@ theme: time
 negatives:
   - "The sharp counting ceiling N_T <= 1.14218 + sqrt(Sigma/4pi) is false at equilibrium for both readouts: (state, K) up to 1.1996, K alone up to 1.1815 (registered grid had found no violation)."
   - "The intended full proof is replaced by proofs in limits and special classes; a universal constant F* remains open."
+tier: selected

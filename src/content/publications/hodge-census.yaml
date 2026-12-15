@@ -37,3 +37,4 @@ zenodo: https://zenodo.org/records/24982345
 theme: clay
 negatives:
   - "Counting does not single out the degrees where the conjecture is still open (44, 51 and 52 look like settled degrees)."
+tier: selected
