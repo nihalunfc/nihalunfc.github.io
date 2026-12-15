@@ -22,8 +22,8 @@ export const THEMES: Theme[] = [
   {
     id: 'emergence', part: 'II', research: true,
     title: 'When is something emergent?',
-    short: 'One nat beyond the parts: onset laws, hierarchies, gravity, the brain, learning and patterns',
-    intro: 'A general test for emergence: a whole is emergent when it holds at least one nat of information that its shuffled parts do not. These papers derive the onset laws, apply the test level by level (molecules to organisms, magnets, networks, Turing patterns, gravity models) and put it to pre-registered tests on real brain recordings, including the tests it failed.',
+    short: 'Onset sizes in units of information: hierarchies, the brain, learning and patterns',
+    intro: 'Finite-size scaling read in units of information: a whole is called collective when it holds at least one nat that its shuffled parts do not. One nat is a convention; it fixes constants, not exponents. These papers give the onset sizes, apply the test level by level (magnets, networks, Turing patterns, molecules to organisms) and report the tests on real brain recordings, most of which it did not pass.',
   },
   {
     id: 'primes', part: 'III', research: true,
