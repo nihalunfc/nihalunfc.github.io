@@ -1,10 +1,10 @@
-title: "The DEAD model: decentralised, evolving, adaptive, self-determining dynamics. Local rules against central control in agents, cellular automata and an inhomogeneous universe"
+title: "Local rules against central control: four toy models of decentralised, evolving, adaptive, self-determining (DEAD) dynamics"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Draft
 type: Preprint
-version: "1.2"
-date: 2026-12-14T15:40:00-05:00
+version: "1.3"
+date: 2026-12-15T10:50:00-05:00
 abstract: >-
   A system is DEAD (Decentralised, Evolving, Adaptive, self-Determining) when every part updates only from its own causal
   neighbourhood and no variable reads the whole. Four models test it against predictions registered before any run.
@@ -20,14 +20,13 @@ abstract: >-
 keywords: [decentralisation, self-organisation, adaptation, retrodiction, cellular automata, Buchert averaging, Price equation, replicator dynamics, emergence, informational closure, pre-registration]
 subjects: [nlin.AO, cond-mat.stat-mech, gr-qc]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/DEAD-Model-Paper-v1.2.pdf
-source: /downloads/science/n-prime/DEAD-Model-Paper-v1.2-source.tar.gz
+pdf: /downloads/science/n-prime/DEAD-Model-Paper-v1.3.pdf
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/dead-model
 page: n-prime/dead-model
 note: "Pre-registered; exact cellular-automaton results; second-seed rerun; failures reported. v1.2 revised after a referee pass."
 bibkey: sulaiman2026deadmodel
 order: 0.52
-pdfSha256: c8778ef46a4cd2acdd49c65afb4615137c5721cf25cf55ffd9f3683125362cb1
+pdfSha256: 3fd056b28c1efafce70950d4274e1c9307525a62a631fc892ce5079442e1c883
 theme: emergence
 negatives:
   - "A central hub did not beat local rules for small, mostly global systems at ordinary world speeds; it wins only when the world changes about 1,000 times slower than a message hop."
