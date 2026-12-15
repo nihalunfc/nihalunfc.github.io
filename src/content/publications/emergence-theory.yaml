@@ -1,42 +1,23 @@
-title: "When is something emergent? One nat beyond the parts: a definition, onset laws, a ledger and a theorem for hierarchies, and a test of fundamental candidates"
+title: "When is something emergent? An information reading of finite-size scaling: onset sizes, a ledger of nats and a theorem for hierarchies"
 authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Preprint
 type: Preprint
-version: "2.3"
-date: 2026-12-08T02:49:00-05:00
+version: "3.0"
+date: 2026-12-15T10:40:00-05:00
 published: 2026-12-08T12:45:00-05:00
 abstract: >-
-  A macroscopic variable of a system of parts is emergent when it carries at least one nat of information beyond what the same parts would give
-  with their correlations destroyed, C_N = KL(P^phi || P_perp^phi) >= 1; a new phase emerges when the macro variable also tells the system from
-  its twin across the threshold by one nat. Proven: C_N is at most the total correlation, so independent parts never produce emergence, and the
-  nodes of any hierarchy together spend at most the total correlation (a nat ledger); an ordered phase has C_N proportional to N. Exact: three
-  grades (bounded, sqrt N, extensive), and collective structure near a threshold long before a new phase at N* = 0.8417 eps^-2. Proven, the
-  hierarchy theorem: groups with any internal law that interact through their summed macro variables form exactly a Curie-Weiss model of soft
-  spins, and the next level orders at G Var(M_b)/n = 1 if and only if the group macro is strictly sub-Gaussian; every ferromagnetic Ising group
-  qualifies, short-range lattices included, while leptokurtic groups order earlier and abruptly. Derived: for oscillator clusters the exact
-  Ott-Antonsen threshold 1 = (K2/4)[(1+r^2)/D2 + (1-r^2)/(K1 r^2 + D2)] explains why loosely locked clusters synchronise early (simulated growth
-  rates match to 1e-5). Proven: a hierarchy in which every node is emergent needs some node with at least 1 + (N-1)/TC = about 1 + 1/tau children (tau = total
-  correlation per part), so with even branching its depth is at most ln N / ln(1 + 1/tau). Measured: in 1,346 mouse neurons in 16 brain areas,
-  the theorem predicts the pattern of inter-area correlations from bare couplings alone (r = 0.84-1.00, about half their size) and places the
-  brain level far below emergence. Measured, pre-registered (17 mice under isoflurane): stronger inter-area coupling makes brain-wide order
-  rise in all and jump below the linear threshold where it can be timed, but it reaches one nat in only 3, is not synchronous across areas and
-  is not two-state (partly supported); natural sleep shows neither the jump nor emergence, and
-  more brain-level order goes with fewer distinguishable instants. Applied to fundamental candidates, the arrow of time, hadron masses and running couplings are emergent,
-  ideal-gas temperature is an aggregate, dimensionful constants are outside the test, and gravity passes the test in every model where its
-  parts are known (geometry as an ordered phase of entanglement with an Onsager area coefficient; an extensive Schwarzian entropy in SYK, an analogue of the test), while
-  our own gravity stays open.
+  Finite-size scaling says how large a system must be before a phase transition becomes visible. This paper restates that question in units of information and extends it to hierarchies of groups. A macroscopic variable of N parts is called collective when it carries at least one nat beyond what the same parts would give with their correlations destroyed. A new phase is called visible when, in addition, the macro variable tells the system apart from its twin across the threshold by one nat. The value of one nat is a convention: any fixed threshold gives the same exponents and changes only prefactors, and passing it does not by itself show that anything collective is going on. With this convention the onset size of a continuous transition is the finite-size-scaling window, N* ∝ ε^(−(2β+γ)) in mean-field systems, and the contribution here is the explicit constant, N* ≃ 0.8417 ε^(−2) for the Curie–Weiss model, together with the comparison of two nulls (shuffled parts and twin). The collective information is at most the total correlation, so the nodes of any hierarchy together spend at most the total correlation (a ledger of nats). Groups with any internal law that interact through their summed macro variables form a generalised Curie–Weiss model, and the next level orders at G Var(M_b)/n = 1 if and only if the group macro is strictly sub-Gaussian; this rests on the limit theorems of Ellis, Newman and Rosen and on the GHS inequality. For oscillator clusters an Ott–Antonsen threshold explains why loosely locked clusters synchronise early. A hierarchy in which every node passes the test needs some node with at least 1 + (N−1)/TC children. In recordings of mouse neurons in 16 brain areas, the theorem gives the pattern of inter-area correlations from bare couplings but only about half their size. Two tests of its prediction for brain-wide order, with pass rules fixed in the repository before the runs, were partly supported under isoflurane (one nat reached in 3 of 17 mice) and not supported in natural sleep.
 keywords: [emergence, total correlation, hierarchy, hierarchy theorem, sub-Gaussian, finite-size scaling, Curie-Weiss, Kuramoto, Ott-Antonsen, neural populations, arrow of time, emergent gravity, tensor networks]
 subjects: [cond-mat.stat-mech, nlin.AO, cs.IT, q-bio.NC, gr-qc]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.3.pdf
-source: /downloads/science/n-prime/Emergence-Theory-Paper-v2.3-source.tar.gz
+pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v3.0.pdf
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/emergence-theory
 page: n-prime/emergence-theory
 bibkey: sulaiman2026emergencetheory
 order: 0.5
-note: "Companion to the flagship paper. v2.1 (8 Dec 2026) follows an independent two-pass verification; v2.2 (8 Dec 2026, 3:37 PM ET) adds the pre-registered anaesthesia test of the brain prediction; v2.3 (4:55 PM ET) adds natural sleep and the brain's time count. v2.3 is on Zenodo (14 Dec 2026); v2.0 stays there as the earlier version."
-pdfSha256: 6607967cb2e7a626602ec59e27c7d9324490654c97a659ee6f79ddb131ff4fba
+note: "v3.0 (15 Dec 2026) states the onset size as the finite-size-scaling window with explicit constants, treats one nat as a convention, and removes the sections on gravity models, physical constants and other candidates. The DOI is the Zenodo record of v2.3."
+pdfSha256: 1463be38ec82e382843fb92c6b0178f5918f02a306d19947ae4e3b5b3c3e7097
 doi: "10.5281/zenodo.25178189"
 conceptDoi: "10.5281/zenodo.24982326"
 zenodo: https://zenodo.org/records/25178189
