@@ -22,7 +22,7 @@ pdf: /downloads/science/n-prime/Time-Dissipation-Paper-v1.0.pdf
 source: /downloads/science/n-prime/Time-Dissipation-Paper-v1.0-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/time-dissipation
 page: n-prime/time-dissipation
-note: "Pre-registered; three fresh data sets."
+note: "Pre-registered; three fresh data sets. Study record; read with the brain methods paper, which weighs the six brain studies together."
 bibkey: sulaiman2026timedissipation
 order: 0.13
 pdfSha256: a024cc00d6c2dbec762396f5da2210fad6201d1dccd358f91b294e0bbaee8885

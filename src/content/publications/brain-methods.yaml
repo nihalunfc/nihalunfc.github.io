@@ -1,0 +1,32 @@
+title: "Counting instants and collective order in brain recordings: methods, estimator faults and an inconclusive verdict from six studies on open data"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "0.1"
+date: 2026-12-15T11:30:00-05:00
+abstract: >-
+  Six studies on open brain recordings (rodent spikes, pig electrocorticogram, human sleep EEG; 12 data sets) asked two questions. Does the
+  number of instants a recording can tell apart, N_T = exp I(t; X_t), follow the entropy the brain produces? And does sleep or anaesthesia
+  switch on brain-wide order of at least one nat? This paper puts the six studies in one place, with the methods described once and the faults
+  of every estimator listed. The answer to both questions is inconclusive. The first registered prediction on entropy was contradicted, and the
+  estimator behind that result was later found to be about 90% finite-sample bias. Two later registered tests of a narrower claim, that only
+  relaxation and not steady dissipation pays for instants, both ended inconclusive by their own rules, and the primary estimator of the second
+  proved unreliable on EEG. The one-nat prediction for natural sleep was not supported in 65 sessions. What replicates is descriptive: the
+  decoded count is lower in NREM sleep than awake and falls with sleep depth in two independent human data sets, it moves with firing rate,
+  and fast-scale irreversibility moves against it during sleep. None of these tests the theory, because firing rate is also the decoder's
+  signal. The last section states what a decisive test would need.
+keywords: [quantity of time, entropy production, irreversibility, sleep, anaesthesia, EEG, spike recordings, estimator bias, reliability, negative results]
+subjects: [q-bio.NC, cond-mat.stat-mech]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Brain-Methods-Paper-v0.1.pdf
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/brain-methods
+note: "One paper for the six brain studies. The separate drafts on brain time and dissipation, graded brain states and sleep emergence remain as study records."
+bibkey: sulaiman2026brainmethods
+order: 0.12
+pdfSha256: 9021c1a085c36f9f38b1f04f4f2205cbbb79f37c68ca08670a101b5dbf213ecc
+theme: time
+negatives:
+  - "Overall verdict inconclusive: neither idea is supported or refuted in the brain."
+  - "One entropy estimator measured mostly its own bias, one was unstable, and one was unreliable on EEG."
+  - "The count shares its signal (firing rate) with the main candidate cause."

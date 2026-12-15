@@ -22,7 +22,7 @@ pdf: /downloads/science/n-prime/Sleep-Emergence-Paper-v1.0.pdf
 source: /downloads/science/n-prime/Sleep-Emergence-Paper-v1.0-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/sleep-emergence
 page: n-prime/sleep-emergence
-note: "Pre-registered; three open data sets; both headline predictions fail."
+note: "Pre-registered; three open data sets; both headline predictions fail. Study record; read with the brain methods paper, which weighs the six brain studies together."
 bibkey: sulaiman2026sleepemergence
 order: 4.6
 pdfSha256: e9b69d57fd56b2dfbe235f715342da37af412e83f5db02d927d82497f7150274
