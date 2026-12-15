@@ -1,0 +1,20 @@
+title: "How many instants can a system tell apart? Information about time in counters, records and relaxing systems"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "0.1"
+date: 2026-12-15T10:20:00-05:00
+abstract: >-
+  How well a physical system tracks a reference time can be measured by the mutual information I(t; X_t) between the time and the system's state, a quantity introduced for biochemical clocks by Monti and ten Wolde. I study N_T = exp I(t; X_t), the effective number of instants the state tells apart, for three kinds of memory. A system that relaxes to a stationary law holds O(1) instants, and at most exp D(p₀‖π). A system that counts a current holds sqrt(J²T/4πD)(1 + o(1)) instants, which the thermodynamic uncertainty relation bounds by sqrt(Σ/4π) for entropy production Σ. A system that writes time-stamped records holds a number of instants proportional to the number of records. Two results are new as far as I know. First, at every history length the count of any Markov jump process is at most that of a Poisson counter running at its largest escape rate. Second, the natural every-length form of the entropy bound, N_T ≤ 1.142 + sqrt(Σ/4π), is false: a four-state network in detailed balance exceeds it. The count depends on the weight given to the reference time; the bounds above hold for every weight, and the counter law keeps its square-root form with a constant that changes by at most a factor sqrt(4/e). The paper states which steps are machine-checked and which are not.
+keywords: [clocks, mutual information, Jensen–Shannon divergence, thermodynamic uncertainty relation, entropy production, records, Markov jump processes, uniformisation, data processing]
+subjects: [cond-mat.stat-mech]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Time-Count-Paper-v0.1.pdf
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/time-count
+note: "Short core paper. It keeps only the proved or certified results of the longer draft How much time is there? and adds the dependence on the weight of the reference time. The quantum, prime-number, emergence and cosmological material of the longer draft is not part of it."
+bibkey: sulaiman2026timecount
+order: -1
+pdfSha256: 8c1786e256fec11b6148e6bd00ad82c371fdbb240b9a4a6aa570d6896351f673
+theme: time
+tier: selected

@@ -15,7 +15,7 @@ pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.7.pdf
 source: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.7-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/quantity-of-time
 page: n-prime/quantity-of-time
-note: "Flagship paper of N Prime: the synthesis of the time, entropy, emergence and primes studies. v1.7 (14 Dec 2026, revised after a referee pass) withdraws the every-length counting ceiling 1.142 + √(Σ/4π), refuted by an equilibrium network, and adds the uniqueness theorem for N_T = exp I and the event ceiling, with the clock accuracy–resolution law as a corollary. The DOI is the Zenodo record of v1.6; v1.7 goes to Zenodo as a new version."
+note: "Long draft. Its proved core is now the short paper How many instants can a system tell apart?, which should be read first. Flagship paper of N Prime: the synthesis of the time, entropy, emergence and primes studies. v1.7 (14 Dec 2026, revised after a referee pass) withdraws the every-length counting ceiling 1.142 + √(Σ/4π), refuted by an equilibrium network, and adds the uniqueness theorem for N_T = exp I and the event ceiling, with the clock accuracy–resolution law as a corollary. The DOI is the Zenodo record of v1.6; v1.7 goes to Zenodo as a new version."
 bibkey: sulaiman2026quantitytime
 order: 0
 pdfSha256: 94bf0803ceef96b0939e7db98007276a4ab789c21df0335707e2b2f55507d2b7
@@ -25,4 +25,3 @@ zenodo: https://zenodo.org/records/25179639
 theme: time
 negatives:
   - "The 2β + γ form of the onset law fails at a first-order transition: for the three-state Potts model the onset size grows as ε^−1 (measured exponent 1.05)."
-tier: selected
