@@ -168,6 +168,7 @@ const nprime = defineCollection({
     summary: z.string(),
     status: z.enum(['Live', 'In progress', 'Planned']),
     order: z.number().default(50),
+    tier: z.enum(['selected', 'note']).default('note'), // 'selected' = one of the few papers put forward at the top of /publications/; 'note' = working paper or study note
     theme: z.enum(THEME_IDS).optional(), // part of the study this page belongs to (grouping on /n-prime/)
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),

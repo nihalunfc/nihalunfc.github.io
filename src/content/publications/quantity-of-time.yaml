@@ -25,3 +25,4 @@ zenodo: https://zenodo.org/records/25179639
 theme: time
 negatives:
   - "The 2β + γ form of the onset law fails at a first-order transition: for the three-state Potts model the onset size grows as ε^−1 (measured exponent 1.05)."
+tier: selected
