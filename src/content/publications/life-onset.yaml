@@ -1,0 +1,37 @@
+title: "When does chemistry become biology? A pre-registered one-nat emergence test on autocatalytic sets and replicators with an error threshold"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T15:52:00-05:00
+abstract: >-
+  A level is emergent when its macro carries at least one nat of collective information over its shuffled parts, and a phase onset
+  lies where twin states at plus and minus epsilon differ by one nat. Both tests are applied, with pass/fail rules fixed before any model
+  was run, to the two standard routes from chemistry to life: collectively autocatalytic (RAF) sets in Kauffman's binary polymer model and
+  template replication with Eigen's error threshold. Pre-registered verdict: partly supported. Replicators pass: past the error threshold
+  C < 1e-10, just inside it C reaches 6.0, 5.8 and 5.6 nats (sigma = 2, 10, 100, L = 1024). The pre-registered autocatalytic chemistry
+  fails: with fast outflow its networks hold RAF sets of hundreds of reactions but never ignite, and none reaches one nat. In exploratory
+  runs fixed before they were run, slower outflow lets the same networks ignite; 64% of RAF networks reach one nat and 92% of the others
+  stay below, with a grade that grows with chemistry size (a first-order switch). The twin onset of replication follows L* ~ 1/epsilon only
+  asymptotically and only under strong selection (exponents 0.91 and 0.99). A post-hoc split locates the nat: the living state alone is not
+  emergent (median 0.13 nat after ignition); the nat lives in the switch and in the catalytic flickers before it (median 1.08 nats).
+  Living chemistries and kept sequences tell almost no instants apart, melting sequences count 2-4. A decentralised autocatalytic set is
+  more robust and far more collective than the same set run through one hub catalyst.
+keywords: [origin of life, emergence, autocatalytic sets, RAF sets, binary polymer model, quasispecies, error threshold, collective information, pre-registration, time count, negative results]
+subjects: [q-bio.PE, physics.bio-ph, cond-mat.stat-mech]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Life-Onset-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Life-Onset-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/life-onset
+page: n-prime/life-onset
+note: "Study OL, companion to When is something emergent?"
+bibkey: sulaiman2026lifeonset
+order: 4.6
+pdfSha256: 7a9cfb7642227b9f788176315666f7a3a0b807b557cfc00bab24f20701bae793
+theme: emergence
+negatives:
+  - "The pre-registered autocatalytic chemistry never ignited at molecule lengths 7 and 8, so no network with a RAF set reached one nat (tests A2 and A3 failed)."
+  - "Over the pre-registered range the onset size of replication did not follow the first-order law L* ~ 1/epsilon (exponents 0.39 to 0.74; test B2 failed)."
+  - "The code check as written gave a RAF threshold of 2.5 instead of 1 to 2, because it counted the two directions of each reaction separately; counted the reference way it gives 1.25 to 1.30."
+  - "The living state on its own is not emergent by the one-nat test: after ignition the molecules are present almost independently (median 0.13 nat)."

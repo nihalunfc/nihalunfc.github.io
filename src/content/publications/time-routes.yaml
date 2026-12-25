@@ -1,0 +1,26 @@
+title: "Partial readouts, timing errors and a quantum-dot clock: three new tests of the quantity of time"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T15:25:00-05:00
+abstract: >-
+  The quantity of time of a history is the number of instants its state can tell apart, N_T = exp I(t; X_t) with t uniform over the history. Three new routes to test its theory were pre-registered before any computation. (i) A fixed-length stretch of a Markov history loses instants as it moves later, but the law fails for partial readouts. Two replacements are proven: the read count plus the hidden time information I(tau; X | Y) never rises, and a rise of the read count is bounded by I(tau; Y_next | Y), computed from the readout alone, so any rise witnesses hidden memory. Neither was violated in 1,500 exact cases; a registered guess that rises stay below 0.1 nats failed (0.199 reached). (ii) For any estimator of the moment, N_T >= T / sqrt(2 pi e (MSE + Delta^2/12)). With the relaxation price this gives a floor on the timing error of any relaxing system, and it lets a decoder certify N_T from data (0.855 of the exact count for counters). (iii) On the public traces of a double-quantum-dot clock (Wadhia et al. 2025) the relaxation price holds in all 36 traces, within 1% of the fitted model; at zero bias the recorded jump sequence holds 4-20 instants where the dot's own dissipation allows at most 1.5, and the ceiling is restored only by the recorder's entropy. The registered counter-law and precision-count tests failed their bars, and a Mpemba test found the predicted inversion in only 4 of 57 cases.
+keywords: [quantity of time, partial observation, hidden Markov, second law, timing error, Fano inequality, relaxation price, Mpemba effect, quantum dot clock, pre-registration, negative results]
+subjects: [cond-mat.stat-mech, quant-ph, physics.data-an]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Time-Routes-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Time-Routes-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/time-routes
+page: n-prime/time-routes
+note: "Studies PR, NR, QD1, companion to How much time is there?"
+bibkey: sulaiman2026timeroutes
+order: 4.56
+pdfSha256: cef2ab9b47e3b2d2a6498f07e784c70aafd8d0ba81c03a6b7f768298f5f7a034
+theme: time
+negatives:
+  - "One-step rises of a partial readout's time count reach 0.199 nats (registered guess: below 0.1)."
+  - "A hot start holds fewer instants than a warm one in only 4 of 57 Mpemba pairs (registered: at least 30%)."
+  - "Quantum-dot clock: the net counter matched the model within 15% in 14 of 20 cases (registered bar 15); four 5-minute estimates sat above the clockwork ceiling, attributed to estimator bias with one trace open; the precision-count relation failed for the jump record."
+  - "The registered relaxation-decoder test could not be run: no random relaxation reached N_T >= 2."

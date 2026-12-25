@@ -1,0 +1,125 @@
+---
+// /publications/: every paper in src/content/publications/*.yaml, newest work first by `order`.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PubCard from '../../components/PubCard.astro';
+import { doiUrl } from '../../cite';
+import { THEMES, themeLabel } from '../../data/research-themes';
+const pubs = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+const live = pubs.filter((p) => !p.data.supersededBy);
+const retired = pubs.filter((p) => p.data.supersededBy);
+const selected = live.filter((p) => p.data.tier === 'selected');
+const titleOf = (id?: string) => pubs.find((p) => p.id === id)?.data.title;
+// Thesis-style parts: one section per theme, published preprints first, then drafts, then work in preparation.
+const rank = { Published: 0, Preprint: 0, Draft: 1, 'In preparation': 2 } as const;
+const byStatus = (a: (typeof pubs)[number], b: (typeof pubs)[number]) => rank[a.data.status] - rank[b.data.status] || a.data.order - b.data.order;
+const known = new Set(THEMES.map((t) => t.id));
+const parts = [
+  ...THEMES.filter((t) => t.research).map((t) => ({ id: t.id, label: themeLabel(t), short: t.short, intro: t.intro, items: live.filter((p) => p.data.theme === t.id && p.data.tier !== 'selected').sort(byStatus) })),
+  { id: 'other', label: 'Other papers', short: 'Papers not yet placed in a part', intro: '', items: live.filter((p) => (!p.data.theme || !known.has(p.data.theme)) && p.data.tier !== 'selected').sort(byStatus) },
+].filter((g) => g.items.length || g.id === 'negative');
+// Failed tests reported inside the topical papers (Part IX index).
+const withNeg = live.filter((p) => p.data.theme !== 'negative' && (p.data.negatives.length || p.data.result !== 'positive'));
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const sup = (t: string) => esc(t).replace(/\^\(([^)]*)\)|\^([\w.−-]+)/g, (_m, a, b) => `<sup>${a ?? b}</sup>`);
+const nDoi = live.filter((p) => p.data.doi).length;
+const nDraft = live.filter((p) => p.data.status === 'Draft').length;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': live.filter((p) => p.data.status !== 'In preparation').map((p) => ({
+    '@type': 'ScholarlyArticle',
+    headline: p.data.title,
+    name: p.data.title,
+    author: p.data.authors.map((a) => ({ '@type': 'Person', name: a.name, ...(a.affiliation ? { affiliation: { '@type': 'Organization', name: a.affiliation } } : {}), ...(a.orcid ? { sameAs: `https://orcid.org/${a.orcid}` } : {}) })),
+    datePublished: (p.data.published ?? p.data.date).toISOString().slice(0, 10),
+    version: p.data.version,
+    abstract: p.data.abstract,
+    keywords: p.data.keywords.join(', '),
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    ...(p.data.doi ? { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.data.doi }, sameAs: doiUrl(p.data.doi) } : {}),
+    ...(p.data.pdf ? { url: new URL(p.data.pdf, 'https://nihalsulaiman.com').href } : {}),
+  })),
+};
+---
+<Base title="Publications" description="Papers and preprints by Nihal Vellaramkallingal Sulaiman, with DOIs, PDFs and citations." jsonld={ld}>
+  <PageHero title="Publications" crumbs={[{ label: 'Publications' }]} lead="A few selected papers first, then every working paper and study note by topic. Each one lists its version, DOI, files and a ready-to-copy citation." />
+  <main>
+    <div class="detail">
+      <article class="prose">
+        <h2 id="selected">Selected papers</h2>
+        <p>These {selected.length} papers carry the results I put forward. Each states what is proved, what is computed and what is not claimed.</p>
+        {selected.map((p) => <PubCard pub={p} full />)}
+        <h2 id="notes">Working papers and study notes, by topic</h2>
+        <p class="muted">{live.length - selected.length} further documents in {parts.filter((g) => g.items.length).length} parts. They are working papers: records of a computation or a test, kept with their code and data. They have not been peer reviewed. Tests that did not pass are marked in red.</p>
+        <nav class="pub-toc" aria-label="Parts">
+          <ol>
+            {parts.map((g) => (
+              <li><a href={`#part-${g.id}`}><b>{g.label}</b></a> <span class="muted">({g.id === 'negative' ? `${g.items.length} paper${g.items.length === 1 ? '' : 's'}, ${withNeg.length} papers with failed tests` : `${g.items.length} paper${g.items.length === 1 ? '' : 's'}`})</span><br /><span class="muted">{g.short}</span></li>
+            ))}
+          </ol>
+        </nav>
+        {parts.map((g) => (
+          <details class="pub-part" id={`part-${g.id}`} > 
+            <summary><h2>{g.label}</h2><span class="muted">{g.items.length} paper{g.items.length === 1 ? '' : 's'}</span></summary>
+            {g.intro && <p>{g.intro}</p>}
+            {g.items.map((p) => <PubCard pub={p} full />)}
+            {g.id === 'negative' && (
+              <>
+                <h3>Failed tests inside the topical papers</h3>
+                <p class="muted">Each of these papers reports a finding and also the tests that did not pass. All of them are collected here.</p>
+                <ul class="neg-index">
+                  {withNeg.map((p) => (
+                    <li><a href={`#pub-${p.id}`}>{p.data.title.split(':')[0]}</a>{p.data.result !== 'positive' && <span class="neg-tag">{p.data.result === 'null' ? 'Null result' : 'Negative result'}</span>}
+                      <ul>{p.data.negatives.map((n) => <li set:html={sup(n)} />)}</ul>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </details>
+        ))}
+        {retired.length > 0 && (
+          <details class="pub-part" id="superseded">
+            <summary><h2>Superseded drafts</h2><span class="muted">{retired.length} drafts</span></summary>
+            <p class="muted">Each idea is published once. These earlier drafts were merged into, or absorbed by, the papers above; they stay here with their files so that nothing is lost.</p>
+            {retired.map((p) => <PubCard pub={p} supTitle={titleOf(p.data.supersededBy)} />)}
+          </details>
+        )}
+        <h2>How papers are published</h2>
+        <p>Each paper is posted here first as a draft, then archived as a preprint on <a href="https://zenodo.org/">Zenodo</a>, which gives it a permanent DOI. Every version keeps its own DOI, and a separate DOI always points to the newest version. Papers are released under CC BY 4.0, and the code behind every number is open in the <a href="https://github.com/nihalunfc/nprime">N Prime repository</a>. arXiv submissions follow once endorsed.</p>
+        <h2>How to read the labels</h2>
+        <p>No paper here has been peer reviewed. "Checked" means an internal check: a second reading of the assumptions and proofs, and a rerun of the numbers with separate code. "Pre-registered" means that the hypotheses and their pass rules were committed to the public repository before the analysis was run; it is not registration with an independent registry. The <a href="https://github.com/nihalunfc/nprime/blob/main/docs/research/REGISTRATION.md">registration note</a> gives the details.</p>
+      </article>
+      <aside>
+        <div class="card lk"><h2>Author</h2><span style="display:block;padding:4px 0"><b>Nihal Vellaramkallingal Sulaiman</b><br/><span class="muted">Independent Researcher</span></span><a href="/about/">About me →</a><a href="/n-prime/">N Prime research →</a><a href="/contact/">Contact →</a></div>
+      </aside>
+    </div>
+  </main>
+</Base>
+<script is:inline>
+  // Open the part that holds a linked paper (/publications/#pub-<id>) or part, then scroll to it.
+  (function () {
+    function go() {
+      var h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+      var el = document.getElementById(h); if (!el) return;
+      var d = el.closest('details'); if (d) d.open = true; if (el.tagName === 'DETAILS') el.open = true;
+      setTimeout(function () { el.scrollIntoView(); }, 0);
+    }
+    window.addEventListener('hashchange', go); go();
+  })();
+</script>
+<style>
+  .pub-toc ol { padding-left: 22px; }
+  .pub-toc li { margin: 0 0 8px; }
+  .pub-part { border-top: 1px solid var(--line); padding: 4px 0; }
+  .pub-part > summary { cursor: pointer; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; list-style: none; }
+  .pub-part > summary::-webkit-details-marker { display: none; }
+  .pub-part > summary::before { content: '▸'; color: var(--ink-2); }
+  .pub-part[open] > summary::before { content: '▾'; }
+  .pub-part > summary h2 { margin: 14px 0; display: inline; font-size: 1.3em; }
+  #part-negative > summary h2 { color: var(--bad); }
+  .neg-index > li { margin: 0 0 10px; }
+  .neg-index ul { font-size: 14px; margin-top: 2px; }
+  .neg-tag { margin-left: 8px; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 1px 8px; background: var(--bad-soft); color: var(--bad); }
+</style>

@@ -5,7 +5,7 @@ date: 2026-11-02
 tags: [Kaggle, Validation, Machine learning, Data leakage]
 ---
 
-In Kaggle's [Enveda CASMI 2026](/projects/casmi-2026/) competition, you're given the mass spectra of an unknown molecule and asked to rank up to 25 candidate structures. The score is mean reciprocal rank: 1.0 if the true structure is first, 0.5 if it's second, and so on.
+In Kaggle's [Enveda CASMI 2026](/kaggle/casmi-2026/) competition, you're given the mass spectra of an unknown molecule and asked to rank up to 25 candidate structures. The score is mean reciprocal rank: 1.0 if the true structure is first, 0.5 if it's second, and so on.
 
 This post is about one lesson from that competition. Validation is only useful if it's measuring the same thing as the test.
 

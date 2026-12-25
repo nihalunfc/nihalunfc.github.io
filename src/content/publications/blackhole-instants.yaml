@@ -1,0 +1,35 @@
+title: "How many instants does an evaporating black hole record? Exact Page-curve models of the time count, and when the radiation learns when something fell in"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T16:20:00-05:00
+abstract: >-
+  The time count N_T = e^chi, with chi the Holevo information between a uniformly random moment and the state an observer holds, is applied
+  to black-hole evaporation in exact Page-curve models, with eight hypotheses registered before any run. In Hawking's version each emitted
+  qubit is maximally mixed and the ordered radiation register is a record whose marks are blank half the time: the count has a closed form
+  and N_T/(n+1) tends to 1/4 (proven). Unitary evaporation (Haar scrambling) counts more, 5.86 against 3.85 instants at 12 qubits, in all
+  45 runs. The extra instants appear after the Page time (+0.68 nats on the second half; on the first half the counts agree to 0.045 nats
+  on average, single runs to 0.099 against a registered 0.05). A slot-by-slot observer sees exactly the Hawking count. A bit thrown in at
+  one of four moments leaves its timing in the radiation: below 0.1 nats until the Page time, one nat one emission after it, 1.385 of
+  ln 4 at the end; Hawking radiation holds none. Hayden-Preskill recovery is reproduced. An SYK scrambler reproduces all of this beyond a
+  scramble time tau* of about 2.5/J, where the timing information crosses one nat. Verdicts: six work, one partial, one fails (the whole
+  system tells apart 97% of its steps on average but 79% in the worst run). Physical scale (model): a solar-mass hole emits about 4e76
+  quanta, a counter of them tells 8e37 instants apart.
+keywords: [black holes, Hawking radiation, Page curve, Hayden-Preskill, scrambling, SYK, Holevo information, time count, information paradox, pre-registration, negative results]
+subjects: [gr-qc, quant-ph, hep-th]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Blackhole-Instants-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Blackhole-Instants-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/blackhole-instants
+page: n-prime/blackhole-instants
+note: "Study BH1, companion to How much time is there?"
+bibkey: sulaiman2026blackholeinstants
+order: 4.7
+pdfSha256: d374639537c7b200ae1b6abec6e04e15b15ab368e5bbd5fb84e28b8369e24890
+theme: time
+negatives:
+  - "Before the Page time unitary and Hawking radiation agree on average (0.045 nats) but single runs differ by up to 0.099 nats, above the registered bound of 0.05 (H3 partly works)."
+  - "The whole system (hole plus radiation) does not tell every step apart: 97% on average but 79% in the worst run, below the registered 95% floor (H5 fails)."
+  - "One Hayden-Preskill check (diary at step 8 of 10) had an empty test window."

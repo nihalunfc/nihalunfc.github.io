@@ -17,6 +17,11 @@ export async function getProjects() {
   return all.sort((a, b) => a.data.order - b.data.order);
 }
 
+export async function getKaggle() {
+  const all = await getCollection('kaggle');
+  return all.sort((a, b) => a.data.order - b.data.order);
+}
+
 export async function getTools() {
   const all = await getCollection('tools');
   return all.sort((a, b) => a.data.order - b.data.order);
@@ -59,7 +64,7 @@ export function projectHue(name: string) {
 // Progress ticker. `parts` in frontmatter: [{ name, done, added }]; a part with `added`
 // was added after the original plan (an extension). Without `parts`, the ticker is derived:
 // live editions are done parts, planned editions and roadmap items are open parts.
-export type Part = { name: string; done: boolean; added?: Date };
+export type Part = { name: string; done: boolean; added?: Date; state?: 'running' | 'waiting' | 'limit' | 'closed'; note?: string };
 export function partsFor(d: { parts?: Part[]; editions?: { sector: string; status: string }[]; roadmap?: string[] }): Part[] {
   if (d.parts && d.parts.length) return d.parts;
   return [

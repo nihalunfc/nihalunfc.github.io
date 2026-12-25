@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meat Plant Floor Toolkit · Nihal</title>
+<meta name="description" content="One-page toolkit for a meat processing plant: production yield and giveaway, waste, downtime, HACCP-style QA checks, QC measurements with SPC and Cpk, warehouse lots and FIFO, and floor calculators. Runs in the browser; data stays on the device.">
+<meta property="og:title" content="Meat Plant Floor Toolkit · Nihal">
+<meta property="og:description" content="Production, waste, downtime, QA checks, QC measurements with SPC, warehouse lots and calculators for a meat plant, in one browser page.">
+<link rel="canonical" href="https://nihalsulaiman.com/projects/meat-plant-toolkit/app/">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="app.css?v=1">
+<script src="/assets/header.js"></script>
+</head>
+<body>
+<site-header></site-header>
+<main class="wrap" id="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Meat Plant Floor Toolkit</h1>
+      <p class="sub">Production, waste, downtime, QA checks, QC measurements, warehouse and floor calculators in one page. Everything stays in this browser.</p>
+    </div>
+    <div class="top-actions">
+      <span class="pill" id="store-status">No data yet</span>
+      <button type="button" class="btn" data-act="demo">Load sample data</button>
+      <button type="button" class="btn ghost" data-act="print">Print view</button>
+    </div>
+  </header>
+  <p class="demo-note" id="demo-note" hidden>You're looking at <b>sample data</b> from a fictional plant (three lines, three weeks). Every number is made up. Go to <b>Data</b> to clear it and add your own.</p>
+
+  <nav class="tabs" role="tablist" aria-label="Tools">
+    <button role="tab" data-tab="dash" aria-selected="true">Dashboard</button>
+    <button role="tab" data-tab="prod">Production</button>
+    <button role="tab" data-tab="waste">Waste</button>
+    <button role="tab" data-tab="down">Downtime</button>
+    <button role="tab" data-tab="qa">QA checks</button>
+    <button role="tab" data-tab="qc">QC measure</button>
+    <button role="tab" data-tab="wh">Warehouse</button>
+    <button role="tab" data-tab="calc">Calculators</button>
+    <button role="tab" data-tab="data">Data</button>
+    <button role="tab" data-tab="setup">Setup</button>
+  </nav>
+
+  <section class="filters" id="filters" aria-label="Filters">
+    <label>From <input type="date" id="f-from"></label>
+    <label>To <input type="date" id="f-to"></label>
+    <label>Line <select id="f-line"></select></label>
+    <label>Shift <select id="f-shift"></select></label>
+    <span class="quick">
+      <button type="button" class="chip" data-range="7">7 days</button>
+      <button type="button" class="chip" data-range="14">14 days</button>
+      <button type="button" class="chip" data-range="0">All</button>
+    </span>
+  </section>
+
+  <div id="views"></div>
+</main>
+
+<dialog id="photo-dlg"><form method="dialog"><img id="photo-img" alt="Attached photo"><p id="photo-cap"></p><button class="btn">Close</button></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<site-footer></site-footer>
+<script src="/assets/vendor/chart-4.4.1.umd.min.js" defer></script>
+<script src="/assets/vendor/papaparse-5.4.1.min.js" defer></script>
+<script src="/assets/vendor/xlsx-0.18.5.full.min.js" defer></script>
+<script src="data.js?v=1" defer></script>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

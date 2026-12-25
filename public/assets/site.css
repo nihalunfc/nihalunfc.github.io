@@ -247,3 +247,19 @@ h1, h2, h3 { letter-spacing: -.015em; }
 .acts-l { font-size: 13px; color: var(--ink-3); margin-right: 2px; }
 .card h2 a, .swarm-item h2 a { color: inherit; }
 .card h2 a:hover, .swarm-item h2 a:hover { text-decoration: underline; }
+
+/* =====================================================================
+   Dark and night themes, 2026-12-06.
+   Night (red) mode is the dark theme plus <html data-night="red">: header.js lays a red
+   multiply layer over the page, so here we only make it dimmer and calmer to read at night.
+   ===================================================================== */
+/* White chart and figure images are the brightest thing on a dark page: tone them down. */
+:root[data-theme="dark"] .prose img, :root[data-theme="dark"] figure img { filter: brightness(.88); }
+:root[data-night="red"] {
+  --ink: #d4d4d8; --ink-2: #a1a1aa; --ink-3: #8a8a93; --line: #1f1f22; --line-2: #2e2e33;
+  --brand: #d4d4d8; --brand-2: #d4d4d8; --link: #e4e4e7;
+  --bg: #000000; --panel: #070708; --surface: #070708; --surface-2: #111113;
+}
+/* Filled light buttons and chips would turn into bright red blocks: outline them instead. */
+:root[data-night="red"] .btn.primary, :root[data-night="red"] .btn.primary:hover { background: var(--surface-2); color: var(--ink); border-color: var(--line-2); }
+:root[data-night="red"] img, :root[data-night="red"] video, :root[data-night="red"] canvas, :root[data-night="red"] iframe { filter: brightness(.7); }

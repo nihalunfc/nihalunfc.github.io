@@ -1,0 +1,39 @@
+title: "Central control and local rules in real markets: currency pegs, stablecoins and proof-of-work difficulty as natural experiments, with a pre-registered scorecard"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T15:58:00-05:00
+abstract: >-
+  Markets offer natural experiments in which the same kind of price is steered either by a central controller or by many local actors.
+  Public daily data are compared: 55 years of US Federal Reserve exchange rates (11 currency pegs that ended, 9 free floats, 7 managed
+  currencies), three dollar stablecoins (two backed by an issuer, one by an on-chain protocol), and the block rates of four proof-of-work
+  chains whose difficulty is set by a local rule. Sixteen predictions were registered before the analysis; six passed. When a peg ended
+  under pressure, the move over the next 20 trading days was 1.1 to 6.5 times the 99th percentile of free-float moves in 8 of 11 cases,
+  and over a peg's life the top 1 % of days carried 58 % of the variance against 16 % for floats. After the 2008 and 2020 shocks, managed
+  currencies had smaller volatility peaks and recovered faster (10 against 43 and 16 against 19 trading days), the opposite of the
+  registered prediction. The protocol-backed stablecoin is 4 to 11 times looser on an average day and took the whole of its collateral's
+  2023 depeg, but its episodes did not last longer. Bitcoin's difficulty rule restored the block rate 12 days after the 2021 mining
+  relocation cut it by 41 %; with Poisson counting noise removed (post hoc), the memory of block-rate deviations is 14.6 days for Bitcoin
+  and 3.2 days for Litecoin, against rule windows of 14 and 3.5 days. Managed currencies share less collective information than free
+  floats. The one-nat threshold and the time-count prediction were not supported.
+keywords: [decentralisation, central control, currency pegs, speculative attacks, stablecoins, DAI, difficulty adjustment, proof of work, collective information, emergence, pre-registration]
+subjects: [q-fin.GN, nlin.AO, physics.soc-ph]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Markets-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Markets-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/markets
+page: n-prime/markets
+note: "Study MK1, open-data companion to The DEAD model."
+bibkey: sulaiman2026markets
+order: 0.53
+pdfSha256: c9776bd958ed746faca6820c0e8e27f08d09817fea792083b9d9a4a1e9268c48
+theme: emergence
+negatives:
+  - "Pegs did not keep the dollar rate below a third of float volatility in most cases (3 of 11)."
+  - "Free floats did not recover from the 2008 and 2020 shocks as fast as managed currencies; the controller was faster."
+  - "The protocol-backed stablecoin's depeg episodes were not longer than the issuer-backed coins'."
+  - "Raw daily block counts did not show the difficulty rules' memory (counting noise dominates)."
+  - "Market baskets did not reach one nat of collective information with the registered estimator, and crisis years were not above the median."
+  - "A recovery's time count did not grow with its length (Spearman −0.13)."

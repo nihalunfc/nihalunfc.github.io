@@ -1,0 +1,84 @@
+---
+// Sub-pages of N Prime: one Markdown file each in src/content/nprime/<id>.md, served at /n-prime/<id>/.
+// The research log page also lists every activity-log entry with `project: N Prime`, with full details.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Progress from '../../components/Progress.astro';
+import LogList from '../../components/LogList.astro';
+import NpDates from '../../components/NpDates.astro';
+import PrimeApps from '../../components/PrimeApps.astro';
+import PubCard from '../../components/PubCard.astro';
+import { getLog } from '../../lib';
+export async function getStaticPaths() {
+  const pages = await getCollection('nprime');
+  return pages.map((p) => ({ params: { page: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const all = (await getCollection('nprime')).sort((a, b) => a.data.order - b.data.order);
+const isLog = p.id === 'research-log';
+// Papers that belong to this page (src/content/publications/*.yaml with `page: n-prime/<id>`) show a citation card first.
+const allPubs = await getCollection('publications');
+const here = allPubs.filter((x) => x.data.page === `n-prime/${p.id}`);
+// A superseded draft is replaced on its page by the paper that absorbed it (shown once).
+const pubs = [...new Map([...here.filter((x) => !x.data.supersededBy), ...here.filter((x) => x.data.supersededBy).map((x) => allPubs.find((y) => y.id === x.data.supersededBy)).filter((y) => !!y)].map((x) => [x!.id, x!])).values()].sort((a, b) => a.data.order - b.data.order);
+// Pages with a full-width interactive (the constants map) put the side links below the article.
+const wide = ['constants-map'].includes(p.id);
+// Pages that write LaTeX (`$...$` code spans or ```math blocks, see src/plugins/rehype-math-code.mjs) load KaTeX's stylesheet.
+const hasMath = /`\$|```math/.test(p.body ?? '');
+const entries = (await getLog()).filter((e) => e.data.project === 'N Prime' && (isLog || e.data.ref === `n-prime/${p.id}`));
+// Last updated: the latest of the page's own `updated`, its newest version and its newest log entry.
+const versions = [...d.versions].sort((a, b) => b.time.valueOf() - a.time.valueOf());
+const latest = versions[0];
+const updated = new Date(Math.max((d.updated || d.date).valueOf(), ...versions.map((v) => v.time.valueOf()), ...entries.map((e) => e.data.time.valueOf())));
+const fmtV = (t: Date) => t.toLocaleString('en-CA', { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Toronto' });
+---
+<Base title={`${d.title}: N Prime`} description={d.summary} type="article">
+  <PageHero title={d.title} crumbs={[{ label: 'N Prime', href: '/n-prime/' }, { label: d.title }]} lead={d.summary}>
+    <div class="post-meta"><span class="eyebrow" style="margin:0">N Prime research · Nihal Sulaiman, Principal Investigator</span><span class={`status ${d.status.replace(' ', '')}`}>{d.status}</span></div>
+    <NpDates created={d.date} updated={updated} version={latest?.version} />
+    {d.parts.length > 0 && <Progress parts={d.parts} />}
+    {latest && (latest.pdf || latest.html) && <div class="btns">{latest.pdf && <a class="btn primary" href={latest.pdf}>Download v{latest.version} (PDF)</a>}{latest.html && <a class="btn ghost" href={latest.html}>Read v{latest.version} in the browser</a>}</div>}
+  </PageHero>
+  {hasMath && <link rel="stylesheet" href="/assets/katex/katex.min.css" />}
+  <main>
+    <div class={`detail${wide ? ' wide' : ''}`}>
+      <article class="prose">
+        {pubs.map((x) => <PubCard pub={x} heading={x.data.status === 'In preparation' ? 'Paper in preparation' : 'Publication'} />)}
+        <Content />
+        {p.id === 'applications' && <PrimeApps />}
+        {versions.length > 0 && (
+          <>
+            <h2 id="versions">Versions</h2>
+            <p>This is a living document: when new ideas or studies come in, a new version is issued. Every version is kept, with the time it was issued and what changed. The newest is shown first.</p>
+            <table>
+              <thead><tr><th>Version</th><th>Issued</th><th>What changed</th><th>Files</th></tr></thead>
+              <tbody>{versions.map((v, i) => (
+                <tr>
+                  <td><b>v{v.version}</b>{i === 0 && <> (current)</>}</td>
+                  <td><time datetime={v.time.toISOString()} data-local="datetime">{fmtV(v.time)}</time></td>
+                  <td>{v.changes.length ? <ul style="margin:0;padding-left:18px">{v.changes.map((c) => <li>{c}</li>)}</ul> : '—'}</td>
+                  <td>{v.pdf && <a href={v.pdf}>PDF</a>}{v.pdf && v.html && ' · '}{v.html && <a href={v.html}>Web</a>}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </>
+        )}
+        {isLog ? (
+          <><h2>Entries</h2>{entries.length ? <LogList entries={entries} /> : <p class="muted">No entries yet.</p>}</>
+        ) : (
+          <><h2>Updates</h2>{entries.length ? <LogList entries={entries} compact /> : <p class="muted">New work on this page will appear here and in the <a href="/n-prime/research-log/">research log</a>.</p>}</>
+        )}
+      </article>
+      <aside>
+        {d.links.length > 0 && <div class="card lk"><h2>Links</h2>{d.links.map((l) => <a href={l.href}>{l.label} →</a>)}</div>}
+        <div class="card lk"><h2>N Prime</h2><a href="/n-prime/">Overview →</a>{all.map((x) => x.id === p.id ? <span class="muted" style="display:block;padding:4px 0">{x.data.title} (this page)</span> : <a href={`/n-prime/${x.id}/`}>{x.data.title} →</a>)}</div>
+      </aside>
+    </div>
+  </main>
+</Base>
+<style>
+  td { overflow-wrap: anywhere; vertical-align: top; }
+</style>

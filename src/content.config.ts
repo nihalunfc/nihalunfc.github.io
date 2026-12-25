@@ -2,10 +2,14 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { FIELD_IDS, KIND_IDS } from './data/fields';
 
-const field = z.enum(FIELD_IDS);   // one of the eight fields, see src/data/fields.ts
+const field = z.enum(FIELD_IDS);   // one of the nine fields, see src/data/fields.ts
 const kind = z.enum(KIND_IDS);     // bi | optimisation | tools | pipelines | ml
 // Progress ticker parts. `added` marks a part added after the original plan.
-const parts = z.array(z.object({ name: z.string(), done: z.boolean().default(false), added: z.coerce.date().optional() })).default([]);
+// `state` says why an open part is open: running (in another study now), waiting (an outside step such as an
+// arXiv endorser, specialist referees or a data release), limit (out of reach with public data and this
+// project's hardware: the reason is the `note`), closed (settled without doing it, e.g. superseded).
+// `note` is shown in the part list under the ticker.
+const parts = z.array(z.object({ name: z.string(), done: z.boolean().default(false), added: z.coerce.date().optional(), state: z.enum(['running', 'waiting', 'limit', 'closed']).optional(), note: z.string().optional() })).default([]);
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
@@ -47,6 +51,12 @@ const projects = defineCollection({
     roadmap: z.array(z.string()).default([]),
     updated: z.coerce.date().optional(),
   }),
+});
+
+// Kaggle competitions: same fields as projects, shown only on /kaggle/ (moved out of projects 2026-12-11).
+const kaggle = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/kaggle' }),
+  schema: projects.schema,
 });
 
 // Tools: one file per tool, written to read as general, with sector editions.
@@ -146,6 +156,60 @@ const swarm = defineCollection({
   }),
 });
 
+// N Prime: nihal's research on prime-number formulas. One file per sub-page in src/content/nprime/<id>.md,
+// served at /n-prime/<id>/ by src/pages/n-prime/[page].astro. The overview is src/pages/n-prime/index.astro.
+// Thesis-style parts (src/data/research-themes.ts). Papers and study pages join a part via `theme`.
+const THEME_IDS = ['time', 'emergence', 'primes', 'zeros', 'clay', 'conjectures', 'indian', 'physics', 'negative', 'start', 'verification', 'atlas'] as const;
+
+const nprime = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/nprime' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    status: z.enum(['Live', 'In progress', 'Planned']),
+    order: z.number().default(50),
+    tier: z.enum(['selected', 'note']).default('note'), // 'selected' = one of the few papers put forward at the top of /publications/; 'note' = working paper or study note
+    theme: z.enum(THEME_IDS).optional(), // part of the study this page belongs to (grouping on /n-prime/)
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    parts,
+    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    // Living documents (proposal, progress report): every version is kept, newest first.
+    // `time` is when the version was issued; `pdf` and `html` are the files for that version.
+    versions: z.array(z.object({
+      version: z.string(),
+      time: z.coerce.date(),
+      pdf: z.string().optional(),
+      html: z.string().optional(),
+      changes: z.array(z.string()).default([]),
+    })).default([]),
+  }),
+});
+
+// N Prime applications catalogue: real-world uses of prime numbers, one YAML file per sector in
+// src/content/primeapps/, shown on /n-prime/applications/ by src/components/PrimeApps.astro.
+// Checked by scripts/check-prime-apps.py (schema, primality of every listed prime) and
+// scripts/check-prime-app-links.py (sources resolve); both run in CI on pull requests.
+const primeapps = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/primeapps' }),
+  schema: z.object({
+    sector: z.string(),
+    order: z.number(),
+    blurb: z.string(),
+    items: z.array(z.object({
+      name: z.string(),
+      sub: z.string(),
+      major: z.boolean().default(false),
+      status: z.enum(['In use', 'Emerging', 'Legacy', 'Historical', 'Research']).default('In use'),
+      what: z.string(),
+      why: z.string(),
+      primes: z.array(z.coerce.string()).default([]),
+      src: z.array(z.object({ t: z.string(), u: z.string().url() })).min(1),
+      tags: z.array(z.coerce.string()).default([]),
+    })),
+  }),
+});
+
 // Activity log, written by the #UpdateLog skill: one file per activity,
 // src/content/log/YYYY-MM-DD-HHMM-slug.md, committed with its real time as the commit date.
 const log = defineCollection({
@@ -163,4 +227,45 @@ const log = defineCollection({
   }),
 });
 
-export const collections = { blog, projects, tools, courses, lessons, swarm, log };
+// Publications: nihal's papers, one YAML file each in src/content/publications/<id>.yaml, listed on
+// /publications/ and shown as a citation card on the paper's own page (`page`, e.g. n-prime/paper).
+// status: Draft = on this site only, DOI pending; Preprint = archived with a DOI (Zenodo) or on arXiv;
+// Published = peer-reviewed journal version. In preparation = still being written (no files yet).
+const publications = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/publications' }),
+  schema: z.object({
+    title: z.string(),
+    authors: z.array(z.object({ name: z.string(), family: z.string(), given: z.string(), affiliation: z.string().optional(), orcid: z.string().optional() })).min(1),
+    status: z.enum(['In preparation', 'Draft', 'Preprint', 'Published']),
+    type: z.string().default('Preprint'),
+    version: z.string().optional(),
+    date: z.coerce.date(),               // when this version was issued
+    published: z.coerce.date().optional(), // when the DOI record went live
+    abstract: z.string(),
+    keywords: z.array(z.string()).default([]),
+    subjects: z.array(z.string()).default([]), // e.g. arXiv categories
+    license: z.string().default('CC BY 4.0'),
+    pdf: z.string().optional(),
+    source: z.string().optional(),
+    code: z.string().optional(),
+    page: z.string().optional(),         // site page the paper belongs to, e.g. n-prime/paper
+    doi: z.string().optional(),          // this version's DOI
+    conceptDoi: z.string().optional(),   // the DOI for all versions
+    zenodo: z.string().optional(),       // record URL
+    arxiv: z.string().optional(),
+    journal: z.string().optional(),
+    note: z.string().optional(),
+    bibkey: z.string(),
+    order: z.number().default(50),
+    pdfSha256: z.string().optional(),
+    supersededBy: z.string().optional(), // id of the publication that now carries this draft's content (merged or absorbed)
+    theme: z.enum(THEME_IDS).optional(), // thesis-style part on /publications/ and /n-prime/ (src/data/research-themes.ts)
+    // Negative results are published on purpose. result: 'negative' = the headline finding is a failure;
+    // 'null' = a search that found nothing; 'positive' (default) = a finding, possibly with failed tests,
+    // which are listed in `negatives` (one plain sentence each) and shown on the card and in Part IX.
+    result: z.enum(['positive', 'negative', 'null']).default('positive'),
+    negatives: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { blog, projects, kaggle, tools, courses, lessons, swarm, nprime, primeapps, publications, log };

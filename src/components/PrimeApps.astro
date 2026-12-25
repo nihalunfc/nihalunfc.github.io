@@ -1,0 +1,179 @@
+---
+// The N Prime applications catalogue: every verified real-world use of prime numbers, grouped by
+// sector and sub-sector. Data: src/content/primeapps/*.yaml (one file per sector; schema in
+// src/content.config.ts). Search and filters run in the browser; with JavaScript off, everything shows.
+import { getCollection } from 'astro:content';
+
+const sectors = (await getCollection('primeapps')).map((s) => s.data).sort((a, b) => a.order - b.order);
+const slug = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-');
+const all = sectors.flatMap((s) => s.items.map((i) => ({ ...i, sector: s.sector })));
+const majors = all.filter((i) => i.major);
+const subCount = new Set(all.map((i) => `${i.sector}/${i.sub}`)).size;
+const primeCount = new Set(all.flatMap((i) => i.primes)).size;
+const statuses = ['In use', 'Emerging', 'Research', 'Legacy', 'Historical'];
+// Show 2^255 − 19 as 2<sup>255</sup> − 19 (input is our own data, escaped first).
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const pow = (s: string) => esc(s).replace(/\^\(([^)]*)\)|\^([A-Za-z0-9]+)/g, (_m, a, b) => `<sup>${a ?? b}</sup>`);
+const id = (n: string) => 'app-' + slug(n);
+// Group a sector's items by sub-sector, keeping first-seen order.
+const groups = (items: typeof all) => {
+  const m = new Map<string, typeof all>();
+  for (const i of items) m.set(i.sub, [...(m.get(i.sub) || []), i]);
+  return [...m.entries()];
+};
+---
+<div class="pa" id="catalogue">
+  <div class="pa-stats">
+    <div><b>{all.length}</b><span>applications</span></div>
+    <div><b>{sectors.length}</b><span>sectors</span></div>
+    <div><b>{subCount}</b><span>sub-sectors</span></div>
+    <div><b>{majors.length}</b><span>major uses</span></div>
+    <div><b>{primeCount}</b><span>specific primes, each machine-checked</span></div>
+  </div>
+
+  <h2 id="major">Major applications</h2>
+  <p>The uses with the widest reach or the clearest dependence on primes. Click one to jump to its full entry.</p>
+  <div class="pa-major">
+    {majors.map((i) => (
+      <a class="pa-mcard" href={`#${id(i.name)}`} data-open={id(i.name)}>
+        <span class="pa-msec">{i.sector}</span>
+        <b>{i.name}</b>
+        {i.primes.length > 0 && <span class="pa-mp" set:html={pow(i.primes[0])} />}
+      </a>
+    ))}
+  </div>
+
+  <h2 id="all">All applications</h2>
+  <div class="pa-tools" role="search">
+    <input type="search" id="pa-q" placeholder="Search: e.g. RSA, 3329, hash, cicada, mod 11" aria-label="Search applications" />
+    <select id="pa-sector" aria-label="Sector">
+      <option value="">All sectors</option>
+      {sectors.map((s) => <option value={s.sector}>{s.sector} ({s.items.length})</option>)}
+    </select>
+    <select id="pa-status" aria-label="Status">
+      <option value="">Any status</option>
+      {statuses.map((s) => <option value={s}>{s}</option>)}
+    </select>
+    <label class="pa-chk"><input type="checkbox" id="pa-major" /> Major only</label>
+    <span class="pa-btns"><button type="button" id="pa-open">Expand all</button><button type="button" id="pa-close">Collapse all</button></span>
+  </div>
+  <p class="pa-count muted" id="pa-count" aria-live="polite">Showing all {all.length}.</p>
+
+  {sectors.map((s) => (
+    <section class="pa-sector" data-sector={s.sector} id={`sector-${slug(s.sector)}`}>
+      <h3>{s.sector} <span class="pa-n">{s.items.length}</span></h3>
+      <p class="pa-blurb">{s.blurb}</p>
+      {groups(s.items.map((i) => ({ ...i, sector: s.sector }))).map(([sub, items]) => (
+        <div class="pa-sub" data-sub={sub}>
+          <h4>{sub}</h4>
+          {items.map((i) => (
+            <details class={`pa-item${i.major ? ' major' : ''}`} id={id(i.name)} data-sector={s.sector} data-status={i.status} data-major={i.major ? '1' : ''}
+              data-text={[i.name, i.sub, s.sector, i.what, i.why, i.status, ...i.primes, ...i.tags, ...i.src.map((x) => x.t)].join(' ').toLowerCase()}>
+              <summary>
+                <span class="pa-name">{i.major && <span class="pa-star" title="Major application">★</span>}{i.name}</span>
+                <span class="pa-badges">
+                  {i.status !== 'In use' && <span class={`pa-st ${i.status.toLowerCase()}`}>{i.status}</span>}
+                  {i.primes.slice(0, 2).map((p) => <span class="pa-p" set:html={pow(p)} />)}
+                </span>
+              </summary>
+              <div class="pa-body">
+                <p><b>What:</b> <Fragment set:html={pow(i.what)} /></p>
+                <p><b>Why primes:</b> <Fragment set:html={pow(i.why)} /></p>
+                {i.primes.length > 0 && <p class="pa-pl"><b>Primes:</b> {i.primes.map((p) => <code set:html={pow(p)} />)}</p>}
+                <p class="pa-src"><b>Sources:</b> {i.src.map((x, k) => <>{k > 0 && ' · '}<a href={x.u} rel="noopener">{x.t}</a></>)}</p>
+                {i.tags.length > 0 && <p class="pa-tags">{i.tags.map((t) => <span class="tag">{t}</span>)}</p>}
+                <p class="pa-link"><a href={`#${id(i.name)}`}>Link to this entry</a></p>
+              </div>
+            </details>
+          ))}
+        </div>
+      ))}
+    </section>
+  ))}
+  <p class="pa-none muted" id="pa-none" hidden>No application matches. Try a shorter search or clear the filters.</p>
+</div>
+
+<script is:inline>
+(() => {
+  const $ = (s) => document.getElementById(s);
+  const items = [...document.querySelectorAll('.pa-item')];
+  const subs = [...document.querySelectorAll('.pa-sub')];
+  const secs = [...document.querySelectorAll('.pa-sector')];
+  const q = $('pa-q'), sec = $('pa-sector'), st = $('pa-status'), mj = $('pa-major');
+  const total = items.length;
+  function apply() {
+    const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const el of items) {
+      const ok = (!sec.value || el.dataset.sector === sec.value) && (!st.value || el.dataset.status === st.value) &&
+        (!mj.checked || el.dataset.major) && words.every((w) => el.dataset.text.includes(w));
+      el.hidden = !ok; if (ok) n++;
+    }
+    for (const g of subs) g.hidden = !g.querySelector('.pa-item:not([hidden])');
+    for (const g of secs) g.hidden = !g.querySelector('.pa-item:not([hidden])');
+    $('pa-count').textContent = n === total ? `Showing all ${total}.` : `Showing ${n} of ${total}.`;
+    $('pa-none').hidden = n > 0;
+    // Open matches when a search narrows the list to a handful.
+    if (words.length && n <= 8) items.forEach((el) => { if (!el.hidden) el.open = true; });
+  }
+  [q, sec, st, mj].forEach((el) => el.addEventListener('input', apply));
+  $('pa-open').onclick = () => items.forEach((el) => { if (!el.hidden) el.open = true; });
+  $('pa-close').onclick = () => items.forEach((el) => (el.open = false));
+  // Open the entry named in the address (#app-...), including after clicking a major card.
+  function openHash() {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.classList.contains('pa-item')) { el.hidden = false; el.closest('.pa-sub').hidden = false; el.closest('.pa-sector').hidden = false; el.open = true; el.scrollIntoView({ block: 'start' }); }
+  }
+  window.addEventListener('hashchange', openHash);
+  apply(); // the browser may restore earlier filter values on back/forward
+  openHash();
+})();
+</script>
+
+<style>
+  .pa { margin-top: 8px; }
+  .pa-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 8px 0 24px; }
+  .pa-stats div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface, var(--panel)); }
+  .pa-stats b { display: block; font-size: 24px; line-height: 1.2; }
+  .pa-stats span { font-size: 13px; color: var(--ink-3); }
+  .pa-major { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 28px; }
+  .pa .pa-mcard { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line-2); border-left: 4px solid var(--brand, var(--link)); border-radius: 10px; padding: 10px 12px; background: var(--surface, var(--panel)); text-decoration: none; color: var(--ink); }
+  .pa .pa-mcard:hover { border-color: var(--link); }
+  .pa-msec { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+  .pa-mcard b { font-size: 14.5px; line-height: 1.35; }
+  .pa-mp { font-size: 12.5px; color: var(--ink-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .pa-tools { z-index: 4; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .pa-tools input[type=search] { flex: 1 1 240px; min-width: 0; }
+  .pa-tools input[type=search], .pa-tools select, .pa-tools button { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface, var(--panel)); color: var(--ink); }
+  .pa-tools button { cursor: pointer; }
+  .pa-chk { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+  .pa-btns { display: inline-flex; gap: 6px; }
+  @media (min-width: 900px) { .pa-tools { position: sticky; top: 64px; } .pa-item { scroll-margin-top: 190px; } }
+  .pa-count { font-size: 13.5px; margin: 8px 0 0; }
+  .pa-sector { margin-top: 30px; }
+  .pa-sector h3 { font-size: 21px; display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .pa-n { font-size: 13px; font-weight: 600; color: var(--ink-3); border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; }
+  .pa-blurb { color: var(--ink-2); margin-top: 0; }
+  .pa-sub h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); margin: 18px 0 6px; }
+  .pa-item { border: 1px solid var(--line); border-radius: 10px; margin: 6px 0; background: var(--surface, var(--panel)); scroll-margin-top: 70px; }
+  .pa-item.major { border-color: var(--line-2); border-left: 4px solid var(--brand, var(--link)); }
+  .pa-item summary { cursor: pointer; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: baseline; list-style: none; }
+  .pa-item summary::-webkit-details-marker { display: none; }
+  .pa-item summary::before { content: '▸'; color: var(--ink-3); margin-right: -4px; }
+  .pa-item[open] summary::before { content: '▾'; }
+  .pa-name { flex: 1 1 260px; font-weight: 600; }
+  .pa-item.major .pa-name { font-weight: 700; }
+  .pa-star { color: #c58a00; margin-right: 6px; }
+  .pa-badges { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pa-p, .pa-pl code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--surface-2, var(--bg)); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .pa-pl code { margin-right: 6px; display: inline-block; margin-bottom: 4px; }
+  .pa-st { font-size: 11.5px; font-weight: 600; border-radius: 99px; padding: 1px 8px; border: 1px solid var(--line-2); color: var(--ink-2); }
+  .pa-st.historical, .pa-st.legacy { opacity: .8; border-style: dashed; }
+  .pa-body { padding: 0 16px 10px 30px; font-size: 14.5px; }
+  .pa-body p { margin: 0 0 8px; }
+  .pa-src a { overflow-wrap: anywhere; }
+  .pa-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pa-link { font-size: 13px; }
+  .pa sup { font-size: .72em; }
+  @media print { .pa-tools { display: none; } .pa-item { break-inside: avoid; } }
+</style>

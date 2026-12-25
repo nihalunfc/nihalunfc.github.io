@@ -1,0 +1,33 @@
+title: "Negative and null results from the N Prime study: a register of failed predictions, empty searches and unsupported hypotheses"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Preprint
+type: Preprint
+version: "1.2"
+date: 2026-12-14T01:40:00-05:00
+published: 2026-12-14T00:50:00-05:00
+abstract: >-
+  Positive results are easy to publish and negative ones are easy to lose. This register collects, in one citable place, every negative and
+  null result of the N Prime study: 74 failed predictions, empty searches and unsupported hypotheses from 35 papers and 6 study pages, grouped
+  by the part of the study they belong to. They include a pre-registered search of 4.8 billion primes that found no deviation from the
+  Hardy–Littlewood conjectures, the rejection of the popular analogy between Riemann zeros and nuclear spectra (GUE fails for 30 of 31
+  nuclei), a pre-registered test of emergence in sleeping brains that was not supported, four failed pre-registered predictions for pulsars as clocks, a collision time count that follows neither proposed law, a contradicted link between the count of
+  distinguishable instants and entropy production, the failure of every prime-by-prime heuristic for abc hits, and the failure of pure
+  machine learning to extrapolate the primes. Each entry gives the claim that was tested, what was found, and the paper or page where the full
+  method and data are. No entry is new: the register adds no computation, and it exists so that no failure is buried inside a paper that
+  reports a success. Together the entries map where the methods stop.
+keywords: [negative results, null results, pre-registration, reproducibility, prime numbers, emergence, entropy, research integrity]
+subjects: [math.NT, physics.data-an, stat.OT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Negative-Results-Register-v1.2.pdf
+source: /downloads/science/n-prime/Negative-Results-Register-v1.2-source.tar.gz
+page: n-prime/negative-results
+bibkey: sulaiman2026negative
+order: 1
+pdfSha256: 42c9741a97e92d123dd856b4e95b03c09e379d41d26518f7e390260738d2587e
+theme: negative
+result: negative
+note: "Generated from the same list that labels failed tests on every paper on this page, so the two cannot disagree. A new version is issued whenever a study adds a negative result. v1.2 (14 Dec 2026) is on this site; the DOI below is the v1.1 record on Zenodo until v1.2 is uploaded."
+doi: "10.5281/zenodo.25178186"
+conceptDoi: "10.5281/zenodo.25178185"
+zenodo: https://zenodo.org/records/25178186

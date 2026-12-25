@@ -1,4 +1,4 @@
-// The eight fields nihal works in, and the five kinds of work inside each.
+// The nine fields nihal works in, and the five kinds of work inside each.
 // Every tool and project has exactly one `field` and one `kind`.
 // If it isn't clear which field or kind a new item belongs to, ask nihal (rule book, section 3).
 // `topics`: what I'm working on in the field now (name, short note, optional link). `for`: who it serves beyond the field's own sector.
@@ -15,7 +15,7 @@ export const FIELDS: readonly { id: string; name: string; blurb: string; ideas: 
     { name: 'Grid balancing', note: 'Battery fleets that cut the daily peak, next on Ontario and Alberta grids', href: '/swarm/canada-energy-swarm/' },
     { name: 'Batteries, solar and demand response', note: 'Three kinds of agents on one grid, working as one team', href: '/swarm/canada-energy-swarm/' },
     { name: 'Oil and gas pipeline monitoring', note: 'Pipeline segments that flag trouble and confirm with their neighbours', href: '/swarm/pipeline-monitoring/' },
-    { name: 'Building energy', note: 'Smart-building control (CityLearn, NeurIPS 2026 Smart Buildings)', href: '/projects/smart-buildings/' },
+    { name: 'Building energy', note: 'Smart-building control (CityLearn, NeurIPS 2026 Smart Buildings)', href: '/kaggle/smart-buildings/' },
   ], for: ['Provincial grid operators', 'Utilities', 'Energy regulators', 'Federal and provincial energy departments'] },
   { id: 'crisis', name: 'Crisis management', blurb: 'Wildfires, floods and emergencies: response planning, resources and live dashboards.', ideas: ['Evacuation route planner', 'Incident data pipeline', 'Interprovincial wildfire resource sharing'], topics: [
     { name: 'Wildfire resource sharing', note: 'Provinces lending crews and aircraft where fires are about to grow', href: '/swarm/wildfire-resource-sharing/' },
@@ -34,6 +34,7 @@ export const FIELDS: readonly { id: string; name: string; blurb: string; ideas: 
     { name: 'Epidemic spread', note: 'Saturating growth laws forecast COVID waves 3 to 5 times better than exponential', href: '/swarm/swarm-applications/' },
     { name: 'ER wait bottlenecks', note: 'Full ward beds, not ER doctors, drive the 8-hour wait; a flow simulation tests 8 fixes', href: '/projects/canada-er-waits/' },
   ], for: ['Public health agencies'] },
+  { id: 'manufacturing', name: 'Manufacturing', blurb: 'Food and meat processing plants and other production lines: yield, giveaway, downtime, quality checks and warehouse stock.', ideas: ['Power BI report on the plant toolkit pack', 'Shift handover sheet', 'Line OEE tracker'], also: ['manufacturing', 'food processing', 'meat'], topics: [{ name: 'Meat Plant Floor Toolkit', note: 'Production, QA, QC and warehouse tools in one page', href: '/projects/meat-plant-toolkit/' }], for: [] },
   { id: 'finance', name: 'Finance', blurb: 'Banks, insurance and personal money: reporting, reconciliation and anomaly checks.', ideas: ['Claims anomaly checker', 'Reconciliation pipeline', 'Portfolio KPI dashboard'], topics: [], for: [] },
 ];
 

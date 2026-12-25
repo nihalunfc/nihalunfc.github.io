@@ -1,0 +1,30 @@
+sector: "Mechanical engineering"
+order: 8
+blurb: "Gear designers pick tooth counts that share no factors, often a prime, so wear spreads evenly; a prime-toothed gear converts inches to millimetres."
+items:
+  - name: "Hunting-tooth gear design"
+    sub: "Gears and machines"
+    major: true
+    what: "Gear pairs in gearboxes, mills and drives are designed so that every tooth meets every tooth of the mating gear in turn."
+    why: "If the tooth counts share no common factor, a given pair of teeth meets again only after (teeth₁ × teeth₂) contacts, which spreads wear and averages out manufacturing errors. Making one gear's tooth count a prime (or adding one 'hunting tooth') is the easy way to guarantee this."
+    src:
+      - { t: "Gear Technology: Hunting for a solution", u: "https://geartechnology.com/hunting-for-a-solution" }
+      - { t: "AGMA Gear Technology: Hunting tooth (PDF)", u: "https://ik.imagekit.io/agmamedia/gt/issues/0121x/Hunting-Tooth.pdf" }
+    tags: [gears, wear]
+  - name: "127-tooth transposing gear for metric threads"
+    sub: "Gears and machines"
+    primes: ["127"]
+    what: "Imperial lathes cut exact metric screw threads by fitting a 127-tooth change gear (usually with a 100- or 120-tooth gear)."
+    why: "One inch is exactly 25.4 mm = 127/5 mm, and 127 is prime, so no smaller gear train can give the exact ratio: a gear with 127 teeth (or a multiple) is required."
+    src:
+      - { t: "lathes.co.uk: Transposing changewheels", u: "https://www.lathes.co.uk/transposing-changewheels" }
+    tags: [machining, threads]
+  - name: "Antikythera mechanism's 223-tooth gear"
+    sub: "Gears and machines"
+    status: "Historical"
+    primes: ["223"]
+    what: "The ancient Greek astronomical calculator (2nd–1st century BC) had a large gear with an estimated 223 teeth driving its eclipse-prediction dial."
+    why: "The saros eclipse cycle lasts 223 synodic months; as 223 is prime, the cycle could not be built from smaller gears, so a 223-tooth gear was cut."
+    src:
+      - { t: "Wikipedia: Antikythera mechanism", u: "https://en.wikipedia.org/wiki/Antikythera_mechanism" }
+    tags: [history, astronomy]

@@ -1,0 +1,98 @@
+[
+ {
+  "bar": "E1",
+  "prediction": "one-nat crossing at chi2_eff in [1.5, 2.8]",
+  "verdict": "PASS",
+  "numbers": "N* = 207 tracks, chi2_eff = 2.19"
+ },
+ {
+  "bar": "E2",
+  "prediction": "N* within x2 of the c2{4} < 0 onset",
+  "verdict": "PASS (fragile)",
+  "numbers": "c2{4} < 0 above N = 124; ratio 1.7; not robust: with 36 of the 39 files the same rule gave N = 78, ratio 2.7 (fail)"
+ },
+ {
+  "bar": "E3",
+  "prediction": "no pp or p-Pb class reaches one nat",
+  "verdict": "PASS",
+  "numbers": "max 0.043 (pp), 0.107 (p-Pb) nats"
+ },
+ {
+  "bar": "E4",
+  "prediction": "strangeness one-nat point within x3 of the flow onset",
+  "verdict": "PASS (extrapolated)",
+  "numbers": "dN/deta ~ 86 (~119 in the barrel) vs 211; measured max 0.144 nats"
+ },
+ {
+  "bar": "E5",
+  "prediction": "smooth onset, no step beyond the chi2 law",
+  "verdict": "PASS",
+  "numbers": "0 step(s) > 3 sigma"
+ },
+ {
+  "bar": "H1",
+  "prediction": "time count vs entropy: records (1) or counter (1/2)",
+  "verdict": "NEITHER (as expected)",
+  "numbers": "slope 0.38"
+ },
+ {
+  "bar": "H2a",
+  "prediction": "entropy per pair ~ s^alpha, alpha in [0.13, 0.18]",
+  "verdict": "PASS",
+  "numbers": "alpha = 0.154"
+ },
+ {
+  "bar": "H2b",
+  "prediction": "own tracklet ratio within 10 % of ALICE",
+  "verdict": "PASS",
+  "numbers": "-7.5 %"
+ },
+ {
+  "bar": "H3a",
+  "prediction": "kaon arrow < 1e-3 nats per event",
+  "verdict": "PASS",
+  "numbers": "8.7e-05"
+ },
+ {
+  "bar": "H3b",
+  "prediction": "B0 arrow 0.01-1 nat per tagged pair",
+  "verdict": "PASS",
+  "numbers": "0.38"
+ },
+ {
+  "bar": "H3c",
+  "prediction": "own LHCb A_CP(KKK) within 2 sigma of -0.036",
+  "verdict": "PASS",
+  "numbers": "-0.043 +- 0.010"
+ },
+ {
+  "bar": "H4a K0S",
+  "prediction": "c tau within 10 % of PDG and N_T = 1.197 within 3 %",
+  "verdict": "PASS",
+  "numbers": "c tau = 2.47 cm (x0.920), N_T = 1.214"
+ },
+ {
+  "bar": "H4a Lambda",
+  "prediction": "c tau within 10 % of PDG and N_T = 1.197 within 3 %",
+  "verdict": "FAIL",
+  "numbers": "c tau = 9.22 cm (x1.169), N_T = 1.197"
+ },
+ {
+  "bar": "H4b",
+  "prediction": "ensemble counter slope in [0.45, 0.55]",
+  "verdict": "PASS",
+  "numbers": "0.47"
+ },
+ {
+  "bar": "H4c",
+  "prediction": "readable count 1.197 for every species (theorem)",
+  "verdict": "PASS",
+  "numbers": "m/Gamma spans 10^0.1-10^27"
+ },
+ {
+  "bar": "T5",
+  "prediction": "no number-theoretic pattern (Bonferroni 0.01)",
+  "verdict": "PASS (null)",
+  "numbers": "24 tests, min p = 0.017"
+ }
+]

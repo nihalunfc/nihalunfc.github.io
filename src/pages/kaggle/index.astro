@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { SITE } from '../../site';
+import { getKaggle } from '../../lib';
+const comps = await getKaggle();
+---
+<Base title="Kaggle competitions" description="Every Kaggle competition Nihal Sulaiman has entered, with write-ups, leaderboard positions and how he reports them honestly.">
+  <PageHero title="Kaggle competitions" crumbs={[{ label: 'Kaggle' }]} lead="I use Kaggle to practise machine learning against hard deadlines and honest scoring. Here's where each competition stands and what part of the score is my own work.">
+    <div class="btns"><a class="btn ghost" href={SITE.links.kaggle}>Kaggle profile</a></div>
+  </PageHero>
+  <main>
+    <h2>All competitions</h2>
+    <div class="card scroll">
+      <table class="ktable">
+        <thead><tr><th>Competition</th><th>Position</th><th>My contribution</th><th>Ends</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/kaggle/name-that-llm/">Name That LLM</a></td><td class="n">436 of 4,346 (top 10%)</td><td>Extra data pool, LoRA fine-tunes, n-gram SVM tuning, leak-free validation</td><td class="n">Jan 2027</td></tr>
+          <tr><td>Mallorn Challenge</td><td class="n">Top 15%</td><td>Gradient-boosted models (XGBoost, CatBoost, LightGBM) tuned with Optuna</td><td class="n">Ended</td></tr>
+          <tr><td><a href="/kaggle/squares-in-squares/">Squares in Squares</a></td><td class="n">190 of 1,473 (top 13%)</td><td>Validator and submission pipeline; the score comes from combining public packings</td><td class="n">Jul 2027</td></tr>
+          <tr><td><a href="/kaggle/smart-buildings/">NeurIPS 2026 Smart Buildings</a></td><td class="n">Score 0.01244</td><td>Own physics-informed controller and unseen-building validation; found and reported a simulator bug</td><td class="n">Jan 2027</td></tr>
+          <tr><td><a href="/kaggle/casmi-2026/">Enveda CASMI 2026</a></td><td class="n">MRR 0.415</td><td>Leak-free 300-structure hold-out and own scorers; the score comes from a credited public fork</td><td class="n">Dec 2026</td></tr>
+          <tr><td>CAFA protein function</td><td class="n">Not reported</td><td>ResNet multi-label model for GO terms with extreme class imbalance</td><td class="n">Ended</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 style="margin-top:28px">Write-ups</h2>
+    <p class="muted">The problem, what I built, the hardest part and the result for each competition with a full write-up.</p>
+    <div class="pgrid">{comps.map((p) => <ProjectCard p={p} base="/kaggle/" />)}</div>
+    <div class="callout" style="margin-top:22px">
+      <p><b>How I report ranks.</b> Positions are public-leaderboard figures from 2 November 2026 and can change when each private leaderboard is published. I never claim a score that came from someone else's public notebook, and I say so where a score comes from a fork.</p>
+    </div>
+  </main>
+</Base>

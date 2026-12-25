@@ -1,0 +1,34 @@
+title: "Does steady dissipation buy time? A pre-registered test of the relaxation price on graded brain states in 151 sleeping people and 11 sedated pigs"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Draft
+type: Preprint
+version: "1.0"
+date: 2026-12-14T15:55:00-05:00
+abstract: >-
+  For a Markov system with bounded memory, the number of instants its state can tell apart obeys ln N_T ≤ D(p₀‖π): instants are
+  paid for by relaxation (non-adiabatic entropy), not by steady (housekeeping) dissipation. An earlier pre-registered brain test
+  could not separate the two, because between wake and sleep they changed together. The test is repeated on data with many graded
+  states per subject: OpenNeuro ds003380 (11 pigs under isoflurane, fentanyl, propofol at two depths, gradual ischemia and recovery)
+  and the PhysioNet HMC sleep database (151 people, stages W, N1, N2, N3, R), 3,313 windows of 300 s. A registered guard confirmed
+  that slow drift and steady irreversibility are no longer collinear. Slow drift moved with the count in 149 of 151 sleepers and 9
+  of 11 pigs. No irreversibility measure, at any time scale, had an interval above zero. The registered primary coefficient passed
+  in sleep (−0.003 [−0.030, +0.025]) and failed in pigs (too wide), so the registered verdict is inconclusive. A check after scoring
+  found the registered primary estimator unreliable on EEG; the reliable fast-scale estimator moved against the count, significantly
+  in sleep (−0.077 [−0.112, −0.043]), as the theory predicts.
+keywords: [quantity of time, entropy production, non-adiabatic entropy, housekeeping entropy, sleep stages, anaesthesia, ischemia, EEG, ECoG, pre-registration, negative results]
+subjects: [q-bio.NC, cond-mat.stat-mech]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Time-Graded-Paper-v1.0.pdf
+source: /downloads/science/n-prime/Time-Graded-Paper-v1.0-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/time-graded
+page: n-prime/time-graded
+note: "Pre-registered; two fresh data sets; follow-up to the 49-recording test. Study record; read with the brain methods paper, which weighs the six brain studies together."
+bibkey: sulaiman2026timegraded
+order: 0.126
+pdfSha256: 3633d549b2fd8ac625cbcd91a892efc37a2773dde2cdab1d07cbdec661b2bbc5
+theme: time
+negatives:
+  - "Registered verdict inconclusive: the primary bar passed in 151 sleep recordings and failed in 11 pigs (interval too wide)."
+  - "The registered steady-irreversibility estimator proved unreliable on EEG (split-half r ≈ 0), weakening the sleep pass."
+  - "Only six pigs received propofol; the sedation-only subset could not decide anything."

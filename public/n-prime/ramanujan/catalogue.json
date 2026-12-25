@@ -1,0 +1,1490 @@
+{
+ "ramanujan": [
+  {
+   "id": "R01",
+   "area": "partitions",
+   "title": "Partition congruences mod 5, 7, 11",
+   "source": "Paper 1919; unpublished manuscript (1921 Watson notes)",
+   "claim": "p(5n+4) = 0 mod 5, p(7n+5) = 0 mod 7, p(11n+6) = 0 mod 11, and versions for powers of 5, 7, 11.",
+   "status": "proven",
+   "by": "Ramanujan 1919 (5, 7); Watson 1938 (powers of 5, 7, corrected); Atkin 1967 (powers of 11).",
+   "explained": "yes: Dyson's rank (1944) splits the 5 and 7 cases into equal classes; the Andrews-Garvan crank (1988) splits all three. Ahlgren-Boylan (2003): 5, 7, 11 are the only primes with congruences this simple.",
+   "primes": "The moduli are primes. Ono (2000) found congruences for every prime >= 5, but in complicated progressions.",
+   "check": "partitions",
+   "refs": [
+    "Ramanujan, Proc. Cambridge Phil. Soc. 19 (1919)",
+    "Ahlgren & Boylan, Invent. Math. 153 (2003)",
+    "Ono, Annals of Math. 151 (2000)"
+   ]
+  },
+  {
+   "id": "R02",
+   "area": "partitions",
+   "title": "Congruences for every power 5^a 7^b 11^c",
+   "source": "Ramanujan 1919",
+   "claim": "p(n) = 0 mod 5^a 7^b 11^c whenever 24n = 1 mod 5^a 7^b 11^c.",
+   "status": "false",
+   "by": "Chowla 1934: p(243) is not divisible by 7^3. Watson 1938 corrected the 7-power case (7^floor((b+2)/2)).",
+   "explained": "yes (modular forms of level 7^b)",
+   "primes": "Same primes 5, 7, 11.",
+   "check": "partitions",
+   "refs": [
+    "Chowla, J. London Math. Soc. 9 (1934)",
+    "Watson, J. reine angew. Math. 179 (1938)"
+   ]
+  },
+  {
+   "id": "R03",
+   "area": "partitions",
+   "title": "Hardy-Ramanujan formula for p(n)",
+   "source": "Hardy & Ramanujan 1918",
+   "claim": "p(n) ~ exp(pi sqrt(2n/3)) / (4 n sqrt 3), and an asymptotic series that gives p(n) exactly by rounding.",
+   "status": "proven",
+   "by": "Hardy & Ramanujan 1918; Rademacher 1937 made the series convergent; Bruinier & Ono 2013 a finite algebraic formula.",
+   "explained": "yes: p(n) are coefficients of 1/eta, a modular form; the circle method.",
+   "primes": "None directly. The same exponent is the entropy of a 1-D gas of bosons (see U2).",
+   "check": "partitions",
+   "refs": [
+    "Hardy & Ramanujan, Proc. London Math. Soc. 17 (1918)",
+    "Bruinier & Ono, Adv. Math. 246 (2013)"
+   ]
+  },
+  {
+   "id": "R04",
+   "area": "partitions",
+   "title": "Parity of p(n) (related, not Ramanujan's)",
+   "source": "Parkin & Shanks 1967",
+   "claim": "p(n) is odd for half of all n.",
+   "status": "open",
+   "by": "Best known: both odd and even counts up to X are >> X^(3/4)/(log X loglog X) (Wang, arXiv 2611.10899, 2026 preprint). Density 1/2 unproven.",
+   "explained": "no",
+   "primes": "None.",
+   "check": "partitions",
+   "refs": [
+    "arXiv:2611.10899"
+   ]
+  },
+  {
+   "id": "R05",
+   "area": "tau",
+   "title": "tau(n) is multiplicative",
+   "source": "Ramanujan 1916",
+   "claim": "tau(mn) = tau(m) tau(n) for coprime m, n, and tau(p^(k+1)) = tau(p) tau(p^k) - p^11 tau(p^(k-1)).",
+   "status": "proven",
+   "by": "Mordell 1917.",
+   "explained": "yes: Hecke operators (1937).",
+   "primes": "The recursion is a product over primes: L(Delta, s) has an Euler product with tau(p).",
+   "check": "tau",
+   "refs": [
+    "Mordell, Proc. Cambridge Phil. Soc. 19 (1917)"
+   ]
+  },
+  {
+   "id": "R06",
+   "area": "tau",
+   "title": "Ramanujan conjecture |tau(p)| <= 2 p^(11/2)",
+   "source": "Ramanujan 1916",
+   "claim": "|tau(p)| <= 2 p^(11/2) for every prime p.",
+   "status": "proven",
+   "by": "Deligne 1974, from his proof of the Weil conjectures.",
+   "explained": "yes: tau(p) = p^(11/2)(a + a-bar) with |a| = 1, eigenvalues of Frobenius on a variety's cohomology.",
+   "primes": "A statement about every prime. The general Ramanujan-Petersson conjecture (Maass forms, GL(n)) is still OPEN; Selberg's 1/4 conjecture is open, best bound Kim-Sarnak 2003 (7/64).",
+   "check": "tau",
+   "refs": [
+    "Deligne, Publ. Math. IHES 43 (1974)",
+    "Kim & Sarnak, JAMS 16 (2003)"
+   ]
+  },
+  {
+   "id": "R07",
+   "area": "tau",
+   "title": "Congruences of tau mod 2, 3, 5, 7, 23, 691",
+   "source": "Ramanujan 1916 and unpublished manuscript",
+   "claim": "e.g. tau(n) = sigma_11(n) mod 691; tau(n) = n sigma_3(n) mod 7; tau(n) = 0 mod 23 when n is a non-residue mod 23.",
+   "status": "proven",
+   "by": "Ramanujan, Wilton, Kolberg and others; complete theory Swinnerton-Dyer 1973 and Serre.",
+   "explained": "yes: Galois representations attached to Delta (Deligne 1969) reduce mod these 'exceptional' primes. 691 is the numerator of the Bernoulli number B12.",
+   "primes": "691 reappears in the count of exotic 23-spheres (B01) and in the Leech lattice (B08).",
+   "check": "tau",
+   "refs": [
+    "Swinnerton-Dyer, LNM 350 (1973)"
+   ]
+  },
+  {
+   "id": "R08",
+   "area": "tau",
+   "title": "Lehmer: tau(n) is never 0",
+   "source": "Lehmer 1947 (on Ramanujan's function)",
+   "claim": "tau(n) != 0 for all n.",
+   "status": "open",
+   "by": "Checked for n < 816,212,624,008,487,344,127,999 (Derickx, van Hoeij & Zeng 2013).",
+   "explained": "no",
+   "primes": "Equivalent to tau(p) != 0 for every prime p.",
+   "check": "tau",
+   "refs": [
+    "Derickx, van Hoeij & Zeng (2013)",
+    "https://en.wikipedia.org/wiki/Ramanujan_tau_function"
+   ]
+  },
+  {
+   "id": "R09",
+   "area": "tau",
+   "title": "Distribution of tau(p): Sato-Tate",
+   "source": "Serre's question on Ramanujan's function",
+   "claim": "theta_p, with tau(p) = 2 p^(11/2) cos theta_p, is distributed as (2/pi) sin^2 theta.",
+   "status": "proven",
+   "by": "Barnet-Lamb, Geraghty, Harris & Taylor 2011.",
+   "explained": "yes: symmetric power L-functions.",
+   "primes": "A law for the primes' angles.",
+   "check": "tau",
+   "refs": [
+    "Barnet-Lamb, Geraghty, Harris, Taylor, Publ. RIMS 47 (2011)"
+   ]
+  },
+  {
+   "id": "R10",
+   "area": "tau",
+   "title": "Primes with tau(p) = 0 mod p",
+   "source": "(follows Ramanujan's tau)",
+   "claim": "Known: 2, 3, 5, 7, 2411, 7758337633. Are there infinitely many?",
+   "status": "open",
+   "by": "Nobody knows if there are infinitely many, or infinitely many 'ordinary' primes for tau.",
+   "explained": "no",
+   "primes": "Directly about primes.",
+   "check": "tau",
+   "refs": [
+    "https://en.wikipedia.org/wiki/Ramanujan_tau_function"
+   ]
+  },
+  {
+   "id": "R11",
+   "area": "mock theta",
+   "title": "Mock theta functions (last letter, 1920)",
+   "source": "Last letter to Hardy; lost notebook",
+   "claim": "17 functions that behave like theta functions near roots of unity but are not; 'mock theta conjectures' and asymptotics.",
+   "status": "proven",
+   "by": "Definition made precise by Zwegers 2002 (harmonic Maass forms); mock theta conjectures Hickerson 1988; Ramanujan's asymptotic for f(q) Dragonette 1952, exact formula (Andrews-Dragonette conjecture) Bringmann & Ono 2006; 'not a theta function' Griffin, Ono & Rolen 2013.",
+   "explained": "yes since 2002, after 82 years without one",
+   "primes": "Indirect. Physics: counting black-hole microstates in string theory (Dabholkar, Murthy & Zagier 2012), label THEORY (no experiment).",
+   "check": "mock",
+   "refs": [
+    "Zwegers, PhD thesis (2002)",
+    "Bringmann & Ono, Invent. Math. 165 (2006)",
+    "Dabholkar, Murthy & Zagier, arXiv:1208.4074"
+   ]
+  },
+  {
+   "id": "R12",
+   "area": "q-series",
+   "title": "Rogers-Ramanujan identities and continued fraction",
+   "source": "1913 letter; lost notebook",
+   "claim": "sum q^(n^2)/(q;q)_n = prod 1/((1-q^(5n+1))(1-q^(5n+4))); closed forms such as R(e^(-2 pi)) = sqrt((5+sqrt5)/2) - (1+sqrt5)/2.",
+   "status": "proven",
+   "by": "Rogers 1894 (earlier, unknown to Ramanujan); Rogers & Ramanujan 1919; Schur 1917.",
+   "explained": "partly: Lie-algebra and vertex-operator proofs (Lepowsky-Wilson 1984); no single 'reason' for all Ramanujan-type identities.",
+   "primes": "Modulus 5 (a prime). Physics: Baxter's hard-hexagon model (1980), label MODEL.",
+   "check": "rr",
+   "refs": [
+    "Baxter, J. Phys. A 13 (1980)"
+   ]
+  },
+  {
+   "id": "R13",
+   "area": "notebooks",
+   "title": "The lost notebook as a whole",
+   "source": "Found by Andrews 1976 at Trinity College",
+   "claim": "Over 600 formulas without proof.",
+   "status": "proven",
+   "by": "Andrews & Berndt, five volumes, 2005-2018, prove nearly all entries. Individual entries remain open: e.g. Warnaar notes an identity on page 39 whose generalisation is open.",
+   "explained": "mostly",
+   "primes": "Some entries on primes and divisor sums.",
+   "check": null,
+   "refs": [
+    "Andrews & Berndt, Ramanujan's Lost Notebook I-V (Springer 2005-2018)",
+    "Warnaar, Partial theta functions I"
+   ]
+  },
+  {
+   "id": "R14",
+   "area": "notebooks",
+   "title": "The earlier notebooks",
+   "source": "Notebooks 1903-1914 (3 notebooks, ~3,250 results)",
+   "claim": "Results stated without proof.",
+   "status": "proven",
+   "by": "Berndt, Ramanujan's Notebooks Parts I-V (1985-1998): proofs or corrections for the entries; a minority were found wrong (mostly prime-counting claims, R17).",
+   "explained": "mostly",
+   "primes": "Chapter on primes contains his wrong claims (R17).",
+   "check": null,
+   "refs": [
+    "Berndt, Ramanujan's Notebooks I-V (Springer 1985-1998)"
+   ]
+  },
+  {
+   "id": "R15",
+   "area": "primes",
+   "title": "Ramanujan primes and Bertrand's postulate",
+   "source": "Ramanujan 1919 (short proof of Bertrand)",
+   "claim": "pi(x) - pi(x/2) >= n for all x >= R_n; R_n = 2, 11, 17, 29, 41, ...",
+   "status": "proven",
+   "by": "Ramanujan 1919; named and studied by Sondow 2009.",
+   "explained": "yes",
+   "primes": "Directly about primes: R_n is about p_(2n).",
+   "check": "rprimes",
+   "refs": [
+    "Sondow, Amer. Math. Monthly 116 (2009)"
+   ]
+  },
+  {
+   "id": "R16",
+   "area": "primes",
+   "title": "Ramanujan's prime-counting inequality",
+   "source": "Notebooks",
+   "claim": "pi(x)^2 < (e x / log x) pi(x / e) for all large x.",
+   "status": "proven-cond",
+   "by": "Under RH: true for x > 38,358,837,682 (Dudek & Platt 2016). Unconditionally: true for x >= exp(43.51) (De, arXiv 2408.02591, 2024 preprint). The range between is RH-dependent.",
+   "explained": "yes (follows from strong error terms in the prime number theorem)",
+   "primes": "Directly about primes.",
+   "check": "rineq",
+   "refs": [
+    "Dudek & Platt, Exp. Math. 25 (2016)",
+    "arXiv:2408.02591"
+   ]
+  },
+  {
+   "id": "R17",
+   "area": "primes",
+   "title": "Ramanujan's prime-counting claims in the 1913 letter",
+   "source": "First letter to Hardy, notebooks",
+   "claim": "His series R(x) gives pi(x) with a very small, bounded-looking error.",
+   "status": "false",
+   "by": "Littlewood 1914: pi(x) - li(x) changes sign infinitely often; error terms are of size sqrt(x) log x (under RH), not small. Hardy called these his main errors.",
+   "explained": "yes: the zeros of zeta (which Ramanujan did not use) control the error.",
+   "primes": "Directly about primes.",
+   "check": "rx",
+   "refs": [
+    "Hardy, Ramanujan: Twelve Lectures (1940), ch. 2"
+   ]
+  },
+  {
+   "id": "R18",
+   "area": "primes",
+   "title": "Highly composite numbers, the suppressed part",
+   "source": "Paper 1915; second half cut for paper shortage, printed 1997 (Nicolas & Robin)",
+   "claim": "Under RH, sigma(n)/n < e^gamma log log n for superior highly composite n large.",
+   "status": "open",
+   "by": "Robin 1984: sigma(n) < e^gamma n loglog n for all n > 5040 IS EQUIVALENT to RH.",
+   "explained": "yes (equivalence), but the statement itself is as open as RH.",
+   "primes": "Via RH: a statement about all primes.",
+   "check": "robin",
+   "refs": [
+    "Ramanujan, Ramanujan J. 1 (1997) annotated by Nicolas & Robin",
+    "Robin, J. Math. Pures Appl. 63 (1984)"
+   ]
+  },
+  {
+   "id": "R19",
+   "area": "primes",
+   "title": "Normal number of prime factors",
+   "source": "Hardy & Ramanujan 1917",
+   "claim": "Almost every n has about loglog n distinct prime factors.",
+   "status": "proven",
+   "by": "Hardy & Ramanujan 1917; Erdos-Kac 1940 (Gaussian law). Started probabilistic number theory.",
+   "explained": "yes",
+   "primes": "Directly about primes.",
+   "check": "omega",
+   "refs": [
+    "Hardy & Ramanujan, Quart. J. Math. 48 (1917)"
+   ]
+  },
+  {
+   "id": "R20",
+   "area": "quadratic forms",
+   "title": "x^2 + y^2 + 10 z^2",
+   "source": "Ramanujan 1916 (list ending with '...')",
+   "claim": "The odd numbers not of this form are 3, 7, 21, 31, 33, ... (list incomplete).",
+   "status": "proven-cond",
+   "by": "Jones & Pall found 679; Gupta 1941 found 2719; Galway: no others below 2e10; Ono & Soundararajan 1997: exactly 18 odd exceptions IF GRH holds. Unconditionally open.",
+   "explained": "partly (GRH needed)",
+   "primes": "Through GRH and L-functions.",
+   "check": "ternary",
+   "refs": [
+    "Ono & Soundararajan, Invent. Math. 130 (1997)",
+    "https://en.wikipedia.org/wiki/Ramanujan%27s_ternary_quadratic_form"
+   ]
+  },
+  {
+   "id": "R21",
+   "area": "diophantine",
+   "title": "Brocard-Ramanujan: n! + 1 = m^2",
+   "source": "Brocard 1876, Ramanujan 1913",
+   "claim": "Only n = 4, 5, 7.",
+   "status": "open",
+   "by": "No other n below 10^9 (Berndt & Galway 2000); finitely many if the abc conjecture holds (Overholt 1993).",
+   "explained": "no",
+   "primes": "Wilson-type: n! mod primes.",
+   "check": "brocard",
+   "refs": [
+    "Berndt & Galway, Ramanujan J. 4 (2000)"
+   ]
+  },
+  {
+   "id": "R22",
+   "area": "diophantine",
+   "title": "Ramanujan-Nagell: 2^n - 7 = x^2",
+   "source": "Ramanujan 1913",
+   "claim": "Only n = 3, 4, 5, 7, 15.",
+   "status": "proven",
+   "by": "Nagell 1948.",
+   "explained": "yes (algebraic number theory in Q(sqrt -7))",
+   "primes": "Unexpected use: it decides which binary perfect error-correcting codes exist (Shapiro & Slotnick 1959).",
+   "check": "nagell",
+   "refs": [
+    "Nagell, Norsk Mat. Tidsskr. 30 (1948)"
+   ]
+  },
+  {
+   "id": "R23",
+   "area": "diophantine",
+   "title": "1729 and near-misses to Fermat x^3 + y^3 = z^3 +- 1",
+   "source": "Lost notebook p. 341",
+   "claim": "Families like 135^3 + 138^3 = 172^3 - 1, 9^3 + 10^3 = 12^3 + 1.",
+   "status": "proven",
+   "by": "Identities true; Ono & Trebat-Leder 2015 showed Ramanujan was using a K3 surface and elliptic curves of rank 1 decades before these were defined.",
+   "explained": "yes (2015)",
+   "primes": "Elliptic curves mod p.",
+   "check": "taxicab",
+   "refs": [
+    "Ono & Trebat-Leder, Res. Number Theory 2 (2016)"
+   ]
+  },
+  {
+   "id": "R24",
+   "area": "pi",
+   "title": "Series for 1/pi",
+   "source": "Ramanujan 1914",
+   "claim": "1/pi = (2 sqrt2 / 9801) sum (4k)!(1103 + 26390k) / ((k!)^4 396^(4k)), and 16 others.",
+   "status": "proven",
+   "by": "J. & P. Borwein 1987; Chudnovsky brothers 1988 (variant used for every pi record since).",
+   "explained": "yes: modular equations and singular moduli.",
+   "primes": "58 = 2*29; class number theory.",
+   "check": "pi",
+   "refs": [
+    "Borwein & Borwein, Pi and the AGM (1987)"
+   ]
+  },
+  {
+   "id": "R25",
+   "area": "pi",
+   "title": "Class invariants and e^(pi sqrt 163)",
+   "source": "1914 paper; notebooks",
+   "claim": "Tables of class invariants; e^(pi sqrt 163) is within 7.5e-13 of an integer.",
+   "status": "proven",
+   "by": "Berndt, Chan & Zhang 1997 (class invariants); near-integer explained by the j-invariant and class number 1 (Heegner 1952, Baker, Stark 1967).",
+   "explained": "yes",
+   "primes": "Same fact makes Euler's n^2 + n + 41 prime for n = 0..39 (163 = 4*41 - 1). Ties to N1 in phase 5.",
+   "check": "heegner",
+   "refs": [
+    "Berndt, Chan & Zhang, J. reine angew. Math. 1997"
+   ]
+  },
+  {
+   "id": "R26",
+   "area": "arithmetic",
+   "title": "Ramanujan sums c_q(n)",
+   "source": "Ramanujan 1918",
+   "claim": "Arithmetic functions expand in c_q(n), e.g. sigma(n)/n = (pi^2/6) sum c_q(n)/q^2.",
+   "status": "proven",
+   "by": "Ramanujan 1918.",
+   "explained": "yes",
+   "primes": "c_q(n) = mu(q) when gcd(q, n) = 1. REAL USE: Ramanujan periodicity transforms in signal processing (Vaidyanathan 2014), DNA repeat detection.",
+   "check": "csum",
+   "refs": [
+    "Vaidyanathan, IEEE Trans. Signal Process. 62 (2014)"
+   ]
+  },
+  {
+   "id": "R27",
+   "area": "analysis",
+   "title": "Ramanujan's master theorem",
+   "source": "Quarterly reports 1913",
+   "claim": "Mellin transform of sum f(k)(-x)^k/k! is Gamma(s) f(-s).",
+   "status": "proven",
+   "by": "Hardy 1920 (under growth conditions; false without them).",
+   "explained": "yes",
+   "primes": "None. Use: Feynman integrals (method of brackets, Gonzalez & Moll 2010).",
+   "check": null,
+   "refs": [
+    "Amdeberhan et al., Ramanujan J. 29 (2012)"
+   ]
+  },
+  {
+   "id": "R28",
+   "area": "analysis",
+   "title": "1 + 2 + 3 + ... = -1/12",
+   "source": "Notebooks; second letter 1913",
+   "claim": "The 'constant' of the series is -1/12.",
+   "status": "proven",
+   "by": "As zeta(-1) by analytic continuation, or the constant term of smoothed sums (Tao 2010). Not a sum in the usual sense.",
+   "explained": "yes",
+   "primes": "zeta(-1): reaches the primes only through continuation (see zeta-physics page: Casimir, strings).",
+   "check": null,
+   "refs": [
+    "/n-prime/zeta-physics/"
+   ]
+  },
+  {
+   "id": "R29",
+   "area": "graphs",
+   "title": "Ramanujan graphs",
+   "source": "Named after R06 by Lubotzky, Phillips & Sarnak 1988",
+   "claim": "Optimal expander graphs, built from primes p, q.",
+   "status": "proven",
+   "by": "LPS 1988, Margulis 1988; every degree (bipartite) Marcus, Spielman & Srivastava 2015.",
+   "explained": "yes",
+   "primes": "Built from primes. Covered in the thread 'Derive primes from natural occurrences', not repeated here.",
+   "check": null,
+   "refs": [
+    "Marcus, Spielman & Srivastava, Annals 182 (2015)"
+   ]
+  },
+  {
+   "id": "R30",
+   "area": "geometry",
+   "title": "Perimeter of an ellipse",
+   "source": "Ramanujan 1914",
+   "claim": "P ~ pi (a+b)(1 + 3h/(10 + sqrt(4 - 3h))), h = ((a-b)/(a+b))^2.",
+   "status": "proven",
+   "by": "Error ~ 3h^5/2^17 for small h (Almkvist & Berndt 1988).",
+   "explained": "yes",
+   "primes": "None. Used in engineering and orbit tools.",
+   "check": "ellipse",
+   "refs": [
+    "Almkvist & Berndt, Amer. Math. Monthly 95 (1988)"
+   ]
+  },
+  {
+   "id": "R31",
+   "area": "primes",
+   "title": "Sums of two squares: Landau-Ramanujan",
+   "source": "First letter 1913",
+   "claim": "Count of n <= x that are sums of two squares ~ K x / sqrt(log x) with an integral correction, K = 0.7642...",
+   "status": "vague",
+   "by": "Landau 1908 proved the main term. Ramanujan's integral form is a better approximation in practice, but his error claim was not stated precisely.",
+   "explained": "yes (primes 3 mod 4 are the obstruction)",
+   "primes": "Fermat: depends on primes = 3 mod 4.",
+   "check": "landau",
+   "refs": [
+    "Moree, 'Counting numbers in multiplicative sets: Landau versus Ramanujan' (2011)"
+   ]
+  },
+  {
+   "id": "R32",
+   "area": "tau",
+   "title": "Riemann hypothesis for L(Delta, s)",
+   "source": "Euler product with tau(p)",
+   "claim": "All non-trivial zeros on Re s = 6.",
+   "status": "open",
+   "by": "Part of GRH. Checked numerically far up the line; no proof.",
+   "explained": "no",
+   "primes": "Its Euler product runs over all primes.",
+   "check": null,
+   "refs": []
+  },
+  {
+   "id": "R33",
+   "area": "partitions",
+   "title": "Partitions detect the primes (2024)",
+   "source": "Craig, van Ittersum & Ono 2024, built on MacMahon and Ramanujan-type q-series",
+   "claim": "n >= 2 is prime iff (3n^3 - 13n^2 + 18n - 8) M1(n) + (12n^2 - 120n + 212) M2(n) - 960 M3(n) = 0.",
+   "status": "proven",
+   "by": "Craig, van Ittersum & Ono, PNAS 2024 (arXiv:2405.06451).",
+   "explained": "yes (quasimodular forms)",
+   "primes": "A new exact prime test from partition counts. Not fast, but a genuinely different route to primes.",
+   "check": "macmahon",
+   "refs": [
+    "arXiv:2405.06451"
+   ]
+  }
+ ],
+ "structures": [
+  {
+   "id": "B01",
+   "title": "Exotic spheres",
+   "year": "1956 (Milnor)",
+   "what": "Spheres that are the same shape topologically but not smoothly: 28 kinds of 7-sphere.",
+   "use": "none known in engineering",
+   "physics": "Witten 1985 used them in gravitational anomalies (THEORY).",
+   "primes": "PROVEN: the count bP_(4k) contains the numerator of the Bernoulli number B_2k/k, so irregular primes enter topology. For 23-spheres the prime is 691, Ramanujan's tau prime.",
+   "status": "exists, classified (Kervaire-Milnor 1963) except a few dimensions",
+   "check": "exotic"
+  },
+  {
+   "id": "B02",
+   "title": "Exotic R^4",
+   "year": "1982-87 (Freedman, Donaldson, Taubes)",
+   "what": "Uncountably many smooth structures on ordinary 4-dimensional space; no other dimension has any.",
+   "use": "none known",
+   "physics": "Brans 1994, Asselmeyer-Maluga & Krol: exotic smoothness could act as a source of gravity or dark matter (SPECULATIVE, untested). Our spacetime is 4-D, the one dimension where this happens; nobody knows why.",
+   "primes": "none known",
+   "status": "proven to exist; no explicit global description",
+   "check": null
+  },
+  {
+   "id": "B03",
+   "title": "Smooth 4-D Poincare conjecture",
+   "year": "open",
+   "what": "Is every smooth homotopy 4-sphere the standard one?",
+   "use": "none",
+   "physics": "none",
+   "primes": "none",
+   "status": "OPEN (the only dimension left)",
+   "check": null
+  },
+  {
+   "id": "B04",
+   "title": "Kervaire invariant one manifolds",
+   "year": "1960-2024",
+   "what": "Twisted manifolds exist exactly in dimensions 2, 6, 14, 30, 62 and 126.",
+   "use": "none known",
+   "physics": "none known",
+   "primes": "none (dimensions are 2^k - 2)",
+   "status": "settled: Hill-Hopkins-Ravenel 2009 (none >= 254), Lin-Wang-Xu Dec 2024 (126 exists, computer-assisted).",
+   "check": null
+  },
+  {
+   "id": "B05",
+   "title": "Homotopy groups of spheres",
+   "year": "1930s-",
+   "what": "Ways to wrap spheres around spheres; an infinite, irregular table still not computed.",
+   "use": "none direct",
+   "physics": "Anomaly cancellation and solitons use a few low groups (THEORY/LAW in condensed matter).",
+   "primes": "PROVEN: the 'image of J' part has order = denominator of B_2k/4k (Adams 1966), set by primes p with p-1 | 2k.",
+   "status": "partly computed",
+   "check": "imageJ"
+  },
+  {
+   "id": "B06",
+   "title": "Monster group and monstrous moonshine",
+   "year": "1973-1992",
+   "what": "The largest sporadic simple group, ~8e53 elements; its representations match coefficients of the j-function (196884 = 196883 + 1).",
+   "use": "none known",
+   "physics": "Built from a string-theory-like vertex algebra (Frenkel-Lepowsky-Meurman 1988; Borcherds 1992). Witten 2007 proposed it as symmetry of 3-D quantum gravity (SPECULATIVE; Maloney-Witten 2010 found problems).",
+   "primes": "PROVEN: the 15 primes dividing its order are exactly the primes p where X0(p)+ has genus 0 (Ogg 1975), explained by moonshine.",
+   "status": "proven (Borcherds 1992); 'why the Monster' unexplained",
+   "check": "monster"
+  },
+  {
+   "id": "B07",
+   "title": "Mathieu and umbral moonshine",
+   "year": "2010-2016",
+   "what": "K3 surfaces' elliptic genus decomposes into representations of the group M24, via mock modular forms (Ramanujan's R11).",
+   "use": "none known",
+   "physics": "String theory on K3 (THEORY). No K3 sigma model has M24 symmetry (Gaberdiel, Hohenegger & Volpato 2011): nobody knows where M24 acts.",
+   "primes": "mock theta functions; Ramanujan link",
+   "status": "module existence proven (Gannon 2016; umbral: Duncan, Griffin & Ono 2015); the physical reason is unknown",
+   "check": null
+  },
+  {
+   "id": "B08",
+   "title": "E8 lattice and Leech lattice",
+   "year": "1880s / 1967",
+   "what": "Densest sphere packings in 8 and 24 dimensions (Viazovska 2016; Cohn et al. 2017).",
+   "use": "REAL: error-correcting codes (Golay code), quantisation; E8 seen in experiment in the magnet CoNb2O6 (Coldea et al., Science 2010), label LAW.",
+   "physics": "E8 symmetry in a quantum spin chain near its critical point (measured mass ratio = golden ratio).",
+   "primes": "PROVEN: Leech lattice vector counts are (65520/691)(sigma_11(m) - tau(m)), Ramanujan's tau and 691 again.",
+   "status": "proven",
+   "check": "leech"
+  },
+  {
+   "id": "B09",
+   "title": "Calabi-Yau manifolds",
+   "year": "1957 / 1977",
+   "what": "Ricci-flat Kahler manifolds.",
+   "use": "none outside physics/maths",
+   "physics": "Extra dimensions in string theory (THEORY, no experiment). Mirror symmetry solved maths counting problems (use for maths).",
+   "primes": "PROVEN for rigid Calabi-Yau threefolds over Q: their point counts mod p come from modular forms (Gouvea-Yui 2011).",
+   "status": "exist; physical role untested",
+   "check": null
+  },
+  {
+   "id": "B10",
+   "title": "p-adic numbers and adeles",
+   "year": "1897 (Hensel)",
+   "what": "A number system for each prime p, where closeness means divisibility by p.",
+   "use": "REAL: computer algebra (Hensel lifting), some cryptanalysis.",
+   "physics": "p-adic strings (Volovich 1987; Freund & Witten 1987 adelic product formula): THEORY, no experiment.",
+   "primes": "Built from primes.",
+   "status": "standard maths",
+   "check": null
+  },
+  {
+   "id": "B11",
+   "title": "Banach-Tarski paradox",
+   "year": "1924",
+   "what": "A ball can be cut into 5 pieces and rebuilt into two balls of the same size.",
+   "use": "none",
+   "physics": "none: the pieces are not measurable, so no physical object can be cut this way. Proposed links to hadron physics (Augenstein 1984) are fringe.",
+   "primes": "none",
+   "status": "proven (uses the axiom of choice)",
+   "check": null
+  },
+  {
+   "id": "B12",
+   "title": "Large cardinals",
+   "year": "1930-",
+   "what": "Infinities far beyond those used anywhere else.",
+   "use": "none",
+   "physics": "none",
+   "primes": "none known; they do decide some statements about finite combinatorics (Harvey Friedman).",
+   "status": "consistency unprovable",
+   "check": null
+  },
+  {
+   "id": "B13",
+   "title": "Primes as knots (arithmetic topology)",
+   "year": "1963 (Mazur) -",
+   "what": "A dictionary: primes behave like knots, Spec Z like a 3-sphere, the Legendre symbol like a linking number.",
+   "use": "none yet",
+   "physics": "Knot theory itself is used (DNA, topological quantum computing).",
+   "primes": "ANALOGY (rigorous dictionary, not an identity).",
+   "status": "research programme (Morishita)",
+   "check": null
+  },
+  {
+   "id": "B14",
+   "title": "Quaternions and octonions",
+   "year": "1843",
+   "what": "4-D and 8-D number systems; only dimensions 1, 2, 4, 8 work (Adams 1960, Hopf invariant one).",
+   "use": "REAL for quaternions (3-D rotation in graphics, spacecraft); octonions none proven",
+   "physics": "Octonions and the Standard Model (Furey and others): THEORY/SPECULATIVE.",
+   "primes": "none",
+   "status": "proven",
+   "check": null
+  }
+ ],
+ "lag": [
+  [
+   "Conic sections -> planetary orbits",
+   -200,
+   1609
+  ],
+  [
+   "Complex numbers -> AC circuits",
+   1545,
+   1893
+  ],
+  [
+   "Non-Euclidean geometry -> general relativity",
+   1830,
+   1915
+  ],
+  [
+   "Quaternions -> 3-D graphics / spacecraft",
+   1843,
+   1985
+  ],
+  [
+   "Group theory -> quark model",
+   1832,
+   1964
+  ],
+  [
+   "Radon transform -> CT scanner",
+   1917,
+   1971
+  ],
+  [
+   "Prime number theory -> RSA",
+   1801,
+   1977
+  ],
+  [
+   "Finite fields -> Reed-Solomon codes",
+   1830,
+   1960
+  ],
+  [
+   "Elliptic curves -> ECC crypto",
+   1850,
+   1985
+  ],
+  [
+   "Knot theory -> DNA topology",
+   1867,
+   1985
+  ],
+  [
+   "Ramanujan-Nagell -> perfect codes",
+   1913,
+   1959
+  ],
+  [
+   "Ramanujan sums -> signal processing",
+   1918,
+   2014
+  ],
+  [
+   "Mock theta -> black hole counting (theory)",
+   1920,
+   2012
+  ],
+  [
+   "E8 lattice -> CoNb2O6 magnet",
+   1888,
+   2010
+  ]
+ ],
+ "unexpected": [
+  {
+   "id": "U1",
+   "title": "One Bernoulli number links three worlds",
+   "text": "The prime 691 (numerator of B12) controls Ramanujan's tau congruence, the number of exotic 23-dimensional spheres, and the vector counts of the Leech lattice. All three are proven and all three trace back to the same Eisenstein series E12. The Leech constant 65520 is also the order of the image of J in stem 23, from the same B12. Known to specialists, but it is a clean example of one number governing tau-arithmetic, topology and sphere packing.",
+   "prime": true
+  },
+  {
+   "id": "U2",
+   "title": "Emergence with a measurable onset: the shape of a random partition",
+   "text": "A random partition of n, drawn as a staircase and shrunk by sqrt(n), converges to the curve e^(-pi x/sqrt6) + e^(-pi y/sqrt6) = 1 (Vershik 1996). This is an emergent law (it appears only in large numbers, like temperature) with a known scale: we measure the distance to the curve against n and find the onset size where the shape is within 5% of the limit.",
+   "prime": false
+  },
+  {
+   "id": "U3",
+   "title": "Rank fails at 11, crank does not",
+   "text": "Dyson's rank splits partitions into 5 and 7 equal classes but not 11; the crank does all three. A combinatorial statistic that is 'blind' to one prime and not others.",
+   "prime": true
+  }
+ ],
+ "checks": {
+  "partitions": {
+   "passed": {
+    "p(5n+4) = 0 mod 5": true,
+    "p(7n+5) = 0 mod 7": true,
+    "p(11n+6) = 0 mod 11": true,
+    "p(25n+24) = 0 mod 25": true,
+    "p(49n+47) = 0 mod 49": true,
+    "p(121n+116) = 0 mod 121": true,
+    "Chowla: 24*243 = 1 mod 343": true,
+    "Chowla: p(243) mod 343 != 0 (R02 false)": true,
+    "no p(ln+b) = 0 mod l for l = 13..31": true,
+    "Rademacher series rounds to p(1000)": true,
+    "rank splits mod 5 and 7 equally": true,
+    "rank fails mod 11": true,
+    "crank splits mod 5, 7, 11 equally": true
+   },
+   "hardy_ramanujan_rel_error": [
+    [
+     10,
+     0.1453406861243056
+    ],
+    [
+     100,
+     0.04571356307363577
+    ],
+    [
+     1000,
+     0.014152438857601033
+    ]
+   ],
+   "odd_fraction": [
+    [
+     1000,
+     0.528
+    ],
+    [
+     10000,
+     0.5003
+    ],
+    [
+     100000,
+     0.502
+    ],
+    [
+     1000000,
+     0.499553
+    ]
+   ],
+   "rank_crank": {
+    "mod 5, n=14": {
+     "p": 135,
+     "rank": [
+      27,
+      27,
+      27,
+      27,
+      27
+     ],
+     "crank": [
+      27,
+      27,
+      27,
+      27,
+      27
+     ],
+     "rank_equal": true,
+     "crank_equal": true
+    },
+    "mod 7, n=19": {
+     "p": 490,
+     "rank": [
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70
+     ],
+     "crank": [
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70
+     ],
+     "rank_equal": true,
+     "crank_equal": true
+    },
+    "mod 11, n=28": {
+     "p": 3718,
+     "rank": [
+      344,
+      344,
+      340,
+      338,
+      333,
+      332,
+      332,
+      333,
+      338,
+      340,
+      344
+     ],
+     "crank": [
+      338,
+      338,
+      338,
+      338,
+      338,
+      338,
+      338,
+      338,
+      338,
+      338,
+      338
+     ],
+     "rank_equal": false,
+     "crank_equal": true
+    }
+   },
+   "N": 1000000,
+   "seconds": 5.7
+  },
+  "tau": {
+   "passed": {
+    "tau(1..6) = 1, -24, 252, -1472, 4830, -6048": true,
+    "multiplicative on coprime pairs (sample)": true,
+    "Hecke: tau(p^2) = tau(p)^2 - p^11": true,
+    "Deligne bound |tau(p)| <= 2 p^5.5 for all p <= N": true,
+    "Lehmer: tau(n) != 0 for n <= N": true,
+    "tau(n) = sigma_11(n) mod 691": true,
+    "tau(n) = n sigma_3(n) mod 7": true,
+    "tau(n) = n sigma_9(n) mod 25 (n coprime to 5)": true,
+    "tau(n) = n^2 sigma_7(n) mod 27 (n coprime to 3)": true,
+    "tau(n) = 0 mod 23 if (n|23) = -1": true,
+    "tau(n) odd iff n odd square": true,
+    "non-ordinary primes <= N are 2, 3, 5, 7, 2411": true,
+    "Sato-Tate: KS test does not reject (p > 0.01)": "True"
+   },
+   "N": 20000,
+   "nonordinary": [
+    2,
+    3,
+    5,
+    7,
+    2411
+   ],
+   "sato_tate_ks_p": 0.6828,
+   "n_primes": 2262,
+   "seconds": 1.6
+  },
+  "primes": {
+   "passed": {
+    "R_1..R_5 = 2, 11, 17, 29, 41": true,
+    "every R_n is prime": true,
+    "Ramanujan inequality fails at 38358837677 (largest known)": true,
+    "... and holds at 38358837683": true,
+    "Robin: the 27 known exceptions (26 with n >= 3) end at 5040": true,
+    "Robin holds for 5040 < n <= 10000000": true,
+    "Ramanujan's integral beats Landau's main term at every 10^k tested": true,
+    "R(x) - pi(x) grows and changes sign (claim of tiny error false)": true
+   },
+   "ramanujan_primes_first": [
+    2,
+    11,
+    17,
+    29,
+    41,
+    47,
+    59,
+    67,
+    71,
+    97
+   ],
+   "R_over_p2n": [
+    [
+     10,
+     1.3661971830985915
+    ],
+    [
+     100,
+     1.1766148814390842
+    ],
+    [
+     1000,
+     1.115820346195871
+    ],
+    [
+     20000,
+     1.0711551564984194
+    ]
+   ],
+   "ineq_violations_at_primes": {
+    "count": 1684504,
+    "first": [
+     3,
+     5,
+     7,
+     11,
+     13,
+     17,
+     19,
+     23,
+     29,
+     43
+    ],
+    "last": [
+     195204137,
+     195204143,
+     195204211,
+     195204221,
+     195204259,
+     195204287,
+     195204397,
+     195204407,
+     195204413,
+     195204431
+    ]
+   },
+   "ineq_lim": 200000000,
+   "lucy_38358837677": {
+    "pi_x": 1644673232,
+    "pi_x_over_e": 632207037
+   },
+   "robin_N": 10000000,
+   "robin_exceptions": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    16,
+    18,
+    20,
+    24,
+    30,
+    36,
+    48,
+    60,
+    72,
+    84,
+    120,
+    180,
+    240,
+    360,
+    720,
+    840,
+    2520,
+    5040
+   ],
+   "omega_mean": 3.0130320013032,
+   "loglogN": 2.779942594303269,
+   "landau": {
+    "10000": {
+     "B": 2749,
+     "landau": 2518.156024727461,
+     "ramanujan": 2686.6064862522617,
+     "rel_landau": -0.08397379966261875,
+     "rel_ramanujan": -0.022696803836936508
+    },
+    "100000": {
+     "B": 24028,
+     "landau": 22523.07219696498,
+     "ramanujan": 23670.449577604584,
+     "rel_landau": -0.06263225416326879,
+     "rel_ramanujan": -0.01488057359727879
+    },
+    "1000000": {
+     "B": 216341,
+     "landau": 205606.57844325266,
+     "ramanujan": 214059.87637555643,
+     "rel_landau": -0.04961806387484269,
+     "rel_ramanujan": -0.010544111492706287
+    },
+    "10000000": {
+     "B": 1985459,
+     "landau": 1903547.0296822507,
+     "ramanujan": 1969212.8992240287,
+     "rel_landau": -0.041255936444796526,
+     "rel_ramanujan": -0.008182541556371214
+    },
+    "100000000": {
+     "B": 18457847,
+     "landau": 17806052.011705473,
+     "ramanujan": 18335450.703514345,
+     "rel_landau": -0.03531262277201275,
+     "rel_ramanujan": -0.006631125314109254
+    }
+   },
+   "R_minus_pi": {
+    "10": 0.5645831410050902,
+    "100": 0.6616332669241826,
+    "1000": 0.35944628116734806,
+    "10000": -2.0687816565668915,
+    "100000": -4.568261158026585,
+    "1000000": 29.39942912770486,
+    "10000000": 88.44756474776798,
+    "100000000": 96.8673201695623,
+    "1000000000": -78.57227857248606,
+    "10000000000": -1827.6931530755369,
+    "100000000000": -2318.368599558239,
+    "1000000000000": -1475.7740897652543,
+    "10000000000000": -5773.1739728021075,
+    "100000000000000": -19200.3109652495,
+    "1000000000000000": 73217.92737822229,
+    "10000000000000000": 327052.18723025394
+   },
+   "seconds": 17.7
+  },
+  "misc": {
+   "passed": {
+    "x^2+y^2+10z^2 odd exceptions <= 10000000 = the 18": true,
+    "Brocard: n!+1 square for n <= 100000 only at 4, 5, 7": true,
+    "Ramanujan-Nagell: n = 3, 4, 5, 7, 15 (n < 400)": true,
+    "1729 is the least sum of two cubes in two ways": true,
+    "near-Fermat identities (lost notebook)": true,
+    "1/pi series: about 8 digits per term": true,
+    "n^2+n+(d+1)/4 prime for n < (d-3)/4 at every Heegner d": true,
+    "e^(pi sqrt163) within 1e-12 of an integer": true,
+    "Rogers-Ramanujan identity to q^1000": true,
+    "R(e^-2pi) = sqrt((5+sqrt5)/2) - (1+sqrt5)/2": true,
+    "mock theta f(q): coefficient / Ramanujan asymptotic -> 1": true,
+    "sigma(12)/12 from Ramanujan sums (within 1%)": true,
+    "ellipse formula: error < 1e-9 at b/a = 0.9, < 5e-4 at b/a = 0": true,
+    "MacMahon expression vanishes exactly at primes <= 400": true,
+    "M1 = sigma": true,
+    "bP: 28, 992, 8128, 261632 exotic spheres in dims 7, 11, 15, 19": true,
+    "691 divides bP for 23-spheres": true,
+    "image of J: 24, 240, 504, 480 (stems 3, 7, 11, 15)": true,
+    "Leech: 196560 vectors of norm 4 from tau(2) and 691": true,
+    "Leech: shell counts are integers": true,
+    "Monster order's primes = the 15 supersingular primes": true,
+    "moonshine: 196884 = 196883 + 1; 21493760 = 21296876 + 196883 + 1": true
+   },
+   "ternary_odd_exceptions": [
+    3,
+    7,
+    21,
+    31,
+    33,
+    43,
+    67,
+    79,
+    87,
+    133,
+    217,
+    219,
+    223,
+    253,
+    307,
+    391,
+    679,
+    2719
+   ],
+   "pi_digits_per_term": [
+    7.116773006030319,
+    15.1941348254896,
+    23.245466420928942,
+    31.280760199616687,
+    39.30590506075764,
+    47.32412896663469,
+    55.33734933745436,
+    63.34678949285801
+   ],
+   "heegner": {
+    "7": {
+     "A": 2,
+     "prime_run": 1,
+     "dist_to_integer": 0.06790477473890147
+    },
+    "11": {
+     "A": 3,
+     "prime_run": 2,
+     "dist_to_integer": 0.14306559243876668
+    },
+    "19": {
+     "A": 5,
+     "prime_run": 4,
+     "dist_to_integer": 0.22231984568050248
+    },
+    "43": {
+     "A": 11,
+     "prime_run": 10,
+     "dist_to_integer": 0.00022253396509333806
+    },
+    "67": {
+     "A": 17,
+     "prime_run": 16,
+     "dist_to_integer": 1.3375457754931708e-06
+    },
+    "163": {
+     "A": 41,
+     "prime_run": 40,
+     "dist_to_integer": 7.499274028018143e-13
+    }
+   },
+   "mock_ratio": [
+    [
+     50,
+     1.0035256867822846
+    ],
+    [
+     100,
+     0.9993046024903132
+    ],
+    [
+     150,
+     1.000198409166587
+    ],
+    [
+     200,
+     0.9999372069695471
+    ],
+    [
+     250,
+     1.0000226911822951
+    ],
+    [
+     300,
+     0.999991555307415
+    ],
+    [
+     350,
+     1.0000033098106247
+    ],
+    [
+     400,
+     0.9999985890108811
+    ],
+    [
+     450,
+     1.000000658389678
+    ],
+    [
+     500,
+     0.9999996770957823
+    ],
+    [
+     550,
+     1.0000001617239465
+    ],
+    [
+     600,
+     0.9999999178552157
+    ],
+    [
+     650,
+     1.0000000428050526
+    ],
+    [
+     700,
+     0.9999999769848018
+    ],
+    [
+     750,
+     1.000000012732639
+    ],
+    [
+     800,
+     0.9999999928057215
+    ]
+   ],
+   "csum_12": 2.333333239826526,
+   "ellipse_rel_error": [
+    [
+     0.9,
+     -6.909037336978574e-17
+    ],
+    [
+     0.5,
+     -4.5596472651781795e-10
+    ],
+    [
+     0.2,
+     -8.514084595099312e-07
+    ],
+    [
+     0.05,
+     -5.239352459450006e-05
+    ],
+    [
+     0.0,
+     -0.0004023374941567459
+    ]
+   ],
+   "exotic": [
+    {
+     "dim": 7,
+     "bP": 28,
+     "bernoulli_numerator_primes": []
+    },
+    {
+     "dim": 11,
+     "bP": 992,
+     "bernoulli_numerator_primes": [
+      2
+     ]
+    },
+    {
+     "dim": 15,
+     "bP": 8128,
+     "bernoulli_numerator_primes": []
+    },
+    {
+     "dim": 19,
+     "bP": 261632,
+     "bernoulli_numerator_primes": [
+      2
+     ]
+    },
+    {
+     "dim": 23,
+     "bP": 1448424448,
+     "bernoulli_numerator_primes": [
+      691
+     ]
+    },
+    {
+     "dim": 27,
+     "bP": 67100672,
+     "bernoulli_numerator_primes": [
+      2
+     ]
+    },
+    {
+     "dim": 31,
+     "bP": 1941802827776,
+     "bernoulli_numerator_primes": [
+      3617
+     ]
+    },
+    {
+     "dim": 35,
+     "bP": 753623571759104,
+     "bernoulli_numerator_primes": [
+      2,
+      43867
+     ]
+    },
+    {
+     "dim": 39,
+     "bP": 23998307331473408,
+     "bernoulli_numerator_primes": [
+      283,
+      617
+     ]
+    }
+   ],
+   "imageJ": [
+    [
+     3,
+     24
+    ],
+    [
+     7,
+     240
+    ],
+    [
+     11,
+     504
+    ],
+    [
+     15,
+     480
+    ],
+    [
+     19,
+     264
+    ],
+    [
+     23,
+     65520
+    ],
+    [
+     27,
+     24
+    ],
+    [
+     31,
+     16320
+    ]
+   ],
+   "leech_shells": [
+    [
+     2,
+     196560
+    ],
+    [
+     3,
+     16773120
+    ],
+    [
+     4,
+     398034000
+    ],
+    [
+     5,
+     4629381120
+    ]
+   ],
+   "monster_order": "808017424794512875886459904961710757005754368000000000",
+   "j_first": "196884 = 196883 + 1, 21493760 = 21296876 + 196883 + 1",
+   "seconds": 1.8
+  },
+  "emergence": {
+   "stats": [
+    {
+     "n": 10,
+     "rel_area": 0.8032505482101827,
+     "sd": 0.2001310325186348
+    },
+    {
+     "n": 30,
+     "rel_area": 0.6212751221267968,
+     "sd": 0.16265046419337797
+    },
+    {
+     "n": 100,
+     "rel_area": 0.4074666657773833,
+     "sd": 0.0950653602076817
+    },
+    {
+     "n": 300,
+     "rel_area": 0.31087033349031734,
+     "sd": 0.09473388739174504
+    },
+    {
+     "n": 1000,
+     "rel_area": 0.22241356227974082,
+     "sd": 0.056812318762453934
+    },
+    {
+     "n": 3000,
+     "rel_area": 0.15061571166682178,
+     "sd": 0.040107691017105845
+    },
+    {
+     "n": 10000,
+     "rel_area": 0.12546627877111585,
+     "sd": 0.03765392171279775
+    },
+    {
+     "n": 100000,
+     "rel_area": 0.07596664276630623,
+     "sd": 0.022229196423961955
+    },
+    {
+     "n": 1000000,
+     "rel_area": 0.04096102303990168,
+     "sd": 0.014036675344097098
+    },
+    {
+     "n": 10000000,
+     "rel_area": 0.021975114855582355,
+     "sd": 0.007894595944858336
+    }
+   ],
+   "slope": -0.24344462008403647,
+   "onset_5pct": 1000000,
+   "reps": 24,
+   "seed": 7,
+   "seconds": 0.3
+  }
+ },
+ "passed": {
+  "partitions: p(5n+4) = 0 mod 5": true,
+  "partitions: p(7n+5) = 0 mod 7": true,
+  "partitions: p(11n+6) = 0 mod 11": true,
+  "partitions: p(25n+24) = 0 mod 25": true,
+  "partitions: p(49n+47) = 0 mod 49": true,
+  "partitions: p(121n+116) = 0 mod 121": true,
+  "partitions: Chowla: 24*243 = 1 mod 343": true,
+  "partitions: Chowla: p(243) mod 343 != 0 (R02 false)": true,
+  "partitions: no p(ln+b) = 0 mod l for l = 13..31": true,
+  "partitions: Rademacher series rounds to p(1000)": true,
+  "partitions: rank splits mod 5 and 7 equally": true,
+  "partitions: rank fails mod 11": true,
+  "partitions: crank splits mod 5, 7, 11 equally": true,
+  "tau: tau(1..6) = 1, -24, 252, -1472, 4830, -6048": true,
+  "tau: multiplicative on coprime pairs (sample)": true,
+  "tau: Hecke: tau(p^2) = tau(p)^2 - p^11": true,
+  "tau: Deligne bound |tau(p)| <= 2 p^5.5 for all p <= N": true,
+  "tau: Lehmer: tau(n) != 0 for n <= N": true,
+  "tau: tau(n) = sigma_11(n) mod 691": true,
+  "tau: tau(n) = n sigma_3(n) mod 7": true,
+  "tau: tau(n) = n sigma_9(n) mod 25 (n coprime to 5)": true,
+  "tau: tau(n) = n^2 sigma_7(n) mod 27 (n coprime to 3)": true,
+  "tau: tau(n) = 0 mod 23 if (n|23) = -1": true,
+  "tau: tau(n) odd iff n odd square": true,
+  "tau: non-ordinary primes <= N are 2, 3, 5, 7, 2411": true,
+  "tau: Sato-Tate: KS test does not reject (p > 0.01)": true,
+  "primes: R_1..R_5 = 2, 11, 17, 29, 41": true,
+  "primes: every R_n is prime": true,
+  "primes: Ramanujan inequality fails at 38358837677 (largest known)": true,
+  "primes: ... and holds at 38358837683": true,
+  "primes: Robin: the 27 known exceptions (26 with n >= 3) end at 5040": true,
+  "primes: Robin holds for 5040 < n <= 10000000": true,
+  "primes: Ramanujan's integral beats Landau's main term at every 10^k tested": true,
+  "primes: R(x) - pi(x) grows and changes sign (claim of tiny error false)": true,
+  "misc: x^2+y^2+10z^2 odd exceptions <= 10000000 = the 18": true,
+  "misc: Brocard: n!+1 square for n <= 100000 only at 4, 5, 7": true,
+  "misc: Ramanujan-Nagell: n = 3, 4, 5, 7, 15 (n < 400)": true,
+  "misc: 1729 is the least sum of two cubes in two ways": true,
+  "misc: near-Fermat identities (lost notebook)": true,
+  "misc: 1/pi series: about 8 digits per term": true,
+  "misc: n^2+n+(d+1)/4 prime for n < (d-3)/4 at every Heegner d": true,
+  "misc: e^(pi sqrt163) within 1e-12 of an integer": true,
+  "misc: Rogers-Ramanujan identity to q^1000": true,
+  "misc: R(e^-2pi) = sqrt((5+sqrt5)/2) - (1+sqrt5)/2": true,
+  "misc: mock theta f(q): coefficient / Ramanujan asymptotic -> 1": true,
+  "misc: sigma(12)/12 from Ramanujan sums (within 1%)": true,
+  "misc: ellipse formula: error < 1e-9 at b/a = 0.9, < 5e-4 at b/a = 0": true,
+  "misc: MacMahon expression vanishes exactly at primes <= 400": true,
+  "misc: M1 = sigma": true,
+  "misc: bP: 28, 992, 8128, 261632 exotic spheres in dims 7, 11, 15, 19": true,
+  "misc: 691 divides bP for 23-spheres": true,
+  "misc: image of J: 24, 240, 504, 480 (stems 3, 7, 11, 15)": true,
+  "misc: Leech: 196560 vectors of norm 4 from tau(2) and 691": true,
+  "misc: Leech: shell counts are integers": true,
+  "misc: Monster order's primes = the 15 supersingular primes": true,
+  "misc: moonshine: 196884 = 196883 + 1; 21493760 = 21296876 + 196883 + 1": true
+ },
+ "n_passed": 56,
+ "n_checks": 56,
+ "quick": false,
+ "seconds": 27.4
+}

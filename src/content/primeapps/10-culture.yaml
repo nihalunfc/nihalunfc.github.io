@@ -1,0 +1,66 @@
+sector: "Music, games, space and culture"
+order: 10
+blurb: "Where primes shape tuning systems, compositions, a best-selling card game, a message to the stars and some well-known fiction."
+items:
+  - name: "Prime limits in just intonation"
+    sub: "Music"
+    major: true
+    what: "Tuning theorists and composers (Harry Partch, Ben Johnston, La Monte Young) classify harmonies by their 'prime limit': 3-limit Pythagorean, 5-limit, 7-limit and beyond."
+    why: "A just interval is a ratio of whole numbers, and its character is set by the largest prime in that ratio's factorisation: 3 gives fifths, 5 gives major thirds, 7 the 'harmonic seventh'. Since every ratio factors uniquely into primes, primes are the natural axes of tuning lattices."
+    src:
+      - { t: "Wikipedia: Limit (music)", u: "https://en.wikipedia.org/wiki/Limit_(music)" }
+    tags: [tuning, harmony]
+  - name: "Messiaen's prime-number rhythms"
+    sub: "Music"
+    primes: ["17", "29"]
+    what: "In 'Liturgie de cristal' from the Quartet for the End of Time (1941), the piano repeats a 17-note rhythm against a cycle of 29 chords."
+    why: "Messiaen valued prime numbers for their indivisibility; with 17 and 29 coprime the two cycles realign only after 493 notes, so the texture never audibly repeats."
+    src:
+      - { t: "Wikipedia: Quatuor pour la fin du temps", u: "https://en.wikipedia.org/wiki/Quatuor_pour_la_fin_du_temps" }
+    tags: [composition]
+  - name: "Dobble / Spot It! card game"
+    sub: "Games"
+    primes: ["7"]
+    what: "Every pair of cards shares exactly one symbol; the game has sold tens of millions of copies."
+    why: "The deck is the projective plane of order 7: 7² + 7 + 1 = 57 symbols, 8 per card, any two cards sharing one. Such planes are known to exist for every prime (or prime-power) order, which is why 8 symbols per card (order 7) works."
+    src:
+      - { t: "Wikipedia: Dobble", u: "https://en.wikipedia.org/wiki/Dobble" }
+    tags: [games, projective planes]
+  - name: "Arecibo message (1974)"
+    sub: "Space and SETI"
+    major: true
+    primes: ["23", "73"]
+    what: "A radio message sent toward the star cluster M13, describing humans, DNA and the solar system."
+    why: "It is 1,679 bits long, and 1679 = 23 × 73, a product of two primes. A recipient who factors the length finds only one way to arrange it as a rectangle (23 columns by 73 rows), which reveals the picture."
+    src:
+      - { t: "Wikipedia: Arecibo message", u: "https://en.wikipedia.org/wiki/Arecibo_message" }
+    tags: [SETI, communication]
+  - name: "Illegal prime (DeCSS)"
+    sub: "Law and culture"
+    status: "Historical"
+    what: "In 2001 Phil Carmody published a prime number that, written in binary, is a compressed program for decrypting DVDs, as a protest against laws banning that code."
+    why: "Being a prime made the number notable enough to be listed in prime-number records, so the 'illegal' code was published in mathematical tables."
+    src:
+      - { t: "Wikipedia: Illegal number", u: "https://en.wikipedia.org/wiki/Illegal_number" }
+    tags: [law, DRM]
+  - name: "The Curious Incident of the Dog in the Night-Time"
+    sub: "Literature and film"
+    what: "Mark Haddon's 2003 novel numbers its chapters with primes (2, 3, 5, 7, …)."
+    why: "The narrator, Christopher, likes primes, and the numbering reflects his view of the world."
+    src:
+      - { t: "Wikipedia: The Curious Incident of the Dog in the Night-Time", u: "https://en.wikipedia.org/wiki/The_Curious_Incident_of_the_Dog_in_the_Night-Time" }
+    tags: [fiction]
+  - name: "Contact (novel and film)"
+    sub: "Literature and film"
+    what: "In Carl Sagan's 1985 novel and the 1997 film, the first alien signal is a sequence of prime numbers."
+    why: "No known natural process emits primes, so a prime sequence is a plausible signature of intelligence, an idea taken from real SETI discussions."
+    src:
+      - { t: "Wikipedia: Contact (novel)", u: "https://en.wikipedia.org/wiki/Contact_(novel)" }
+    tags: [fiction, SETI]
+  - name: "Cube (1997 film)"
+    sub: "Literature and film"
+    what: "Characters must decide which rooms are trapped from three-number codes on the doors."
+    why: "Trapped rooms are marked by numbers that are primes (later revised to prime powers), so the plot turns on factoring."
+    src:
+      - { t: "Wikipedia: Cube (1997 film)", u: "https://en.wikipedia.org/wiki/Cube_(1997_film)" }
+    tags: [fiction]

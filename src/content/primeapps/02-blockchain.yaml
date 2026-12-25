@@ -1,0 +1,112 @@
+sector: "Blockchain and digital money"
+order: 2
+blurb: "Every blockchain signs transactions with prime-field elliptic curves, and zero-knowledge rollups compute inside large prime fields. One coin even mines primes."
+items:
+  - name: "Bitcoin"
+    sub: "Blockchains"
+    major: true
+    what: "Ownership of every bitcoin is proved by a signature (ECDSA, and Schnorr since Taproot) on secp256k1."
+    why: "Addresses are hashes of public keys that are points on a curve over the prime 2^256 − 2^32 − 977; private keys are integers modulo the curve's prime order. HD wallets (BIP-32) derive child keys by adding modulo that prime."
+    primes: ["2^256 − 2^32 − 977"]
+    src:
+      - { t: "Bitcoin Wiki: secp256k1", u: "https://en.bitcoin.it/wiki/Secp256k1" }
+      - { t: "BIP-32: HD wallets", u: "https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki" }
+    tags: [ECC, finance]
+  - name: "Ethereum accounts and proof-of-stake"
+    sub: "Blockchains"
+    major: true
+    what: "Accounts sign with ECDSA on secp256k1; about a million validators sign blocks with BLS signatures on BLS12-381."
+    why: "Prime-field curves for accounts, and a pairing on a prime-order group so that validator signatures aggregate into one."
+    src:
+      - { t: "Ethereum consensus specs (BLS)", u: "https://github.com/ethereum/consensus-specs" }
+      - { t: "EIP-2537: BLS12-381 precompiles", u: "https://eips.ethereum.org/EIPS/eip-2537" }
+    tags: [ECC, pairings]
+  - name: "Ethereum zk-SNARK precompiles (EIP-196/197)"
+    sub: "Blockchains"
+    what: "Cheap on-chain operations on BN254 that let smart contracts verify zero-knowledge proofs; used by rollups and privacy apps."
+    why: "Addition, scalar multiplication and pairing checks on a curve whose base field and group order are both primes."
+    src:
+      - { t: "EIP-196", u: "https://eips.ethereum.org/EIPS/eip-196" }
+      - { t: "EIP-197", u: "https://eips.ethereum.org/EIPS/eip-197" }
+    tags: [ZK, pairings]
+  - name: "Zcash shielded transactions"
+    sub: "Blockchains"
+    what: "Private payments proved with Groth16 on BLS12-381 (Sapling) and Halo 2 on the Pasta curves (Orchard)."
+    why: "Proofs are polynomial identities over the prime scalar fields of these curves; Jubjub and Pallas are chosen so that their base field equals the outer prime field."
+    src:
+      - { t: "Zcash protocol specification", u: "https://zips.z.cash/protocol/protocol.pdf" }
+    tags: [ZK, privacy]
+  - name: "Monero"
+    sub: "Blockchains"
+    what: "Private cryptocurrency with ring signatures (CLSAG), stealth addresses and Bulletproofs+ range proofs."
+    why: "Everything runs in the prime-order subgroup of Ed25519, over the prime 2^255 − 19."
+    src:
+      - { t: "Monero: cryptography", u: "https://www.getmonero.org/resources/moneropedia/" }
+    tags: [ZK, privacy, ECC]
+  - name: "Solana, Cardano, Algorand, Stellar, Polkadot (Ed25519/Sr25519)"
+    sub: "Blockchains"
+    what: "Major chains whose transactions are signed with Ed25519 (Polkadot also uses Sr25519 Schnorr on ristretto255)."
+    why: "Edwards-curve signatures over the prime field 2^255 − 19, computed modulo the prime subgroup order ℓ."
+    src:
+      - { t: "RFC 8032: EdDSA", u: "https://www.rfc-editor.org/rfc/rfc8032" }
+      - { t: "Polkadot wiki: cryptography", u: "https://wiki.polkadot.network/docs/learn-cryptography" }
+    tags: [ECC]
+  - name: "Algorand state proofs (Falcon)"
+    sub: "Blockchains"
+    what: "Post-quantum compact certificates of the chain's state."
+    why: "Falcon lattice signatures, computed modulo the prime q = 12289."
+    primes: ["12289"]
+    src:
+      - { t: "Algorand developer docs: state proofs", u: "https://developer.algorand.org/docs/get-details/stateproofs/" }
+    tags: [post-quantum]
+  - name: "Mina"
+    sub: "Blockchains"
+    what: "A blockchain whose entire state is proved by one small recursive zk-SNARK."
+    why: "Recursion uses the Pasta cycle: each curve's prime base field is the other's prime group order."
+    src:
+      - { t: "Electric Coin Co.: The Pasta curves", u: "https://electriccoin.co/blog/the-pasta-curves-for-halo-2-and-beyond/" }
+    tags: [ZK]
+  - name: "Starknet and StarkEx"
+    sub: "Rollups and zero-knowledge"
+    what: "Ethereum layer-2 networks secured by STARK proofs."
+    why: "The Cairo virtual machine's native number type is an element of the prime field p = 2^251 + 17·2^192 + 1."
+    primes: ["2^251 + 17 · 2^192 + 1"]
+    src:
+      - { t: "Cairo whitepaper, ePrint 2021/1063", u: "https://eprint.iacr.org/2021/1063" }
+    tags: [ZK]
+  - name: "zk-rollups (zkSync, Scroll, Linea, Polygon zkEVM)"
+    sub: "Rollups and zero-knowledge"
+    what: "Layer-2 networks that batch thousands of transactions into one proof checked on Ethereum."
+    why: "EVM execution is arithmetised over prime fields (BN254's scalar field or the Goldilocks prime 2^64 − 2^32 + 1) and the final proof is verified with BN254 pairings."
+    primes: ["2^64 − 2^32 + 1"]
+    src:
+      - { t: "Ethereum.org: zero-knowledge rollups", u: "https://ethereum.org/en/developers/docs/scaling/zk-rollups/" }
+    tags: [ZK]
+  - name: "Filecoin proofs of replication"
+    sub: "Rollups and zero-knowledge"
+    what: "Storage providers prove they hold unique copies of data."
+    why: "Proofs are Groth16 SNARKs on BLS12-381 with Poseidon hashing over its prime scalar field."
+    src:
+      - { t: "Filecoin spec: proofs", u: "https://spec.filecoin.io/" }
+    tags: [ZK, storage]
+  - name: "Chia proof of space and time"
+    sub: "Consensus"
+    what: "Consensus based on disk space plus a verifiable delay function."
+    why: "The VDF squares repeatedly in a class group of an imaginary quadratic field with a large prime discriminant; signatures are BLS on BLS12-381."
+    src:
+      - { t: "Chia VDF", u: "https://github.com/Chia-Network/chiavdf" }
+    tags: [VDF]
+  - name: "Primecoin (prime-finding proof of work)"
+    sub: "Consensus"
+    what: "A cryptocurrency launched in 2013 whose mining work is a search for Cunningham chains and bi-twin chains of primes."
+    why: "Instead of wasted hash work, each block must contain a new prime chain of required length, so mining produces primes of mathematical interest; several record chains were found this way."
+    src:
+      - { t: "Wikipedia: Primecoin", u: "https://en.wikipedia.org/wiki/Primecoin" }
+    tags: [proof of work, prime chains]
+  - name: "Threshold-signature custody wallets (MPC wallets)"
+    sub: "Custody"
+    what: "Institutional custodians and consumer wallets split keys across devices so no single machine holds a full key."
+    why: "Threshold ECDSA protocols (e.g. GG18/GG20, CGGMP) combine Shamir shares modulo the curve's prime order with Paillier encryption, whose modulus is a product of two large primes."
+    src:
+      - { t: "Canetti et al., UC non-interactive threshold ECDSA, ePrint 2021/060", u: "https://eprint.iacr.org/2021/060" }
+    tags: [MPC, threshold]

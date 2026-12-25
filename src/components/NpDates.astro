@@ -1,0 +1,17 @@
+---
+// "Created ... · Last updated ..." line under an N Prime page title. Times are built in Eastern time
+// and rewritten to the visitor's own time zone by /assets/localtime.js.
+interface Props { created: Date; updated: Date; version?: string }
+const { created, updated, version } = Astro.props;
+const f = (d: Date) => d.toLocaleString('en-CA', { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Toronto' });
+---
+<p class="np-dates">
+  {version && <span><b>Current version</b> {version}</span>}
+  <span><b>Created</b> <time datetime={created.toISOString()} data-local="datetime">{f(created)}</time></span>
+  <span><b>Last updated</b> <time datetime={updated.toISOString()} data-local="datetime">{f(updated)}</time></span>
+  <span class="muted">Times in <span data-local-tz>Eastern time</span></span>
+</p>
+<style>
+  .np-dates { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; color: var(--ink-2, #3f3f46); margin: 6px 0 10px; }
+  .np-dates b { font-weight: 600; color: var(--ink, inherit); margin-right: 4px; }
+</style>

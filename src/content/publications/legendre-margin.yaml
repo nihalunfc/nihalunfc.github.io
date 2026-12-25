@@ -1,0 +1,39 @@
+title: "How far is Legendre's conjecture from failing? Three independent routes: exact data, sieve models, and explicit theorems"
+authors:
+  - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
+status: Preprint
+type: Preprint
+version: "1.2"
+date: 2026-12-08T05:35:00-05:00
+published: 2026-12-08T12:45:00-05:00
+abstract: >-
+  Legendre’s conjecture asserts a prime between n² and (n+1)² for every n ≥ 1; Oppermann’s and Andrica’s conjectures are stronger. None is
+  proved, even under the Riemann hypothesis, and none is proved here. We ask instead how close the conjecture comes to failing, and measure
+  that margin by three routes that share no input. Route 1, exact data. We compute the offset δ⁺(n) of the first prime after n², and the
+  offset δ⁻(n) of the last prime before it, for every n ≤ 10⁸ (all primality decisions exact below 2⁶⁴), in blocks of 10⁶ consecutive n at
+  10⁹, …, 10¹⁶, and the exact number of primes n² + k with n ≤ 10⁸ for every k ≤ 100. Route 2, models. A square-aware sieve model, in which
+  the true values n² + j are sieved by small primes, predicts the distribution and the extreme values of δ⁺(n) with no fitted parameter.
+  Route 3, theorems. We make explicit what the Baker–Harman–Pintz theorem, Dusart’s explicit bounds, the Riemann-hypothesis bound of Carneiro,
+  Milinovich and Soundararajan, and Bazzanella’s exceptional-set theorem guarantee. All three routes agree. The worst offset after n² stays
+  below 0.580log²(n²) (largest 613 for n ≤ 10⁸ and 1076 near n = 10¹⁶), while Legendre allows 2n + 1; the model puts the chance of any failure
+  beyond the verified range (n ≤ 7.05 ⋅ 10¹³, Sorenson and Webster) below 10^(−10¹²); and the best theorems guarantee only (44/25) n log n
+  (under RH), short of Legendre’s interval by a factor (22/25) log n. Along the way we prove several small exact facts. For n ≥ 3, the
+  distance from n² down to the previous prime is never a perfect square. The first prime after n² avoids the class of  − n² modulo every prime
+  below n². Because of these facts, δ⁺(n) ≡ 1 (mod  3) in about half of all cases, where a random starting point gives one third; the square-
+  aware model reproduces this and a random-start model does not. The Bateman–Horn constants C(k) for x² + k predict the 100 offset densities
+  to 0.041% (root mean square), where ignoring them is off by 50.3%. As an application, the published verification of Oppermann’s conjecture
+  removes the assumption of Legendre’s conjecture from the range 10²⁴ of our earlier computation on Erdős problem #458.
+keywords: [prime numbers, Legendre's conjecture, Andrica's conjecture, Oppermann's conjecture, prime gaps, Bateman–Horn conjecture, pre-registration]
+subjects: [math.NT]
+license: CC BY 4.0
+pdf: /downloads/science/n-prime/Legendre-Margin-Paper-v1.2.pdf
+source: /downloads/science/n-prime/Legendre-Margin-Paper-v1.2-source.tar.gz
+code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/legendre
+page: n-prime/legendre
+bibkey: sulaiman2026legendre
+order: 9
+pdfSha256: ff71d3e9c3d2a3db506bf5592639785d145e6ac92e82c0de0fd59464e48c5238
+doi: "10.5281/zenodo.24982368"
+conceptDoi: "10.5281/zenodo.24982367"
+zenodo: https://zenodo.org/records/24982368
+theme: primes

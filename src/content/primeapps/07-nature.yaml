@@ -1,0 +1,15 @@
+sector: "Biology and nature"
+order: 7
+blurb: "The best-known case of primes in living things."
+items:
+  - name: "Periodical cicadas (13- and 17-year cycles)"
+    sub: "Ecology and evolution"
+    major: true
+    primes: ["13", "17"]
+    what: "Magicicada broods in eastern North America emerge in vast numbers every 13 or 17 years."
+    why: "The leading hypotheses are that prime cycles rarely coincide with predators' shorter population cycles (a 17-year brood meets a 2-, 3-, 4- or 6-year predator cycle only every 34 to 102 years), and that 13- and 17-year broods seldom emerge together, which limits hybridisation. Models such as Goles et al. (2001) and Yoshimura (1997) support this, though it is still debated."
+    src:
+      - { t: "Wikipedia: Periodical cicadas", u: "https://en.wikipedia.org/wiki/Periodical_cicadas" }
+      - { t: "Goles, Schulz & Markus, Prime number selection of cycles in a predator-prey model (Complexity 2001)", u: "https://dblp.uni-trier.de/rec/journals/complexity/ChSM01.html" }
+      - { t: "Campos et al., Emergence of prime numbers as the result of evolutionary strategy (2004)", u: "https://arxiv.org/abs/q-bio/0406017" }
+    tags: [ecology, evolution]

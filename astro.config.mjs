@@ -1,17 +1,18 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import rehypeFigures from './src/plugins/rehype-figures.mjs';
+import rehypeMathCode from './src/plugins/rehype-math-code.mjs';
 
 // Static pages in public/ that Astro doesn't build, so the sitemap lists them too.
 const STATIC_PAGES = [
   '/swarm/explorer/', '/swarm/grid-batteries/', '/swarm/wildfire-drones/', '/swarm/hotel-operations/',
-  '/projects/hospitality-bi/overview/', '/projects/self-healing-pipelines/compare/', '/projects/self-healing-pipelines/command-centre/',
+  '/projects/hospitality-bi/overview/', '/projects/self-healing-pipelines/compare/', '/projects/self-healing-pipelines/command-centre/', '/projects/meat-plant-toolkit/app/',
   '/tools/workforce-suite/hotels/', '/tools/operations-suite/hotels/',
   '/tools/pricing-recommender/hotels/', '/tools/demand-forecaster/hotels/', '/tools/overbooking-calculator/hotels/',
   '/tools/large-order-quote/hotels/', '/tools/kpi-dashboard/hotels/', '/tools/revenue-command-centre/hotels/',
   '/tools/shift-scheduler/hotels/', '/tools/task-board/hotels/', '/tools/labour-productivity/hotels/',
   '/tools/daily-close/hotels/', '/tools/energy-savings/ontario/', '/tools/report-builder/hotels/',
-  '/disclaimer/', '/learn/etl-course/',
+  '/disclaimer/', '/learn/etl-course/', '/n-prime/proposal/full/',
 ].map((p) => 'https://nihalsulaiman.com' + p);
 
 // Keep in step with SITE_URL in src/site.ts.
@@ -21,7 +22,12 @@ export default defineConfig({
   // Old addresses on this site that moved to the one URL scheme (see public/site-structure.md).
   // Old /hotel-business/ addresses are redirected from the hotel-business repo.
   redirects: {
-    '/kaggle': '/projects/kaggle/',
+    // Kaggle competitions moved out of Projects to their own section (2026-12-11).
+    '/projects/kaggle': '/kaggle/',
+    '/projects/name-that-llm': '/kaggle/name-that-llm/',
+    '/projects/squares-in-squares': '/kaggle/squares-in-squares/',
+    '/projects/casmi-2026': '/kaggle/casmi-2026/',
+    '/projects/smart-buildings': '/kaggle/smart-buildings/',
     '/cv': '/about/cv/',
     '/sectors': '/projects/',
     '/projects/swarm-intelligence': '/swarm/',
@@ -44,6 +50,6 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   markdown: {
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
-    rehypePlugins: [rehypeFigures],
+    rehypePlugins: [rehypeMathCode, rehypeFigures],
   },
 });
