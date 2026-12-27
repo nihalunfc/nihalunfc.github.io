@@ -18,8 +18,8 @@ versions:
     time: 2026-12-27T16:00:00-05:00
     pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.5.pdf
     changes:
-      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
-      - "PDF SHA-256 1a6ed7cd03dc528c4a539c7fe27f64c169e709c708b815e658b773f890c017b4"
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Also credits Bornemann, Forrester and Mays (2017) for adding the O(N⁻³) kernel correction of Bogomolny et al. to the spacing law, which improves its fit; this paper's N⁻³ comparison is with the same rescaling."
+      - "PDF SHA-256 fd94e8ad451cbfcb8731107dbcc6ebf833cdf2a5e8c628143d03a0eb3ff73095"
   - version: "1.3"
     time: 2026-12-07T18:30:00-05:00
     pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.3.pdf

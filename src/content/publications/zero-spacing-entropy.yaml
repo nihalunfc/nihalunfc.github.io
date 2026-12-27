@@ -18,7 +18,7 @@ page: n-prime/zero-entropy
 note: "Builds on Bogomolny, Bohigas, Leboeuf and Monastra (2006) for the effective size N_eff; the new quantity is the entropy and its finite-height constant κ."
 bibkey: sulaiman2026zeroentropy
 order: 6
-pdfSha256: 1a6ed7cd03dc528c4a539c7fe27f64c169e709c708b815e658b773f890c017b4
+pdfSha256: fd94e8ad451cbfcb8731107dbcc6ebf833cdf2a5e8c628143d03a0eb3ff73095
 doi: "10.5281/zenodo.24982436"
 conceptDoi: "10.5281/zenodo.24982435"
 zenodo: https://zenodo.org/records/24982436

@@ -18,8 +18,8 @@ versions:
     time: 2026-12-27T16:00:00-05:00
     pdf: /downloads/science/n-prime/Madhava-Corrections-Paper-v1.3.pdf
     changes:
-      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
-      - "PDF SHA-256 056c12d7908ecf20c86c1612690a9042eeeac043cb7bc146a80efef5b043520d"
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Also credits Pouvreau (2015) for the continued fraction of the remainder at every order, whose convergents are the corrections at every depth (v1.2 credited only his error orders)."
+      - "PDF SHA-256 d2e6825dc50089e3efb44099ae30ca68032af383f03c48800d718f02969a9f70"
   - version: "1.1"
     time: 2026-12-07T17:56:00-05:00
     pdf: /downloads/science/n-prime/Madhava-Corrections-Paper-v1.1.pdf

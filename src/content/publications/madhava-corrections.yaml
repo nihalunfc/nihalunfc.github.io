@@ -18,7 +18,7 @@ page: n-prime/kerala
 note: "Builds on Krishnachandran (arXiv:2405.11134, 2024), who gave the fourth and fifth corrections and observed the constant numerators."
 bibkey: sulaiman2026madhava
 order: 6
-pdfSha256: 056c12d7908ecf20c86c1612690a9042eeeac043cb7bc146a80efef5b043520d
+pdfSha256: d2e6825dc50089e3efb44099ae30ca68032af383f03c48800d718f02969a9f70
 doi: "10.5281/zenodo.24982373"
 conceptDoi: "10.5281/zenodo.24982372"
 zenodo: https://zenodo.org/records/24982373
