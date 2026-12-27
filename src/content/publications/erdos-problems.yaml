@@ -3,14 +3,14 @@ authors:
   - { name: "Nihal Vellaramkallingal Sulaiman", family: "Sulaiman", given: "Nihal Vellaramkallingal", affiliation: "Independent Researcher", orcid: "0009-0006-6065-5369" }
 status: Preprint
 type: Preprint
-version: "1.3"
-date: 2026-12-08T02:45:00-05:00
+version: "1.4"
+date: 2026-12-27T12:38:00-05:00
 published: 2026-12-08T12:45:00-05:00
 abstract: >-
   We report exhaustive computations on four open problems from the Erdős problems database that a finite search can falsify, together with the
   elementary arguments that make the searches complete. Problem 375 (Grimm's conjecture): every run of consecutive composites has distinct prime
-  divisors for all n < 2.5 × 10^10 (an independent replication of the published bound) and for all n in [10^12, 2.675 × 10^12), a range not previously
-  checked. Problem 458 asks whether lcm(1, …, p_(k+1) − 1) < p_k lcm(1, …, p_k). We show it is equivalent to J_k < p_k, where J_k is the product of the
+  divisors for all n < 2.5 × 10^10 (an independent replication of the published bound) and for all n in [10^12, 2.85 × 10^12), an independent replication
+  inside the range of Goymer's 2026 census of every prime gap through 10^16. Problem 458 asks whether lcm(1, …, p_(k+1) − 1) < p_k lcm(1, …, p_k). We show it is equivalent to J_k < p_k, where J_k is the product of the
   bases of the prime powers inside the gap (p_k, p_(k+1)), prove an exponent-budget lemma (when p_(k+1) − p_k < 2√p_k a failure needs at least three
   prime powers with pairwise coprime exponents in one gap), and verify the inequality for every p_(k+1) ≤ 4 × 10^18 unconditionally and up to 10^24
   assuming no prime gap contains two prime squares (a consequence of Legendre's conjecture). No prime gap with 32771 < p_k and p_(k+1) ≤ 4 × 10^18
@@ -22,15 +22,15 @@ abstract: >-
 keywords: [Erdős problems, Grimm's conjecture, prime gaps, least common multiple, perfect powers, Erdős–Woods, computational number theory]
 subjects: [math.NT]
 license: CC BY 4.0
-pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.3.pdf
-source: /downloads/science/n-prime/Erdos-Problems-Paper-v1.3-source.tar.gz
+pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.4.pdf
+source: /downloads/science/n-prime/Erdos-Problems-Paper-v1.4-source.tar.gz
 code: https://github.com/nihalunfc/nprime/tree/main/docs/paper/erdos
 page: n-prime/erdos
-note: "#458 exponent-budget lemma machine-checked in Lean 4 (see /n-prime/proofs/)."
+note: "The DOI covers all versions; Zenodo holds v1.3 until v1.4 is uploaded. #458 exponent-budget lemma machine-checked in Lean 4 (see /n-prime/proofs/)."
 bibkey: sulaiman2026erdos
 order: 8
-pdfSha256: f63e4c3a3ffd468b8e48de1274e79476f4071915a38611e6ef33b9cd340908b7
-doi: "10.5281/zenodo.24982333"
+pdfSha256: 8de8b2a097b0abccd35f81c2ac1b62a264a70965a7f594b5b60a3c3c158bc795
+doi: "10.5281/zenodo.24982332"
 conceptDoi: "10.5281/zenodo.24982332"
 zenodo: https://zenodo.org/records/24982333
 theme: conjectures
