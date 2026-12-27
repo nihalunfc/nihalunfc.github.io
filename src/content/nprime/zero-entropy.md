@@ -5,7 +5,7 @@ status: In progress
 order: 6.81
 theme: zeros
 date: 2026-12-07T16:35:00-05:00
-updated: 2026-12-07T18:30:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
   - { label: "Paper v1.3 (PDF)", href: "/downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.3.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.3-source.tar.gz" }
@@ -14,6 +14,12 @@ links:
   - { label: "Predictions stored before analysis (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/Z2_preregistration.json" }
   - { label: "Companion: the entropy deficit of prime gaps", href: "/n-prime/gap-entropy/" }
 versions:
+  - version: "1.5"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.5.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 1a6ed7cd03dc528c4a539c7fe27f64c169e709c708b815e658b773f890c017b4"
   - version: "1.3"
     time: 2026-12-07T18:30:00-05:00
     pdf: /downloads/science/n-prime/Zero-Spacing-Entropy-Paper-v1.3.pdf

@@ -5,9 +5,9 @@ status: In progress
 order: 0.659
 theme: emergence
 date: 2026-12-10T03:20:00-05:00
-updated: 2026-12-10T05:29:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
-  - { label: "Paper (Draft v1.0, PDF)", href: "/downloads/science/n-prime/Monsoon-City-Paper-v1.0.pdf" }
+  - { label: "Paper (Draft v1.1, PDF)", href: "/downloads/science/n-prime/Monsoon-City-Paper-v1.1.pdf" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MONSOON_CITY_PREREG.md" }
   - { label: "Code and write-up: nprime monsoon, citylights", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/MONSOON_CITY.md" }
   - { label: "Settlements 2019 (GeoJSON, for GIS)", href: "/n-prime/monsoon-city/ge1_settlements_2019.geojson" }
@@ -108,7 +108,7 @@ Lights grew most around Kochi, Thiruvananthapuram, Kollam, Coimbatore, Mysuru an
 
 ## 8. Downloads and reproduction
 
-- [Paper, Draft v1.0 (PDF)](/downloads/science/n-prime/Monsoon-City-Paper-v1.0.pdf) and [LaTeX source](/downloads/science/n-prime/Monsoon-City-Paper-v1.0-source.tar.gz).
+- [Paper, Draft v1.0 (PDF)](/downloads/science/n-prime/Monsoon-City-Paper-v1.0.pdf) and [LaTeX source](/downloads/science/n-prime/Monsoon-City-Paper-v1.1-source.tar.gz).
 - [Settlements 2019 (GeoJSON)](/n-prime/monsoon-city/ge1_settlements_2019.geojson): 146 points with lit area, total light, collective grade, spliced-control grade and number of nights; opens in QGIS or any web map.
 - [Summary of every test (JSON)](/n-prime/monsoon-city/summary.json).
 - Code: `pip install -e .[geo]`, then `nprime geo-fetch --cache DIR`, `nprime monsoon --cache DIR`, `nprime citylights --cache DIR`, `nprime geo-figs ...` in the [nprime repository](https://github.com/nihalunfc/nprime). Data stream from public cloud buckets; nothing large is stored.

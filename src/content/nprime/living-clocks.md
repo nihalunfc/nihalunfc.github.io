@@ -5,10 +5,10 @@ status: In progress
 order: 0.659
 theme: time
 date: 2026-12-10T02:33:00-05:00
-updated: 2026-12-10T03:00:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Living-Clocks-Paper-v1.0.pdf" }
-  - { label: "LaTeX source", href: "/downloads/science/n-prime/Living-Clocks-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Living-Clocks-Paper-v1.1.pdf" }
+  - { label: "LaTeX source", href: "/downloads/science/n-prime/Living-Clocks-Paper-v1.1-source.tar.gz" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/LIVING_CLOCKS_PREREG.md" }
   - { label: "Code and write-up: nprime living-clocks", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/LIVING_CLOCKS.md" }
   - { label: "Every number (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/LC1_living_clocks.json" }

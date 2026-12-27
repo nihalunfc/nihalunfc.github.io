@@ -5,9 +5,9 @@ status: In progress
 order: 0.658
 theme: time
 date: 2026-12-10T02:50:00-05:00
-updated: 2026-12-10T02:50:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
-  - { label: "Paper draft v1.0 (PDF)", href: "/downloads/science/n-prime/Ice-Time-Paper-v1.0.pdf" }
+  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Ice-Time-Paper-v1.1.pdf" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ARCHIVES_PREREG.md" }
   - { label: "Code and write-up: nprime archives", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ARCHIVES.md" }
   - { label: "Every number (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/K2_archives.json" }

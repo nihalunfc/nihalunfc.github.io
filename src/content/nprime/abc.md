@@ -5,10 +5,10 @@ status: In progress
 order: 7.66
 theme: conjectures
 date: 2026-12-07T18:12:00-05:00
-updated: 2026-12-07T18:42:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
-  - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/ABC-Three-Routes-Paper-v1.2.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/ABC-Three-Routes-Paper-v1.2-source.tar.gz" }
+  - { label: "Paper v1.3 (PDF, draft)", href: "/downloads/science/n-prime/ABC-Three-Routes-Paper-v1.3.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/ABC-Three-Routes-Paper-v1.3-source.tar.gz" }
   - { label: "Code: nprime abc (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ABC.md" }
   - { label: "Pre-registration, with dated amendments", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ABC_PREREG.md" }
   - { label: "All numbers (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/ABC1_abc.json" }
@@ -16,6 +16,12 @@ links:
   - { label: "Robert, Stewart, Tenenbaum: A refinement of the abc conjecture", href: "https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/refinement-abc-conjecture.pdf" }
   - { label: "Pillai study (P8), the companion on perfect powers", href: "/n-prime/pillai/" }
 versions:
+  - version: "1.3"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/ABC-Three-Routes-Paper-v1.3.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 a21deed838fdee90c2893482441957d2f3b1148505f93e684d05bc54fc538045"
   - version: "1.0"
     time: 2026-12-07T18:42:00-05:00
     pdf: /downloads/science/n-prime/ABC-Three-Routes-Paper-v1.0.pdf

@@ -5,7 +5,7 @@ status: Live
 order: 7.7
 theme: primes
 date: 2026-12-07T16:08:00-05:00
-updated: 2026-12-07T18:30:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
   - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.2.pdf" }
   - { label: "Paper source v1.2 (.tar.gz)", href: "/downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.2-source.tar.gz" }
@@ -16,6 +16,12 @@ links:
   - { label: "All numbers (JSON)", href: "/n-prime/mersenne-fermat/mersenne_fermat.json" }
   - { label: "Why primes resist a formula", href: "/n-prime/resist/" }
 versions:
+  - version: "1.4"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.4.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 d0ef74c404827bbf7ebbadc802c6658f33611d57c228e0d3b5df151f18385d76"
   - version: "1.2"
     time: 2026-12-07T18:30:00-05:00
     pdf: /downloads/science/n-prime/Mersenne-Fermat-Heuristics-Paper-v1.2.pdf

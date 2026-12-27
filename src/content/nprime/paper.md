@@ -5,13 +5,19 @@ status: In progress
 order: 1.5
 theme: primes
 date: 2026-12-07T13:35:00-05:00
-updated: 2026-12-07T18:22:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
-  - { label: "Paper v1.2 (PDF)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.2.pdf" }
-  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.2-source.tar.gz" }
+  - { label: "Paper v1.3 (PDF)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.3.pdf" }
+  - { label: "Paper source for arXiv (.tar.gz)", href: "/downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.3-source.tar.gz" }
   - { label: "Source in the code repository", href: "https://github.com/nihalunfc/nprime/tree/main/docs/paper/synthesis" }
   - { label: "Research proposal", href: "/n-prime/proposal/" }
 versions:
+  - version: "1.3"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.3.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 9dff5b0e798d14cb47fe32f7d9348f8ce68d556d09350f084ca938bc303023d1"
   - version: "1.2"
     time: 2026-12-07T18:22:00-05:00
     pdf: /downloads/science/n-prime/N-Prime-Synthesis-Paper-v1.2.pdf

@@ -5,7 +5,7 @@ status: Live
 order: 7.65
 theme: indian
 date: 2026-12-07T16:02:00-05:00
-updated: 2026-12-07T17:56:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
   - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Madhava-Corrections-Paper-v1.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Madhava-Corrections-Paper-v1.1-source.tar.gz" }
@@ -14,6 +14,12 @@ links:
   - { label: "All numbers (JSON)", href: "/n-prime/kerala/kerala.json" }
   - { label: "Ramanujan's open ends", href: "/n-prime/ramanujan/" }
 versions:
+  - version: "1.3"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Madhava-Corrections-Paper-v1.3.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 056c12d7908ecf20c86c1612690a9042eeeac043cb7bc146a80efef5b043520d"
   - version: "1.1"
     time: 2026-12-07T17:56:00-05:00
     pdf: /downloads/science/n-prime/Madhava-Corrections-Paper-v1.1.pdf

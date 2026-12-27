@@ -5,7 +5,7 @@ status: In progress
 order: 0.65
 theme: emergence
 date: 2026-12-08T01:05:00-05:00
-updated: 2026-12-10T04:52:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
   - { label: "Paper v2.3 (PDF)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.3.pdf" }
   - { label: "Paper source (LaTeX)", href: "/downloads/science/n-prime/Emergence-Theory-Paper-v2.3-source.tar.gz" }
@@ -31,6 +31,12 @@ parts:
   - { name: "Frozen disorder (random-field Ising onset)", done: true, note: "Section 10: frozen differences between the parts add a disorder susceptibility; the onset law steepens from eps^-2 towards eps^-3 and beyond, predicted with no fitted constant." }
   - { name: "Cells → tissues data", done: false, state: limit, note: "A suitable open dataset exists (epithelial monolayers at graded density, Dryad doi:10.5061/dryad.sk512), but its host is not reachable from the computing environment used here. The brain data in section 8 is the nearest level that could be tested." }
 versions:
+  - version: "3.1"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v3.1.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 302990228c6b2859de490cd5aa6839f4724176ce61b70ccca9afbbccfaa8aec2"
   - version: "2.3"
     time: 2026-12-08T16:55:00-05:00
     pdf: /downloads/science/n-prime/Emergence-Theory-Paper-v2.3.pdf

@@ -5,7 +5,7 @@ status: In progress
 order: 7.65
 theme: conjectures
 date: 2026-12-07T16:25:00-05:00
-updated: 2026-12-07T18:22:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
   - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/Pillai-Paper-v1.2.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Pillai-Paper-v1.2-source.tar.gz" }
@@ -15,6 +15,12 @@ links:
   - { label: "Waldschmidt, Perfect powers: Pillai's works and their developments", href: "https://arxiv.org/abs/0908.4031" }
   - { label: "OEIS A074981 (numbers with no known representation)", href: "https://oeis.org/A074981" }
 versions:
+  - version: "1.4"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Pillai-Paper-v1.4.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 b8984ec5826f2d80a0e662da7afcec6fd804a2705be8196d7f8d3dfa3aafa64e"
   - version: "1.2"
     time: 2026-12-07T18:22:00-05:00
     pdf: /downloads/science/n-prime/Pillai-Paper-v1.2.pdf

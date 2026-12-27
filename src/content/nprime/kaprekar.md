@@ -5,7 +5,7 @@ status: Live
 order: 7.62
 theme: indian
 date: 2026-12-07T16:12:00-05:00
-updated: 2026-12-10T06:02:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Kaprekar.lean" }
   - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Kaprekar-Paper-v1.1.pdf" }
@@ -15,6 +15,12 @@ links:
   - { label: "Ramanujan's open ends", href: "/n-prime/ramanujan/" }
   - { label: "Publications", href: "/publications/" }
 versions:
+  - version: "1.3"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Kaprekar-Paper-v1.3.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 ad49abf5d559098022117ab1cccbf48b08bdc1cb7e6c33cfd4c63eb101cdf9d2"
   - version: "1.1"
     time: 2026-12-07T18:07:00-05:00
     pdf: /downloads/science/n-prime/Kaprekar-Paper-v1.1.pdf
