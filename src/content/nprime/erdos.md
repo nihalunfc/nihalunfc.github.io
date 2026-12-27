@@ -1,19 +1,26 @@
 ---
 title: "Erdős problems by computation: Grimm past 10¹², prime powers in prime gaps, equal lcms"
-summary: "Four open Erdős problems that a finite search can settle against: Grimm's conjecture (#375), the lcm jump across a prime gap (#458), equal lcms of blocks of consecutive integers (#677) and the Erdős–Woods question (#850). New: Grimm checked on [10¹², 2.675×10¹²), a proof that a failure of #458 needs three prime powers in one prime gap, the fact that no prime gap between 32,771 and 4×10¹⁸ holds two prime powers, and two lcm coincidences beyond Erdős's list. Nothing is solved; every range is labelled new or replicated. Paper draft v1.1."
+summary: "Four open Erdős problems that a finite search can settle against: Grimm's conjecture (#375), the lcm jump across a prime gap (#458), equal lcms of blocks of consecutive integers (#677) and the Erdős–Woods question (#850). Grimm is checked independently to 2.5×10¹⁰ and on [10¹², 2.85×10¹²), inside the range of Goymer's 2026 census to 10¹⁶. New: a proof that a failure of #458 needs three prime powers in one prime gap, the fact that no prime gap between 32,771 and 4×10¹⁸ holds two prime powers, and two lcm coincidences beyond Erdős's list. Nothing is solved; every range is labelled new or replicated. Paper v1.4."
 status: In progress
 order: 7.72
 theme: conjectures
 date: 2026-12-07T16:16:00-05:00
-updated: 2026-12-10T03:29:00-05:00
+updated: 2026-12-27T12:38:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Erdos458.lean" }
-  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.2.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.2-source.tar.gz" }
+  - { label: "Paper v1.4 (PDF)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.4.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Erdos-Problems-Paper-v1.4-source.tar.gz" }
   - { label: "Code: nprime.erdos (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/nprime/erdos" }
   - { label: "All numbers (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/erdos.json" }
   - { label: "Erdős problems database", href: "https://www.erdosproblems.com" }
 versions:
+  - version: "1.4"
+    time: 2026-12-27T12:38:00-05:00
+    pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.4.pdf
+    changes:
+      - "Grimm (#375): both checked ranges, now to 2.85×10¹², are given as independent replications inside Goymer's census to 10¹⁶ and Shimizu's run to 10¹³, both cited. Adds a block-by-block comparison with the census and a recheck of its 1,162,195 certificates."
+      - "PDF SHA-256 8de8b2a097b0abccd35f81c2ac1b62a264a70965a7f594b5b60a3c3c158bc795"
+      - "Source bundle SHA-256 29b9468527148007ff4dff74b8bd638d7dd078fba80b3b5544f109a1f809c2d1"
   - version: "1.2"
     time: 2026-12-07T18:30:00-05:00
     pdf: /downloads/science/n-prime/Erdos-Problems-Paper-v1.2.pdf
@@ -37,7 +44,7 @@ versions:
       - "Source bundle SHA-256 5882a4a0583e5c1d8aef5ccbfd1edc169367d0ad4d5c89bf7b68cd9ed6ba5b9f"
 parts:
   - { name: "Status check of every candidate problem (database, 2026 computations, claimed proofs)", done: true }
-  - { name: "#375 Grimm: replicated to 2.5×10¹⁰, new range [10¹², 2.675×10¹²)", done: true }
+  - { name: "#375 Grimm: independent replication to 2.5×10¹⁰ and on [10¹², 2.675×10¹²)", done: true }
   - { name: "#458: reformulation, exponent-budget lemma, verified to 4×10¹⁸, to 10²⁴ without assuming Legendre, via study L1", done: true }
   - { name: "#677: every lcm coincidence up to 10²¹", done: true }
   - { name: "#677 stronger form: same prime factors, complete lists to 10⁸ for k = 3…6", done: true }
@@ -56,7 +63,7 @@ parts:
 
 | Problem | Question | Before | This study |
 |---|---|---|---|
-| #375 Grimm | Can each number in a run of composites get its own prime divisor? | checked to 1.9×10¹⁰ (2006); 10¹² (2026, unrefereed) | replicated to 2.5×10¹⁰; **new: [10¹², 2.85×10¹²)**, 0 failures (extended 10 December 2026) |
+| #375 Grimm | Can each number in a run of composites get its own prime divisor? | checked to 1.9×10¹⁰ (2006); 10¹² and [10¹³](https://doi.org/10.5281/zenodo.23073168) (2026, unrefereed); [10¹⁶](https://doi.org/10.5281/zenodo.24638528) (Goymer, 29 November 2026, unrefereed, public certificates) | independent replication to 2.5×10¹⁰ and on [10¹², 2.85×10¹²), 0 failures |
 | #458 | Does the lcm of 1…n grow less across a prime gap than at the prime before it? | conditional claim to 10²⁰ (2026) | **proof** that a failure needs ≥ 3 prime powers in one gap; **verified to 4×10¹⁸**, and to 10²⁴ without assuming Legendre (the Legendre condition is covered by the published verification to 7.05×10¹³; BPSW above 2⁶⁴; [study L1](/n-prime/legendre/)) |
 | #677 | Can two separate blocks of consecutive numbers have the same lcm? | Erdős knew 210 and 420 | **all cases up to 10²¹**: two more, 1980 and 1,861,860; none with equal block lengths |
 | #850 Erdős–Woods | Can x, x+1, x+2 have the same prime factors as y, y+1, y+2? | triples to 4.6×10¹¹ (2026) | pairs to 10¹⁰ (only the known ones), triples to 10¹⁰ (replication) |
@@ -69,7 +76,11 @@ Take a run of consecutive composite numbers, such as 24, 25, 26, 27, 28. Grimm (
 
 **How the check works.** A prime bigger than the run's length can divide only one member, so any member with such a prime factor simply takes it. Only the members whose prime factors are all small ("smooth" numbers) compete, and for those the program solves the assignment exactly, as a matching problem.
 
-**Result.** No failure for any n below 2.5×10¹⁰ (repeating the published 2006 bound and part of a 2026 run to 10¹²) and none on **[10¹², 2.675×10¹²)**, a range not checked before as far as we could find: 59,397,832,524 runs, of which only 44,805 needed a real choice between competing members. The figure shows why the conjecture gets easier in practice as numbers grow: members that need a choice become rare, roughly as fast as smooth numbers thin out.
+**Result.** No failure for any n below 2.5×10¹⁰ (repeating the published 2006 bound and part of a 2026 run to 10¹²) and none on **[10¹², 2.85×10¹²)**: 65,506,680,791 runs, of which only 47,990 needed a real choice between competing members. Both ranges lie inside [Goymer's census of every prime gap through 10¹⁶](https://doi.org/10.5281/zenodo.24638528) (Lee Goymer, 29 November 2026, unrefereed, with certificates and code), so this is an independent replication of part of that census with a separately written program, not a new range. A run to 10¹³ by [Hirotaka Shimizu](https://doi.org/10.5281/zenodo.23073168) (1 October 2026, unrefereed) covers both ranges too.
+
+**Comparison with the census (27 December 2026).** The number of runs with competing members agrees exactly in all 74 blocks that make up [10¹², 2.85×10¹²), 47,990 in total. Below 2.5×10¹⁰ the counts are 62,237 here and 62,236 in the census, which leaves out the run 8, 9, 10 by convention. All 1,162,195 certificates in the census were also rechecked with separate code (both primes, every member of the gap, every factor, distinct assigned primes), with no error. That confirms the certificates; that no gap higher up was missed rests on the census's own computation.
+
+The figure shows why the conjecture gets easier in practice as numbers grow: members that need a choice become rare, roughly as fast as smooth numbers thin out.
 
 ![Members that need a choice, per run, at heights 10⁷ to 10¹²](/n-prime/erdos/e4_grimm_profile.png)
 
@@ -113,7 +124,7 @@ Can two different numbers x and y be such that x and y have the same prime facto
 
 ## What did not give anything new
 
-- Grimm below 10¹² and Erdős–Woods triples had already been searched further in 2026; our runs there are replications.
+- Grimm (through 10¹⁶) and Erdős–Woods triples had already been searched further in 2026; our runs there are replications.
 - #647 (divisor function, n > 24) already has a 2026 machine-checked certificate and a long forum record; no extendable range was found in the time available.
 - #779 (primorial plus a prime) is verified to n = 1000; each further n needs hundreds of tests on numbers with thousands of digits, too slow to extend meaningfully here.
 - For #458, the Legendre assumption is now covered to 10²⁴ by published verification ([study L1](/n-prime/legendre/)); going beyond 10²⁴ needs either a gap bound or a direct scan of every prime square, which grows too fast; this is where the method stops.
@@ -123,6 +134,7 @@ Can two different numbers x and y be such that x and y have the same prime facto
 ```
 pip install -e .
 python -m nprime.erdos.grimm 1e12 1.025e12      # Grimm on a window
+python -m nprime.erdos.census_check matching-cases.jsonl   # recheck the 10¹⁶ census certificates
 python -m nprime.erdos.lcmgap 1e12 1e24         # #458, about 10 minutes
 python -m nprime.erdos.lcmblocks 1e21           # #677, about 25 s
 python -m nprime.erdos.woods 1 1e10 2           # #850 pairs (3 for triples)
