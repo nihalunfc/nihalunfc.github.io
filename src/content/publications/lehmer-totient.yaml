@@ -18,9 +18,8 @@ page: n-prime/lehmer
 bibkey: sulaiman2026lehmer
 order: 8
 pdfSha256: fa3b1f4a2a8ead901824269118a1e9870a39166e9769e1b9b58f2eb486d8bcd6
-note: "v1.3 (27 Dec 2026) compares the index-3 bound with the unrefereed 2026 claim of 16,001 prime factors, which v1.2 described only as a sixteen-factor bound, and states the branch-and-bound value 14,547. The DOI is that of v1.2; v1.3 is not on Zenodo yet."
-doi: "10.5281/zenodo.24982370"
+doi: "10.5281/zenodo.25696649"
 conceptDoi: "10.5281/zenodo.24982369"
-zenodo: https://zenodo.org/records/24982370
+zenodo: https://zenodo.org/records/25696649
 theme: conjectures
 tier: selected
