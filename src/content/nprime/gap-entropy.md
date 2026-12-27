@@ -5,10 +5,10 @@ status: In progress
 order: 6.805
 theme: primes
 date: 2026-12-07T14:10:00-05:00
-updated: 2026-12-10T07:23:00-05:00
+updated: 2026-12-27T14:30:00-05:00
 links:
-  - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper v1.3 (PDF)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.3.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.3-source.tar.gz" }
   - { label: "Rate check: nprime gaprate (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/T1c_gap_rate.json" }
   - { label: "Lean proofs of the elementary steps", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/GapRate.lean" }
   - { label: "Code: nprime gapentropy (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/GAP_ENTROPY.md" }
@@ -16,6 +16,13 @@ links:
   - { label: "Kerr (2026), The entropy deficit of prime gaps", href: "https://doi.org/10.5281/zenodo.24866488" }
   - { label: "Where it started: study T1, experiment E12", href: "/n-prime/time-entropy/" }
 versions:
+  - version: "1.3"
+    time: 2026-12-27T14:30:00-05:00
+    pdf: /downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.3.pdf
+    changes:
+      - "Title and text now describe the large-x data as complete gap counts in ten windows of 10⁹ integers up to 10³⁰, with BPSW probable primes above 2⁶⁴ (earlier wording: exact counts to 10³⁰)."
+      - "The range beyond earlier data is stated as ln x = 69 against 37 at 10¹⁶ (earlier wording: an order of magnitude in ln x)."
+      - "PDF SHA-256 4ad8181344051b851c2fda8215deb33150c3307eb03014030f7bb44309182be4"
   - version: "1.1"
     time: 2026-12-10T02:55:00-05:00
     pdf: /downloads/science/n-prime/Prime-Gap-Entropy-Paper-v1.1.pdf

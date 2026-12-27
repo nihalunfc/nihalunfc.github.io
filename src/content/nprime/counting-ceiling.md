@@ -5,10 +5,10 @@ status: Live
 order: 0.607
 theme: time
 date: 2026-12-14T16:57:00-05:00
-updated: 2026-12-14T17:03:00-05:00
+updated: 2026-12-27T14:30:00-05:00
 links:
-  - { label: "Paper draft v1.1 (PDF)", href: "/downloads/science/n-prime/Counting-Ceiling-Paper-v1.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Counting-Ceiling-Paper-v1.1-source.tar.gz" }
+  - { label: "Paper draft v1.2 (PDF)", href: "/downloads/science/n-prime/Counting-Ceiling-Paper-v1.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Counting-Ceiling-Paper-v1.2-source.tar.gz" }
   - { label: "Study note and verdicts (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/CEILING_PROOF.md" }
   - { label: "The counterexample network (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/CP_counterexample_net.json" }
   - { label: "Code: nprime/cp_*.py (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/nprime" }
@@ -16,6 +16,12 @@ links:
   - { label: "Thirteen tests of the theory", href: "/n-prime/time-tests/" }
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
 versions:
+  - version: "1.2"
+    time: 2026-12-27T14:30:00-05:00
+    pdf: /downloads/science/n-prime/Counting-Ceiling-Paper-v1.2.pdf
+    changes:
+      - "The table prints the counterexample rates at full precision; they satisfy Kolmogorov's cycle condition to 10⁻¹⁵, so the entropy production is zero. The rounded rates of v1.1 give about 2 × 10⁻⁵ and change the ceiling by about 0.002. Corrected title of the cited flagship preprint."
+      - "PDF SHA-256 7e69063631871b57021b7ee10a7a59ab81e5b1a63416fa3c5f92b03dfd9f7dcf"
   - version: "1.1"
     time: 2026-12-14T17:03:00-05:00
     pdf: /downloads/science/n-prime/Counting-Ceiling-Paper-v1.1.pdf

@@ -1,18 +1,25 @@
 ---
 title: "Lehmer's totient problem: billions of prime factors, and why Carmichael numbers stop short"
-summary: "Could a composite n have φ(n) dividing n − 1? Lehmer asked in 1932 and nobody knows. New rigorous bounds: if the 'Lehmer index' is 3 or more, n needs at least 14,547 prime factors (was 1,991, Hagis 1988); if 3 divides n, at least 4.76 billion (was 40 million). Each bound is checked a second, independent way. All 8,241 Carmichael numbers up to 10¹² checked; the closest miss is 1729. Paper draft v1.0."
+summary: "Could a composite n have φ(n) dividing n − 1? Lehmer asked in 1932 and nobody knows. New rigorous bounds: if the 'Lehmer index' is 3 or more, n needs at least 14,547 prime factors (refereed record 1,991, Hagis 1988; an unrefereed 2026 preprint claims 16,001, which this does not reach); if 3 divides n, at least 4.76 billion (refereed record 40 million; the same preprint claims more than 100 million). Each bound is checked a second, independent way. All 8,241 Carmichael numbers up to 10¹² checked; the closest miss is 1729. Paper v1.3."
 status: In progress
 order: 7.76
 theme: conjectures
 date: 2026-12-07T18:56:00-05:00
-updated: 2026-12-10T03:28:00-05:00
+updated: 2026-12-27T14:30:00-05:00
 links:
-  - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/Lehmer-Totient-Paper-v1.2.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Lehmer-Totient-Paper-v1.2-source.tar.gz" }
+  - { label: "Paper v1.3 (PDF)", href: "/downloads/science/n-prime/Lehmer-Totient-Paper-v1.3.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Lehmer-Totient-Paper-v1.3-source.tar.gz" }
   - { label: "Code: nprime.lehmer (GitHub)", href: "https://github.com/nihalunfc/nprime/tree/main/nprime/lehmer" }
   - { label: "All numbers (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/lehmer.json" }
   - { label: "Pre-registered checks", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/LEHMER_PREREG.md" }
 versions:
+  - version: "1.3"
+    time: 2026-12-27T14:30:00-05:00
+    pdf: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.3.pdf
+    changes:
+      - "Compares the index-3 bound with Bhattacharjee's unrefereed 2026 preprint (Zenodo, v1.5.0 of 24 October 2026), which claims 16,001 prime factors for index 3 or more and more than 10⁸ when 3 divides n. Version 1.2 described that preprint only as a sixteen-factor bound. The index-3 result improves on the refereed literature only; the bounds for 3 ∣ n and for index 4 or more exceed every value found."
+      - "States the branch-and-bound value 14,547 (small primes to 557), rerun on 27 December 2026."
+      - "PDF SHA-256 fa3b1f4a2a8ead901824269118a1e9870a39166e9769e1b9b58f2eb486d8bcd6"
   - version: "1.0"
     time: 2026-12-07T18:56:00-05:00
     pdf: /downloads/science/n-prime/Lehmer-Totient-Paper-v1.0.pdf
@@ -34,8 +41,8 @@ parts:
 
 ## What is new (short version)
 
-1. **Index 3 or more needs at least 14,547 prime factors.** The *Lehmer index* is k = (n − 1)/φ(n), a whole number for a counterexample. If k ≥ 3, then n has at least **14,547** different prime factors and is bigger than 10<sup>68,607</sup> (5,370 by the first method, 14,547 by a branch-and-bound search over small primes up to 557). The previous bound for index 3 was 1,991 prime factors (Hagis, 1988); the same code returns exactly that number when the small primes are limited to 5–53. *(Proven; computer-assisted, checked a second way in exact arithmetic.)*
-2. **If 3 divides n, it needs at least 4,763,097,946 prime factors** and is bigger than 10<sup>50,433,243,899</sup>. The previous bound was 40,000,000 (Burcsi, Czirbusz and Farkas, 2011). *(Proven; computer-assisted.)*
+1. **Index 3 or more needs at least 14,547 prime factors.** The *Lehmer index* is k = (n − 1)/φ(n), a whole number for a counterexample. If k ≥ 3, then n has at least **14,547** different prime factors and is bigger than 10<sup>68,607</sup> (5,370 by the first method, 14,547 by a branch-and-bound search over small primes up to 557). The best refereed bound for index 3 is 1,991 prime factors (Hagis, 1988); the same code returns exactly that number when the small primes are limited to 5–53. An unrefereed preprint by D. Bhattacharjee (Zenodo, October 2026) claims 16,001, which is more than this bound; it has not been checked here. *(Proven; computer-assisted, checked a second way in exact arithmetic.)*
+2. **If 3 divides n, it needs at least 4,763,097,946 prime factors** and is bigger than 10<sup>50,433,243,899</sup>. The best refereed bound was 40,000,000 (Burcsi, Czirbusz and Farkas, 2011); the same 2026 preprint claims more than 100,000,000, still far below this bound. *(Proven; computer-assisted.)*
 3. **So a "small" counterexample has a rigid shape.** Any counterexample with fewer than 14,547 prime factors must satisfy **n = 2φ(n) + 1** exactly, must not be divisible by 3, and its power of 2 in n − 1 is fixed by its primes. *(Proven.)*
 4. **No Carmichael number up to 10¹² comes close.** An independent sieve finds all 8,241 Carmichael numbers up to 10<sup>12</sup>, the same count as Pinch's published tables. None is a counterexample (as expected: one would have to exceed 10<sup>30</sup>). The closest miss is **1729**, the Hardy–Ramanujan taxicab number. *(Exact computation.)*
 5. **What stops them is size, not divisibility.** A divisibility-only model predicts 2.5 counterexamples below 10<sup>12</sup>; there are none. Adding the size condition n/φ(n) > 2 makes the model fit all 13 test events. *(Heuristic, pre-registered and tested.)*
@@ -72,9 +79,9 @@ The second ingredient is **cyclicity**. If 5 divides n, then no prime of the for
 | Case | Previous bound | This study |
 |---|---|---|
 | 3 ∤ n, index 2 | 15 (Renze; Pinch) | 11 (this method alone; not new) |
-| 3 ∤ n, index ≥ 3 | 1,991 for index 3 (Hagis 1988) | **14,547**, n > 10<sup>68,607</sup> (branch-and-bound, small primes to 557; 5,370 with the cutoff at 101) |
+| 3 ∤ n, index ≥ 3 | 1,991 for index 3 (Hagis 1988); claimed 16,001 (unrefereed, 2026) | **14,547**, n > 10<sup>68,607</sup> (branch-and-bound, small primes to 557; 5,370 with the cutoff at 101) |
 | 3 ∤ n, index ≥ 4 | 1,000 for index 4 (Pinch 2006) | **951,980**, n > 10<sup>6,378,106</sup> |
-| 3 ∣ n | 40,000,000 (Burcsi et al. 2011) | **4,763,097,946**, n > 10<sup>50,433,243,899</sup> |
+| 3 ∣ n | 40,000,000 (Burcsi et al. 2011); claimed > 10⁸ (unrefereed, 2026) | **4,763,097,946**, n > 10<sup>50,433,243,899</sup> |
 
 ### Branch and bound: small primes up to 557
 
