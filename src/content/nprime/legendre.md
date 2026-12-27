@@ -5,14 +5,20 @@ status: In progress
 order: 7.74
 theme: primes
 date: 2026-12-07T18:40:00-05:00
-updated: 2026-12-10T04:05:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
-  - { label: "Paper v1.2 (PDF, draft)", href: "/downloads/science/n-prime/Legendre-Margin-Paper-v1.2.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Legendre-Margin-Paper-v1.2-source.tar.gz" }
+  - { label: "Paper v1.3 (PDF, draft)", href: "/downloads/science/n-prime/Legendre-Margin-Paper-v1.3.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Legendre-Margin-Paper-v1.3-source.tar.gz" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/LEGENDRE_PREREG.md" }
   - { label: "Code and write-up: nprime legendre", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/LEGENDRE.md" }
   - { label: "All results (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/L1_legendre.json" }
 versions:
+  - version: "1.3"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Legendre-Margin-Paper-v1.3.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 506b540ffcac56ec3b0051736fbe9db5817dd057876654fb6e98742e30e688e2"
   - version: "1.0"
     time: 2026-12-07T18:40:00-05:00
     pdf: /downloads/science/n-prime/Legendre-Margin-Paper-v1.0.pdf

@@ -5,7 +5,7 @@ status: Live
 order: 0.657
 theme: time
 date: 2026-12-10T02:58:00-05:00
-updated: 2026-12-10T02:58:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PULSAR_CLOCK_PREREG.md" }
   - { label: "Code and write-up: nprime pulsars", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PULSAR_CLOCK.md" }

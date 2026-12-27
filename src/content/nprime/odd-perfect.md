@@ -5,7 +5,7 @@ status: In progress
 order: 6.45
 theme: conjectures
 date: 2026-12-07T16:29:00-05:00
-updated: 2026-12-10T03:42:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/OddPerfect.lean" }
   - { label: "Draft paper v0.2 (PDF)", href: "/downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf" }
@@ -15,6 +15,12 @@ links:
   - { label: "All numbers (JSON)", href: "/n-prime/odd-perfect/results.json" }
   - { label: "Why primes resist a formula", href: "/n-prime/resist/" }
 versions:
+  - version: "0.4"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Odd-Perfect-Paper-v0.4.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 3e2a1b53ff9331acb5c1724bb07b9b3c1549735c5ea19a4e2e3b591eac5d5a91"
   - version: "0.2"
     time: 2026-12-07T18:30:00-05:00
     pdf: /downloads/science/n-prime/Odd-Perfect-Paper-v0.2.pdf

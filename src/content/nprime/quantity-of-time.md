@@ -5,11 +5,11 @@ status: Live
 order: 0.6
 theme: time
 date: 2026-12-07T18:55:00-05:00
-updated: 2026-12-14T16:10:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
-  - { label: "Paper v1.7 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.7.pdf" }
+  - { label: "Paper v1.8 (PDF)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.8.pdf" }
   - { label: "Short journal version v1.7 (PDF, 4 pages)", href: "/downloads/science/n-prime/Quantity-of-Time-Letter-v1.7.pdf" }
-  - { label: "Paper v1.7 source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.7-source.tar.gz" }
+  - { label: "Paper v1.8 source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.8-source.tar.gz" }
   - { label: "Referee reports and fix log (v1.7)", href: "/n-prime/verification-referee/" }
   - { label: "Paper v1.6 (PDF, Zenodo)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.6.pdf" }
   - { label: "Paper v1.6 source (.tar.gz)", href: "/downloads/science/n-prime/Quantity-of-Time-Paper-v1.6-source.tar.gz" }
@@ -41,6 +41,12 @@ links:
   - { label: "Prime-gap entropy limit D", href: "/n-prime/gap-entropy/" }
   - { label: "Companion: does motion make time?", href: "/n-prime/origin-of-time/" }
 versions:
+  - version: "1.8"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.8.pdf
+    changes:
+      - "The event ceiling is stated only for readouts built from the clock's states and jumps (v1.7 said every readout; a readout that sees the time since the last jump is not covered). The price of making an instant (29.1 nats for the second) is labelled a theorem in the Gaussian regime only, since the equilibrium counterexample holds up to 1.20 instants with no entropy production."
+      - "PDF SHA-256 1f6dc670642642824f07e7c9119a984c5f3445a5d954c81b0e4e3f44a2fb354d"
   - version: "1.7"
     time: 2026-12-14T16:10:00-05:00
     pdf: /downloads/science/n-prime/Quantity-of-Time-Paper-v1.7.pdf

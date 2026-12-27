@@ -5,7 +5,7 @@ status: In progress
 order: 7.65
 theme: indian
 date: 2026-12-07T16:10:00-05:00
-updated: 2026-12-10T03:29:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
   - { label: "Paper v1.1 (PDF)", href: "/downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.1.pdf" }
   - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.1-source.tar.gz" }
@@ -14,6 +14,12 @@ links:
   - { label: "All numbers (JSON)", href: "/n-prime/bose-saha/results.json" }
   - { label: "Ramanujan's open ends", href: "/n-prime/ramanujan/" }
 versions:
+  - version: "1.3"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.3.pdf
+    changes:
+      - "New title: the integers are read as a condensate of the primon gas, instead of saying they are a Bose–Einstein condensate. The text is unchanged."
+      - "PDF SHA-256 918bc44566f7f7126e002cb3939f3df7759b420ca959947374755bf03062185a"
   - version: "1.1"
     time: 2026-12-07T18:16:00-05:00
     pdf: /downloads/science/n-prime/Bose-Saha-Integers-Paper-v1.1.pdf

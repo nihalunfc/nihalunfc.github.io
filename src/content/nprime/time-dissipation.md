@@ -5,10 +5,10 @@ status: Live
 order: 0.657
 theme: time
 date: 2026-12-10T04:15:00-05:00
-updated: 2026-12-10T04:15:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
-  - { label: "Paper v1.0, draft (PDF)", href: "/downloads/science/n-prime/Time-Dissipation-Paper-v1.0.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Time-Dissipation-Paper-v1.0-source.tar.gz" }
+  - { label: "Paper v1.1, draft (PDF)", href: "/downloads/science/n-prime/Time-Dissipation-Paper-v1.1.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Time-Dissipation-Paper-v1.1-source.tar.gz" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_DISSIPATION_PREREG.md" }
   - { label: "Full results and faults (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_DISSIPATION.md" }
   - { label: "Every number (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/TD_time_dissipation.json" }

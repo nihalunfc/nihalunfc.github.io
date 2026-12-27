@@ -5,14 +5,20 @@ status: In progress
 order: 6.83
 theme: primes
 date: 2026-12-07T16:35:00-05:00
-updated: 2026-12-07T18:30:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
-  - { label: "Paper v2.1 (PDF, draft)", href: "/downloads/science/n-prime/Prime-Gaps-Paper-v2.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Gaps-Paper-v2.1-source.tar.gz" }
+  - { label: "Paper v2.2 (PDF, draft)", href: "/downloads/science/n-prime/Prime-Gaps-Paper-v2.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Prime-Gaps-Paper-v2.2-source.tar.gz" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ANOMALY_PREREG.md" }
   - { label: "Code and write-up: nprime anomaly", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/ANOMALY.md" }
   - { label: "Every test and residual (JSON)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/results/A1_anomaly_search.json" }
 versions:
+  - version: "2.2"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Prime-Gaps-Paper-v2.2.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 baa5a7c0640ec883cb517533571a290a7c26bbe81d9014e664b7f9df03ffa381"
   - version: "1.2"
     time: 2026-12-07T18:30:00-05:00
     pdf: /downloads/science/n-prime/Prime-Anomaly-Search-Paper-v1.2.pdf

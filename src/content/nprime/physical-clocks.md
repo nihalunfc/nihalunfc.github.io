@@ -5,10 +5,10 @@ status: Live
 order: 0.637
 theme: time
 date: 2026-12-10T02:52:00-05:00
-updated: 2026-12-10T02:52:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
-  - { label: "Paper draft v0.1 (PDF)", href: "/downloads/science/n-prime/Physical-Clocks-Paper-v0.1.pdf" }
-  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Physical-Clocks-Paper-v0.1-source.tar.gz" }
+  - { label: "Paper draft v0.2 (PDF)", href: "/downloads/science/n-prime/Physical-Clocks-Paper-v0.2.pdf" }
+  - { label: "Paper source (.tar.gz)", href: "/downloads/science/n-prime/Physical-Clocks-Paper-v0.2-source.tar.gz" }
   - { label: "Pre-registration (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PHYSICAL_CLOCKS_PREREG.md" }
   - { label: "Full results, faults and dead ends (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/PHYSICAL_CLOCKS.md" }
   - { label: "Code: nprime physclocks (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/nprime/physclocks.py" }
@@ -16,6 +16,12 @@ links:
   - { label: "Flagship: How much time is there?", href: "/n-prime/quantity-of-time/" }
   - { label: "Ten ways to break the quantity of time", href: "/n-prime/time-predictions/" }
 versions:
+  - version: "0.2"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Physical-Clocks-Paper-v0.2.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 db00c9895880c005f22ee1015e4da961247289a2b4b787425fe66d8b1eab3825"
   - version: "0.1"
     time: 2026-12-10T02:52:00-05:00
     pdf: /downloads/science/n-prime/Physical-Clocks-Paper-v0.1.pdf

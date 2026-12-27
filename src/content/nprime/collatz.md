@@ -5,7 +5,7 @@ status: In progress
 order: 7.57
 theme: conjectures
 date: 2026-12-07T16:10:00-05:00
-updated: 2026-12-07T18:43:00-05:00
+updated: 2026-12-27T16:00:00-05:00
 links:
   - { label: "Machine-checked proof (Lean 4)", href: "https://github.com/nihalunfc/nprime/blob/main/lean/NPrimeProofs/Collatz.lean" }
   - { label: "Code and full write-up (GitHub)", href: "https://github.com/nihalunfc/nprime/blob/main/docs/research/COLLATZ.md" }
@@ -22,6 +22,12 @@ parts:
   - { name: "Paper draft (on Publications as Draft)", done: true }
   - { name: "Constant C(a, L) of the cycle law, and the highway exponent at larger sizes", done: true, note: "C(a, L) derived with no free parameter (0.94 to 1.22 of measured); highway exponent 1.88 to 2.18 at 10× size" }
 versions:
+  - version: "1.4"
+    time: 2026-12-27T16:00:00-05:00
+    pdf: /downloads/science/n-prime/Collatz-Family-Paper-v1.4.pdf
+    changes:
+      - "Adds one sentence to the abstract saying what “pre-registered” means here: committed to the public repository before the analysis was run, by the same author, not registered with an outside body. Nothing else changes."
+      - "PDF SHA-256 086a94f6ec76fe82284b3633694797a74f46c4578560320c7d3240b3513eb261"
   - version: "1.2"
     time: 2026-12-07T18:30:00-05:00
     pdf: /downloads/science/n-prime/Collatz-Family-Paper-v1.2.pdf
