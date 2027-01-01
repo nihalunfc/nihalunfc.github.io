@@ -7,12 +7,7 @@ import rehypeMathCode from './src/plugins/rehype-math-code.mjs';
 const STATIC_PAGES = [
   '/swarm/explorer/', '/swarm/grid-batteries/', '/swarm/wildfire-drones/', '/swarm/hotel-operations/',
   '/projects/hospitality-bi/overview/', '/projects/self-healing-pipelines/compare/', '/projects/self-healing-pipelines/command-centre/', '/projects/meat-plant-toolkit/app/',
-  '/tools/workforce-suite/hotels/', '/tools/operations-suite/hotels/',
-  '/tools/pricing-recommender/hotels/', '/tools/demand-forecaster/hotels/', '/tools/overbooking-calculator/hotels/',
-  '/tools/large-order-quote/hotels/', '/tools/kpi-dashboard/hotels/', '/tools/revenue-command-centre/hotels/',
-  '/tools/shift-scheduler/hotels/', '/tools/task-board/hotels/', '/tools/labour-productivity/hotels/',
-  '/tools/daily-close/hotels/', '/tools/energy-savings/ontario/', '/tools/report-builder/hotels/',
-  '/disclaimer/', '/learn/etl-course/', '/n-prime/proposal/full/',
+  '/tools/workforce-suite/hotels/', '/tools/operations-suite/hotels/', '/disclaimer/', '/n-prime/proposal/full/',
 ].map((p) => 'https://nihalsulaiman.com' + p);
 
 // Keep in step with SITE_URL in src/site.ts.
